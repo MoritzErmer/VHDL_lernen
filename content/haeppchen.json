@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "version": "161ae3ddf69b",
+ "version": "bd1af8046e5c",
  "revision": 0,
  "courses": [
   {
@@ -32723,6 +32723,38 @@
      "name": "Unterprogramme und Tracen"
     },
     {
+     "id": "D",
+     "name": "Pipelining"
+    },
+    {
+     "id": "E",
+     "name": "Hazards und Takte zählen"
+    },
+    {
+     "id": "F",
+     "name": "Sprungvorhersage"
+    },
+    {
+     "id": "G",
+     "name": "Caches"
+    },
+    {
+     "id": "H",
+     "name": "Virtueller Speicher"
+    },
+    {
+     "id": "I",
+     "name": "Superskalare Prozessoren"
+    },
+    {
+     "id": "J",
+     "name": "Laufzeitsysteme"
+    },
+    {
+     "id": "K",
+     "name": "Klausurtraining"
+    },
+    {
      "id": "U",
      "name": "Übungen nachgebaut"
     },
@@ -34136,6 +34168,3588 @@
      ]
     },
     {
+     "id": "D01",
+     "block": "D",
+     "title": "Pipelining: Latenz und Durchsatz",
+     "min": 5,
+     "mode": "text",
+     "starter": "",
+     "solutionCode": "",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Ausrechnen, wie viel schneller eine Pipeline ist und warum ein einzelner Befehl dadurch nicht schneller wird."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "p",
+       "s": "Ohne Pipeline läuft ein Befehl komplett durch, erst dann beginnt der nächste. Mit einer **k-stufigen Pipeline** arbeiten k Befehle gleichzeitig, jeder in einer anderen Stufe (wie ein Fließband)."
+      },
+      {
+       "t": "ul",
+       "items": [
+        "**Latenz** eines Befehls: bleibt k Takte (eher etwas länger wegen der Pipeline-Register).",
+        "**Durchsatz**: im Idealfall **1 Befehl pro Takt**.",
+        "n Befehle brauchen **k + n − 1** Takte: k Takte, bis der erste fertig ist, danach jeden Takt einer.",
+        "Beschleunigung gegenüber ohne Pipeline (gleicher Takt pro Stufe): n · k / (k + n − 1), für große n fast **k**."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Warum nicht unendlich viele Stufen? Jede Stufe braucht ein Pipeline-Register (Zeit und Fläche), die Stufen sind nie perfekt gleich lang, und Abhängigkeiten zwischen Befehlen kosten bei langen Pipelines mehr Wartetakte (Block E, U08)."
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "p",
+       "s": "Eine 5-stufige Pipeline arbeitet 100 Befehle ab."
+      },
+      {
+       "t": "ol",
+       "items": [
+        "Wie viele Takte dauert das (ohne Wartetakte)?",
+        "Wie viele Takte bräuchte eine Maschine ohne Pipeline, die pro Befehl 5 Takte braucht?",
+        "Wie groß ist die Beschleunigung?"
+       ]
+      }
+     ],
+     "aufgabeMd": "Eine 5-stufige Pipeline arbeitet 100 Befehle ab.\n1. Wie viele Takte dauert das (ohne Wartetakte)?\n2. Wie viele Takte bräuchte eine Maschine ohne Pipeline, die pro Befehl 5 Takte braucht?\n3. Wie groß ist die Beschleunigung?",
+     "loesung": [
+      {
+       "t": "ol",
+       "items": [
+        "5 + 100 − 1 = **104 Takte**.",
+        "100 · 5 = **500 Takte**.",
+        "500 / 104 ≈ **4,8**, also fast die Stufenzahl 5."
+       ]
+      }
+     ],
+     "loesungMd": "1. 5 + 100 − 1 = **104 Takte**.\n2. 100 · 5 = **500 Takte**.\n3. 500 / 104 ≈ **4,8**, also fast die Stufenzahl 5.",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "Takte für ein Programmstück ausrechnen ist Teil fast jeder Aufgabe 1. Der Simulator zählt die 4 Takte „Pipeline-Auslauf“ am Ende genau so mit."
+      }
+     ]
+    },
+    {
+     "id": "D02",
+     "block": "D",
+     "title": "Die 5 Stufen IF, DC, EX, ME, WB",
+     "min": 6,
+     "mode": "text",
+     "starter": "",
+     "solutionCode": "",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Für jeden Befehlstyp sagen, was in welcher Stufe der klassischen Pipeline passiert."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "p",
+       "s": "Die klassische 5-Stufen-Pipeline des IKR RISC II:"
+      },
+      {
+       "t": "table",
+       "rows": [
+        [
+         "Stufe",
+         "Name",
+         "Aufgabe"
+        ],
+        [
+         "IF",
+         "Instruction Fetch",
+         "Befehl aus dem Befehlsspeicher holen, PC erhöhen"
+        ],
+        [
+         "DC",
+         "Decode",
+         "Befehl dekodieren, Register lesen, Abhängigkeiten erkennen"
+        ],
+        [
+         "EX",
+         "Execute",
+         "ALU rechnet: Ergebnis oder Adresse, Sprungbedingung prüfen"
+        ],
+        [
+         "ME",
+         "Memory",
+         "Datenspeicher lesen (Load) oder schreiben (Store)"
+        ],
+        [
+         "WB",
+         "Write Back",
+         "Ergebnis ins Register schreiben"
+        ]
+       ]
+      },
+      {
+       "t": "ul",
+       "items": [
+        "Das Registerfile wird in der **ersten** Takthälfte von WB geschrieben und in der **zweiten** Hälfte von DC gelesen.",
+        "`bra`/`bsr` (statisches Ziel) stehen schon in **DC** fest, bedingte Sprünge und `jmp`/`jsr` erst in **EX**. Das bestimmt die Straftakte (E03)."
+       ]
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "p",
+       "s": "In welcher Stufe passiert jeweils:"
+      },
+      {
+       "t": "ol",
+       "items": [
+        "die Adressrechnung `r1 + 3` bei `ldd r5 := (r1,3)`?",
+        "der Lesezugriff auf den Datenspeicher dabei?",
+        "die Prüfung `r5 = 0` bei `beq r5,ziel`?",
+        "das Schreiben von `r5`?",
+        "Was tut ein `add`-Befehl in der ME-Stufe?"
+       ]
+      }
+     ],
+     "aufgabeMd": "In welcher Stufe passiert jeweils:\n1. die Adressrechnung `r1 + 3` bei `ldd r5 := (r1,3)`?\n2. der Lesezugriff auf den Datenspeicher dabei?\n3. die Prüfung `r5 = 0` bei `beq r5,ziel`?\n4. das Schreiben von `r5`?\n5. Was tut ein `add`-Befehl in der ME-Stufe?",
+     "loesung": [
+      {
+       "t": "ol",
+       "items": [
+        "EX (die ALU dient als Adressrechner).",
+        "ME.",
+        "EX.",
+        "WB.",
+        "Nichts. Er reicht sein Ergebnis nur durch, damit alle Befehle gleich lang durch die Pipeline laufen."
+       ]
+      }
+     ],
+     "loesungMd": "1. EX (die ALU dient als Adressrechner).\n2. ME.\n3. EX.\n4. WB.\n5. Nichts. Er reicht sein Ergebnis nur durch, damit alle Befehle gleich lang durch die Pipeline laufen.",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "Grundlage für alle Fragen nach Forwarding und Straftakten."
+      }
+     ]
+    },
+    {
+     "id": "D03",
+     "block": "D",
+     "title": "Gesetz von Amdahl",
+     "min": 5,
+     "mode": "text",
+     "starter": "",
+     "solutionCode": "",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Abschätzen, wie viel eine Verbesserung an einem Teil des Programms insgesamt bringt."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "p",
+       "s": "Wird ein Anteil f der Laufzeit um den Faktor s beschleunigt, gilt für das ganze Programm:"
+      },
+      {
+       "t": "p",
+       "s": "S = 1 / ((1 − f) + f / s)"
+      },
+      {
+       "t": "p",
+       "s": "Der nicht beschleunigte Teil (1 − f) begrenzt alles: Selbst mit s → ∞ wird S höchstens 1 / (1 − f)."
+      },
+      {
+       "t": "p",
+       "s": "Folgerung für den Entwurf: **Den häufigen Fall schnell machen.** Genau darum geht es beim Befehlssatz-Entwurf (D04): Einfache, häufige Befehle müssen schnell sein, seltene komplexe Befehle dürfen langsam sein."
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "ol",
+       "items": [
+        "Ein Programm verbringt 40 % seiner Zeit mit Speicherzugriffen. Ein neuer Cache macht diese 4-mal schneller. Gesamtbeschleunigung?",
+        "Wie groß ist die Beschleunigung höchstens, egal wie schnell der Speicher wird?"
+       ]
+      }
+     ],
+     "aufgabeMd": "1. Ein Programm verbringt 40 % seiner Zeit mit Speicherzugriffen. Ein neuer Cache macht diese 4-mal schneller. Gesamtbeschleunigung?\n2. Wie groß ist die Beschleunigung höchstens, egal wie schnell der Speicher wird?",
+     "loesung": [
+      {
+       "t": "ol",
+       "items": [
+        "S = 1 / (0,6 + 0,4 / 4) = 1 / 0,7 ≈ **1,43**.",
+        "1 / 0,6 ≈ **1,67**."
+       ]
+      }
+     ],
+     "loesungMd": "1. S = 1 / (0,6 + 0,4 / 4) = 1 / 0,7 ≈ **1,43**.\n2. 1 / 0,6 ≈ **1,67**.",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "Rechenaufgaben zu Amdahl tauchen als kurze Teilfragen auf."
+      }
+     ]
+    },
+    {
+     "id": "D04",
+     "block": "D",
+     "title": "Warum RISC so aussieht, wie es aussieht",
+     "min": 5,
+     "mode": "text",
+     "starter": "",
+     "solutionCode": "",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Die Merkmale eines RISC-Befehlssatzes mit der Pipeline begründen."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "p",
+       "s": "Merkmale des IKR RISC II und ihre Begründung:"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "**Alle Befehle ein Wort lang**: ein Speicherzugriff pro Befehl in IF, einfaches Dekodieren.",
+        "**Load/Store-Architektur**: Nur `ldd/ldr/std/str` greifen auf den Speicher zu. Jeder Befehl braucht höchstens einen Datenspeicherzugriff, und der liegt immer in ME.",
+        "**Dreiadressbefehle mit vielen Registern** (32): Zwischenergebnisse bleiben in Registern, weniger Speicherverkehr.",
+        "**Wenige, einfache Adressierungsarten** (Register + Offset, Register + Register): Adressrechnung passt in die EX-Stufe.",
+        "**Feste Felder** für Registernummern: Register lassen sich schon lesen, während der Befehl noch dekodiert wird.",
+        "**Keine Flags**: Sprünge testen ein Register. So gibt es keine versteckte Abhängigkeit über ein Flag-Register."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Grundgedanke (Amdahl, D03): Statistiken zeigen, dass einfache Befehle und Adressierungsarten den Großteil ausmachen. Die macht man schnell."
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "p",
+       "s": "Ein CISC-Befehl `add (A0)+, (A1)` liest aus dem Speicher, rechnet und schreibt in den Speicher. Warum passt so ein Befehl schlecht in die 5-Stufen-Pipeline?"
+      }
+     ],
+     "aufgabeMd": "Ein CISC-Befehl `add (A0)+, (A1)` liest aus dem Speicher, rechnet und schreibt in den Speicher. Warum passt so ein Befehl schlecht in die 5-Stufen-Pipeline?",
+     "loesung": [
+      {
+       "t": "p",
+       "s": "Er braucht **mehrere** Speicherzugriffe (zwei lesen, einen schreiben), die Pipeline hat aber nur eine ME-Stufe. Außerdem hängt seine Länge und Laufzeit von der Adressierungsart ab: Er würde die Pipeline mehrere Takte blockieren. Ein RISC zerlegt ihn in `ldd`, `ldd`, `add`, `std`, die einzeln im Takt durchlaufen."
+      }
+     ],
+     "loesungMd": "Er braucht **mehrere** Speicherzugriffe (zwei lesen, einen schreiben), die Pipeline hat aber nur eine ME-Stufe. Außerdem hängt seine Länge und Laufzeit von der Adressierungsart ab: Er würde die Pipeline mehrere Takte blockieren. Ein RISC zerlegt ihn in `ldd`, `ldd`, `add`, `std`, die einzeln im Takt durchlaufen.",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "Begründungsfragen zu RISC-Merkmalen (siehe auch A01, A03)."
+      }
+     ]
+    },
+    {
+     "id": "D05",
+     "block": "D",
+     "title": "Ein Pipeline-Diagramm zeichnen",
+     "min": 6,
+     "mode": "text",
+     "starter": "",
+     "solutionCode": "",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Ein Takt-Stufen-Diagramm aufstellen und daraus Wartetakte ablesen."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "p",
+       "s": "Im Pipeline-Diagramm steht pro Zeile ein Takt und pro Spalte eine Stufe (oder umgekehrt). Jeder Befehl wandert diagonal durch:"
+      },
+      {
+       "t": "table",
+       "rows": [
+        [
+         "Takt",
+         "IF",
+         "DC",
+         "EX",
+         "ME",
+         "WB"
+        ],
+        [
+         "1",
+         "add",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "2",
+         "sub",
+         "add",
+         "",
+         "",
+         ""
+        ],
+        [
+         "3",
+         "or",
+         "sub",
+         "add",
+         "",
+         ""
+        ],
+        [
+         "4",
+         "",
+         "or",
+         "sub",
+         "add",
+         ""
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Eine **Bubble** (eingefügtes `nop`) erscheint als leere Stufe, die weiterwandert. Blockiert die Pipeline, bleiben IF und DC einen Takt lang beim selben Befehl."
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "p",
+       "s": "Zeichne das Diagramm für"
+      },
+      {
+       "t": "code",
+       "lang": "ikr",
+       "s": "ldd  r1 := (r8,0)\nasr  r2 := r1\nadd  r3 := r1,r2"
+      },
+      {
+       "t": "p",
+       "s": "In welchem Takt ist `asr` in EX, in welchem `add`?"
+      }
+     ],
+     "aufgabeMd": "Zeichne das Diagramm für\n```ikr\nldd  r1 := (r8,0)\nasr  r2 := r1\nadd  r3 := r1,r2\n```\nIn welchem Takt ist `asr` in EX, in welchem `add`?",
+     "loesung": [
+      {
+       "t": "table",
+       "rows": [
+        [
+         "Takt",
+         "IF",
+         "DC",
+         "EX",
+         "ME",
+         "WB"
+        ],
+        [
+         "1",
+         "ldd",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "2",
+         "asr",
+         "ldd",
+         "",
+         "",
+         ""
+        ],
+        [
+         "3",
+         "add",
+         "asr",
+         "ldd",
+         "",
+         ""
+        ],
+        [
+         "4",
+         "add",
+         "asr",
+         "nop",
+         "ldd",
+         ""
+        ],
+        [
+         "5",
+         "",
+         "add",
+         "asr",
+         "nop",
+         "ldd"
+        ],
+        [
+         "6",
+         "",
+         "",
+         "add",
+         "asr",
+         "nop"
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "s": "`asr` muss auf den geladenen Wert warten (Read after Load, E02): Bubble in Takt 4, `asr` ist in **Takt 5** in EX und bekommt `r1` per Forwarding aus dem Register hinter ME. `add` ist in **Takt 6** in EX: `r2` kommt aus dem Register hinter EX, `r1` liest es in Takt 5 schon aus dem Registerfile (geschrieben in der ersten Hälfte von Takt 5)."
+      }
+     ],
+     "loesungMd": "| Takt | IF | DC | EX | ME | WB |\n|---|---|---|---|---|---|\n| 1 | ldd | | | | |\n| 2 | asr | ldd | | | |\n| 3 | add | asr | ldd | | |\n| 4 | add | asr | nop | ldd | |\n| 5 | | add | asr | nop | ldd |\n| 6 | | | add | asr | nop |\n\n`asr` muss auf den geladenen Wert warten (Read after Load, E02): Bubble in Takt 4, `asr` ist in **Takt 5** in EX und bekommt `r1` per Forwarding aus dem Register hinter ME. `add` ist in **Takt 6** in EX: `r2` kommt aus dem Register hinter EX, `r1` liest es in Takt 5 schon aus dem Registerfile (geschrieben in der ersten Hälfte von Takt 5).",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "Genau so ein Diagramm (mit Werten) steht im Skript zu den Pipeline Hazards. In der Klausur werden solche Tabellen gegeben und ergänzt (z.B. F20 Frage 14)."
+      }
+     ]
+    },
+    {
+     "id": "E01",
+     "block": "E",
+     "title": "Forwarding: woher kommt der Wert?",
+     "min": 7,
+     "mode": "text",
+     "starter": "",
+     "solutionCode": "",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Für jeden Operanden angeben, ob er per Forwarding (und von wo) oder aus dem Registerfile kommt."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "p",
+       "s": "Ein Ergebnis wird erst in WB ins Registerfile geschrieben. Braucht ein folgender Befehl es früher in EX, wird es **weitergeleitet** (Forwarding):"
+      },
+      {
+       "t": "table",
+       "rows": [
+        [
+         "Abstand zum Erzeuger",
+         "Quelle des Werts"
+        ],
+        [
+         "1 (direkt davor)",
+         "Pipeline-Register **hinter EX**"
+        ],
+        [
+         "2",
+         "Pipeline-Register **hinter ME**"
+        ],
+        [
+         "3 oder mehr",
+         "**Registerfile** (in WB in der ersten Takthälfte geschrieben, in DC in der zweiten gelesen)"
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Sonderfälle:"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "**Read after Load**: Der geladene Wert steht erst hinter ME bereit. Ein direkt folgender Befehl, der ihn in EX braucht, muss einen Takt warten (E02).",
+        "**Store after Load**: `std` braucht das Datum erst in ME. Es kommt per Forwarding in die ME-Stufe, ohne Wartetakt."
+       ]
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "p",
+       "s": "Gib für jeden Quelloperanden an, woher er kommt."
+      },
+      {
+       "t": "code",
+       "lang": "ikr",
+       "s": "1  add  r2 := r1,r1\n2  sub  r3 := r2,r1\n3  asr  r4 := r2\n4  or   r5 := r2,r3\n5  xor  r6 := r4,r5"
+      }
+     ],
+     "aufgabeMd": "Gib für jeden Quelloperanden an, woher er kommt.\n```ikr\n1  add  r2 := r1,r1\n2  sub  r3 := r2,r1\n3  asr  r4 := r2\n4  or   r5 := r2,r3\n5  xor  r6 := r4,r5\n```",
+     "loesung": [
+      {
+       "t": "ul",
+       "items": [
+        "2: `r2` aus dem Register **hinter EX** (Abstand 1), `r1` aus dem Registerfile.",
+        "3: `r2` aus dem Register **hinter ME** (Abstand 2).",
+        "4: `r2` aus dem **Registerfile** (Abstand 3), `r3` aus dem Register **hinter ME** (Abstand 2).",
+        "5: `r5` aus dem Register **hinter EX**, `r4` aus dem Register **hinter ME**."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Kein Befehl muss warten: Nur Ladeergebnisse verursachen Wartetakte."
+      }
+     ],
+     "loesungMd": "- 2: `r2` aus dem Register **hinter EX** (Abstand 1), `r1` aus dem Registerfile.\n- 3: `r2` aus dem Register **hinter ME** (Abstand 2).\n- 4: `r2` aus dem **Registerfile** (Abstand 3), `r3` aus dem Register **hinter ME** (Abstand 2).\n- 5: `r5` aus dem Register **hinter EX**, `r4` aus dem Register **hinter ME**.\n\nKein Befehl muss warten: Nur Ladeergebnisse verursachen Wartetakte.",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "**H18 F2, F20 F5, F21 F4:** „Welche Befehle forwarden einen Operanden aus dem Pipeline-Register hinter der Execute-Stufe?“"
+      }
+     ]
+    },
+    {
+     "id": "E02",
+     "block": "E",
+     "title": "Read after Load und Store after Load",
+     "min": 6,
+     "mode": "text",
+     "starter": "",
+     "solutionCode": "",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Erkennen, wann ein Load einen Wartetakt kostet und wann nicht."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "p",
+       "s": "Ein `ldd`/`ldr` hat sein Ergebnis erst **nach ME**. Braucht der **direkt folgende** Befehl den Wert in **EX**, ginge Forwarding „in die Vergangenheit“. Die Pipeline erkennt das in DC, hält IF und DC einen Takt an und schiebt ein `nop` ein: **1 Bubble**."
+      },
+      {
+       "t": "p",
+       "s": "Kein Wartetakt, wenn"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "mindestens ein anderer Befehl dazwischen steht,",
+        "der Folgebefehl ein `std`/`str` ist, das den Wert nur **speichert** (Store after Load: Forwarding in ME),"
+       ]
+      },
+      {
+       "t": "p",
+       "s": "aber Achtung: Dient der geladene Wert dem Store als **Adresse** (Basisregister), wird er in EX gebraucht → Bubble."
+      },
+      {
+       "t": "p",
+       "s": "Bedingte Sprünge prüfen ihr Register in EX. `ldd r5 := …` direkt gefolgt von `beq r5,…` kostet also auch eine Bubble."
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "p",
+       "s": "Wo entstehen Bubbles?"
+      },
+      {
+       "t": "code",
+       "lang": "ikr",
+       "s": "1  ldd  r5 := (r1,0)\n2  std  (r2,0) := r5\n3  ldd  r6 := (r1,1)\n4  beq  r6,weiter\n5  ldd  r7 := (r1,2)\n6  std  (r7,0) := r0"
+      }
+     ],
+     "aufgabeMd": "Wo entstehen Bubbles?\n```ikr\n1  ldd  r5 := (r1,0)\n2  std  (r2,0) := r5\n3  ldd  r6 := (r1,1)\n4  beq  r6,weiter\n5  ldd  r7 := (r1,2)\n6  std  (r7,0) := r0\n```",
+     "loesung": [
+      {
+       "t": "ul",
+       "items": [
+        "1 → 2: Store after Load, `r5` ist nur das Datum: **keine** Bubble.",
+        "3 → 4: `beq` prüft `r6` in EX: **1 Bubble**.",
+        "5 → 6: `r7` ist die **Adresse** des Stores, wird in EX gebraucht: **1 Bubble**."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Zusammen 2 Bubbles."
+      }
+     ],
+     "loesungMd": "- 1 → 2: Store after Load, `r5` ist nur das Datum: **keine** Bubble.\n- 3 → 4: `beq` prüft `r6` in EX: **1 Bubble**.\n- 5 → 6: `r7` ist die **Adresse** des Stores, wird in EX gebraucht: **1 Bubble**.\n\nZusammen 2 Bubbles.",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "**F20 F4, F21 F2, F25 A2 F4:** „Welcher Befehl muss einen Takt auf seinen Operanden warten?“"
+      }
+     ]
+    },
+    {
+     "id": "E03",
+     "block": "E",
+     "title": "Straftakte von Sprüngen",
+     "min": 5,
+     "mode": "text",
+     "starter": "",
+     "solutionCode": "",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Die Straftakte jeder Sprungart ohne Sprungvorhersage auswendig wissen und begründen."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "p",
+       "s": "Ohne Sprungvorhersage arbeitet die klassische Pipeline mit **Canceling Branches**: Sie holt einfach die folgenden Befehle. Verzweigt der Sprung, werden die zu früh geholten Befehle gelöscht."
+      },
+      {
+       "t": "table",
+       "rows": [
+        [
+         "Sprung",
+         "Ziel bekannt in",
+         "Straftakte, wenn er verzweigt"
+        ],
+        [
+         "`bra`, `bsr`",
+         "DC",
+         "**1**"
+        ],
+        [
+         "`beq`, `bne`, `blt`, …",
+         "EX",
+         "**2**"
+        ],
+        [
+         "`jmp`, `jsr`",
+         "EX (Ziel steht in einem Register)",
+         "**2**"
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Verzweigt ein bedingter Sprung **nicht**, kostet er nichts. Das ist „Always predict not taken“."
+      },
+      {
+       "t": "p",
+       "s": "Mit Sprungvorhersage (Block F): richtig vorhergesagt 0, falsch 2 Straftakte."
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "p",
+       "s": "Eine Schleife hat am Kopf `beq r2,ende` (verzweigt nur beim Verlassen) und am Ende `bra loop`. Wie viele Straftakte kostet eine Iteration? Wie viele kostet das Verlassen?"
+      }
+     ],
+     "aufgabeMd": "Eine Schleife hat am Kopf `beq r2,ende` (verzweigt nur beim Verlassen) und am Ende `bra loop`. Wie viele Straftakte kostet eine Iteration? Wie viele kostet das Verlassen?",
+     "loesung": [
+      {
+       "t": "p",
+       "s": "Pro Iteration: `beq` verzweigt nicht (0), `bra` verzweigt (1) → **1 Straftakt**. Beim Verlassen verzweigt `beq`: **2 Straftakte**."
+      },
+      {
+       "t": "p",
+       "s": "Deshalb sind fußgesteuerte Schleifen oft schneller: Dort verzweigt nur der eine bedingte Sprung am Ende (2 Straftakte), dafür entfällt `bra`. Ob sich das lohnt, zeigt E06."
+      }
+     ],
+     "loesungMd": "Pro Iteration: `beq` verzweigt nicht (0), `bra` verzweigt (1) → **1 Straftakt**.\nBeim Verlassen verzweigt `beq`: **2 Straftakte**.\n\nDeshalb sind fußgesteuerte Schleifen oft schneller: Dort verzweigt nur der eine bedingte Sprung am Ende (2 Straftakte), dafür entfällt `bra`. Ob sich das lohnt, zeigt E06.",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "**F26 A2 F3** (Straftakte jedes Sprungs), **F26 A1 F4** (Sprungarten), B04."
+      }
+     ]
+    },
+    {
+     "id": "E04",
+     "block": "E",
+     "title": "Rezept: Takte pro Iteration",
+     "min": 8,
+     "mode": "text",
+     "starter": "",
+     "solutionCode": "",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Die Takte einer Schleifeniteration sicher zusammenzählen."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "p",
+       "s": "Rezept für die klassische 5-Stufen-Pipeline ohne Sprungvorhersage:"
+      },
+      {
+       "t": "p",
+       "s": "**Takte = ausgeführte Befehle + Bubbles (Read after Load) + Straftakte (verzweigende Sprünge)**"
+      },
+      {
+       "t": "ol",
+       "items": [
+        "Welche Befehle laufen in diesem Durchgang wirklich? (Pfad durch die Schleife)",
+        "Bubbles: jeder Load, dessen Ergebnis der direkt folgende Befehl in EX braucht: +1.",
+        "Straftakte: jeder **verzweigende** Sprung: `bra/bsr` +1, `bcc/jmp/jsr` +2."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "So sieht die Musterlösung aus: „8 Befehle + 1 RAW + 5 Branch Delay = 14 Takte“."
+      },
+      {
+       "t": "p",
+       "s": "Beispiel (Summe eines Arrays):"
+      },
+      {
+       "t": "code",
+       "lang": "ikr",
+       "s": "         add  r3 := r0,r0\nloop:    beq  r2,ende\n         ldd  r5 := (r1,0)\n         add  r3 := r3,r5\n         addi r1 := r1,#1\n         addi r2 := r2,#-1\n         bra  loop\nende:    jmp  r31"
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "ol",
+       "items": [
+        "Wie viele Takte braucht eine Iteration (beq verzweigt nicht)?",
+        "Wie viele Takte braucht das ganze Programm für 4 Elemente? Zähle am Ende 4 Takte Pipeline-Auslauf dazu."
+       ]
+      }
+     ],
+     "aufgabeMd": "1. Wie viele Takte braucht eine Iteration (beq verzweigt nicht)?\n2. Wie viele Takte braucht das ganze Programm für 4 Elemente? Zähle am Ende 4 Takte Pipeline-Auslauf dazu.",
+     "loesung": [
+      {
+       "t": "ol",
+       "items": [
+        "6 Befehle + 1 Bubble (`ldd` → `add`) + 1 Straftakt (`bra`) = **8 Takte**.",
+        "Ausgeführt: `add` (1) + 4 × 6 Schleifenbefehle + letztes `beq` (1) + `jmp` (1) = **27 Befehle**. Bubbles: 4. Straftakte: 4 × `bra` (4) + letztes `beq` verzweigt (2) + `jmp` (2) = 8. Zusammen 27 + 4 + 8 + 4 = **43 Takte**."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Der Simulator bestätigt das: `./sim.sh am_rechner/aufgaben/e04_takte.s` zeigt 8 Takte pro Durchlauf und 43 Takte gesamt."
+      }
+     ],
+     "loesungMd": "1. 6 Befehle + 1 Bubble (`ldd` → `add`) + 1 Straftakt (`bra`) = **8 Takte**.\n2. Ausgeführt: `add` (1) + 4 × 6 Schleifenbefehle + letztes `beq` (1) + `jmp` (1) = **27 Befehle**. Bubbles: 4. Straftakte: 4 × `bra` (4) + letztes `beq` verzweigt (2) + `jmp` (2) = 8. Zusammen 27 + 4 + 8 + 4 = **43 Takte**.\n\nDer Simulator bestätigt das: `./sim.sh am_rechner/aufgaben/e04_takte.s` zeigt 8 Takte pro Durchlauf und 43 Takte gesamt.",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "In jeder Klausur: **H18, F19 F4, F20 F6, F21 F5, F23 F2, F24 A2 F5, F25 A2 F5, F26**. Das wichtigste Rezept des ganzen Fachs."
+      }
+     ]
+    },
+    {
+     "id": "E05",
+     "block": "E",
+     "title": "Umsortieren versteckt die Bubble",
+     "min": 7,
+     "mode": "code",
+     "starter": "",
+     "solutionCode": "loop:    beq  r2,ende\n         ldd  r5 := (r1,0)\n         addi r1 := r1,#1\n         add  r3 := r3,r5\n         addi r2 := r2,#-1\n         bra  loop",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Befehle so umstellen, dass Read-after-Load-Bubbles verschwinden, ohne das Ergebnis zu ändern."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "p",
+       "s": "Eine Bubble entsteht nur, wenn der Ladewert **direkt** im nächsten Befehl gebraucht wird. Schiebt man einen **unabhängigen** Befehl dazwischen, ist der Wert rechtzeitig da (Forwarding hinter ME)."
+      },
+      {
+       "t": "p",
+       "s": "Bedingungen für das Verschieben:"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "Der verschobene Befehl darf nichts lesen, was dazwischen erst entsteht (RAW),",
+        "nichts überschreiben, was ein übersprungener Befehl noch lesen muss (WAR),",
+        "und nicht dasselbe Register schreiben (WAW).",
+        "Achtung bei Adressen: Wird der Zeiger verändert, ändert sich der Offset in später verschobenen Loads."
+       ]
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "p",
+       "s": "Sortiere die Schleife aus E04 so um, dass die Bubble verschwindet. Wie viele Takte braucht eine Iteration danach?"
+      }
+     ],
+     "aufgabeMd": "Sortiere die Schleife aus E04 so um, dass die Bubble verschwindet. Wie viele Takte braucht eine Iteration danach?",
+     "loesung": [
+      {
+       "t": "p",
+       "s": "`addi r1 := r1,#1` zwischen `ldd` und `add` schieben (`add r3` liest `r1` nicht, `ldd` hat `r1` schon benutzt):"
+      },
+      {
+       "t": "code",
+       "lang": "ikr",
+       "s": "loop:    beq  r2,ende\n         ldd  r5 := (r1,0)\n         addi r1 := r1,#1\n         add  r3 := r3,r5\n         addi r2 := r2,#-1\n         bra  loop"
+      },
+      {
+       "t": "p",
+       "s": "6 Befehle + 0 Bubbles + 1 Straftakt = **7 Takte** pro Iteration (Simulator: `e05_umsortiert.s`)."
+      }
+     ],
+     "loesungMd": "`addi r1 := r1,#1` zwischen `ldd` und `add` schieben (`add r3` liest `r1` nicht, `ldd` hat `r1` schon benutzt):\n```ikr\nloop:    beq  r2,ende\n         ldd  r5 := (r1,0)\n         addi r1 := r1,#1\n         add  r3 := r3,r5\n         addi r2 := r2,#-1\n         bra  loop\n```\n6 Befehle + 0 Bubbles + 1 Straftakt = **7 Takte** pro Iteration (Simulator: `e05_umsortiert.s`).",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "**F25 A2 F6** („Wie kann eine Read-after-Load-Latenz verborgen werden?“), **F26 A1 F3**, F19 F7."
+      }
+     ]
+    },
+    {
+     "id": "E06",
+     "block": "E",
+     "title": "Kopf- oder fußgesteuert: was ist schneller?",
+     "min": 7,
+     "mode": "text",
+     "starter": "",
+     "solutionCode": "",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Eine Schleife in die fußgesteuerte Form bringen und den Gewinn in Takten ausrechnen."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "p",
+       "s": "Kopfgesteuert: Test am Anfang, `bra` am Ende → pro Iteration 1 Straftakt (`bra`). Fußgesteuert: ein bedingter Sprung am Ende, der fast immer verzweigt → pro Iteration **2** Straftakte ohne Vorhersage, dafür ein Befehl weniger."
+      },
+      {
+       "t": "p",
+       "s": "Ohne Sprungvorhersage ist das also kein Gewinn. **Mit** Sprungvorhersage verschwinden die Straftakte des gut vorhersagbaren Sprungs, und es zählt nur noch die Befehlszahl."
+      },
+      {
+       "t": "p",
+       "s": "Fußgesteuerte Form mit Abfrage vorab (falls die Länge 0 sein kann):"
+      },
+      {
+       "t": "code",
+       "lang": "ikr",
+       "s": "         add  r3 := r0,r0\n         beq  r2,ende\nloop:    ldd  r5 := (r1,0)\n         addi r1 := r1,#1\n         add  r3 := r3,r5\n         addi r2 := r2,#-1\n         bne  r2,loop\nende:    jmp  r31"
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "p",
+       "s": "Vergleiche die umsortierte kopfgesteuerte Schleife (E05) mit der fußgesteuerten oben:"
+      },
+      {
+       "t": "ol",
+       "items": [
+        "ohne Sprungvorhersage,",
+        "mit idealer Sprungvorhersage (alle Sprünge richtig vorhergesagt, 0 Straftakte)."
+       ]
+      }
+     ],
+     "aufgabeMd": "Vergleiche die umsortierte kopfgesteuerte Schleife (E05) mit der fußgesteuerten oben:\n1. ohne Sprungvorhersage,\n2. mit idealer Sprungvorhersage (alle Sprünge richtig vorhergesagt, 0 Straftakte).",
+     "loesung": [
+      {
+       "t": "ol",
+       "items": [
+        "Kopfgesteuert: 6 Befehle + 1 (`bra`) = 7 Takte. Fußgesteuert: 5 Befehle + 2 (`bne` verzweigt) = **7 Takte**, kein Unterschied.",
+        "Kopfgesteuert: 6 Takte. Fußgesteuert: **5 Takte**."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Simulator: `e05_umsortiert.s` und `e06_fuss.s`, jeweils mit und ohne `--ideal`."
+      }
+     ],
+     "loesungMd": "1. Kopfgesteuert: 6 Befehle + 1 (`bra`) = 7 Takte. Fußgesteuert: 5 Befehle + 2 (`bne` verzweigt) = **7 Takte**, kein Unterschied.\n2. Kopfgesteuert: 6 Takte. Fußgesteuert: **5 Takte**.\n\nSimulator: `e05_umsortiert.s` und `e06_fuss.s`, jeweils mit und ohne `--ideal`.",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "**F22 F1, F23 A2 F2, F24 A2 F2, F25 F2:** „kopf- oder fußgesteuert? Begründen Sie!“ (B05)."
+      }
+     ]
+    },
+    {
+     "id": "E07",
+     "block": "E",
+     "title": "Control Flow Graph und Basic Blocks",
+     "min": 7,
+     "mode": "text",
+     "starter": "",
+     "solutionCode": "",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Ein Programm in Basic Blocks zerlegen und den Control Flow Graph zeichnen."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "p",
+       "s": "Ein **Basic Block** ist eine Befehlsfolge ohne Sprung hinein (außer am Anfang) und ohne Sprung hinaus (außer am Ende). Er wird also immer ganz oder gar nicht ausgeführt."
+      },
+      {
+       "t": "p",
+       "s": "Rezept:"
+      },
+      {
+       "t": "ol",
+       "items": [
+        "**Anführer** markieren: der erste Befehl, jedes Sprungziel, jeder Befehl direkt nach einem Sprung.",
+        "Jeder Anführer beginnt einen Block, der bis vor den nächsten Anführer geht.",
+        "Kanten: vom Blockende zum Sprungziel und, bei bedingten Sprüngen, auch zum nächsten Block (Durchfallen). Nach `bra`/`jmp` gibt es kein Durchfallen."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Basic Blocks sind wichtig, weil ein Compiler (oder ein In-Order-Prozessor) Befehle nur innerhalb eines Blocks frei umsortieren kann (Block I)."
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "p",
+       "s": "Zerlege das Programm aus E04 in Basic Blocks und gib die Kanten an."
+      },
+      {
+       "t": "code",
+       "lang": "ikr",
+       "s": "1        add  r3 := r0,r0\n2 loop:  beq  r2,ende\n3        ldd  r5 := (r1,0)\n4        add  r3 := r3,r5\n5        addi r1 := r1,#1\n6        addi r2 := r2,#-1\n7        bra  loop\n8 ende:  jmp  r31"
+      }
+     ],
+     "aufgabeMd": "Zerlege das Programm aus E04 in Basic Blocks und gib die Kanten an.\n```ikr\n1        add  r3 := r0,r0\n2 loop:  beq  r2,ende\n3        ldd  r5 := (r1,0)\n4        add  r3 := r3,r5\n5        addi r1 := r1,#1\n6        addi r2 := r2,#-1\n7        bra  loop\n8 ende:  jmp  r31\n```",
+     "loesung": [
+      {
+       "t": "p",
+       "s": "Anführer: 1 (erster Befehl), 2 (Ziel von `bra`), 3 (nach `beq`), 8 (Ziel von `beq`, nach `bra`)."
+      },
+      {
+       "t": "p",
+       "s": "Blöcke: **{1}**, **{2}**, **{3–7}**, **{8}**."
+      },
+      {
+       "t": "p",
+       "s": "Kanten: {1} → {2}; {2} → {3–7} (nicht verzweigt) und {2} → {8} (verzweigt); {3–7} → {2} (`bra`). {8} endet mit `jmp r31` (Rücksprung zum Aufrufer)."
+      }
+     ],
+     "loesungMd": "Anführer: 1 (erster Befehl), 2 (Ziel von `bra`), 3 (nach `beq`), 8 (Ziel von `beq`, nach `bra`).\n\nBlöcke: **{1}**, **{2}**, **{3–7}**, **{8}**.\n\nKanten: {1} → {2}; {2} → {3–7} (nicht verzweigt) und {2} → {8} (verzweigt); {3–7} → {2} (`bra`). {8} endet mit `jmp r31` (Rücksprung zum Aufrufer).",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "**F19 F5, F20 F2, F21 F2, F23 A2 F5, F25 A2 F2, H18 F5:** CFG zeichnen kommt in fast jeder Klausur."
+      }
+     ]
+    },
+    {
+     "id": "F01",
+     "block": "F",
+     "title": "Statische Sprungvorhersage",
+     "min": 5,
+     "mode": "text",
+     "starter": "",
+     "solutionCode": "",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Die vier statischen Verfahren kennen und sagen, wann sie wie gut sind."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "p",
+       "s": "Statische Verfahren entscheiden zur **Übersetzungszeit**, unabhängig davon, was der Sprung zur Laufzeit tut:"
+      },
+      {
+       "t": "ol",
+       "items": [
+        "**Always predict not taken**: das Standardverhalten der klassischen Pipeline mit Canceling Branches.",
+        "**Always predict taken**: Auch bei richtiger Vorhersage geht ein Takt verloren, weil das Ziel erst in DC feststeht.",
+        "**Implizit**: Rückwärtssprünge (Schleifenende) „taken“, Vorwärtssprünge „not taken“. Die Richtung steht im Vorzeichen des Displacements.",
+        "**Explizit**: eigene Befehlsvarianten „branch likely“ / „branch unlikely“, der Compiler wählt per Heuristik."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Grenze: Der Compiler kennt die Daten nicht. Datenabhängige Sprünge (z.B. „ist die Zahl gerade?“) kann er nicht sinnvoll vorhersagen."
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "p",
+       "s": "Welche Vorhersage liefert die implizite statische Vorhersage für"
+      },
+      {
+       "t": "ol",
+       "items": [
+        "`bne r2,loop` am Ende einer fußgesteuerten Schleife,",
+        "`beq r2,ende` am Kopf einer kopfgesteuerten Schleife?"
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Ist sie jeweils meistens richtig?"
+      }
+     ],
+     "aufgabeMd": "Welche Vorhersage liefert die implizite statische Vorhersage für\n1. `bne r2,loop` am Ende einer fußgesteuerten Schleife,\n2. `beq r2,ende` am Kopf einer kopfgesteuerten Schleife?\nIst sie jeweils meistens richtig?",
+     "loesung": [
+      {
+       "t": "ol",
+       "items": [
+        "Rückwärtssprung → **taken**. Richtig in allen Iterationen außer der letzten.",
+        "Vorwärtssprung → **not taken**. Richtig, außer beim Verlassen der Schleife."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Beide Schleifensprünge werden also gut vorhergesagt. Schwierig sind nur datenabhängige Sprünge im Schleifenrumpf."
+      }
+     ],
+     "loesungMd": "1. Rückwärtssprung → **taken**. Richtig in allen Iterationen außer der letzten.\n2. Vorwärtssprung → **not taken**. Richtig, außer beim Verlassen der Schleife.\n\nBeide Schleifensprünge werden also gut vorhergesagt. Schwierig sind nur datenabhängige Sprünge im Schleifenrumpf.",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "Skript Kap. 3.1.1. Gut zu kombinieren mit F23 F4 („welche Sprünge lassen sich gut vorhersagen?“)."
+      }
+     ]
+    },
+    {
+     "id": "F02",
+     "block": "F",
+     "title": "1-Bit Branch Prediction Buffer",
+     "min": 8,
+     "mode": "text",
+     "starter": "",
+     "solutionCode": "",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Einen 1-Bit-Vorhersagepuffer Iteration für Iteration durchrechnen."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "p",
+       "s": "Der **Branch Prediction Buffer** (BPB) ist ein kleiner Speicher, indiziert mit den unteren k Bits der Befehlsadresse (wie ein Direct-Mapped Cache, aber **ohne Tag**). Beim 1-Bit-BPB merkt sich jeder Eintrag: Hat der Sprung beim letzten Mal verzweigt (1) oder nicht (0)?"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "Vorhersage = gespeichertes Bit.",
+        "Nach der Ausführung wird das Bit auf das tatsächliche Verhalten gesetzt.",
+        "Schwäche: Ein Schleifensprung, der fast immer verzweigt, wird pro Ausnahme **zweimal** falsch vorhergesagt (bei der Ausnahme und beim nächsten Mal)."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Beispielprogramm (ungerade Zahlen zählen), Array 3, 4, 6, 8, 5, 2, 2, 7:"
+      },
+      {
+       "t": "code",
+       "lang": "ikr",
+       "s": "1 loop:   beq   r2,ende\n2         ldd   r5 := (r1,0)\n3         and0i r6 := r5,#1\n4         beq   r6,gerade      ; verzweigt bei gerader Zahl\n5         addi  r10 := r10,#1\n6 gerade: addi  r1 := r1,#1\n7         addi  r2 := r2,#-1\n8         bra   loop"
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "p",
+       "s": "Der BPB-Eintrag des Sprungs in Zeile 4 ist anfangs 0."
+      },
+      {
+       "t": "ol",
+       "items": [
+        "Gib das Verhalten des Sprungs (T = verzweigt, N = nicht) für die 8 Elemente an.",
+        "Gib den Eintrag nach jeder Iteration an.",
+        "Wie oft wird falsch vorhergesagt?"
+       ]
+      }
+     ],
+     "aufgabeMd": "Der BPB-Eintrag des Sprungs in Zeile 4 ist anfangs 0.\n1. Gib das Verhalten des Sprungs (T = verzweigt, N = nicht) für die 8 Elemente an.\n2. Gib den Eintrag nach jeder Iteration an.\n3. Wie oft wird falsch vorhergesagt?",
+     "loesung": [
+      {
+       "t": "ol",
+       "items": [
+        "3, 4, 6, 8, 5, 2, 2, 7 → **N T T T N T T N**.",
+        "Eintrag nach jeder Iteration: **0 1 1 1 0 1 1 0**.",
+        "Falsch bei Element 4 (Vorhersage 0, verzweigt), 5 (Vorhersage 1, verzweigt nicht), 2 (zweites Element nach der 5) und 7: **4-mal**."
+       ]
+      }
+     ],
+     "loesungMd": "1. 3, 4, 6, 8, 5, 2, 2, 7 → **N T T T N T T N**.\n2. Eintrag nach jeder Iteration: **0 1 1 1 0 1 1 0**.\n3. Falsch bei Element 4 (Vorhersage 0, verzweigt), 5 (Vorhersage 1, verzweigt nicht), 2 (zweites Element nach der 5) und 7: **4-mal**.",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "**F23 F6** (Tabelle mit den Einträgen nach jeder Iteration), F21 F4."
+      }
+     ]
+    },
+    {
+     "id": "F03",
+     "block": "F",
+     "title": "2-Bit-Predictor",
+     "min": 8,
+     "mode": "text",
+     "starter": "",
+     "solutionCode": "",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Den Zustandsautomaten des 2-Bit-Predictors kennen und eine Tabelle durchrechnen."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "p",
+       "s": "Ein 2-Bit-Predictor ändert seine Vorhersage erst nach **zwei** Fehlern hintereinander. Zustände (wie in der Vorlesung):"
+      },
+      {
+       "t": "table",
+       "rows": [
+        [
+         "Zustand",
+         "Vorhersage",
+         "verzweigt →",
+         "verzweigt nicht →"
+        ],
+        [
+         "11",
+         "taken",
+         "11",
+         "10"
+        ],
+        [
+         "10",
+         "taken",
+         "11",
+         "00"
+        ],
+        [
+         "01",
+         "not taken",
+         "11",
+         "00"
+        ],
+        [
+         "00",
+         "not taken",
+         "01",
+         "00"
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Das vordere Bit ist die Vorhersage. 00 und 11 sind stabile Zustände, 01 und 10 Übergangszustände. Ein BPB mit 4096 Einträgen erreicht so typischerweise über 90 % Treffer. Mehr als 2 Bit bringen praktisch nichts."
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "p",
+       "s": "Rechne den Sprung aus F02 (Verhalten N T T T N T T N, Startzustand 00) mit dem 2-Bit-Predictor."
+      },
+      {
+       "t": "ol",
+       "items": [
+        "Zustand nach jeder Iteration?",
+        "Wie oft falsch?",
+        "Ein innerer Schleifensprung hat das Muster T T N T T N T T N (Start 00). Wie oft liegen 1-Bit- und 2-Bit-Predictor falsch?"
+       ]
+      }
+     ],
+     "aufgabeMd": "Rechne den Sprung aus F02 (Verhalten N T T T N T T N, Startzustand 00) mit dem 2-Bit-Predictor.\n1. Zustand nach jeder Iteration?\n2. Wie oft falsch?\n3. Ein innerer Schleifensprung hat das Muster T T N T T N T T N (Start 00). Wie oft liegen 1-Bit- und 2-Bit-Predictor falsch?",
+     "loesung": [
+      {
+       "t": "ol",
+       "items": [
+        "**00 01 11 11 10 11 11 10**.",
+        "Falsch bei: Element 4 (00 sagt N, T), 6 (01 sagt N, T), 5 (11 sagt T, N), 7 (11 sagt T, N) → **4-mal**. Hier hilft der 2-Bit-Predictor nicht, das Muster ist zu unregelmäßig.",
+        "1-Bit: **6-mal** (jede Ausnahme kostet zwei Fehler, plus der Anfang). 2-Bit: **5-mal** (Zustände 01 11 10 11 11 10 11 11 10): Nach dem Einschwingen nur noch einer pro Ausnahme."
+       ]
+      }
+     ],
+     "loesungMd": "1. **00 01 11 11 10 11 11 10**.\n2. Falsch bei: Element 4 (00 sagt N, T), 6 (01 sagt N, T), 5 (11 sagt T, N), 7 (11 sagt T, N) → **4-mal**. Hier hilft der 2-Bit-Predictor nicht, das Muster ist zu unregelmäßig.\n3. 1-Bit: **6-mal** (jede Ausnahme kostet zwei Fehler, plus der Anfang). 2-Bit: **5-mal** (Zustände 01 11 10 11 11 10 11 11 10): Nach dem Einschwingen nur noch einer pro Ausnahme.",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "**F23 F7/F8** (2-Bit-Tabelle, Vorteil gegenüber 1 Bit), F26 F6."
+      }
+     ]
+    },
+    {
+     "id": "F04",
+     "block": "F",
+     "title": "Correlating Branch Predictor",
+     "min": 7,
+     "mode": "text",
+     "starter": "",
+     "solutionCode": "",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Erklären, wie die Global Branch History Korrelationen zwischen Sprüngen ausnutzt."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "p",
+       "s": "Manche Sprünge hängen vom Verhalten **vorheriger** Sprünge ab:"
+      },
+      {
+       "t": "code",
+       "lang": "c",
+       "s": "if (x % 4 == 0) ...     // Sprung A\nif (x % 2 == 0) ...     // Sprung B"
+      },
+      {
+       "t": "p",
+       "s": "Ist x durch 4 teilbar, ist es auch gerade: A sagt etwas über B."
+      },
+      {
+       "t": "p",
+       "s": "**Correlating Predictor**: Ein n Bit breites Schieberegister, die **Global Branch History**, speichert das Verhalten der letzten n Sprünge (irgendwelcher Sprünge). Es wählt einen von 2ⁿ BPBs aus, die mit der Befehlsadresse indiziert werden. Jeder Sprung hat damit je nach Vorgeschichte einen eigenen Eintrag."
+      },
+      {
+       "t": "p",
+       "s": "Mit n = 1 gibt es zwei BPBs: BPB0 (letzter Sprung nicht verzweigt) und BPB1 (letzter Sprung verzweigt). Das senkt die Fehlerrate in vielen Fällen deutlich (bis etwa 50 % weniger Fehler)."
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "code",
+       "lang": "c",
+       "s": "if (a == 0) a = 1;    // Sprung 1\nif (b == 0) b = 1;    // Sprung 2\nif (a != b) ...       // Sprung 3"
+      },
+      {
+       "t": "p",
+       "s": "In Assembler springt Sprung 1 **über** die Zuweisung, wenn a ≠ 0 (entsprechend Sprung 2)."
+      },
+      {
+       "t": "ol",
+       "items": [
+        "Wie hängt Sprung 3 von Sprung 1 und 2 ab?",
+        "Wie viele Bit Global History braucht man mindestens, um das voll auszunutzen?"
+       ]
+      }
+     ],
+     "aufgabeMd": "```c\nif (a == 0) a = 1;    // Sprung 1\nif (b == 0) b = 1;    // Sprung 2\nif (a != b) ...       // Sprung 3\n```\nIn Assembler springt Sprung 1 **über** die Zuweisung, wenn a ≠ 0 (entsprechend Sprung 2).\n1. Wie hängt Sprung 3 von Sprung 1 und 2 ab?\n2. Wie viele Bit Global History braucht man mindestens, um das voll auszunutzen?",
+     "loesung": [
+      {
+       "t": "ol",
+       "items": [
+        "Verzweigen Sprung 1 und 2 beide **nicht**, wurde a = 1 und b = 1 gesetzt. Dann ist a = b, und das Verhalten von Sprung 3 steht fest.",
+        "**2 Bit**: Für Sprung 3 muss das Verhalten der **beiden** vorherigen Sprünge bekannt sein."
+       ]
+      }
+     ],
+     "loesungMd": "1. Verzweigen Sprung 1 und 2 beide **nicht**, wurde a = 1 und b = 1 gesetzt. Dann ist a = b, und das Verhalten von Sprung 3 steht fest.\n2. **2 Bit**: Für Sprung 3 muss das Verhalten der **beiden** vorherigen Sprünge bekannt sein.",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "**F23 F9–F12** (genau dieser Typ: Korrelation erklären, Bits der History bestimmen)."
+      }
+     ]
+    },
+    {
+     "id": "F05",
+     "block": "F",
+     "title": "Branch Target Cache",
+     "min": 7,
+     "mode": "text",
+     "starter": "",
+     "solutionCode": "",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Erklären, warum ein BPB allein nicht reicht, und einen Branch Target Cache dimensionieren."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "p",
+       "s": "Ein BPB sagt nur **ob** gesprungen wird. Das **Ziel** steht aber erst in DC fest, also kostet selbst ein richtig vorhergesagter Sprung einen Takt."
+      },
+      {
+       "t": "p",
+       "s": "**Branch Target Cache** (BTC) in der IF-Stufe: Einträge mit Valid, Tag (Befehlsadresse) und vorhergesagtem Ziel-PC. Trifft der PC einen Eintrag, holt IF im nächsten Takt schon vom Ziel. Eingetragen werden nur Sprünge, die **verzweigen**."
+      },
+      {
+       "t": "p",
+       "s": "Zusammenspiel: Der BPB enthält alle bedingten Sprünge (auch die nicht verzweigenden), der BTC nur verzweigende. Deshalb wählt man den BPB oft größer (er ist auch billiger, weil er keine Tags und Ziele speichert)."
+      },
+      {
+       "t": "p",
+       "s": "Kollisionsfrei heißt: Alle betroffenen Sprünge liegen an Adressen mit verschiedenen Indizes (untere Bits der Adresse)."
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "p",
+       "s": "Ein Schleifenrumpf enthält drei bedingte Sprünge an den Adressen $105, $107, $10A und ein `bra` bei $10C. Nur `bra` und der Sprung bei $107 verzweigen regelmäßig."
+      },
+      {
+       "t": "ol",
+       "items": [
+        "Wie viele Index-Bits braucht ein BPB mindestens, damit die drei bedingten Sprünge kollisionsfrei liegen?",
+        "Und ein BTC, in den nur die verzweigenden Sprünge ($107, $10C) kommen?"
+       ]
+      }
+     ],
+     "aufgabeMd": "Ein Schleifenrumpf enthält drei bedingte Sprünge an den Adressen $105, $107, $10A und ein `bra` bei $10C. Nur `bra` und der Sprung bei $107 verzweigen regelmäßig.\n1. Wie viele Index-Bits braucht ein BPB mindestens, damit die drei bedingten Sprünge kollisionsfrei liegen?\n2. Und ein BTC, in den nur die verzweigenden Sprünge ($107, $10C) kommen?",
+     "loesung": [
+      {
+       "t": "ol",
+       "items": [
+        "Untere Bits: $105 = …0101, $107 = …0111, $10A = …1010. Mit **1 Bit**: 1, 1, 0 → Kollision. Mit **2 Bit**: 01, 11, 10 → kollisionsfrei. Also mindestens **2 Bit** (4 Einträge).",
+        "$107 = …0111, $10C = …1100. Mit **1 Bit**: 1 und 0 → kollisionsfrei. **1 Bit** (2 Einträge) reicht."
+       ]
+      }
+     ],
+     "loesungMd": "1. Untere Bits: $105 = …0101, $107 = …0111, $10A = …1010. Mit **1 Bit**: 1, 1, 0 → Kollision. Mit **2 Bit**: 01, 11, 10 → kollisionsfrei. Also mindestens **2 Bit** (4 Einträge).\n2. $107 = …0111, $10C = …1100. Mit **1 Bit**: 1 und 0 → kollisionsfrei. **1 Bit** (2 Einträge) reicht.",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "**F21 F4, F23 F5** (Größe N bzw. M bestimmen), F21 F9/F10 (BTC-Signale hit, index, target)."
+      }
+     ]
+    },
+    {
+     "id": "F06",
+     "block": "F",
+     "title": "Return Address Stack",
+     "min": 5,
+     "mode": "text",
+     "starter": "",
+     "solutionCode": "",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Verstehen, warum Rücksprünge eine eigene Vorhersage brauchen."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "p",
+       "s": "`jmp r31` (Rücksprung) hat ein **dynamisches** Ziel: Es hängt davon ab, wer das Unterprogramm aufgerufen hat. Ein BTC speichert pro Sprungbefehl nur **ein** Ziel. Wird ein Unterprogramm von verschiedenen Stellen aufgerufen, liegt er oft falsch."
+      },
+      {
+       "t": "p",
+       "s": "**Return Address Stack** (RAS): Ein kleiner Stapel in Hardware."
+      },
+      {
+       "t": "ul",
+       "items": [
+        "Bei `bsr`/`jsr`: Rücksprungadresse auf den RAS legen.",
+        "Bei einem Rücksprung: Ziel = oberstes Element, herunternehmen."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Weil Aufrufe und Rücksprünge immer sauber verschachtelt sind, liegt er fast immer richtig, solange der Stapel nicht überläuft (sehr tiefe Rekursion)."
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "p",
+       "s": "Das Unterprogramm `abs` wird aus einer Schleife an zwei Stellen abwechselnd aufgerufen (Rücksprungadressen $210 und $230)."
+      },
+      {
+       "t": "ol",
+       "items": [
+        "Wie oft sagt ein BTC den Rücksprung `jmp r31` von `abs` richtig vorher?",
+        "Und ein Return Address Stack?"
+       ]
+      }
+     ],
+     "aufgabeMd": "Das Unterprogramm `abs` wird aus einer Schleife an zwei Stellen abwechselnd aufgerufen (Rücksprungadressen $210 und $230).\n1. Wie oft sagt ein BTC den Rücksprung `jmp r31` von `abs` richtig vorher?\n2. Und ein Return Address Stack?",
+     "loesung": [
+      {
+       "t": "ol",
+       "items": [
+        "Der BTC speichert das Ziel vom letzten Mal. Bei abwechselnden Aufrufern ist das immer das **falsche**: praktisch **nie** richtig.",
+        "Der RAS hat beim Aufruf genau die passende Adresse abgelegt: **immer** richtig."
+       ]
+      }
+     ],
+     "loesungMd": "1. Der BTC speichert das Ziel vom letzten Mal. Bei abwechselnden Aufrufern ist das immer das **falsche**: praktisch **nie** richtig.\n2. Der RAS hat beim Aufruf genau die passende Adresse abgelegt: **immer** richtig.",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "Skript Kap. 3.1.4. Passt zu Fragen nach dynamischen Sprungzielen (F26 A1 F4)."
+      }
+     ]
+    },
+    {
+     "id": "G01",
+     "block": "G",
+     "title": "Speicherhierarchie und Lokalität",
+     "min": 5,
+     "mode": "text",
+     "starter": "",
+     "solutionCode": "",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Begründen, warum Caches funktionieren, und zeitliche von räumlicher Lokalität unterscheiden."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "p",
+       "s": "Schneller Speicher ist teuer und klein, großer Speicher langsam. Deshalb eine **Hierarchie**: Register, Caches (L1, L2, …), Hauptspeicher, Massenspeicher."
+      },
+      {
+       "t": "p",
+       "s": "Das klappt, weil Programme **lokal** zugreifen:"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "**Zeitliche Lokalität**: Auf dasselbe Wort wird bald wieder zugegriffen (Schleifenvariablen, Schleifencode, ein gerade geschriebenes Wort wird wieder gelesen).",
+        "**Räumliche Lokalität**: Auf benachbarte Wörter wird bald zugegriffen (Arrays durchlaufen, Befehle nacheinander holen)."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Ein Cache nutzt beides: Er behält kürzlich benutzte Daten (zeitlich) und lädt immer eine ganze **Zeile** mit mehreren Wörtern (räumlich)."
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "p",
+       "s": "Ist der Hit jeweils auf zeitliche oder räumliche Lokalität zurückzuführen? (Zeilen mit 8 Wörtern, alles in einer Zeile)"
+      },
+      {
+       "t": "ol",
+       "items": [
+        "`ldd r5 := (r1,1)` direkt nach `ldd r4 := (r1,0)` (Miss)",
+        "`std (r1,0) := r5` direkt nach `ldd r4 := (r1,0)`",
+        "Das zweite Holen des Befehls am Schleifenanfang"
+       ]
+      }
+     ],
+     "aufgabeMd": "Ist der Hit jeweils auf zeitliche oder räumliche Lokalität zurückzuführen? (Zeilen mit 8 Wörtern, alles in einer Zeile)\n1. `ldd r5 := (r1,1)` direkt nach `ldd r4 := (r1,0)` (Miss)\n2. `std (r1,0) := r5` direkt nach `ldd r4 := (r1,0)`\n3. Das zweite Holen des Befehls am Schleifenanfang",
+     "loesung": [
+      {
+       "t": "ol",
+       "items": [
+        "**Räumlich**: Nachbarwort, mit der Zeile geladen.",
+        "**Zeitlich**: dasselbe Wort noch einmal.",
+        "**Zeitlich**: derselbe Befehl wird wiederholt geholt."
+       ]
+      }
+     ],
+     "loesungMd": "1. **Räumlich**: Nachbarwort, mit der Zeile geladen.\n2. **Zeitlich**: dasselbe Wort noch einmal.\n3. **Zeitlich**: derselbe Befehl wird wiederholt geholt.",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "**F24 F6, F25 F10:** „Ist der Hit auf zeitliche oder räumliche Lokalität zurückzuführen?“"
+      }
+     ]
+    },
+    {
+     "id": "G02",
+     "block": "G",
+     "title": "Tag, Index, Offset ausrechnen",
+     "min": 8,
+     "mode": "text",
+     "starter": "",
+     "solutionCode": "",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Eine Adresse für einen Direct-Mapped Cache in Tag, Index und Offset zerlegen."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "p",
+       "s": "**Direct-Mapped Cache**: Jede Adresse kann nur in **einer** Zeile liegen. Die Adresse wird zerlegt:"
+      },
+      {
+       "t": "table",
+       "rows": [
+        [
+         "Tag",
+         "Index",
+         "Offset"
+        ]
+       ]
+      },
+      {
+       "t": "ul",
+       "items": [
+        "**Offset**: Wort in der Zeile. Bits = log₂(Wörter pro Zeile).",
+        "**Index**: welche Zeile. Bits = log₂(Anzahl Zeilen), Zeilen = Kapazität / Zeilengröße.",
+        "**Tag**: der Rest. Wird in der Zeile gespeichert und beim Zugriff verglichen."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Beim IKR RISC II ist der Speicher **wortadressiert**: Der Offset zählt Wörter, nicht Bytes (A03)."
+      },
+      {
+       "t": "p",
+       "s": "Beispiel aus F24 (sinngemäß): 1024 Wörter Kapazität, 8 Wörter pro Zeile, 32-Bit-Adressen → 128 Zeilen, Offset 3, Index 7, Tag 22 Bit."
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "p",
+       "s": "Ein Cache hat 4096 Wörter Kapazität und 16 Wörter pro Zeile, Adressen sind 32 Bit breit (wortadressiert)."
+      },
+      {
+       "t": "ol",
+       "items": [
+        "Wie viele Zeilen hat er? Wie breit sind Tag, Index und Offset?",
+        "Zerlege die Adresse $00012345.",
+        "Ein Programm liegt ab $000188F0 und ist 40 Befehle lang. In welchen Zeilen (Index) liegt es?"
+       ]
+      }
+     ],
+     "aufgabeMd": "Ein Cache hat 4096 Wörter Kapazität und 16 Wörter pro Zeile, Adressen sind 32 Bit breit (wortadressiert).\n1. Wie viele Zeilen hat er? Wie breit sind Tag, Index und Offset?\n2. Zerlege die Adresse $00012345.\n3. Ein Programm liegt ab $000188F0 und ist 40 Befehle lang. In welchen Zeilen (Index) liegt es?",
+     "loesung": [
+      {
+       "t": "ol",
+       "items": [
+        "4096 / 16 = **256 Zeilen**. Offset **4**, Index **8**, Tag 32 − 12 = **20 Bit**.",
+        "$12345: Offset = $5, Index = $34, Tag = $00012 (einfach die Hex-Ziffern abteilen: die letzte Ziffer ist der Offset, die zwei davor der Index).",
+        "$188F0 … $18917: Index $8F (Offset 0–F), $90 (ganz), $91 (Offset 0–7). Also **3 Zeilen**: $8F, $90, $91, jeweils Tag $00018."
+       ]
+      }
+     ],
+     "loesungMd": "1. 4096 / 16 = **256 Zeilen**. Offset **4**, Index **8**, Tag 32 − 12 = **20 Bit**.\n2. $12345: Offset = $5, Index = $34, Tag = $00012 (einfach die Hex-Ziffern abteilen: die letzte Ziffer ist der Offset, die zwei davor der Index).\n3. $188F0 … $18917: Index $8F (Offset 0–F), $90 (ganz), $91 (Offset 0–7). Also **3 Zeilen**: $8F, $90, $91, jeweils Tag $00018.",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "**F24 F2/F3/F5** (Zeilen, Feldbreiten, Index und Tag von Programm und Daten), **F26 A2 F5**, F25 F6."
+      }
+     ]
+    },
+    {
+     "id": "G03",
+     "block": "G",
+     "title": "Hit oder Miss: eine Zugriffsfolge durchspielen",
+     "min": 10,
+     "mode": "text",
+     "starter": "",
+     "solutionCode": "",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Für eine Folge von Zugriffen Hit, Miss und Konflikte bestimmen und einen Konflikt beheben."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "p",
+       "s": "Vorgehen:"
+      },
+      {
+       "t": "ol",
+       "items": [
+        "Folge der Datenspeicherzugriffe aufschreiben (R/W mit Adresse, B02).",
+        "Für jede Adresse Index und Tag bestimmen.",
+        "Zeile mit diesem Index ansehen: gleicher Tag und gültig → **Hit**, sonst **Miss** (Zeile wird geladen, alte Zeile verdrängt)."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Beispiel: Direct-Mapped, 16 Zeilen à 4 Wörter (Offset 2 Bit, Index 4 Bit), Write Allocate. Ein Programm kopiert 8 Wörter:"
+      },
+      {
+       "t": "code",
+       "lang": "ikr",
+       "s": "loop: ldd  r5 := (r1,0)    ; A[i]\n      std  (r2,0) := r5    ; B[i]\n      addi r1 := r1,#1\n      addi r2 := r2,#1\n      addi r3 := r3,#-1\n      bne  r3,loop"
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "ol",
+       "items": [
+        "A liegt ab $1000, B ab $1040. Wie viele der 16 Zugriffe sind Misses? Warum?",
+        "Wie viele Misses sind es, wenn B ab $1044 liegt?"
+       ]
+      }
+     ],
+     "aufgabeMd": "1. A liegt ab $1000, B ab $1040. Wie viele der 16 Zugriffe sind Misses? Warum?\n2. Wie viele Misses sind es, wenn B ab $1044 liegt?",
+     "loesung": [
+      {
+       "t": "ol",
+       "items": [
+        "$1000 und $1040 haben denselben Index 0 ($1040 − $1000 = 64 Wörter = genau die Cachegröße). A und B verdrängen sich bei jedem Zugriff gegenseitig: **alle 16 Zugriffe sind Misses** (Konfliktmisses, „Ping-Pong“).",
+        "B ab $1044 liegt in der nächsten Zeile (Index 1). R $1000 Miss, W $1044 Miss, dann 6 Hits; R $1004 Miss (Index 1, verdrängt B), W $1048 Miss (Index 2), dann 6 Hits. **4 Misses**, alles Erstzugriffe, bis auf das eine Verdrängen von B durch A[4]."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Abhilfe in der Praxis: Arrays nicht im Abstand eines Vielfachen der Cachegröße anlegen (Padding) oder assoziativen Cache verwenden (G04)."
+      }
+     ],
+     "loesungMd": "1. $1000 und $1040 haben denselben Index 0 ($1040 − $1000 = 64 Wörter = genau die Cachegröße). A und B verdrängen sich bei jedem Zugriff gegenseitig: **alle 16 Zugriffe sind Misses** (Konfliktmisses, „Ping-Pong“).\n2. B ab $1044 liegt in der nächsten Zeile (Index 1). R $1000 Miss, W $1044 Miss, dann 6 Hits; R $1004 Miss (Index 1, verdrängt B), W $1048 Miss (Index 2), dann 6 Hits. **4 Misses**, alles Erstzugriffe, bis auf das eine Verdrängen von B durch A[4].\n\nAbhilfe in der Praxis: Arrays nicht im Abstand eines Vielfachen der Cachegröße anlegen (Padding) oder assoziativen Cache verwenden (G04).",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "**F24 F6, F25 F7–F10, F26 A2 F7:** Zugriffsfolgen auf Hit/Miss untersuchen."
+      }
+     ]
+    },
+    {
+     "id": "G04",
+     "block": "G",
+     "title": "Mengenassoziativ, vollassoziativ und LRU",
+     "min": 7,
+     "mode": "text",
+     "starter": "",
+     "solutionCode": "",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Den Unterschied zwischen Direct-Mapped, n-fach mengenassoziativ und vollassoziativ erklären."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "ul",
+       "items": [
+        "**Direct-Mapped**: Eine Adresse → genau eine Zeile. Billig, schnell, aber Konflikte.",
+        "**n-fach mengenassoziativ** (set-associative): Der Index wählt eine **Menge** von n Zeilen, die Adresse darf in jede davon. n Tag-Vergleicher parallel. Weniger Konflikte.",
+        "**Vollassoziativ**: Eine Adresse darf überall hin, kein Index. Teuer (ein Vergleicher pro Zeile), nur für kleine Caches (z.B. TLB)."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Bei gleicher Kapazität: doppelte Assoziativität → halb so viele Mengen → ein Index-Bit weniger, ein Tag-Bit mehr."
+      },
+      {
+       "t": "p",
+       "s": "Ist eine Menge voll, muss eine Zeile **verdrängt** werden. Üblich: **LRU** (Least Recently Used, U09) oder Pseudo-LRU."
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "p",
+       "s": "Der Cache aus G03 (64 Wörter, 4 Wörter pro Zeile) wird 2-fach mengenassoziativ gebaut."
+      },
+      {
+       "t": "ol",
+       "items": [
+        "Wie viele Mengen hat er, wie breit sind Index und Offset?",
+        "Wie viele Misses gibt es jetzt beim Kopieren mit A ab $1000 und B ab $1040?"
+       ]
+      }
+     ],
+     "aufgabeMd": "Der Cache aus G03 (64 Wörter, 4 Wörter pro Zeile) wird 2-fach mengenassoziativ gebaut.\n1. Wie viele Mengen hat er, wie breit sind Index und Offset?\n2. Wie viele Misses gibt es jetzt beim Kopieren mit A ab $1000 und B ab $1040?",
+     "loesung": [
+      {
+       "t": "ol",
+       "items": [
+        "16 Zeilen / 2 = **8 Mengen**: Index **3 Bit**, Offset **2 Bit**.",
+        "A[0–3] und B[0–3] landen in derselben Menge 0, passen aber jetzt gleichzeitig hinein (2 Wege). Nur noch Erstzugriffe: pro 4 Elemente ein Miss für A und einer für B → **4 Misses**."
+       ]
+      }
+     ],
+     "loesungMd": "1. 16 Zeilen / 2 = **8 Mengen**: Index **3 Bit**, Offset **2 Bit**.\n2. A[0–3] und B[0–3] landen in derselben Menge 0, passen aber jetzt gleichzeitig hinein (2 Wege). Nur noch Erstzugriffe: pro 4 Elemente ein Miss für A und einer für B → **4 Misses**.",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "Skript Kap. 2.2.3/2.2.4, F23 A2 (Pseudo-LRU), Ü1 (LRU)."
+      }
+     ]
+    },
+    {
+     "id": "G05",
+     "block": "G",
+     "title": "Schreiben: Write Through, Copy Back, Write Allocate",
+     "min": 7,
+     "mode": "text",
+     "starter": "",
+     "solutionCode": "",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Die Schreibstrategien unterscheiden und sagen, wann ein Dirty-Bit nötig ist."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "p",
+       "s": "Was passiert bei einem Store?"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "**Write Through**: Der Cache **und** der Hauptspeicher werden geschrieben. Einfach, Speicher immer aktuell, aber viel Speicherverkehr (meist mit Schreibpuffer).",
+        "**Copy Back** (Write Back): Nur der Cache wird geschrieben, die Zeile wird als **dirty** markiert. Erst beim Verdrängen wird sie zurückgeschrieben. Weniger Verkehr, braucht ein **Dirty-Bit** pro Zeile."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Bei einem **Write Miss**:"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "**Write Allocate**: Zeile laden, dann wie ein Hit schreiben (passt zu Copy Back).",
+        "**No Write Allocate**: Direkt in den Speicher schreiben, Zeile nicht laden (passt zu Write Through)."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Ein reiner Befehlscache wird nie beschrieben: Er braucht kein Dirty-Bit."
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "ol",
+       "items": [
+        "Ein Cache-Bild zeigt pro Zeile die Felder valid, dirty, tag. Welche Strategie verwendet er?",
+        "Braucht ein Write-Through-Cache Dirty-Bits?",
+        "Beim Kopieren aus G03 (Fall 1, alle Misses) mit Copy Back: Warum entstehen zusätzlich Schreibzugriffe auf den Hauptspeicher?"
+       ]
+      }
+     ],
+     "aufgabeMd": "1. Ein Cache-Bild zeigt pro Zeile die Felder valid, dirty, tag. Welche Strategie verwendet er?\n2. Braucht ein Write-Through-Cache Dirty-Bits?\n3. Beim Kopieren aus G03 (Fall 1, alle Misses) mit Copy Back: Warum entstehen zusätzlich Schreibzugriffe auf den Hauptspeicher?",
+     "loesung": [
+      {
+       "t": "ol",
+       "items": [
+        "**Copy Back**: Das Dirty-Bit ist nur dafür nötig.",
+        "**Nein**, der Speicher ist immer aktuell, eine Zeile kann ohne Zurückschreiben verdrängt werden.",
+        "Jede B-Zeile wird durch `std` dirty und gleich danach von A verdrängt: Sie muss **zurückgeschrieben** werden, bevor A geladen wird. Der Konflikt kostet also doppelt."
+       ]
+      }
+     ],
+     "loesungMd": "1. **Copy Back**: Das Dirty-Bit ist nur dafür nötig.\n2. **Nein**, der Speicher ist immer aktuell, eine Zeile kann ohne Zurückschreiben verdrängt werden.\n3. Jede B-Zeile wird durch `std` dirty und gleich danach von A verdrängt: Sie muss **zurückgeschrieben** werden, bevor A geladen wird. Der Konflikt kostet also doppelt.",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "**F25 F6** (Write Through oder Copy Back? Begründung), **F26 A2 F6** (braucht der Cache Dirty-Bits?)."
+      }
+     ]
+    },
+    {
+     "id": "G06",
+     "block": "G",
+     "title": "Die drei Cs: warum ein Miss passiert",
+     "min": 6,
+     "mode": "text",
+     "starter": "",
+     "solutionCode": "",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Jeden Miss einer der drei Ursachen zuordnen."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "ul",
+       "items": [
+        "**Compulsory** (Erstzugriff): Die Zeile war noch nie im Cache. Unvermeidbar (außer durch Vorabladen).",
+        "**Capacity** (Kapazität): Die Daten passen insgesamt nicht in den Cache. Auch ein vollassoziativer Cache gleicher Größe hätte den Miss.",
+        "**Conflict** (Adresskonflikt): Die Daten würden passen, aber mehrere Adressen konkurrieren um dieselbe Zeile oder Menge. Ein vollassoziativer Cache hätte keinen Miss."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Gegenmittel: größere Zeilen (weniger Compulsory, solange räumliche Lokalität da ist), größerer Cache (Capacity), mehr Assoziativität (Conflict)."
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "p",
+       "s": "Ordne zu (Cache aus G03, 64 Wörter, Direct-Mapped):"
+      },
+      {
+       "t": "ol",
+       "items": [
+        "der allererste Zugriff R $1000,",
+        "R $1001 im Fall „B ab $1040“,",
+        "ein Programm durchläuft ein Array mit 1000 Wörtern zweimal hintereinander; die Misses im zweiten Durchlauf."
+       ]
+      }
+     ],
+     "aufgabeMd": "Ordne zu (Cache aus G03, 64 Wörter, Direct-Mapped):\n1. der allererste Zugriff R $1000,\n2. R $1001 im Fall „B ab $1040“,\n3. ein Programm durchläuft ein Array mit 1000 Wörtern zweimal hintereinander; die Misses im zweiten Durchlauf.",
+     "loesung": [
+      {
+       "t": "ol",
+       "items": [
+        "**Compulsory**.",
+        "**Conflict**: Die Zeile war da, wurde aber von B mit demselben Index verdrängt. Ein vollassoziativer Cache hätte beide gehalten.",
+        "**Capacity**: 1000 Wörter passen in keinen 64-Wort-Cache, egal wie assoziativ."
+       ]
+      }
+     ],
+     "loesungMd": "1. **Compulsory**.\n2. **Conflict**: Die Zeile war da, wurde aber von B mit demselben Index verdrängt. Ein vollassoziativer Cache hätte beide gehalten.\n3. **Capacity**: 1000 Wörter passen in keinen 64-Wort-Cache, egal wie assoziativ.",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "**F25 F10, F26 A2 F7:** „Erstzugriff, Kapazität oder Adresskonflikt?“"
+      }
+     ]
+    },
+    {
+     "id": "G07",
+     "block": "G",
+     "title": "Ausführungszeit mit Cache-Misses",
+     "min": 7,
+     "mode": "text",
+     "starter": "",
+     "solutionCode": "",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Die Laufzeit eines Programms mit Misses ausrechnen."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "p",
+       "s": "Ohne Misses gilt das Takte-Rezept aus E04. Jeder Miss hält die Pipeline zusätzlich für die **Miss-Latenz** an:"
+      },
+      {
+       "t": "p",
+       "s": "**Takte = Takte ohne Misses + Anzahl Misses · Miss-Latenz**"
+      },
+      {
+       "t": "p",
+       "s": "Mittlere Zugriffszeit: t = t_Hit + Miss-Rate · Miss-Strafe."
+      },
+      {
+       "t": "p",
+       "s": "Hit-Rate = Hits / Zugriffe. Bei Befehlscaches zählt jeder geholte Befehl als Zugriff."
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "ol",
+       "items": [
+        "Ein Programm braucht ohne Misses 120 Takte und hat 6 Daten-Misses mit je 11 Takten Latenz. Wie lange läuft es?",
+        "Ein Befehlscache hat beim Ausführen eines Unterprogramms 4 Misses. Das Unterprogramm führt 16 + 9 · (L − 2) Befehle aus. Wie hoch ist die Hit-Rate in Abhängigkeit von L?"
+       ]
+      }
+     ],
+     "aufgabeMd": "1. Ein Programm braucht ohne Misses 120 Takte und hat 6 Daten-Misses mit je 11 Takten Latenz. Wie lange läuft es?\n2. Ein Befehlscache hat beim Ausführen eines Unterprogramms 4 Misses. Das Unterprogramm führt 16 + 9 · (L − 2) Befehle aus. Wie hoch ist die Hit-Rate in Abhängigkeit von L?",
+     "loesung": [
+      {
+       "t": "ol",
+       "items": [
+        "120 + 6 · 11 = **186 Takte**.",
+        "Hits = Zugriffe − Misses = 12 + 9 · (L − 2). Hit-Rate = (12 + 9 (L − 2)) / (16 + 9 (L − 2)) = **(9L − 6) / (9L − 2)**. Für großes L nahe 100 %: Die Schleife ist nach dem ersten Durchlauf im Cache."
+       ]
+      }
+     ],
+     "loesungMd": "1. 120 + 6 · 11 = **186 Takte**.\n2. Hits = Zugriffe − Misses = 12 + 9 · (L − 2). Hit-Rate = (12 + 9 (L − 2)) / (16 + 9 (L − 2)) = **(9L − 6) / (9L − 2)**. Für großes L nahe 100 %: Die Schleife ist nach dem ersten Durchlauf im Cache.",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "**F24 F4** (Hit-Rate in Abhängigkeit von L), **F26 A2 F8** (Ausführungszeit mit 11 Takten Miss-Latenz)."
+      }
+     ]
+    },
+    {
+     "id": "H01",
+     "block": "H",
+     "title": "Seiten, Rahmen und Adressumsetzung",
+     "min": 7,
+     "mode": "text",
+     "starter": "",
+     "solutionCode": "",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Eine virtuelle Adresse in eine physikalische umrechnen."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "p",
+       "s": "Jedes Programm sieht einen eigenen **virtuellen Adressraum**. Er ist in **Seiten** gleicher Größe aufgeteilt, der physikalische Speicher in gleich große **Rahmen**."
+      },
+      {
+       "t": "ul",
+       "items": [
+        "Virtuelle Adresse = **Seitennummer** | **Offset**.",
+        "Die **Seitentabelle** bildet Seitennummer → Rahmennummer ab (plus Attribute: gültig, beschreibbar, …).",
+        "Physikalische Adresse = **Rahmennummer** | **Offset** (der Offset bleibt gleich).",
+        "Ist die Seite nicht im Speicher: **Page Fault**, das Betriebssystem lädt sie nach."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Vorteile: Programme sind voneinander geschützt, jedes darf bei Adresse 0 beginnen, und es kann mehr virtueller als physikalischer Speicher genutzt werden."
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "p",
+       "s": "Seiten haben 1024 Wörter, virtuelle Adressen 32 Bit. Die Seitentabelle enthält: Seite 0 → Rahmen 7, Seite 1 → Rahmen 2, Seite 2 → nicht im Speicher."
+      },
+      {
+       "t": "ol",
+       "items": [
+        "Wie viele Bits haben Offset und Seitennummer?",
+        "Übersetze die virtuellen Adressen $000004A0 und $00000123.",
+        "Was passiert bei $00000900?"
+       ]
+      }
+     ],
+     "aufgabeMd": "Seiten haben 1024 Wörter, virtuelle Adressen 32 Bit. Die Seitentabelle enthält: Seite 0 → Rahmen 7, Seite 1 → Rahmen 2, Seite 2 → nicht im Speicher.\n1. Wie viele Bits haben Offset und Seitennummer?\n2. Übersetze die virtuellen Adressen $000004A0 und $00000123.\n3. Was passiert bei $00000900?",
+     "loesung": [
+      {
+       "t": "ol",
+       "items": [
+        "Offset **10 Bit**, Seitennummer **22 Bit**.",
+        "$4A0 = Seite 1, Offset $0A0 → Rahmen 2 → **$8A0**. $123 = Seite 0, Offset $123 → Rahmen 7 → 7 · $400 + $123 = **$1D23**.",
+        "$900 = Seite 2 → nicht im Speicher → **Page Fault**."
+       ]
+      }
+     ],
+     "loesungMd": "1. Offset **10 Bit**, Seitennummer **22 Bit**.\n2. $4A0 = Seite 1, Offset $0A0 → Rahmen 2 → **$8A0**. $123 = Seite 0, Offset $123 → Rahmen 7 → 7 · $400 + $123 = **$1D23**.\n3. $900 = Seite 2 → nicht im Speicher → **Page Fault**.",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "Skript Kap. 2.3.1–2.3.2. Rechnen mit Seiten ist das Gegenstück zu Tag/Index/Offset (G02)."
+      }
+     ]
+    },
+    {
+     "id": "H02",
+     "block": "H",
+     "title": "Große Seitentabellen: Baum oder invertiert",
+     "min": 6,
+     "mode": "text",
+     "starter": "",
+     "solutionCode": "",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Verstehen, warum eine einfache Seitentabelle zu groß ist, und die beiden Lösungen vergleichen."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "p",
+       "s": "Bei 32-Bit-Adressen und 1024-Wort-Seiten hat eine vollständige Seitentabelle 2²² Einträge, pro Prozess. Die meisten davon sind leer."
+      },
+      {
+       "t": "p",
+       "s": "**Mehrstufige (hierarchische) Seitentabelle**: Die Seitennummer wird in Ebenen aufgeteilt (Ebene 1 | Ebene 2 | Ebene 3 | Offset). Nur benutzte Teilbäume werden angelegt → wenig Speicher. Nachteil: mehrere Speicherzugriffe pro Umsetzung, bei 64 Bit noch mehr Ebenen."
+      },
+      {
+       "t": "p",
+       "s": "**Invertierte Seitentabelle**: ein Eintrag pro **physikalischem Rahmen** (Rahmen → Seite). Größe proportional zum echten Speicher. Die Suche läuft über eine Hash-Funktion und eine Hash-Anker-Tabelle, Kollisionen über verkettete Listen. Nachteil: Gemeinsam genutzte Rahmen sind schwierig, bei schlechter Hash-Funktion lange Listen."
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "ol",
+       "items": [
+        "Wie viele Speicherzugriffe braucht eine Adressumsetzung mit einer 3-stufigen Seitentabelle (ohne TLB), bevor das eigentliche Datum gelesen werden kann?",
+        "Warum wächst die invertierte Seitentabelle nicht mit der Größe des virtuellen Adressraums?"
+       ]
+      }
+     ],
+     "aufgabeMd": "1. Wie viele Speicherzugriffe braucht eine Adressumsetzung mit einer 3-stufigen Seitentabelle (ohne TLB), bevor das eigentliche Datum gelesen werden kann?\n2. Warum wächst die invertierte Seitentabelle nicht mit der Größe des virtuellen Adressraums?",
+     "loesung": [
+      {
+       "t": "ol",
+       "items": [
+        "**3** (eine pro Ebene), danach der eigentliche Zugriff.",
+        "Sie hat genau einen Eintrag pro physikalischem Rahmen. Wie groß der virtuelle Adressraum ist, spielt keine Rolle."
+       ]
+      }
+     ],
+     "loesungMd": "1. **3** (eine pro Ebene), danach der eigentliche Zugriff.\n2. Sie hat genau einen Eintrag pro physikalischem Rahmen. Wie groß der virtuelle Adressraum ist, spielt keine Rolle.",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "Skript Kap. 2.3.3."
+      }
+     ]
+    },
+    {
+     "id": "H03",
+     "block": "H",
+     "title": "TLB: der Cache für Adressumsetzungen",
+     "min": 6,
+     "mode": "text",
+     "starter": "",
+     "solutionCode": "",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Erklären, was ein TLB speichert und warum er klein sein darf."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "p",
+       "s": "Jede Adressumsetzung über die Seitentabelle kostet Speicherzugriffe. Programme greifen aber in kurzer Zeit nur auf wenige Seiten zu (Lokalität, G01)."
+      },
+      {
+       "t": "p",
+       "s": "**Translation Lookaside Buffer** (TLB, auch Address Translation Cache): ein kleiner Cache Seitennummer → Rahmennummer."
+      },
+      {
+       "t": "ul",
+       "items": [
+        "Ein Eintrag deckt eine ganze Seite ab → wenige Einträge (z.B. 64) reichen.",
+        "Weil er klein ist, wird er meist **vollassoziativ** oder hoch assoziativ gebaut.",
+        "Bei einem **Kontextwechsel** (anderer Prozess, anderer Adressraum) muss er gelöscht werden (oder die Einträge tragen eine Prozesskennung)."
+       ]
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "ol",
+       "items": [
+        "Ein Programm durchläuft ein Array mit 8192 Wörtern, Seiten haben 1024 Wörter. Wie viele TLB-Misses gibt es mindestens?",
+        "Warum muss der TLB bei einem Kontextwechsel gelöscht werden?"
+       ]
+      }
+     ],
+     "aufgabeMd": "1. Ein Programm durchläuft ein Array mit 8192 Wörtern, Seiten haben 1024 Wörter. Wie viele TLB-Misses gibt es mindestens?\n2. Warum muss der TLB bei einem Kontextwechsel gelöscht werden?",
+     "loesung": [
+      {
+       "t": "ol",
+       "items": [
+        "8192 / 1024 = 8 Seiten → mindestens **8 Misses**, danach treffen alle Zugriffe innerhalb einer Seite.",
+        "Dieselbe virtuelle Seitennummer gehört im neuen Prozess zu einem **anderen** Rahmen. Alte Einträge würden auf fremden Speicher zeigen."
+       ]
+      }
+     ],
+     "loesungMd": "1. 8192 / 1024 = 8 Seiten → mindestens **8 Misses**, danach treffen alle Zugriffe innerhalb einer Seite.\n2. Dieselbe virtuelle Seitennummer gehört im neuen Prozess zu einem **anderen** Rahmen. Alte Einträge würden auf fremden Speicher zeigen.",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "Skript Kap. 2.3.4."
+      }
+     ]
+    },
+    {
+     "id": "H04",
+     "block": "H",
+     "title": "Cache und TLB parallel nutzen",
+     "min": 6,
+     "mode": "text",
+     "starter": "",
+     "solutionCode": "",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Erklären, wie Cachezugriff und Adressumsetzung gleichzeitig ablaufen können."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "p",
+       "s": "Hintereinander (erst TLB, dann Cache) würde die ME-Stufe zu lang. Trick: **virtuell indiziert, physikalisch getaggt**."
+      },
+      {
+       "t": "ul",
+       "items": [
+        "Der **Index** und der Zeilen-Offset des Caches stammen nur aus dem **Seitenoffset**. Der ist virtuell und physikalisch gleich.",
+        "Also kann der Cache mit dem Index schon gelesen werden, während der TLB die Seitennummer in die Rahmennummer umsetzt.",
+        "Am Ende wird der gelesene physikalische Tag mit der Rahmennummer aus dem TLB verglichen."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Bedingung: Index-Bits + Offset-Bits ≤ Bits des Seitenoffsets. Größere Caches bei gleicher Seitengröße gehen nur über mehr Assoziativität."
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "p",
+       "s": "Seiten haben 1024 Wörter (10 Bit Offset), Cachezeilen 8 Wörter."
+      },
+      {
+       "t": "ol",
+       "items": [
+        "Wie viele Zeilen darf ein Direct-Mapped Cache höchstens haben, damit Zugriff und Umsetzung parallel laufen können? Wie groß ist er dann?",
+        "Wie groß darf ein 4-fach mengenassoziativer Cache unter derselben Bedingung werden?"
+       ]
+      }
+     ],
+     "aufgabeMd": "Seiten haben 1024 Wörter (10 Bit Offset), Cachezeilen 8 Wörter.\n1. Wie viele Zeilen darf ein Direct-Mapped Cache höchstens haben, damit Zugriff und Umsetzung parallel laufen können? Wie groß ist er dann?\n2. Wie groß darf ein 4-fach mengenassoziativer Cache unter derselben Bedingung werden?",
+     "loesung": [
+      {
+       "t": "ol",
+       "items": [
+        "Offset 3 Bit, für den Index bleiben 10 − 3 = **7 Bit → 128 Zeilen = 1024 Wörter** (eine Seite).",
+        "Der Index wählt eine Menge von 4 Zeilen: 128 Mengen · 4 Wege · 8 Wörter = **4096 Wörter**."
+       ]
+      }
+     ],
+     "loesungMd": "1. Offset 3 Bit, für den Index bleiben 10 − 3 = **7 Bit → 128 Zeilen = 1024 Wörter** (eine Seite).\n2. Der Index wählt eine Menge von 4 Zeilen: 128 Mengen · 4 Wege · 8 Wörter = **4096 Wörter**.",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "Skript Kap. 2.3.4 (Bild mit Tag_v, Index, CLO)."
+      }
+     ]
+    },
+    {
+     "id": "I01",
+     "block": "I",
+     "title": "RAW, WAR, WAW und der Abhängigkeitsgraph",
+     "min": 10,
+     "mode": "text",
+     "starter": "",
+     "solutionCode": "",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Alle Datenabhängigkeiten einer Befehlsfolge finden und als Graph zeichnen."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "p",
+       "s": "Zwischen zwei Befehlen i (früher) und j (später) über ein Register r:"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "**RAW** (read after write, echte Datenabhängigkeit): i schreibt r, j liest r. j braucht das Ergebnis.",
+        "**WAR** (write after read, Antiabhängigkeit): i liest r, j schreibt r. j darf r nicht überschreiben, bevor i gelesen hat.",
+        "**WAW** (write after write, Ausgangsabhängigkeit): beide schreiben r. Am Ende muss der Wert von j stehen."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "WAR und WAW heißen **Namensabhängigkeiten**: Sie entstehen nur, weil dasselbe Register wiederverwendet wird. Mit Register Renaming verschwinden sie (I04)."
+      },
+      {
+       "t": "p",
+       "s": "Im **Datenabhängigkeitsgraph** ist jeder Befehl ein Knoten (Zeilennummer), jede Abhängigkeit eine Kante, typisch in drei Farben für RAW, WAR, WAW. Gezählt werden nur **direkte** Abhängigkeiten: zum letzten Schreiber vor dem Lesen."
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "p",
+       "s": "Gib alle Abhängigkeiten (Typ, Register, von → nach) an:"
+      },
+      {
+       "t": "code",
+       "lang": "ikr",
+       "s": "1  ldd  r5 := (r1,0)\n2  ldd  r6 := (r1,1)\n3  add  r7 := r5,r6\n4  addi r1 := r1,#2\n5  std  (r2,0) := r7\n6  addi r5 := r7,#1\n7  add  r2 := r2,r5"
+      }
+     ],
+     "aufgabeMd": "Gib alle Abhängigkeiten (Typ, Register, von → nach) an:\n```ikr\n1  ldd  r5 := (r1,0)\n2  ldd  r6 := (r1,1)\n3  add  r7 := r5,r6\n4  addi r1 := r1,#2\n5  std  (r2,0) := r7\n6  addi r5 := r7,#1\n7  add  r2 := r2,r5\n```",
+     "loesung": [
+      {
+       "t": "ul",
+       "items": [
+        "**RAW**: 1 → 3 (r5), 2 → 3 (r6), 3 → 5 (r7), 3 → 6 (r7), 6 → 7 (r5).",
+        "**WAR**: 1 → 4 (r1), 2 → 4 (r1), 3 → 6 (r5), 5 → 7 (r2).",
+        "**WAW**: 1 → 6 (r5)."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Achtung bei 7: `r5` kommt von 6, nicht von 1. Gezählt wird nur der letzte Schreiber davor."
+      }
+     ],
+     "loesungMd": "- **RAW**: 1 → 3 (r5), 2 → 3 (r6), 3 → 5 (r7), 3 → 6 (r7), 6 → 7 (r5).\n- **WAR**: 1 → 4 (r1), 2 → 4 (r1), 3 → 6 (r5), 5 → 7 (r2).\n- **WAW**: 1 → 6 (r5).\n\nAchtung bei 7: `r5` kommt von 6, nicht von 1. Gezählt wird nur der letzte Schreiber davor.",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "In fast jeder Klausur: **F19 F6, F22 F4/F5, F23 A2 F7, F24 A2 F7, F25 F12, H18 F6/F7**."
+      }
+     ]
+    },
+    {
+     "id": "I02",
+     "block": "I",
+     "title": "Statischer Schedule",
+     "min": 10,
+     "mode": "text",
+     "starter": "",
+     "solutionCode": "",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Einen Schedule aufstellen, in dem jeder Befehl so früh wie möglich ausgeführt wird."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "p",
+       "s": "Annahmen (wie in den Klausuren meist angegeben): idealer Prozessor, jede Operation dauert einen Takt, das Ergebnis ist im nächsten Takt nutzbar."
+      },
+      {
+       "t": "p",
+       "s": "Regeln:"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "**RAW**: j frühestens einen Takt nach i.",
+        "**WAR**: j darf **im selben Takt** wie i laufen (i liest zu Beginn noch den alten Wert).",
+        "**WAW**: j frühestens einen Takt nach i.",
+        "Begrenzte Ausführungseinheiten: höchstens so viele Befehle pro Zeile; dann zuerst die Befehle auf dem **längsten Weg** (kritischen Pfad) einplanen."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Schreibweise: Pro Zeile ein Takt, darin die Zeilennummern der parallel ausgeführten Befehle."
+      },
+      {
+       "t": "code",
+       "lang": "ikr",
+       "s": "1  ldd  r5 := (r1,0)\n2  ldd  r6 := (r1,1)\n3  add  r7 := r5,r6\n4  addi r1 := r1,#2\n5  std  (r2,0) := r7\n6  addi r5 := r7,#1\n7  add  r2 := r2,r5"
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "ol",
+       "items": [
+        "Schedule mit unendlich vielen Einheiten.",
+        "Schedule mit nur 2 Einheiten. Wie viele Takte jetzt?"
+       ]
+      }
+     ],
+     "aufgabeMd": "1. Schedule mit unendlich vielen Einheiten.\n2. Schedule mit nur 2 Einheiten. Wie viele Takte jetzt?",
+     "loesung": [
+      {
+       "t": "ol",
+       "items": [
+        "Mit allen Abhängigkeiten aus I01:"
+       ]
+      },
+      {
+       "t": "table",
+       "rows": [
+        [
+         "Takt",
+         "Befehle"
+        ],
+        [
+         "1",
+         "1, 2, 4"
+        ],
+        [
+         "2",
+         "3"
+        ],
+        [
+         "3",
+         "5, 6"
+        ],
+        [
+         "4",
+         "7"
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "s": "4 darf in Takt 1 laufen: Mit 1 und 2 verbindet ihn nur WAR. 7 muss nach 6 (RAW), die WAR-Abhängigkeit zu 5 erlaubt denselben Takt wie 5. Also **4 Takte**, das ist die Länge des kritischen Pfads 1 → 3 → 6 → 7."
+      },
+      {
+       "t": "ol",
+       "items": [
+        "Zwei Einheiten: Takt 1: 1, 2 · Takt 2: 3, 4 · Takt 3: 5, 6 · Takt 4: 7. Wieder **4 Takte**, `addi r1` passt in die Lücke neben 3."
+       ]
+      }
+     ],
+     "loesungMd": "1. Mit allen Abhängigkeiten aus I01:\n\n| Takt | Befehle |\n|---|---|\n| 1 | 1, 2, 4 |\n| 2 | 3 |\n| 3 | 5, 6 |\n| 4 | 7 |\n\n4 darf in Takt 1 laufen: Mit 1 und 2 verbindet ihn nur WAR. 7 muss nach 6 (RAW), die WAR-Abhängigkeit zu 5 erlaubt denselben Takt wie 5. Also **4 Takte**, das ist die Länge des kritischen Pfads 1 → 3 → 6 → 7.\n\n2. Zwei Einheiten: Takt 1: 1, 2 · Takt 2: 3, 4 · Takt 3: 5, 6 · Takt 4: 7. Wieder **4 Takte**, `addi r1` passt in die Lücke neben 3.",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "**F21 F6/F7, F22 F6, F23 A2 F9, F24 A2 F9/F12** (Schedule mit minimaler Ausführungszeit)."
+      }
+     ]
+    },
+    {
+     "id": "I03",
+     "block": "I",
+     "title": "Loop Unrolling",
+     "min": 8,
+     "mode": "code",
+     "starter": "",
+     "solutionCode": "loop:    ldd  r5 := (r1,0)\n         ldd  r6 := (r1,1)\n         addi r1 := r1,#2\n         add  r3 := r3,r5\n         add  r3 := r3,r6\n         addi r2 := r2,#-2\n         bne  r2,loop",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Eine Schleife abrollen und den Gewinn abschätzen."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "p",
+       "s": "**Loop Unrolling**: Der Schleifenrumpf wird k-mal hintereinander kopiert, die Schleife läuft k-mal seltener."
+      },
+      {
+       "t": "ul",
+       "items": [
+        "Weniger Schleifen-Overhead (Zählerupdate, Sprung) pro Element.",
+        "**Größere Basic Blocks**: mehr unabhängige Befehle, die der Compiler umsortieren kann."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Voraussetzung: Die Anzahl der Iterationen ist durch k teilbar (sonst braucht man eine Restschleife). Zeiger-Inkremente fasst man zusammen und gleicht über Offsets aus."
+      },
+      {
+       "t": "p",
+       "s": "Grenzen: Der Code wird länger (Befehlscache!), man braucht mehr Register, und bei datenabhängigen Sprüngen im Rumpf bleiben diese Sprünge erhalten."
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "p",
+       "s": "Rolle die fußgesteuerte Summenschleife zweimal ab (Länge gerade). Wie viele Takte braucht ein Durchlauf (2 Elemente) ohne Sprungvorhersage, wie viele pro Element?"
+      },
+      {
+       "t": "code",
+       "lang": "ikr",
+       "s": "loop:    ldd  r5 := (r1,0)\n         addi r1 := r1,#1\n         add  r3 := r3,r5\n         addi r2 := r2,#-1\n         bne  r2,loop"
+      },
+      {
+       "t": "p",
+       "s": "(Original: 5 Befehle + 2 Straftakte = 7 Takte pro Element.)"
+      }
+     ],
+     "aufgabeMd": "Rolle die fußgesteuerte Summenschleife zweimal ab (Länge gerade). Wie viele Takte braucht ein Durchlauf (2 Elemente) ohne Sprungvorhersage, wie viele pro Element?\n```ikr\nloop:    ldd  r5 := (r1,0)\n         addi r1 := r1,#1\n         add  r3 := r3,r5\n         addi r2 := r2,#-1\n         bne  r2,loop\n```\n(Original: 5 Befehle + 2 Straftakte = 7 Takte pro Element.)",
+     "loesung": [
+      {
+       "t": "code",
+       "lang": "ikr",
+       "s": "loop:    ldd  r5 := (r1,0)\n         ldd  r6 := (r1,1)\n         addi r1 := r1,#2\n         add  r3 := r3,r5\n         add  r3 := r3,r6\n         addi r2 := r2,#-2\n         bne  r2,loop"
+      },
+      {
+       "t": "p",
+       "s": "Keine Bubble: Zwischen jedem Load und seiner Verwendung steht ein anderer Befehl. 7 Befehle + 2 Straftakte = **9 Takte pro Durchlauf**, also **4,5 pro Element** statt 7."
+      }
+     ],
+     "loesungMd": "```ikr\nloop:    ldd  r5 := (r1,0)\n         ldd  r6 := (r1,1)\n         addi r1 := r1,#2\n         add  r3 := r3,r5\n         add  r3 := r3,r6\n         addi r2 := r2,#-2\n         bne  r2,loop\n```\nKeine Bubble: Zwischen jedem Load und seiner Verwendung steht ein anderer Befehl. 7 Befehle + 2 Straftakte = **9 Takte pro Durchlauf**, also **4,5 pro Element** statt 7.",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "**F21 F8** (Loop Unrolling anwenden und bewerten)."
+      }
+     ]
+    },
+    {
+     "id": "I04",
+     "block": "I",
+     "title": "Statisches Register Renaming",
+     "min": 8,
+     "mode": "code",
+     "starter": "",
+     "solutionCode": "1  ldd  r5 := (r1,0)\n2  add  r3 := r3,r5\n3  ldd  r6 := (r1,1)\n4  add  r4 := r4,r6",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Namensabhängigkeiten durch neue Registernamen entfernen."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "p",
+       "s": "Beim **statischen Register Renaming** benennt der Compiler (oder du) die Zielregister so um, dass kein Register zweimal beschrieben wird, solange der alte Wert noch gebraucht wird. Dann gibt es keine WAR- und WAW-Abhängigkeiten mehr, nur noch echte RAW."
+      },
+      {
+       "t": "p",
+       "s": "Regeln:"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "Jedes neue Ziel bekommt ein freies Register.",
+        "Alle **folgenden** Leser dieses Werts werden auf den neuen Namen umgestellt.",
+        "Werte, die nach dem Block noch gebraucht werden (z.B. Schleifenzähler, Ergebnis), müssen am Ende im erwarteten Register stehen."
+       ]
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "code",
+       "lang": "ikr",
+       "s": "1  ldd  r5 := (r1,0)\n2  add  r3 := r3,r5\n3  ldd  r5 := (r1,1)\n4  add  r4 := r4,r5"
+      },
+      {
+       "t": "ol",
+       "items": [
+        "Welche Abhängigkeiten gibt es? Wie viele Takte braucht ein idealer Schedule ohne Renaming?",
+        "Entferne die Namensabhängigkeiten. Wie viele Takte jetzt?"
+       ]
+      }
+     ],
+     "aufgabeMd": "```ikr\n1  ldd  r5 := (r1,0)\n2  add  r3 := r3,r5\n3  ldd  r5 := (r1,1)\n4  add  r4 := r4,r5\n```\n1. Welche Abhängigkeiten gibt es? Wie viele Takte braucht ein idealer Schedule ohne Renaming?\n2. Entferne die Namensabhängigkeiten. Wie viele Takte jetzt?",
+     "loesung": [
+      {
+       "t": "ol",
+       "items": [
+        "RAW 1 → 2, 3 → 4 (r5). WAR 2 → 3 (r5). WAW 1 → 3 (r5). Schedule: Takt 1: 1 · Takt 2: 2, 3 (WAR erlaubt denselben Takt) · Takt 3: 4 → **3 Takte**.",
+        "Den zweiten Load nach `r6` umbenennen:"
+       ]
+      },
+      {
+       "t": "code",
+       "lang": "ikr",
+       "s": "1  ldd  r5 := (r1,0)\n2  add  r3 := r3,r5\n3  ldd  r6 := (r1,1)\n4  add  r4 := r4,r6"
+      },
+      {
+       "t": "p",
+       "s": "Takt 1: 1, 3 · Takt 2: 2, 4 → **2 Takte**."
+      }
+     ],
+     "loesungMd": "1. RAW 1 → 2, 3 → 4 (r5). WAR 2 → 3 (r5). WAW 1 → 3 (r5).\n   Schedule: Takt 1: 1 · Takt 2: 2, 3 (WAR erlaubt denselben Takt) · Takt 3: 4 → **3 Takte**.\n2. Den zweiten Load nach `r6` umbenennen:\n```ikr\n1  ldd  r5 := (r1,0)\n2  add  r3 := r3,r5\n3  ldd  r6 := (r1,1)\n4  add  r4 := r4,r6\n```\n   Takt 1: 1, 3 · Takt 2: 2, 4 → **2 Takte**.",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "**F19 F8, F23 A2 F8** (statisches Register Renaming), F21 F9 (wann es nichts bringt)."
+      }
+     ]
+    },
+    {
+     "id": "I05",
+     "block": "I",
+     "title": "Bedingte Befehle (Predication)",
+     "min": 8,
+     "mode": "code",
+     "starter": "",
+     "solutionCode": "         and0i r6 := r5,#1\n         addeq r10 := r10,r5,r6",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Einen datenabhängigen Sprung durch bedingte Befehle ersetzen und Vor- und Nachteile nennen."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "p",
+       "s": "Ein **bedingter Befehl** wird nur dann wirksam, wenn eine Bedingung erfüllt ist (z.B. ein Register = 0). Andernfalls wirkt er wie ein `nop`. Damit lassen sich kurze `if`-Zweige **ohne Sprung** schreiben."
+      },
+      {
+       "t": "p",
+       "s": "Vorteile:"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "keine falsch vorhergesagten Sprünge bei datenabhängigen Bedingungen,",
+        "**größere Basic Blocks**: mehr Befehle zum Umsortieren (I02)."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Nachteile:"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "Beide Zweige kosten immer Zeit (bei ungleich langen Zweigen kann es langsamer werden).",
+        "Auf ISA-Ebene: Die Bedingung (Register und Art des Tests) muss **zusätzlich** im Befehlswort codiert werden. Bei 32-Bit-Befehlen mit drei Registerfeldern ist dafür kaum Platz.",
+        "Nur für Sprünge, die **vorwärts** über wenige Befehle springen. Schleifensprünge lassen sich so nicht ersetzen."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Ohne bedingte Befehle hilft der Masken-Trick (C04)."
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "p",
+       "s": "Angenommen, es gäbe `addeq rc := rb,ra,rd` (führt `add` nur aus, wenn rd = 0). Ersetze den Sprung:"
+      },
+      {
+       "t": "code",
+       "lang": "ikr",
+       "s": "         and0i r6 := r5,#1\n         bne   r6,weiter      ; ungerade: ueberspringen\n         add   r10 := r10,r5  ; gerade Zahlen aufsummieren\nweiter:  ..."
+      },
+      {
+       "t": "p",
+       "s": "Welcher Sprung in einer Schleife mit `beq r2,ende` am Kopf und diesem `bne` im Rumpf kann so ersetzt werden, welcher nicht?"
+      }
+     ],
+     "aufgabeMd": "Angenommen, es gäbe `addeq rc := rb,ra,rd` (führt `add` nur aus, wenn rd = 0). Ersetze den Sprung:\n```ikr\n         and0i r6 := r5,#1\n         bne   r6,weiter      ; ungerade: ueberspringen\n         add   r10 := r10,r5  ; gerade Zahlen aufsummieren\nweiter:  ...\n```\nWelcher Sprung in einer Schleife mit `beq r2,ende` am Kopf und diesem `bne` im Rumpf kann so ersetzt werden, welcher nicht?",
+     "loesung": [
+      {
+       "t": "code",
+       "lang": "ikr",
+       "s": "         and0i r6 := r5,#1\n         addeq r10 := r10,r5,r6"
+      },
+      {
+       "t": "p",
+       "s": "Ersetzt werden kann nur der **Vorwärtssprung `bne` über einen Befehl**. Der Schleifensprung `beq r2,ende` (bzw. `bra loop`) steuert, **wie oft** etwas passiert. Das lässt sich nicht durch „Befehl wirkt oder wirkt nicht“ ausdrücken."
+      }
+     ],
+     "loesungMd": "```ikr\n         and0i r6 := r5,#1\n         addeq r10 := r10,r5,r6\n```\nErsetzt werden kann nur der **Vorwärtssprung `bne` über einen Befehl**. Der Schleifensprung `beq r2,ende` (bzw. `bra loop`) steuert, **wie oft** etwas passiert. Das lässt sich nicht durch „Befehl wirkt oder wirkt nicht“ ausdrücken.",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "**F21 F10–F12, F23 A2 F12–F15, F24 A2 F10/F11, F26 A1 F8** (Predication), C04."
+      }
+     ]
+    },
+    {
+     "id": "I06",
+     "block": "I",
+     "title": "Dynamisches Scheduling und Register Renaming nach Tomasulo",
+     "min": 10,
+     "mode": "code",
+     "starter": "",
+     "solutionCode": "x0  ldd  x0 := (r1,0)\nx1  addi x1 := r1,#1\nx2  add  x2 := r3,x0\nx3  addi x3 := r2,#-1\nx4  bne  x3,loop\nx5  ldd  x5 := (x1,0)\nx6  addi x6 := x1,#1\nx7  add  x7 := x2,x5\nx8  addi x8 := x3,#-1\nx9  bne  x8,loop",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Dynamisches Register Renaming über mehrere Schleifeniterationen durchführen und den Schedule ablesen."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "p",
+       "s": "Beim **dynamischen Scheduling** ordnet die Hardware die Befehle zur Laufzeit um:"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "Der Dekoder gibt jedem Befehl einen neuen **Namen** (x0, x1, …) für sein Ergebnis, auch Sprüngen und Stores (sie belegen einen Platz im Reorder Buffer).",
+        "Quelloperanden werden auf den Namen des **letzten** Erzeugers umgeschrieben.",
+        "Befehle warten in **Reservation Stations**, bis ihre Operanden da sind, und starten dann, egal in welcher Reihenfolge.",
+        "Ergebnisse gehen über den **Common Data Bus** an alle wartenden Befehle."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "So gibt es nur noch RAW-Abhängigkeiten. Mit Sprungvorhersage überlappen sich sogar aufeinanderfolgende Schleifeniterationen."
+      },
+      {
+       "t": "code",
+       "lang": "ikr",
+       "s": "loop:    ldd  r5 := (r1,0)\n         addi r1 := r1,#1\n         add  r3 := r3,r5\n         addi r2 := r2,#-1\n         bne  r2,loop"
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "ol",
+       "items": [
+        "Wende Register Renaming auf zwei Iterationen an (Namen x0, x1, …).",
+        "Gib einen Schedule an (unendlich viele Einheiten, alle Latenzen 1 Takt, Sprünge richtig vorhergesagt).",
+        "Wie viele Takte braucht eine Iteration im eingeschwungenen Zustand effektiv?"
+       ]
+      }
+     ],
+     "aufgabeMd": "1. Wende Register Renaming auf zwei Iterationen an (Namen x0, x1, …).\n2. Gib einen Schedule an (unendlich viele Einheiten, alle Latenzen 1 Takt, Sprünge richtig vorhergesagt).\n3. Wie viele Takte braucht eine Iteration im eingeschwungenen Zustand effektiv?",
+     "loesung": [
+      {
+       "t": "ol",
+       "items": [
+        "```ikr"
+       ]
+      },
+      {
+       "t": "p",
+       "s": "x0  ldd  x0 := (r1,0) x1  addi x1 := r1,#1 x2  add  x2 := r3,x0 x3  addi x3 := r2,#-1 x4  bne  x3,loop x5  ldd  x5 := (x1,0) x6  addi x6 := x1,#1 x7  add  x7 := x2,x5 x8  addi x8 := x3,#-1 x9  bne  x8,loop"
+      },
+      {
+       "t": "code",
+       "lang": "",
+       "s": "2. Takt 1: x0, x1, x3 · Takt 2: x2, x4, x5, x6, x8 · Takt 3: x7, x9.\n3. Jede Iteration hängt nur über drei kurze Ketten (r1, r2, r3) von der vorherigen ab, jede mit einem Befehl pro Iteration. Im eingeschwungenen Zustand also **1 Takt pro Iteration**."
+      }
+     ],
+     "loesungMd": "1. ```ikr\nx0  ldd  x0 := (r1,0)\nx1  addi x1 := r1,#1\nx2  add  x2 := r3,x0\nx3  addi x3 := r2,#-1\nx4  bne  x3,loop\nx5  ldd  x5 := (x1,0)\nx6  addi x6 := x1,#1\nx7  add  x7 := x2,x5\nx8  addi x8 := x3,#-1\nx9  bne  x8,loop\n```\n2. Takt 1: x0, x1, x3 · Takt 2: x2, x4, x5, x6, x8 · Takt 3: x7, x9.\n3. Jede Iteration hängt nur über drei kurze Ketten (r1, r2, r3) von der vorherigen ab, jede mit einem Befehl pro Iteration. Im eingeschwungenen Zustand also **1 Takt pro Iteration**.",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "**F19 F9/F10, F20 F7, F22 F7/F8, F23 A2 F10, F24 A2 F13, F25 F13, F25 A2 F8/F9**."
+      }
+     ]
+    },
+    {
+     "id": "I07",
+     "block": "I",
+     "title": "Reorder Buffer und Spekulation",
+     "min": 9,
+     "mode": "text",
+     "starter": "",
+     "solutionCode": "",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Erklären, wie der Reorder Buffer trotz Out-of-Order-Ausführung einen korrekten Zustand garantiert."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "p",
+       "s": "Out-of-Order-Ausführung darf den **architekturellen Zustand** (Register, Speicher) nicht durcheinanderbringen, besonders wenn ein Sprung falsch vorhergesagt wurde."
+      },
+      {
+       "t": "p",
+       "s": "**Reorder Buffer** (ROB): ein Ringpuffer in Programmreihenfolge."
+      },
+      {
+       "t": "ul",
+       "items": [
+        "Beim Dekodieren bekommt jeder Befehl einen Eintrag (sein Name aus I06).",
+        "Ist er fertig („completed“, Write Result), steht das Ergebnis im ROB.",
+        "**Commit**: Nur der älteste Eintrag darf sein Ergebnis ins Registerfile schreiben, und nur wenn er fertig ist. Commit also **in order**.",
+        "Falsch vorhergesagter Sprung: Alle jüngeren Einträge werden verworfen. Nichts davon hat den architekturellen Zustand verändert."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Das ermöglicht **Spekulation**: Befehle hinter einem noch unentschiedenen Sprung werden schon ausgeführt."
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "p",
+       "s": "Fünf Befehle (in Programmreihenfolge) werden in diesen Takten fertig: Befehl 1 in Takt 3, 2 in Takt 2, 3 in Takt 5, 4 in Takt 4, 5 in Takt 5. Commit ist frühestens einen Takt nach dem Fertigwerden möglich, beliebig viele pro Takt."
+      },
+      {
+       "t": "ol",
+       "items": [
+        "In welchem Takt wird jeder Befehl committed?",
+        "Welche Befehle werden gleichzeitig committed?"
+       ]
+      }
+     ],
+     "aufgabeMd": "Fünf Befehle (in Programmreihenfolge) werden in diesen Takten fertig: Befehl 1 in Takt 3, 2 in Takt 2, 3 in Takt 5, 4 in Takt 4, 5 in Takt 5. Commit ist frühestens einen Takt nach dem Fertigwerden möglich, beliebig viele pro Takt.\n1. In welchem Takt wird jeder Befehl committed?\n2. Welche Befehle werden gleichzeitig committed?",
+     "loesung": [
+      {
+       "t": "ol",
+       "items": [
+        "Befehl 1: Takt 4. Befehl 2: ist in Takt 2 fertig, muss aber auf 1 warten: Takt 4. Befehl 3: Takt 6. Befehl 4: fertig in 4, wartet auf 3: Takt 6. Befehl 5: Takt 6.",
+        "**1 und 2** in Takt 4, **3, 4 und 5** in Takt 6."
+       ]
+      }
+     ],
+     "loesungMd": "1. Befehl 1: Takt 4. Befehl 2: ist in Takt 2 fertig, muss aber auf 1 warten: Takt 4. Befehl 3: Takt 6. Befehl 4: fertig in 4, wartet auf 3: Takt 6. Befehl 5: Takt 6.\n2. **1 und 2** in Takt 4, **3, 4 und 5** in Takt 6.",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "**F19 F11, F20 F9/F10, F25 A2 F10/F13** (ROB-Einträge, gleichzeitiges Commit, ROB-Größe)."
+      }
+     ]
+    },
+    {
+     "id": "I08",
+     "block": "I",
+     "title": "Store-Buffer und Abhängigkeiten über den Speicher",
+     "min": 10,
+     "mode": "text",
+     "starter": "",
+     "solutionCode": "",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Verstehen, wie Loads und Stores trotz Out-of-Order-Ausführung korrekt bleiben."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "p",
+       "s": "Für Register löst Renaming alles. Für Speicherwörter geht das nicht: Die „Namen“ (Adressen) stehen erst nach der Adressrechnung in EX fest, und es gibt viel zu viele Speicherwörter."
+      },
+      {
+       "t": "p",
+       "s": "**Store-Buffer**: Stores schreiben zunächst nur hierhin. Felder eines Eintrags:"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "Adresse, Datum, Name des Befehls (ROB-Eintrag), Valid-Bit (Einträge werden out of order gültig), ggf. Committed-Bit."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Regeln:"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "**WAW über Speicher**: Committete Stores gehen **in Programmreihenfolge** in den Speicher.",
+        "**RAW über Speicher**: Ein Load muss im Store-Buffer nachsehen. Berücksichtigt werden nur **ältere** Stores an **dieselbe Adresse**, davon der **jüngste**. Gibt es einen, wird sein Datum weitergeleitet (Forwarding aus dem Store-Buffer).",
+        "**WAR über Speicher**: Dadurch, dass nur ältere Stores berücksichtigt werden, sieht ein Load nie den Wert eines jüngeren Stores.",
+        "Problem: Ein älterer Store, dessen Adresse noch nicht berechnet ist, steht noch gar nicht im Buffer. Dann muss man warten oder **optimistisch** laden und später prüfen (Load-Fehlspekulation, Neustart)."
+       ]
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "p",
+       "s": "In Programmreihenfolge, alle Adressen schon bekannt, `r1 = r2 = $100`:"
+      },
+      {
+       "t": "code",
+       "lang": "ikr",
+       "s": "1  std  (r1,0) := r5      ; schreibt $100\n2  std  (r1,1) := r6      ; schreibt $101\n3  ldd  r7 := (r2,0)      ; liest $100\n4  std  (r2,0) := r8      ; schreibt $100\n5  ldd  r9 := (r1,0)      ; liest $100"
+      },
+      {
+       "t": "ol",
+       "items": [
+        "Woher bekommt Befehl 3 seinen Wert, woher Befehl 5?",
+        "Welcher Wert landet am Ende in $100?"
+       ]
+      }
+     ],
+     "aufgabeMd": "In Programmreihenfolge, alle Adressen schon bekannt, `r1 = r2 = $100`:\n```ikr\n1  std  (r1,0) := r5      ; schreibt $100\n2  std  (r1,1) := r6      ; schreibt $101\n3  ldd  r7 := (r2,0)      ; liest $100\n4  std  (r2,0) := r8      ; schreibt $100\n5  ldd  r9 := (r1,0)      ; liest $100\n```\n1. Woher bekommt Befehl 3 seinen Wert, woher Befehl 5?\n2. Welcher Wert landet am Ende in $100?",
+     "loesung": [
+      {
+       "t": "ol",
+       "items": [
+        "Befehl 3: vom **jüngsten älteren** Store an $100, das ist Befehl 1 → Datum aus `r5`. (Befehl 4 ist jünger und darf nicht berücksichtigt werden: WAR.) Befehl 5: ältere Stores an $100 sind 1 und 4, der jüngste ist **4** → Datum aus `r8`.",
+        "Der Wert von **`r8`**: Die Stores gehen in Programmreihenfolge in den Speicher (WAW)."
+       ]
+      }
+     ],
+     "loesungMd": "1. Befehl 3: vom **jüngsten älteren** Store an $100, das ist Befehl 1 → Datum aus `r5`. (Befehl 4 ist jünger und darf nicht berücksichtigt werden: WAR.) Befehl 5: ältere Stores an $100 sind 1 und 4, der jüngste ist **4** → Datum aus `r8`.\n2. Der Wert von **`r8`**: Die Stores gehen in Programmreihenfolge in den Speicher (WAW).",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "**F24 F7–F18, F26 A2 F11–F17** (Store-Buffer, Forwarding, WAR/WAW über Speicher)."
+      }
+     ]
+    },
+    {
+     "id": "I09",
+     "block": "I",
+     "title": "VLIW und SIMD",
+     "min": 8,
+     "mode": "text",
+     "starter": "",
+     "solutionCode": "",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Zwei weitere Wege zu Parallelität kennen: viele Operationen pro Befehlswort und eine Operation auf vielen Daten."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "p",
+       "s": "**VLIW** (Very Long Instruction Word): Ein Befehlswort enthält mehrere Operationen für verschiedene Einheiten. Der **Compiler** plant statisch, was parallel läuft (I02), und füllt leere Plätze mit `nop`. Die Hardware bleibt einfach (kein dynamisches Scheduling), aber der Code wird länger und ist an die Anzahl der Einheiten gebunden."
+      },
+      {
+       "t": "p",
+       "s": "**SIMD** (Single Instruction, Multiple Data): Eine Operation wirkt gleichzeitig auf mehrere Teilwerte in einem Register, z.B. vier 8-Bit-Werte in einem 32-Bit-Wort. Gut für gleichförmige Daten (Bilder, Audio, Zählen). Nicht geeignet, wenn jedes Element anders behandelt wird (datenabhängige Sprünge pro Element)."
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "ol",
+       "items": [
+        "Packe den Schedule aus I02 (Takte: 1,2,4 / 3 / 5,6 / 7) in VLIW-Wörter mit je 3 Plätzen. Wie viele `nop` werden gebraucht?",
+        "Wie viele Additionen spart SIMD, wenn 64 Byte-Werte paarweise addiert werden, mit 4 Bytes pro 32-Bit-Register?"
+       ]
+      }
+     ],
+     "aufgabeMd": "1. Packe den Schedule aus I02 (Takte: 1,2,4 / 3 / 5,6 / 7) in VLIW-Wörter mit je 3 Plätzen. Wie viele `nop` werden gebraucht?\n2. Wie viele Additionen spart SIMD, wenn 64 Byte-Werte paarweise addiert werden, mit 4 Bytes pro 32-Bit-Register?",
+     "loesung": [
+      {
+       "t": "ol",
+       "items": [
+        "4 Wörter à 3 Plätze = 12 Plätze, 7 Befehle → **5 nop**. Ein Großteil des Codes ist leer: der typische Nachteil von VLIW.",
+        "Statt 64 Additionen nur 64 / 4 = **16**, also 48 gespart (Laden und Speichern ebenfalls ein Viertel)."
+       ]
+      }
+     ],
+     "loesungMd": "1. 4 Wörter à 3 Plätze = 12 Plätze, 7 Befehle → **5 nop**. Ein Großteil des Codes ist leer: der typische Nachteil von VLIW.\n2. Statt 64 Additionen nur 64 / 4 = **16**, also 48 gespart (Laden und Speichern ebenfalls ein Viertel).",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "**F26 A1 F12–F15** (SIMD-Erweiterung des IKR RISC II), F21 F6 (Befehlsgruppen)."
+      }
+     ]
+    },
+    {
+     "id": "J01",
+     "block": "J",
+     "title": "Die JVM als Stackmaschine",
+     "min": 7,
+     "mode": "text",
+     "starter": "",
+     "solutionCode": "",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Einen Ausdruck in Befehle für eine Stackmaschine übersetzen und von Hand ausführen."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "p",
+       "s": "Die **Java Virtual Machine** ist eine **Stackmaschine** (Nulladressmaschine): Rechenbefehle haben keine Operanden, sie nehmen ihre Werte vom **Operandenstapel** und legen das Ergebnis wieder darauf."
+      },
+      {
+       "t": "p",
+       "s": "Wichtige Befehle (Auswahl):"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "`iload n` / `istore n`: lokale Variable n auf den Stapel legen / vom Stapel speichern",
+        "`iconst k` (bzw. `bipush k`): Konstante k auflegen",
+        "`iadd`, `isub`, `imul`: die beiden obersten Werte verknüpfen"
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Übersetzungsregel für Ausdrücke: **Postfix-Reihenfolge**, erst die Operanden, dann der Operator."
+      },
+      {
+       "t": "p",
+       "s": "Vorteile: kompakter, plattformunabhängiger Code. Ein JIT-Compiler übersetzt ihn zur Laufzeit in Registercode."
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "p",
+       "s": "Lokale Variablen: a in 1, b in 2, c in 3, x in 4."
+      },
+      {
+       "t": "ol",
+       "items": [
+        "Übersetze `x = a * (b + c) - 2`.",
+        "Wie hoch wird der Operandenstapel höchstens?"
+       ]
+      }
+     ],
+     "aufgabeMd": "Lokale Variablen: a in 1, b in 2, c in 3, x in 4.\n1. Übersetze `x = a * (b + c) - 2`.\n2. Wie hoch wird der Operandenstapel höchstens?",
+     "loesung": [
+      {
+       "t": "ol",
+       "items": [
+        "```"
+       ]
+      },
+      {
+       "t": "p",
+       "s": "iload 1      ; a iload 2      ; a, b iload 3      ; a, b, c iadd         ; a, b+c imul         ; a*(b+c) iconst 2     ; a*(b+c), 2 isub         ; a*(b+c)-2 istore 4"
+      },
+      {
+       "t": "code",
+       "lang": "",
+       "s": "2. Höchstens **3** Werte (nach `iload 3`)."
+      }
+     ],
+     "loesungMd": "1. ```\niload 1      ; a\niload 2      ; a, b\niload 3      ; a, b, c\niadd         ; a, b+c\nimul         ; a*(b+c)\niconst 2     ; a*(b+c), 2\nisub         ; a*(b+c)-2\nistore 4\n```\n2. Höchstens **3** Werte (nach `iload 3`).",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "Skript Kap. 4.2, F20 A2 (Code für eine Nulladressmaschine erzeugen)."
+      }
+     ]
+    },
+    {
+     "id": "J02",
+     "block": "J",
+     "title": "Statisch, Stapel, Heap",
+     "min": 6,
+     "mode": "text",
+     "starter": "",
+     "solutionCode": "",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Die drei Arten der Speicherallokation unterscheiden und die Probleme manueller Freigabe benennen."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "ul",
+       "items": [
+        "**Statisch**: zur Übersetzungszeit fest (globale Variablen, `static`). Lebt das ganze Programm lang (U13).",
+        "**Stapel**: lokale Variablen und Parameter, angelegt beim Aufruf, frei bei der Rückkehr (LIFO, U01).",
+        "**Heap**: dynamisch, beliebige Lebensdauer (`malloc`/`new`)."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Probleme **manueller** Freigabe (`free`):"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "**Dangling Pointer**: Objekt freigegeben, aber noch ein Zeiger darauf → Zugriff auf fremde Daten.",
+        "**Memory Leak**: kein Zeiger mehr da, aber nie freigegeben → Speicher geht verloren.",
+        "**Fragmentierung**: viele kleine Lücken, großer Block passt nicht mehr."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Abhilfe: **automatische** Speicherverwaltung (Garbage Collection, J03–J05)."
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "ol",
+       "items": [
+        "Wo liegt jeweils der Speicher: der Zustand `r` eines LFSR, der zwischen Aufrufen erhalten bleiben muss? Ein Puffer, dessen Größe erst zur Laufzeit feststeht und der die Funktion überlebt? Die Rücksprungadresse bei Rekursion?",
+        "Warum ist es schwer, für C einen Garbage Collector zu bauen?"
+       ]
+      }
+     ],
+     "aufgabeMd": "1. Wo liegt jeweils der Speicher: der Zustand `r` eines LFSR, der zwischen Aufrufen erhalten bleiben muss? Ein Puffer, dessen Größe erst zur Laufzeit feststeht und der die Funktion überlebt? Die Rücksprungadresse bei Rekursion?\n2. Warum ist es schwer, für C einen Garbage Collector zu bauen?",
+     "loesung": [
+      {
+       "t": "ol",
+       "items": [
+        "**Statisch**, **Heap**, **Stapel**.",
+        "In C kann jede Zahl ein Zeiger sein (Zeigerarithmetik, Casts zwischen int und Zeiger). Der GC kann nicht sicher erkennen, was ein Zeiger ist, und Objekte nicht verschieben."
+       ]
+      }
+     ],
+     "loesungMd": "1. **Statisch**, **Heap**, **Stapel**.\n2. In C kann jede Zahl ein Zeiger sein (Zeigerarithmetik, Casts zwischen int und Zeiger). Der GC kann nicht sicher erkennen, was ein Zeiger ist, und Objekte nicht verschieben.",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "**F22 A2 F3** (GC für C), Skript Kap. 4.3."
+      }
+     ]
+    },
+    {
+     "id": "J03",
+     "block": "J",
+     "title": "Mark-Sweep mit Mark-Stack",
+     "min": 10,
+     "mode": "text",
+     "starter": "",
+     "solutionCode": "",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Die Mark-Phase von Hand mit einem Mark-Stack durchführen."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "p",
+       "s": "**Mark-Sweep** findet alle **erreichbaren** Objekte, ausgehend von der **Wurzelmenge** (Register, Stapel, statische Variablen), und gibt den Rest frei."
+      },
+      {
+       "t": "p",
+       "s": "Mark-Phase mit Mark-Stack (so wie in der Musterlösung F22 gezählt):"
+      },
+      {
+       "t": "ol",
+       "items": [
+        "Schritt 1: Die Wurzelobjekte markieren und auf den Stapel legen.",
+        "Jeder weitere Schritt: das **oberste** Objekt vom Stapel nehmen, alle seine noch **unmarkierten** Kinder (von links nach rechts) markieren und auf den Stapel legen.",
+        "Wiederholen, bis der Stapel leer ist."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Sweep-Phase: Alle unmarkierten Objekte freigeben, Markierungen löschen."
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "p",
+       "s": "Wurzelmenge: R. Zeiger (jeweils von links nach rechts bearbeiten): R → A, B · A → C · B → C, D · C → (keine) · D → A · E → F · F → E."
+      },
+      {
+       "t": "ol",
+       "items": [
+        "Führe die Mark-Phase aus. Gib pro Schritt die neu markierten Objekte und den Stapel an.",
+        "Welche Objekte werden freigegeben?"
+       ]
+      }
+     ],
+     "aufgabeMd": "Wurzelmenge: R. Zeiger (jeweils von links nach rechts bearbeiten): R → A, B · A → C · B → C, D · C → (keine) · D → A · E → F · F → E.\n1. Führe die Mark-Phase aus. Gib pro Schritt die neu markierten Objekte und den Stapel an.\n2. Welche Objekte werden freigegeben?",
+     "loesung": [
+      {
+       "t": "ol",
+       "items": [
+        "| Schritt | neu markiert | Mark-Stack |"
+       ]
+      },
+      {
+       "t": "p",
+       "s": "|---|---|---| | 1 | R | R | | 2 | A, B | A, B | | 3 | C, D | A, C, D | | 4 | – | A, C | | 5 | – | A | | 6 | – | – |"
+      },
+      {
+       "t": "p",
+       "s": "Schritt 4: D zeigt auf A, das ist schon markiert. Schritt 6: A zeigt auf C, ebenfalls schon markiert."
+      },
+      {
+       "t": "ol",
+       "items": [
+        "**E und F**: Sie zeigen aufeinander, sind aber von R aus nicht erreichbar."
+       ]
+      }
+     ],
+     "loesungMd": "1. | Schritt | neu markiert | Mark-Stack |\n|---|---|---|\n| 1 | R | R |\n| 2 | A, B | A, B |\n| 3 | C, D | A, C, D |\n| 4 | – | A, C |\n| 5 | – | A |\n| 6 | – | – |\n\n   Schritt 4: D zeigt auf A, das ist schon markiert. Schritt 6: A zeigt auf C, ebenfalls schon markiert.\n2. **E und F**: Sie zeigen aufeinander, sind aber von R aus nicht erreichbar.",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "**F22 A2 F4** (Mark-Phase Schritt für Schritt), F22 A2 F1/F2 (Begriffe)."
+      }
+     ]
+    },
+    {
+     "id": "J04",
+     "block": "J",
+     "title": "Tri-Color-Marking und Barrieren",
+     "min": 8,
+     "mode": "text",
+     "starter": "",
+     "solutionCode": "",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Den Zustand eines inkrementellen Garbage Collectors in Farben beschreiben und die Rolle von Read- und Write-Barrier erklären."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "p",
+       "s": "Ein **inkrementeller** GC arbeitet in kleinen Schritten, dazwischen läuft das Programm (der **Mutator**) weiter. Zustand als Farben:"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "**Weiß**: noch nicht erreicht (am Ende: Müll).",
+        "**Grau**: erreicht, aber Zeiger noch nicht untersucht (liegt auf dem Mark-Stack).",
+        "**Schwarz**: erreicht und alle Zeiger untersucht."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "**Invariante**: Kein schwarzes Objekt zeigt auf ein weißes. Sonst würde der GC das weiße Objekt nie mehr finden."
+      },
+      {
+       "t": "p",
+       "s": "Der Mutator kann das verletzen, z.B. einen Zeiger auf ein weißes Objekt in ein schwarzes schreiben. Abhilfe:"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "**Read Barrier**: Liest der Mutator einen Zeiger auf ein weißes Objekt, wird es zuerst grau gefärbt.",
+        "**Write Barrier**: Schreibt der Mutator einen Zeiger auf ein weißes Objekt in ein schwarzes, wird **entweder das weiße Ziel grau** (konservativ: das Objekt überlebt diesen Zyklus sicher) **oder das schwarze Objekt wieder grau** (der GC muss es erneut besuchen, das Ziel kann noch sterben)."
+       ]
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "p",
+       "s": "Im Beispiel aus J03 nach Schritt 3 (Stapel A, C, D):"
+      },
+      {
+       "t": "ol",
+       "items": [
+        "Welche Objekte sind schwarz, grau, weiß?",
+        "Der Mutator schreibt jetzt einen Zeiger auf E in das Objekt R. Was macht eine Write Barrier?"
+       ]
+      }
+     ],
+     "aufgabeMd": "Im Beispiel aus J03 nach Schritt 3 (Stapel A, C, D):\n1. Welche Objekte sind schwarz, grau, weiß?\n2. Der Mutator schreibt jetzt einen Zeiger auf E in das Objekt R. Was macht eine Write Barrier?",
+     "loesung": [
+      {
+       "t": "ol",
+       "items": [
+        "Schwarz (vom Stapel genommen und untersucht): **R, B**. Grau (auf dem Stapel): **A, C, D**. Weiß: **E, F**.",
+        "R ist schwarz, E weiß: Die Invariante wäre verletzt. Die Write Barrier färbt entweder **E grau** (konservativ, E überlebt diesen Zyklus sicher) oder **R wieder grau** (der GC untersucht R erneut). Ohne Barriere würde E in der Sweep-Phase gelöscht, obwohl R darauf zeigt."
+       ]
+      }
+     ],
+     "loesungMd": "1. Schwarz (vom Stapel genommen und untersucht): **R, B**. Grau (auf dem Stapel): **A, C, D**. Weiß: **E, F**.\n2. R ist schwarz, E weiß: Die Invariante wäre verletzt. Die Write Barrier färbt entweder **E grau** (konservativ, E überlebt diesen Zyklus sicher) oder **R wieder grau** (der GC untersucht R erneut). Ohne Barriere würde E in der Sweep-Phase gelöscht, obwohl R darauf zeigt.",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "**F22 A2 F5–F7** (Farben, Read- und Write-Barrier, Varianten)."
+      }
+     ]
+    },
+    {
+     "id": "J05",
+     "block": "J",
+     "title": "Referenzzählung",
+     "min": 8,
+     "mode": "text",
+     "starter": "",
+     "solutionCode": "",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Referenzzähler von Hand aktualisieren und die Grenze des Verfahrens kennen."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "p",
+       "s": "**Reference Counting**: Jedes Objekt hat einen Zähler, wie viele Zeiger auf es zeigen (auch aus der Wurzelmenge). Wird ein Zeiger umgesetzt:"
+      },
+      {
+       "t": "ol",
+       "items": [
+        "Zähler des **neuen** Ziels +1,",
+        "Zähler des **alten** Ziels −1; erreicht er 0, wird das Objekt gelöscht und die Zähler aller seiner Ziele werden −1 (rekursiv)."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Vorteile: Speicher wird sofort frei, keine langen Pausen. Nachteile: Aufwand bei **jeder** Zeigerzuweisung, Zähler brauchen Platz, und **zyklische Strukturen** werden nie frei (die Objekte zählen sich gegenseitig)."
+      },
+      {
+       "t": "p",
+       "s": "Optimierung (Deferred Reference Counting): Zeiger in Registern und auf dem Stapel nicht mitzählen. Dann darf ein Objekt mit Zähler 0 erst gelöscht werden, wenn auch Stapel und Register keine Referenz mehr enthalten."
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "p",
+       "s": "Objekte und Zeiger aus J03 (R → A, B · A → C · B → C, D · D → A · E → F · F → E), die Wurzel zeigt auf R."
+      },
+      {
+       "t": "ol",
+       "items": [
+        "Gib alle Referenzzähler an (Wurzelzeiger mitzählen).",
+        "Die Wurzel gibt R auf. Was wird gelöscht? Was bleibt übrig?"
+       ]
+      }
+     ],
+     "aufgabeMd": "Objekte und Zeiger aus J03 (R → A, B · A → C · B → C, D · D → A · E → F · F → E), die Wurzel zeigt auf R.\n1. Gib alle Referenzzähler an (Wurzelzeiger mitzählen).\n2. Die Wurzel gibt R auf. Was wird gelöscht? Was bleibt übrig?",
+     "loesung": [
+      {
+       "t": "ol",
+       "items": [
+        "R: 1, A: 2 (von R und D), B: 1, C: 2 (von A und B), D: 1, E: 1, F: 1.",
+        "R → 0, gelöscht. Dann A: 1, B: 0 → B gelöscht. Dann C: 1, D: 0 → D gelöscht → A: 0 → A gelöscht → C: 0 → C gelöscht. **Alles außer E und F** wird gelöscht. E und F behalten Zähler 1, obwohl sie unerreichbar sind: das **Zyklus-Problem**."
+       ]
+      }
+     ],
+     "loesungMd": "1. R: 1, A: 2 (von R und D), B: 1, C: 2 (von A und B), D: 1, E: 1, F: 1.\n2. R → 0, gelöscht. Dann A: 1, B: 0 → B gelöscht. Dann C: 1, D: 0 → D gelöscht → A: 0 → A gelöscht → C: 0 → C gelöscht. **Alles außer E und F** wird gelöscht. E und F behalten Zähler 1, obwohl sie unerreichbar sind: das **Zyklus-Problem**.",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "**F22 A2 F8–F12** (Zähler angeben, Löschen, Code zum Anpassen der Zähler)."
+      }
+     ]
+    },
+    {
+     "id": "K01",
+     "block": "K",
+     "title": "Klausurtraining: Suchen in einem Array",
+     "min": 15,
+     "mode": "text",
+     "starter": "",
+     "solutionCode": "",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Eine typische Aufgabe 1 komplett lösen: Code verstehen, Konvention, CFG, Takte, Umsortieren."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "p",
+       "s": "Aufgabe im Stil von **F19 A1 „Suchen“** (eigene Aufgabe). Ein Unterprogramm sucht einen Schlüssel in einem Array und gibt den Index des ersten Treffers zurück, sonst −1."
+      },
+      {
+       "t": "code",
+       "lang": "ikr",
+       "s": "1  suche:    add  r4 := r0,r0\n2  loop:     sub  r5 := r4,r2\n3            bge  r5,nicht\n4            ldr  r6 := (r1,r4)\n5            sub  r7 := r6,r3\n6            beq  r7,gefunden\n7            addi r4 := r4,#1\n8            bra  loop\n9  nicht:    addi r1 := r0,#-1\n10           jmp  r31\n11 gefunden: add  r1 := r4,r0\n12           jmp  r31"
+      },
+      {
+       "t": "p",
+       "s": "Pipeline: klassische 5 Stufen ohne Sprungvorhersage (E03, E04)."
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "ol",
+       "items": [
+        "In welchen Registern stehen Adresse, Länge, Schlüssel? Wo steht das Ergebnis?",
+        "Warum sichert `suche` keine Register?",
+        "Wie viele Worte belegt `suche` im Programmspeicher?",
+        "Zerlege in Basic Blocks.",
+        "Wie viele Takte braucht eine Iteration ohne Treffer?",
+        "Wie viele Takte braucht ein Aufruf mit Array 9, 4, 7, 4, 1 und Schlüssel 7 (mit 4 Takten Auslauf)?",
+        "Verstecke die Read-after-Load-Bubble durch Umsortieren. Was muss sich dann außerdem ändern?"
+       ]
+      }
+     ],
+     "aufgabeMd": "1. In welchen Registern stehen Adresse, Länge, Schlüssel? Wo steht das Ergebnis?\n2. Warum sichert `suche` keine Register?\n3. Wie viele Worte belegt `suche` im Programmspeicher?\n4. Zerlege in Basic Blocks.\n5. Wie viele Takte braucht eine Iteration ohne Treffer?\n6. Wie viele Takte braucht ein Aufruf mit Array 9, 4, 7, 4, 1 und Schlüssel 7 (mit 4 Takten Auslauf)?\n7. Verstecke die Read-after-Load-Bubble durch Umsortieren. Was muss sich dann außerdem ändern?",
+     "loesung": [
+      {
+       "t": "ol",
+       "items": [
+        "`r1` Adresse, `r2` Länge, `r3` Schlüssel. Ergebnis in `r1`.",
+        "Es benutzt nur **caller-save** Register (`r1`–`r7`) und ruft nichts auf.",
+        "**12 Worte** (12 Befehle).",
+        "{1}, {2, 3}, {4, 5, 6}, {7, 8}, {9, 10}, {11, 12}.",
+        "7 Befehle (2–8) + 1 Bubble (`ldr` → `sub`) + 1 (`bra`) = **9 Takte**.",
+        "Befehl 1; zwei volle Iterationen (2 × 9 = 18); dritte Iteration bis zum Treffer: Befehle 2–6 = 5 + 1 Bubble + 2 (`beq` verzweigt) = 8; dann 11, 12 = 2 Befehle + 2 (`jmp`). Zusammen 1 + 18 + 8 + 4 + 4 = **35 Takte**.",
+        "`addi r4 := r4,#1` zwischen `ldr` und `sub` ziehen. Dann ist `r4` beim Treffer schon um eins zu groß: Bei `gefunden` muss es `addi r1 := r4,#-1` heißen. Eine Iteration braucht dann **8 Takte** (Simulator: `k01_suche.s` und `k01_umsortiert.s`, 35 bzw. 33 Takte gesamt)."
+       ]
+      }
+     ],
+     "loesungMd": "1. `r1` Adresse, `r2` Länge, `r3` Schlüssel. Ergebnis in `r1`.\n2. Es benutzt nur **caller-save** Register (`r1`–`r7`) und ruft nichts auf.\n3. **12 Worte** (12 Befehle).\n4. {1}, {2, 3}, {4, 5, 6}, {7, 8}, {9, 10}, {11, 12}.\n5. 7 Befehle (2–8) + 1 Bubble (`ldr` → `sub`) + 1 (`bra`) = **9 Takte**.\n6. Befehl 1; zwei volle Iterationen (2 × 9 = 18); dritte Iteration bis zum Treffer: Befehle 2–6 = 5 + 1 Bubble + 2 (`beq` verzweigt) = 8; dann 11, 12 = 2 Befehle + 2 (`jmp`). Zusammen 1 + 18 + 8 + 4 + 4 = **35 Takte**.\n7. `addi r4 := r4,#1` zwischen `ldr` und `sub` ziehen. Dann ist `r4` beim Treffer schon um eins zu groß: Bei `gefunden` muss es `addi r1 := r4,#-1` heißen. Eine Iteration braucht dann **8 Takte** (Simulator: `k01_suche.s` und `k01_umsortiert.s`, 35 bzw. 33 Takte gesamt).",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "Stil von **F19 A1, F20 A1, F21 A1, H18 A1**. Alle Zahlen mit dem Simulator geprüft."
+      }
+     ]
+    },
+    {
+     "id": "K02",
+     "block": "K",
+     "title": "Klausurtraining: Sprungvorhersage durchgerechnet",
+     "min": 15,
+     "mode": "text",
+     "starter": "",
+     "solutionCode": "",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Takte, Sprungverhalten und Vorhersagetabellen für ein Programm komplett bestimmen."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "p",
+       "s": "Aufgabe im Stil von **F23 A1 „Sprungvorhersage“** (eigene Aufgabe). Ungerade Zahlen zählen, Array 3, 4, 6, 8, 5, 2, 2, 7 (`r2` = 8). Das Programm beginnt bei Adresse $200 (Zeile 1 = $200)."
+      },
+      {
+       "t": "code",
+       "lang": "ikr",
+       "s": "1 loop:   beq   r2,ende\n2         ldd   r5 := (r1,0)\n3         and0i r6 := r5,#1\n4         beq   r6,gerade\n5         addi  r10 := r10,#1\n6 gerade: addi  r1 := r1,#1\n7         addi  r2 := r2,#-1\n8         bra   loop\n9 ende:   jmp   r31"
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "ol",
+       "items": [
+        "Takte einer Iteration bei ungerader und bei gerader Zahl (ohne Sprungvorhersage)?",
+        "Takte für das ganze Array (4 Takte Auslauf)?",
+        "Wie oft verzweigen die Sprünge in Zeile 1, 4 und 8?",
+        "Welche Sprünge lassen sich gut vorhersagen?",
+        "Wie oft liegt ein 1-Bit- bzw. 2-Bit-BPB beim Sprung in Zeile 4 falsch (Start 0 bzw. 00)?",
+        "Wie viele Einträge braucht ein BPB mindestens, damit Zeile 1 und 4 kollisionsfrei liegen?"
+       ]
+      }
+     ],
+     "aufgabeMd": "1. Takte einer Iteration bei ungerader und bei gerader Zahl (ohne Sprungvorhersage)?\n2. Takte für das ganze Array (4 Takte Auslauf)?\n3. Wie oft verzweigen die Sprünge in Zeile 1, 4 und 8?\n4. Welche Sprünge lassen sich gut vorhersagen?\n5. Wie oft liegt ein 1-Bit- bzw. 2-Bit-BPB beim Sprung in Zeile 4 falsch (Start 0 bzw. 00)?\n6. Wie viele Einträge braucht ein BPB mindestens, damit Zeile 1 und 4 kollisionsfrei liegen?",
+     "loesung": [
+      {
+       "t": "ol",
+       "items": [
+        "Ungerade: 8 Befehle + 1 Bubble (`ldd` → `and0i`) + 1 (`bra`) = **10**. Gerade: 7 Befehle + 1 Bubble + 2 (`beq` in 4) + 1 (`bra`) = **11**.",
+        "3 · 10 + 5 · 11 = 85, dann letztes `beq` (1 + 2) und `jmp` (1 + 2) und 4 Auslauf: **95 Takte**.",
+        "Zeile 1: **1-mal** (beim Verlassen). Zeile 4: **5-mal** (gerade Zahlen). Zeile 8: **8-mal**.",
+        "Zeile 1 (fast nie verzweigt) und Zeile 8 (unbedingt) gut. Zeile 4 ist **datenabhängig**: schlecht.",
+        "1-Bit: Einträge 0 1 1 1 0 1 1 0 → **4-mal** falsch. 2-Bit: 00 01 11 11 10 11 11 10 → ebenfalls **4-mal** (F02, F03).",
+        "Zeile 1 = $200 (…0), Zeile 4 = $203 (…1): Mit **1 Index-Bit (2 Einträgen)** liegen sie schon getrennt."
+       ]
+      }
+     ],
+     "loesungMd": "1. Ungerade: 8 Befehle + 1 Bubble (`ldd` → `and0i`) + 1 (`bra`) = **10**. Gerade: 7 Befehle + 1 Bubble + 2 (`beq` in 4) + 1 (`bra`) = **11**.\n2. 3 · 10 + 5 · 11 = 85, dann letztes `beq` (1 + 2) und `jmp` (1 + 2) und 4 Auslauf: **95 Takte**.\n3. Zeile 1: **1-mal** (beim Verlassen). Zeile 4: **5-mal** (gerade Zahlen). Zeile 8: **8-mal**.\n4. Zeile 1 (fast nie verzweigt) und Zeile 8 (unbedingt) gut. Zeile 4 ist **datenabhängig**: schlecht.\n5. 1-Bit: Einträge 0 1 1 1 0 1 1 0 → **4-mal** falsch. 2-Bit: 00 01 11 11 10 11 11 10 → ebenfalls **4-mal** (F02, F03).\n6. Zeile 1 = $200 (…0), Zeile 4 = $203 (…1): Mit **1 Index-Bit (2 Einträgen)** liegen sie schon getrennt.",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "Stil von **F23 A1**, Zahlen mit Simulator (`k03_ungerade.s`) und Skript geprüft. Die branchless Variante folgt in K06."
+      }
+     ]
+    },
+    {
+     "id": "K03",
+     "block": "K",
+     "title": "Klausurtraining: Befehls- und Datencache",
+     "min": 15,
+     "mode": "text",
+     "starter": "",
+     "solutionCode": "",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Für ein Programm Cachezeilen, Misses, Hit-Rate und die Laufzeit mit Misses bestimmen."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "p",
+       "s": "Aufgabe im Stil von **F24 A1** (eigene Aufgabe). Das Summenprogramm aus E04 (8 Befehle) beginnt bei Adresse **$00010FFC**, das Array mit N Wörtern bei **$00002006**."
+      },
+      {
+       "t": "code",
+       "lang": "ikr",
+       "s": "         add  r3 := r0,r0\nloop:    beq  r2,ende\n         ldd  r5 := (r1,0)\n         add  r3 := r3,r5\n         addi r1 := r1,#1\n         addi r2 := r2,#-1\n         bra  loop\nende:    jmp  r31"
+      },
+      {
+       "t": "p",
+       "s": "Befehls- und Datencache: je direct-mapped, wortadressiert, 16 Zeilen à 4 Wörter, anfangs leer. 32-Bit-Adressen."
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "ol",
+       "items": [
+        "Breite von Tag, Index, Offset?",
+        "Index und Tag der Zeilen, die das Programm enthalten. Wie viele Misses im Befehlscache?",
+        "Hit-Rate des Befehlscaches in Abhängigkeit von N?",
+        "Für N = 8: Welche Datenzugriffe sind Misses, welche Hits (und warum)?",
+        "Ohne Misses braucht das Programm für N = 8 genau 75 Takte (E04: 8N + 11). Wie lange läuft es mit 11 Takten pro Miss (Befehle und Daten)?"
+       ]
+      }
+     ],
+     "aufgabeMd": "1. Breite von Tag, Index, Offset?\n2. Index und Tag der Zeilen, die das Programm enthalten. Wie viele Misses im Befehlscache?\n3. Hit-Rate des Befehlscaches in Abhängigkeit von N?\n4. Für N = 8: Welche Datenzugriffe sind Misses, welche Hits (und warum)?\n5. Ohne Misses braucht das Programm für N = 8 genau 75 Takte (E04: 8N + 11). Wie lange läuft es mit 11 Takten pro Miss (Befehle und Daten)?",
+     "loesung": [
+      {
+       "t": "ol",
+       "items": [
+        "Offset **2 Bit**, Index **4 Bit**, Tag **26 Bit**.",
+        "$10FFC–$10FFF: Index **$F**, Tag **$43F** (nur die ersten 4 Befehle). $11000–$11003: Index **$0**, Tag **$440**. **2 Misses**.",
+        "Geholte Befehle: 1 + 6N + 2 = 6N + 3. Hits = 6N + 1. Hit-Rate = **(6N + 1) / (6N + 3)**.",
+        "Array $2006–$200D: R $2006 **Miss** (Zeile $2004–$2007, Index 1), R $2007 Hit (räumlich), R $2008 **Miss** (Index 2), $2009–$200B Hits (räumlich), R $200C **Miss** (Index 3), $200D Hit (räumlich). **3 Misses**, alles Erstzugriffe. Weil das Array nicht am Zeilenanfang beginnt, braucht es 3 statt 2 Zeilen.",
+        "75 + (2 + 3) · 11 = **130 Takte**."
+       ]
+      }
+     ],
+     "loesungMd": "1. Offset **2 Bit**, Index **4 Bit**, Tag **26 Bit**.\n2. $10FFC–$10FFF: Index **$F**, Tag **$43F** (nur die ersten 4 Befehle). $11000–$11003: Index **$0**, Tag **$440**. **2 Misses**.\n3. Geholte Befehle: 1 + 6N + 2 = 6N + 3. Hits = 6N + 1. Hit-Rate = **(6N + 1) / (6N + 3)**.\n4. Array $2006–$200D: R $2006 **Miss** (Zeile $2004–$2007, Index 1), R $2007 Hit (räumlich), R $2008 **Miss** (Index 2), $2009–$200B Hits (räumlich), R $200C **Miss** (Index 3), $200D Hit (räumlich). **3 Misses**, alles Erstzugriffe. Weil das Array nicht am Zeilenanfang beginnt, braucht es 3 statt 2 Zeilen.\n5. 75 + (2 + 3) · 11 = **130 Takte**.",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "Stil von **F24 A1 F2–F6**, **F26 A2 F5–F8**. Feldbreiten und Hit-Rate-Formel wie in den Musterlösungen."
+      }
+     ]
+    },
+    {
+     "id": "K04",
+     "block": "K",
+     "title": "Klausurtraining: Abhängigkeiten, Renaming, dynamischer Schedule",
+     "min": 15,
+     "mode": "code",
+     "starter": "",
+     "solutionCode": "x0   sub  x0 := r4,r2\n(x1) bge  x0,nicht\nx2   ldr  x2 := (r1,r4)\nx3   sub  x3 := x2,r3\n(x4) beq  x3,gefunden\nx5   addi x5 := r4,#1\n(x6) bra  loop\nx7   sub  x7 := x5,r2\n(x8) bge  x7,nicht\nx9   ldr  x9 := (r1,x5)\nx10  sub  x10 := x9,r3\n(x11) beq x10,gefunden\nx12  addi x12 := x5,#1\n(x13) bra loop",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Für eine Schleife Abhängigkeitsgraph, dynamisches Renaming über zwei Iterationen und den Schedule angeben."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "p",
+       "s": "Aufgabe im Stil von **F22 A1**, **F23 A2** (eigene Aufgabe). Betrachtet wird der Schleifenrumpf aus K01 (Zeilen 2–8), wenn nichts gefunden wird:"
+      },
+      {
+       "t": "code",
+       "lang": "ikr",
+       "s": "2  loop:  sub  r5 := r4,r2\n3         bge  r5,nicht\n4         ldr  r6 := (r1,r4)\n5         sub  r7 := r6,r3\n6         beq  r7,gefunden\n7         addi r4 := r4,#1\n8         bra  loop"
+      },
+      {
+       "t": "p",
+       "s": "Idealer superskalarer Prozessor: unendlich viele Einheiten, alle Latenzen 1 Takt, Sprünge richtig vorhergesagt, Spekulation."
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "ol",
+       "items": [
+        "Alle direkten Abhängigkeiten innerhalb einer Iteration (RAW, WAR, WAW).",
+        "Dynamisches Register Renaming für zwei Iterationen (Namen x0, x1, …; auch Sprünge bekommen einen Namen).",
+        "Schedule, in dem jeder Befehl so früh wie möglich läuft.",
+        "Takte pro Iteration im eingeschwungenen Zustand?"
+       ]
+      }
+     ],
+     "aufgabeMd": "1. Alle direkten Abhängigkeiten innerhalb einer Iteration (RAW, WAR, WAW).\n2. Dynamisches Register Renaming für zwei Iterationen (Namen x0, x1, …; auch Sprünge bekommen einen Namen).\n3. Schedule, in dem jeder Befehl so früh wie möglich läuft.\n4. Takte pro Iteration im eingeschwungenen Zustand?",
+     "loesung": [
+      {
+       "t": "ol",
+       "items": [
+        "RAW: 2 → 3 (r5), 4 → 5 (r6), 5 → 6 (r7). WAR: 2 → 7 und 4 → 7 (r4). Keine WAW.",
+        "```ikr"
+       ]
+      },
+      {
+       "t": "p",
+       "s": "x0   sub  x0 := r4,r2 (x1) bge  x0,nicht x2   ldr  x2 := (r1,r4) x3   sub  x3 := x2,r3 (x4) beq  x3,gefunden x5   addi x5 := r4,#1 (x6) bra  loop x7   sub  x7 := x5,r2 (x8) bge  x7,nicht x9   ldr  x9 := (r1,x5) x10  sub  x10 := x9,r3 (x11) beq x10,gefunden x12  addi x12 := x5,#1 (x13) bra loop"
+      },
+      {
+       "t": "code",
+       "lang": "",
+       "s": "3. Takt 1: x0, x2, x5, x6 · Takt 2: x1, x3, x7, x9, x12, x13 · Takt 3: x4, x8, x10 · Takt 4: x11.\n4. Die einzige Abhängigkeit zwischen den Iterationen ist der Index `r4` (eine Addition pro Iteration): **1 Takt pro Iteration**. Jede Iteration selbst dauert 3 Takte, aber sie überlappen sich."
+      }
+     ],
+     "loesungMd": "1. RAW: 2 → 3 (r5), 4 → 5 (r6), 5 → 6 (r7). WAR: 2 → 7 und 4 → 7 (r4). Keine WAW.\n2. ```ikr\nx0   sub  x0 := r4,r2\n(x1) bge  x0,nicht\nx2   ldr  x2 := (r1,r4)\nx3   sub  x3 := x2,r3\n(x4) beq  x3,gefunden\nx5   addi x5 := r4,#1\n(x6) bra  loop\nx7   sub  x7 := x5,r2\n(x8) bge  x7,nicht\nx9   ldr  x9 := (r1,x5)\nx10  sub  x10 := x9,r3\n(x11) beq x10,gefunden\nx12  addi x12 := x5,#1\n(x13) bra loop\n```\n3. Takt 1: x0, x2, x5, x6 · Takt 2: x1, x3, x7, x9, x12, x13 · Takt 3: x4, x8, x10 · Takt 4: x11.\n4. Die einzige Abhängigkeit zwischen den Iterationen ist der Index `r4` (eine Addition pro Iteration): **1 Takt pro Iteration**. Jede Iteration selbst dauert 3 Takte, aber sie überlappen sich.",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "Stil von **F19 F9/F10, F22 F7/F8, F23 A2 F10, F25 F13**."
+      }
+     ]
+    },
+    {
+     "id": "K05",
+     "block": "K",
+     "title": "Klausurtraining: Abhängigkeiten über den Speicher",
+     "min": 12,
+     "mode": "code",
+     "starter": "",
+     "solutionCode": "loop:  add  r7 := r5,r6\n       std  (r1,2) := r7\n       add  r5 := r6,r0\n       add  r6 := r7,r0\n       ...",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Zugriffsfolgen aufstellen und erklären, wo der Store-Buffer weiterleiten muss."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "p",
+       "s": "Aufgabe im Stil von **F26 A2** (eigene Aufgabe, ähnliches Thema). Das Unterprogramm schreibt die Fibonacci-Zahlen in den Speicher:"
+      },
+      {
+       "t": "code",
+       "lang": "ikr",
+       "s": "1  fib:   addi r5 := r0,#1\n2         std  (r1,0) := r5\n3         std  (r1,1) := r5\n4         addi r2 := r2,#-2\n5  loop:  ldd  r5 := (r1,0)\n6         ldd  r6 := (r1,1)\n7         add  r5 := r5,r6\n8         std  (r1,2) := r5\n9         addi r1 := r1,#1\n10        addi r2 := r2,#-1\n11        bne  r2,loop\n12        jmp  r31"
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "ol",
+       "items": [
+        "Gib die ersten 11 Datenspeicherzugriffe für `r1 = $100`, `r2 = 8` an (R/W und Adresse).",
+        "Takte pro Iteration auf der klassischen Pipeline ohne Sprungvorhersage?",
+        "Auf einem Out-of-Order-Prozessor mit Store-Buffer: Bei welchen Loads muss aus dem Store-Buffer weitergeleitet werden?",
+        "Warum ist das für typische Programme selten, und wie optimiert man `fib`?"
+       ]
+      }
+     ],
+     "aufgabeMd": "1. Gib die ersten 11 Datenspeicherzugriffe für `r1 = $100`, `r2 = 8` an (R/W und Adresse).\n2. Takte pro Iteration auf der klassischen Pipeline ohne Sprungvorhersage?\n3. Auf einem Out-of-Order-Prozessor mit Store-Buffer: Bei welchen Loads muss aus dem Store-Buffer weitergeleitet werden?\n4. Warum ist das für typische Programme selten, und wie optimiert man `fib`?",
+     "loesung": [
+      {
+       "t": "ol",
+       "items": [
+        "W $100, W $101, R $100, R $101, W $102, R $101, R $102, W $103, R $102, R $103, W $104.",
+        "7 Befehle + 1 Bubble (`ldd r6` → `add`) + 2 (`bne`) = **10 Takte** (Simulator: `k05_fib.s`).",
+        "Jeder Load liest ein Wort, das gerade erst eine bzw. zwei Iterationen vorher gespeichert wurde. Ist dieser Store noch nicht im Speicher angekommen (noch im Store-Buffer), muss der Wert **aus dem Store-Buffer** kommen: in jeder Iteration beim Load aus Zeile 6 (Wort aus der vorherigen Iteration), oft auch aus Zeile 5.",
+        "Meist liest ein Programm keine Werte, die es gerade selbst geschrieben hat: Die stehen ja schon in Registern. Optimierung: die letzten beiden Werte in Registern halten, dann braucht die Schleife **gar keine Loads** mehr:"
+       ]
+      },
+      {
+       "t": "code",
+       "lang": "ikr",
+       "s": "loop:  add  r7 := r5,r6\n       std  (r1,2) := r7\n       add  r5 := r6,r0\n       add  r6 := r7,r0\n       ..."
+      }
+     ],
+     "loesungMd": "1. W $100, W $101, R $100, R $101, W $102, R $101, R $102, W $103, R $102, R $103, W $104.\n2. 7 Befehle + 1 Bubble (`ldd r6` → `add`) + 2 (`bne`) = **10 Takte** (Simulator: `k05_fib.s`).\n3. Jeder Load liest ein Wort, das gerade erst eine bzw. zwei Iterationen vorher gespeichert wurde. Ist dieser Store noch nicht im Speicher angekommen (noch im Store-Buffer), muss der Wert **aus dem Store-Buffer** kommen: in jeder Iteration beim Load aus Zeile 6 (Wort aus der vorherigen Iteration), oft auch aus Zeile 5.\n4. Meist liest ein Programm keine Werte, die es gerade selbst geschrieben hat: Die stehen ja schon in Registern. Optimierung: die letzten beiden Werte in Registern halten, dann braucht die Schleife **gar keine Loads** mehr:\n```ikr\nloop:  add  r7 := r5,r6\n       std  (r1,2) := r7\n       add  r5 := r6,r0\n       add  r6 := r7,r0\n       ...\n```",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "Stil von **F26 A2 F4, F13, F14** und **F24 F10, F18** (Programm so umschreiben, dass es weniger Speicherzugriffe braucht)."
+      }
+     ]
+    },
+    {
+     "id": "K06",
+     "block": "K",
+     "title": "Klausurtraining: Sprünge loswerden",
+     "min": 12,
+     "mode": "text",
+     "starter": "",
+     "solutionCode": "",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Einen datenabhängigen Sprung durch Rechnen ersetzen und den Gewinn mit und ohne Vorhersage bewerten."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "p",
+       "s": "Aufgabe im Stil von **F26 A1 „Branchless Programming“** (eigene Aufgabe). Das Zählprogramm aus K02 hat einen schlecht vorhersagbaren Sprung. Idee: Die Anzahl der ungeraden Zahlen ist einfach die **Summe der untersten Bits**. Kein Sprung nötig:"
+      },
+      {
+       "t": "code",
+       "lang": "ikr",
+       "s": "loop:    beq   r2,ende\n         ldd   r5 := (r1,0)\n         addi  r1 := r1,#1\n         and0i r6 := r5,#1\n         add   r10 := r10,r6\n         addi  r2 := r2,#-1\n         bra   loop\nende:    jmp   r31"
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "ol",
+       "items": [
+        "Wie viele Takte braucht eine Iteration jetzt? Gibt es noch einen Unterschied zwischen gerade und ungerade?",
+        "Wie viele Takte braucht das ganze Array 3, 4, 6, 8, 5, 2, 2, 7 (vorher 95)?",
+        "Welche zwei Vorteile hat das Vermeiden des Sprungs außer der Taktersparnis?"
+       ]
+      }
+     ],
+     "aufgabeMd": "1. Wie viele Takte braucht eine Iteration jetzt? Gibt es noch einen Unterschied zwischen gerade und ungerade?\n2. Wie viele Takte braucht das ganze Array 3, 4, 6, 8, 5, 2, 2, 7 (vorher 95)?\n3. Welche zwei Vorteile hat das Vermeiden des Sprungs außer der Taktersparnis?",
+     "loesung": [
+      {
+       "t": "ol",
+       "items": [
+        "7 Befehle + 0 Bubbles (`addi r1` steht zwischen Load und Verwendung) + 1 (`bra`) = **8 Takte**, immer gleich.",
+        "8 · 8 = 64, dazu letztes `beq` (3), `jmp` (3) und 4 Auslauf: **74 Takte** statt 95 (Simulator: `k06_branchless.s`).",
+        "Es gibt keine **Fehlvorhersagen** mehr, die auf großen Out-of-Order-Prozessoren viel mehr als 2 Takte kosten. Und der Schleifenrumpf ist ein **großer Basic Block**, den Compiler und Hardware frei umsortieren können (I02). Außerdem ist die Laufzeit unabhängig von den Daten."
+       ]
+      }
+     ],
+     "loesungMd": "1. 7 Befehle + 0 Bubbles (`addi r1` steht zwischen Load und Verwendung) + 1 (`bra`) = **8 Takte**, immer gleich.\n2. 8 · 8 = 64, dazu letztes `beq` (3), `jmp` (3) und 4 Auslauf: **74 Takte** statt 95 (Simulator: `k06_branchless.s`).\n3. Es gibt keine **Fehlvorhersagen** mehr, die auf großen Out-of-Order-Prozessoren viel mehr als 2 Takte kosten. Und der Schleifenrumpf ist ein **großer Basic Block**, den Compiler und Hardware frei umsortieren können (I02). Außerdem ist die Laufzeit unabhängig von den Daten.",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "Stil von **F26 A1 F3, F7–F10**, **F21 F10–F12**. Siehe auch C04 und I05."
+      }
+     ]
+    },
+    {
+     "id": "K07",
+     "block": "K",
+     "title": "Klausurtraining: Garbage Collection",
+     "min": 15,
+     "mode": "text",
+     "starter": "",
+     "solutionCode": "",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Mark-Sweep, Farben, Barrieren und Referenzzählung an einem Objektgraphen komplett durchrechnen."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "p",
+       "s": "Aufgabe im Stil von **F22 A2** (eigene Aufgabe). Wurzelmenge: R1 → X, R2 → Y. Zeiger (von links nach rechts):"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "X → Z, W",
+        "Y → W",
+        "W → V",
+        "V → X",
+        "Z: keine Zeiger",
+        "Q → P, P → U, U → Q (ein Kreis, auf den keine Wurzel zeigt)"
+       ]
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "ol",
+       "items": [
+        "Mark-Phase mit Mark-Stack (Konvention wie J03): Schritte, neu markierte Objekte, Stapel.",
+        "Welche Objekte gibt die Sweep-Phase frei?",
+        "Nach Schritt 3: welche Objekte sind schwarz, grau, weiß?",
+        "Jetzt schreibt der Mutator einen Zeiger auf Z in Y. Ist die Invariante verletzt? Kann der GC trotzdem korrekt fertig werden?",
+        "Referenzzähler aller Objekte (Wurzeln mitzählen)? Was passiert, wenn erst R2 und dann R1 auf null gesetzt wird?"
+       ]
+      }
+     ],
+     "aufgabeMd": "1. Mark-Phase mit Mark-Stack (Konvention wie J03): Schritte, neu markierte Objekte, Stapel.\n2. Welche Objekte gibt die Sweep-Phase frei?\n3. Nach Schritt 3: welche Objekte sind schwarz, grau, weiß?\n4. Jetzt schreibt der Mutator einen Zeiger auf Z in Y. Ist die Invariante verletzt? Kann der GC trotzdem korrekt fertig werden?\n5. Referenzzähler aller Objekte (Wurzeln mitzählen)? Was passiert, wenn erst R2 und dann R1 auf null gesetzt wird?",
+     "loesung": [
+      {
+       "t": "ol",
+       "items": [
+        "| Schritt | neu markiert | Mark-Stack |"
+       ]
+      },
+      {
+       "t": "p",
+       "s": "|---|---|---| | 1 | X, Y | X, Y | | 2 | W | X, W | | 3 | V | X, V | | 4 | – | X | | 5 | Z | Z | | 6 | – | – |"
+      },
+      {
+       "t": "ol",
+       "items": [
+        "**Q, P, U**.",
+        "Schwarz: **Y, W**. Grau: **X, V**. Weiß: **Z, Q, P, U**.",
+        "Ja: Y ist schwarz und zeigt jetzt auf das weiße Z. Trotzdem geht hier nichts verloren, weil Z weiterhin über das **graue X** erreichbar ist (wie F22 F7). Gefährlich wird es erst, wenn der Mutator zusätzlich den Zeiger X → Z löscht.",
+        "X: 2 (R1, V), Y: 1, Z: 1, W: 2 (X, Y), V: 1, Q: 1, P: 1, U: 1. R2 = null: Y → 0, gelöscht, dadurch W → 1. R1 = null: X → 1 (V zeigt noch darauf). **Nichts weiter wird gelöscht**: X → W → V → X ist ein Kreis, genau wie Q → P → U → Q. Referenzzählung findet zyklischen Müll nicht."
+       ]
+      }
+     ],
+     "loesungMd": "1. | Schritt | neu markiert | Mark-Stack |\n|---|---|---|\n| 1 | X, Y | X, Y |\n| 2 | W | X, W |\n| 3 | V | X, V |\n| 4 | – | X |\n| 5 | Z | Z |\n| 6 | – | – |\n2. **Q, P, U**.\n3. Schwarz: **Y, W**. Grau: **X, V**. Weiß: **Z, Q, P, U**.\n4. Ja: Y ist schwarz und zeigt jetzt auf das weiße Z. Trotzdem geht hier nichts verloren, weil Z weiterhin über das **graue X** erreichbar ist (wie F22 F7). Gefährlich wird es erst, wenn der Mutator zusätzlich den Zeiger X → Z löscht.\n5. X: 2 (R1, V), Y: 1, Z: 1, W: 2 (X, Y), V: 1, Q: 1, P: 1, U: 1.\n   R2 = null: Y → 0, gelöscht, dadurch W → 1. R1 = null: X → 1 (V zeigt noch darauf). **Nichts weiter wird gelöscht**: X → W → V → X ist ein Kreis, genau wie Q → P → U → Q. Referenzzählung findet zyklischen Müll nicht.",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "Stil von **F22 A2 F4–F9** (Mark-Stack, Farben, Barrieren, Referenzzähler, Zyklen)."
+      }
+     ]
+    },
+    {
      "id": "U01",
      "block": "U",
      "title": "Warum Unterprogramme einen Stapel brauchen",
@@ -35369,7 +38983,7 @@
         "**Register festlegen**: Welcher Wert liegt wo? Schreib es als Kommentar oben hin.",
         "**Schleifen** nach Muster: Kopf mit Abbruchtest (`beq`/`blt`/…), Rumpf, Zähler/Zeiger weiter, `bra` zurück.",
         "**Aufrufe anderer Unterprogramme**: `r31` und benutzte callee-save Register sichern (U04).",
-        "**Testen**: Im Editor stehen schon Testdaten (`.reg`, `.mem`). Am Rechner läuft der Simulator: `./sim.sh datei.s` im Repo Rechnerarchtektur_Lernen. Alle Musterlösungen liegen mit Testfällen in `ra/am_rechner` im Repo VHDL_lernen."
+        "**Testen**: Im Editor stehen schon Testdaten (`.reg`, `.mem`). Am Rechner läuft der Simulator: `./sim.sh datei.s`. Alle Musterlösungen liegen mit Testfällen in `am_rechner/aufgaben` (prüfen mit `node am_rechner/aufgaben/alle_testen.js`)."
        ]
       },
       {
