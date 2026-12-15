@@ -49,4 +49,22 @@ object Discuss {
                 "statt vorzusagen. Am Ende: Punkte-Schätzung und eine Zeile Fazit (sitzt / unsicher / nochmal)."
         )
     }
+
+    /** A whole old exam as a timed mock exam, task by task. */
+    fun mockExamPrompt(course: Course, exam: OldExam): String = buildString {
+        appendLine("Probeklausur „${course.exam}“: Altklausur ${exam.name} (${exam.code}).")
+        appendLine()
+        exam.tasks.forEach { t ->
+            appendLine("Aufgabe ${t.id.drop(1)}: ${t.title}")
+            appendLine(Search.text(t.body).trim())
+            appendLine()
+        }
+        appendLine(
+            "Falls du die Originalklausur in deinen Projektdateien hast, nimm genau diese. Sonst stell gleichwertige " +
+                "Aufgaben im selben Stil mit Zahlenwerten. Ablauf wie in der Prüfung: eine Teilfrage nach der anderen, " +
+                "ich löse auf Papier und sage oder tippe mein Ergebnis. Prüf jede Antwort kurz, verrate die Lösung erst " +
+                "nach meinem Versuch. Am Ende: Punkte-Schätzung je Aufgabe, die drei größten Lücken und welche Themen ich " +
+                "als Nächstes üben soll."
+        )
+    }
 }

@@ -50,6 +50,20 @@ end process;
 vorigen Takt – daher zwei verschiedene Register.)
 </details>
 
+## Check
+? Getakteter Prozess: Signal `cnt : integer range 0 to 9` wird zugewiesen. Wie viele Flipflops?
+= 4 ±0
+> 0 … 9 braucht 4 Bit, zugewiesenes Signal → immer FF.
+
+? Variable `v : unsigned(7 downto 0)` wird im getakteten Prozess immer zuerst geschrieben, dann gelesen. Wie viele Flipflops für v?
+= 0 ±0
+> Nur Zwischenergebnis, kein Speicherbedarf.
+
+? Variable wird gelesen, bevor sie im selben Durchlauf geschrieben wird. Folge?
+- [x] Flipflop (Wert vom letzten Takt)
+- [ ] Latch
+- [ ] reine Kombinatorik
+
 ## Klausur
 F19 A1 F6, F21 A2 F4, F22 A2 F8/F10, F23 A2 F2 –
 fast **jedes Jahr**.

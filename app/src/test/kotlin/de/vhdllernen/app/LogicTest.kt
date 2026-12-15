@@ -432,5 +432,7 @@ class LogicTest {
         val prompt = Discuss.examPrompt(rt, e, t)
         assertTrue(prompt.contains("H26"))
         assertTrue(prompt.contains(t.title))
+        val mock = Discuss.mockExamPrompt(rt, e)
+        e.tasks.forEach { assertTrue(mock.contains(it.title)) }
     }
 }

@@ -43,5 +43,15 @@ Zu welcher Simulationszeit erscheint „fertig“?
 **340 ns**.
 </details>
 
+## Check
+? Zwei geschachtelte Schleifen `for i in 0 to 3` und `for j in 0 to 4`, innen `wait for 20 ns;`. Simulationszeit am Ende?
+= 400 ns ±0
+> 4 · 5 · 20 ns
+
+? Wie lange dauert eine Signalzuweisung ohne `after`?
+- [x] 0 ns (ein Delta-Zyklus)
+- [ ] einen Takt
+- [ ] 1 ns
+
 ## Klausur
 **F20 A1 F2a** (640 ns).

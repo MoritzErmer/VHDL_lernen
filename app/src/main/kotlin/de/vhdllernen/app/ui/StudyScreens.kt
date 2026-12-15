@@ -119,7 +119,15 @@ fun androidx.compose.foundation.lazy.LazyListScope.examCatalog(
                 }
             }
         }
-        if (isOpen) items(exam.tasks, key = { "kat-${exam.code}-${it.id}" }) { t -> ExamTaskCard(state, course, exam, t, progress) }
+        if (isOpen) {
+            items(exam.tasks, key = { "kat-${exam.code}-${it.id}" }) { t -> ExamTaskCard(state, course, exam, t, progress) }
+            item(key = "kat-${exam.code}-probe") {
+                val context = androidx.compose.ui.platform.LocalContext.current
+                SecondaryButton("Ganze Klausur als Probeklausur mit Claude", {
+                    shareToClaude(context, de.vhdllernen.app.logic.Discuss.mockExamPrompt(course, exam))
+                }, Modifier.fillMaxWidth().padding(start = 12.dp))
+            }
+        }
     }
 }
 
@@ -151,7 +159,8 @@ private fun ExamTaskCard(state: AppState, course: Course, exam: de.vhdllernen.ap
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     RatingCell(lr, size = 14, worked = progress[course.key(id)]?.worked == true)
-                    Text("${l.id} ${l.title}".take(34), style = Type.small, color = p.ink, maxLines = 1, modifier = Modifier.padding(start = 6.dp))
+                    val short = if (l.title.length > 20) l.title.take(19).trimEnd() + "…" else l.title
+                    Text("${l.id} $short", style = Type.small, color = p.ink, maxLines = 1, modifier = Modifier.padding(start = 6.dp))
                 }
             }
         }

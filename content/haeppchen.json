@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "version": "e5c19c3819ad",
+ "version": "e2d8cffbca7e",
  "revision": 0,
  "courses": [
   {
@@ -3488,7 +3488,44 @@
        "src": "F21 A2 F4"
       }
      ],
-     "checks": [],
+     "checks": [
+      {
+       "num": 4.0,
+       "tol": 0.0,
+       "unit": "",
+       "q": "Getakteter Prozess: Signal `cnt : integer range 0 to 9` wird zugewiesen. Wie viele Flipflops?",
+       "why": [
+        {
+         "t": "p",
+         "s": "0 … 9 braucht 4 Bit, zugewiesenes Signal → immer FF."
+        }
+       ]
+      },
+      {
+       "num": 0.0,
+       "tol": 0.0,
+       "unit": "",
+       "q": "Variable `v : unsigned(7 downto 0)` wird im getakteten Prozess immer zuerst geschrieben, dann gelesen. Wie viele Flipflops für v?",
+       "why": [
+        {
+         "t": "p",
+         "s": "Nur Zwischenergebnis, kein Speicherbedarf."
+        }
+       ]
+      },
+      {
+       "options": [
+        "Flipflop (Wert vom letzten Takt)",
+        "Latch",
+        "reine Kombinatorik"
+       ],
+       "correct": [
+        0
+       ],
+       "q": "Variable wird gelesen, bevor sie im selben Durchlauf geschrieben wird. Folge?",
+       "why": []
+      }
+     ],
      "exams": [
       "F19",
       "F21",
@@ -5700,7 +5737,32 @@
        "src": ""
       }
      ],
-     "checks": [],
+     "checks": [
+      {
+       "num": 8192.0,
+       "tol": 0.0,
+       "unit": "",
+       "q": "ROM mit 10 Adressbits und 8 Datenbits. Kapazität in Bit?",
+       "why": [
+        {
+         "t": "p",
+         "s": "2¹⁰ · 8 = 1024 · 8"
+        }
+       ]
+      },
+      {
+       "num": 64.0,
+       "tol": 0.0,
+       "unit": "",
+       "q": "`type rom_type is array (0 to 15) of std_logic_vector(3 downto 0)`. Kapazität in Bit?",
+       "why": [
+        {
+         "t": "p",
+         "s": "16 Wörter · 4 Bit"
+        }
+       ]
+      }
+     ],
      "exams": [
       "F19",
       "F23",
@@ -21030,7 +21092,32 @@
       }
      ],
      "cards": [],
-     "checks": [],
+     "checks": [
+      {
+       "num": 400.0,
+       "tol": 0.0,
+       "unit": "ns",
+       "q": "Zwei geschachtelte Schleifen `for i in 0 to 3` und `for j in 0 to 4`, innen `wait for 20 ns;`. Simulationszeit am Ende?",
+       "why": [
+        {
+         "t": "p",
+         "s": "4 · 5 · 20 ns"
+        }
+       ]
+      },
+      {
+       "options": [
+        "0 ns (ein Delta-Zyklus)",
+        "einen Takt",
+        "1 ns"
+       ],
+       "correct": [
+        0
+       ],
+       "q": "Wie lange dauert eine Signalzuweisung ohne `after`?",
+       "why": []
+      }
+     ],
      "exams": [
       "F20"
      ]
@@ -21449,7 +21536,44 @@
        "src": ""
       }
      ],
-     "checks": [],
+     "checks": [
+      {
+       "num": 4.0,
+       "tol": 0.0,
+       "unit": "",
+       "q": "16 Bits per XOR als Binärbaum verknüpfen. Logiktiefe?",
+       "why": [
+        {
+         "t": "p",
+         "s": "⌈log₂ 16⌉ = 4, Gatterzahl bleibt 15"
+        }
+       ]
+      },
+      {
+       "num": 15.0,
+       "tol": 0.0,
+       "unit": "",
+       "q": "Gleiche 16 Bits als Kette. Wie viele XOR-Gatter liegen im längsten Pfad?",
+       "why": [
+        {
+         "t": "p",
+         "s": "Kette: n − 1"
+        }
+       ]
+      },
+      {
+       "options": [
+        "Register dazwischen (Pipelining)",
+        "mehr Signale statt Variablen",
+        "eine längere Sensitivity-Liste"
+       ],
+       "correct": [
+        0
+       ],
+       "q": "Was verkürzt den kritischen Pfad, ohne die Funktion zu ändern?",
+       "why": []
+      }
+     ],
      "exams": [
       "F21",
       "F22",

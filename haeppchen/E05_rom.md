@@ -55,6 +55,15 @@ end architecture behav;
 (Braucht `use ieee.numeric_std.all;`)
 </details>
 
+## Check
+? ROM mit 10 Adressbits und 8 Datenbits. Kapazität in Bit?
+= 8192 ±0
+> 2¹⁰ · 8 = 1024 · 8
+
+? `type rom_type is array (0 to 15) of std_logic_vector(3 downto 0)`. Kapazität in Bit?
+= 64 ±0
+> 16 Wörter · 4 Bit
+
 ## Klausur
 **F24 A1 F11** (Kapazität), **F19 A2 F3/F4**
 (ROM synthetisierbar angeben), F23 A2 F5
