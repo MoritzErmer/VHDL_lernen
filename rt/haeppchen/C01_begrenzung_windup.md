@@ -15,9 +15,9 @@ Wichtige nichtlineare Blöcke: **Begrenzer**, **Multiplizierer**, **Dividierer**
 2. Die Regeldifferenz bleibt lange groß, der **Integrierer integriert weiter auf** („wickelt sich auf“).
 3. Wenn x den Sollwert erreicht, ist der Integrierer viel zu groß → **Überschwingen**, das er erst wieder „abwickeln“ muss.
 
-**Anti-Wind-up**: Den Integrierer anhalten bzw. zurückführen, solange das Stellglied in Begrenzung ist (z. B. Differenz `y_soll − y_begrenzt` auf den Integrierer zurückkoppeln).
+**Anti-Wind-up**: Den Integrierer anhalten bzw. zurückführen, solange das Stellglied in Begrenzung ist (z. B. Differenz $y_{soll} − y_{begrenzt}$ auf den Integrierer zurückkoppeln).
 
-Prüfen, ob linear bleibt: y_max ([A09](A09_maximale_stellgroesse.md)) mit der Stellreserve vergleichen.
+Prüfen, ob linear bleibt: $y_{max}$ ([A09](A09_maximale_stellgroesse.md)) mit der Stellreserve vergleichen.
 
 ## Aufgabe
 Ein Zustandsregler mit Bypass-Integrierer hat K = 10, das Stellglied begrenzt auf ±5. Der Sollwert springt von 0 auf 1.
@@ -26,8 +26,8 @@ Ein Zustandsregler mit Bypass-Integrierer hat K = 10, das Stellglied begrenzt au
 
 <details><summary>Lösung</summary>
 
-1. Nein: `y(0⁺) = K = 10 > 5` → Begrenzung.
-2. x steigt langsamer als geplant (nur y = 5 wirkt). Der Bypass-Integrierer integriert in dieser Zeit `w − x > 0` weiter auf. Wenn das Stellglied die Begrenzung verlässt, ist sein Wert zu groß → x schwingt über, bis der Integrierer wieder abgebaut ist. Abhilfe: Anti-Wind-up.
+1. Nein: $y(0^{+}) = K = 10 > 5$ → Begrenzung.
+2. x steigt langsamer als geplant (nur y = 5 wirkt). Der Bypass-Integrierer integriert in dieser Zeit $w − x > 0$ weiter auf. Wenn das Stellglied die Begrenzung verlässt, ist sein Wert zu groß → x schwingt über, bis der Integrierer wieder abgebaut ist. Abhilfe: Anti-Wind-up.
 </details>
 
 ## Klausur

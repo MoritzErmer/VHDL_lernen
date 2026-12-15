@@ -2,6 +2,7 @@ package de.vhdllernen.app
 
 import de.vhdllernen.app.data.ContentFormatException
 import de.vhdllernen.app.data.ContentParser
+import de.vhdllernen.app.data.Node
 import de.vhdllernen.app.data.CardProgress
 import de.vhdllernen.app.data.Progress
 import de.vhdllernen.app.logic.Review
@@ -16,6 +17,15 @@ import de.vhdllernen.app.logic.ExportScope
 import de.vhdllernen.app.logic.IkrLexer
 import de.vhdllernen.app.logic.Inline
 import de.vhdllernen.app.logic.InlineParser
+import de.vhdllernen.app.logic.MathItem
+import de.vhdllernen.app.logic.MathParser
+import de.vhdllernen.app.ui.tableWidths
+import de.vhdllernen.app.ui.firstSteps
+import de.vhdllernen.app.ui.headingSteps
+import de.vhdllernen.app.ui.solutionSteps
+import de.vhdllernen.app.logic.Checks
+import de.vhdllernen.app.logic.Discuss
+import de.vhdllernen.app.data.Check
 import de.vhdllernen.app.logic.TokenKind
 import de.vhdllernen.app.logic.VhdlLexer
 import de.vhdllernen.app.ui.autoIndent
@@ -117,6 +127,56 @@ class LogicTest {
         val r = autoIndent(old, new)
         assertEquals("  if a = '1' then\n    ", r.text)
         assertEquals(TextRange(22), r.selection)
+    }
+
+    @Test
+    fun inlineMathOnlyWhenTheCourseUsesFormulas() {
+        val text = "Mit \$K_{w}\$ = 1 und Adresse \$3F bis \$40"
+        assertTrue(InlineParser.parse(text).none { it is Inline.Math })
+        val parts = InlineParser.parse(text, math = true)
+        assertEquals(listOf(Inline.Math("K_{w}", bold = false)), parts.filterIsInstance<Inline.Math>())
+        // "\$3F bis \$" is no formula: space before the closing dollar
+        assertTrue(parts.filterIsInstance<Inline.Text>().joinToString("") { it.text }.contains("\$3F bis \$40"))
+    }
+
+    @Test
+    fun mathParserBuildsScriptsAndFractions() {
+        val items = MathParser.parse("\\frac{K·k_{y1}}{z − k_{11}} + e^{−t/T} \\cdot \\alpha")
+        val frac = items[0] as MathItem.Frac
+        assertEquals("K·k", (frac.num[0] as MathItem.Run).text)
+        assertEquals(MathItem.Sub(listOf(MathItem.Run("y1"))), frac.num[1])
+        assertTrue(items.any { it is MathItem.Sup })
+        assertTrue(MathParser.plain(items).endsWith("·α"))
+        val lines = MathParser.lines("a & = b \\\\ c & = \\frac{1}{2}")
+        assertEquals(2, lines.size)
+        assertEquals(2, lines[1].size)
+        assertTrue(lines[1][1].any { it is MathItem.Frac })
+        assertEquals("|z|", MathParser.plain(MathParser.parse("\\vert z\\vert")))
+    }
+
+    @Test
+    fun tableColumnsWrapToFitTheScreen() {
+        // fits: natural widths, last column takes the rest
+        assertEquals(listOf(50, 150), tableWidths(intArrayOf(50, 100), intArrayOf(20, 40), 200).toList())
+        // too wide: longest words kept, rest shared by how much each column can wrap
+        val w = tableWidths(intArrayOf(60, 400), intArrayOf(40, 80), 300)
+        assertEquals(300, w.sum())
+        assertTrue(w[0] >= 40 && w[1] >= 80)
+        // even the longest words do not fit: minimum widths, the table scrolls
+        assertEquals(listOf(200, 200), tableWidths(intArrayOf(300, 300), intArrayOf(200, 200), 300).toList())
+    }
+
+    @Test
+    fun rtLessonsUseFormulasWithBalancedBraces() {
+        val rt = content.course("rt")!!
+        assertTrue(rt.math)
+        val blocks = rt.lessons.flatMap { it.erklaerung + it.loesung }.filterIsInstance<Node.Math>()
+        assertTrue(blocks.size > 20)
+        blocks.forEach { b ->
+            val plain = b.tex.replace(Regex("\\\\[{}]"), "")
+            assertEquals(b.tex, plain.count { it == '{' }, plain.count { it == '}' })
+            assertTrue(b.tex, MathParser.lines(b.tex).isNotEmpty())
+        }
     }
 
     @Test
@@ -302,5 +362,77 @@ class LogicTest {
         assertEquals("C06", hits.first().lesson.id)
         assertTrue(Search.run(vhdl, "x").isEmpty())
         assertTrue(Search.snippet("Ein langer Text über Flipflops und Latches im Prozess", "latch").contains("Latches"))
+    }
+
+    @Test
+    fun numbersAreReadAsTypedOnAPhone() {
+        assertEquals(0.08, Checks.number("0,08")!!, 1e-12)
+        assertEquals(-1.5, Checks.number("−1,5")!!, 1e-12)
+        assertEquals(0.002, Checks.number("2·10^-3")!!, 1e-12)
+        assertEquals(0.001, Checks.number("10^-3")!!, 1e-12)
+        assertEquals(0.002, Checks.number("2e-3")!!, 1e-12)
+        assertEquals(0.125, Checks.number("1/8")!!, 1e-12)
+        assertEquals(0.5, Checks.number("0,5 s")!!, 1e-12)
+        assertEquals(null, Checks.number("abc"))
+        val c = Check("q", value = 16.0, tol = 0.16)
+        assertEquals(true, Checks.numberRight(c, "16,1"))
+        assertEquals(false, Checks.numberRight(c, "15"))
+        assertEquals(null, Checks.numberRight(c, ""))
+        assertEquals("0,08", Checks.format(0.08))
+        assertEquals("2·10^−5", Checks.format(2e-5))
+    }
+
+    @Test
+    fun solutionsAreRevealedStepByStep() {
+        val nodes = listOf(Node.Paragraph("a"), Node.ListBlock(listOf("1", "2", "3"), ordered = true), Node.Math("x"))
+        assertEquals(5, solutionSteps(nodes))
+        val two = firstSteps(nodes, 2)
+        assertEquals(2, two.size)
+        assertEquals(listOf("1"), (two[1] as Node.ListBlock).items)
+        assertEquals(nodes, firstSteps(nodes, 5))
+        val titled = listOf(Node.Paragraph("Vorab"), Node.Heading("Ansatz"), Node.Math("x"), Node.Heading("Ergebnis"), Node.Paragraph("y"))
+        val steps = headingSteps(titled)!!
+        assertEquals(listOf("", "Ansatz", "Ergebnis"), steps.map { it.first })
+        assertEquals(3, solutionSteps(titled))
+        assertEquals(null, headingSteps(nodes))
+    }
+
+    @Test
+    fun rtLessonsHaveQuickChecks() {
+        val rt = content.course("rt")!!
+        val checks = rt.lessons.flatMap { it.checks }
+        assertTrue(checks.size >= 4)
+        checks.forEach { c -> assertTrue(c.q, c.numeric || (c.options.size >= 2 && c.correct.isNotEmpty())) }
+    }
+
+    @Test
+    fun discussPromptCarriesTaskSolutionAndAnswer() {
+        val rt = content.course("rt")!!
+        val l = rt.lesson("A07")!!
+        val t = Discuss.prompt(rt, l, "N = 10")
+        assertTrue(t.contains("A07"))
+        assertTrue(t.contains("## Aufgabe"))
+        assertTrue(t.contains("## Musterlösung"))
+        assertTrue(t.contains("N = 10"))
+        assertFalse(Discuss.prompt(rt, l, "").contains("Mein bisheriger Stand"))
+    }
+
+    @Test
+    fun everyCourseListsItsOldExams() {
+        mapOf("vhdl" to 8, "ra" to 10, "rt" to 10).forEach { (id, n) ->
+            val c = content.course(id)!!
+            assertEquals(id, n, c.catalog.size)
+            c.catalog.forEach { e -> assertTrue(e.code, e.tasks.isNotEmpty()) }
+        }
+        val rt = content.course("rt")!!
+        assertEquals("H26", rt.catalog.first().code)
+        val e = rt.catalog.first()
+        val t = e.tasks.first()
+        assertTrue(t.lessons.all { rt.lesson(it) != null })
+        val prompt = Discuss.examPrompt(rt, e, t)
+        assertTrue(prompt.contains("H26"))
+        assertTrue(prompt.contains(t.title))
+        val mock = Discuss.mockExamPrompt(rt, e)
+        e.tasks.forEach { assertTrue(mock.contains(it.title)) }
     }
 }

@@ -9,6 +9,10 @@ sealed interface Node {
     data class Code(val code: String, val lang: String) : Node
     data class ListBlock(val items: List<String>, val ordered: Boolean) : Node
     data class Table(val rows: List<List<String>>) : Node
+    /** A display formula in the syntax of logic.MathParser (lines separated by \\, cells by &). */
+    data class Math(val tex: String) : Node
+    /** A sub heading; in a solution it starts a step ("### Ansatz"). */
+    data class Heading(val text: String) : Node
     /** A diagram as drawing primitives in diagram units (see tools/build_diagrams.py). */
     data class Diagram(val id: String, val alt: String, val width: Float, val height: Float, val prims: List<Prim>) : Node
 }
@@ -32,6 +36,22 @@ data class Block(val id: String, val name: String)
 /** A flash card for a quick exam question ("Kurzfrage"); src names the exam, e.g. "F24 A1 F2". */
 data class Card(val id: String, val lesson: String, val q: String, val a: List<Node>, val src: String)
 
+/**
+ * A quick self-test without typing formulas: either a number ([value] with absolute tolerance [tol]) or a choice
+ * between [options] (indices in [correct] are right; more than one means "select all that apply").
+ */
+data class Check(
+    val q: String,
+    val options: List<String> = emptyList(),
+    val correct: Set<Int> = emptySet(),
+    val value: Double? = null,
+    val tol: Double = 0.0,
+    val unit: String = "",
+    val why: List<Node> = emptyList(),
+) {
+    val numeric: Boolean get() = value != null
+}
+
 data class Lesson(
     val id: String,
     val block: String,
@@ -50,7 +70,17 @@ data class Lesson(
     val cards: List<Card> = emptyList(),
     /** Exam codes (F24, H19, ...) this lesson prepares for. */
     val exams: List<String> = emptyList(),
+    val checks: List<Check> = emptyList(),
 )
+
+/** One task of an old exam, described in own words, with the lessons that train it. */
+data class ExamTask(val exam: String, val id: String, val title: String, val body: List<Node>, val lessons: List<String>) {
+    /** Progress key part, e.g. "K:H24.A1" (stored like a lesson: rating = how well the task sits). */
+    val key: String get() = "K:$exam.$id"
+}
+
+/** An old exam (code F24 / H19) with all its tasks. */
+data class OldExam(val code: String, val name: String, val tasks: List<ExamTask>)
 
 /** Newest app release, added to the downloaded content by the release workflow. */
 data class AppRelease(val versionCode: Long, val versionName: String, val url: String)
@@ -64,6 +94,10 @@ data class Course(
     val lang: String,
     val blocks: List<Block>,
     val lessons: List<Lesson>,
+    /** The texts contain formulas as $...$ (see logic.MathParser). */
+    val math: Boolean = false,
+    /** All old exams with their tasks (catalog in klausuren/<course>.md), newest first. */
+    val catalog: List<OldExam> = emptyList(),
 ) {
     private val index = lessons.withIndex().associate { it.value.id to it.index }
     fun lesson(id: String): Lesson? = index[id]?.let { lessons[it] }
@@ -141,6 +175,19 @@ object ContentParser {
             lang = o.str("lang", 10),
             blocks = o.getJSONArray("blocks").objects().map { Block(it.str("id", 2), it.str("name", 200)) },
             lessons = lessons,
+            math = o.optBoolean("math", false),
+            catalog = o.optJSONArray("klausuren")?.objects()?.mapNotNull { e ->
+                val code = e.str("code", 3)
+                if (!EXAM.matches(code)) return@mapNotNull null
+                val ids = lessons.map { it.id }.toSet()
+                OldExam(code, e.str("name", 40), e.optJSONArray("tasks")?.objects()?.mapNotNull { t ->
+                    val tid = t.str("id", 4)
+                    if (!Regex("^A\\d{1,2}$").matches(tid)) null
+                    else ExamTask(code, tid, t.str("title", 200), nodes(t.optJSONArray("body")),
+                        t.optJSONArray("lessons")?.strings()?.filter { it in ids } ?: emptyList())
+                } ?: emptyList())
+            }?.sortedWith(compareByDescending<OldExam> { it.code.drop(1).toIntOrNull() ?: 0 }.thenByDescending { it.code.first() == 'H' })
+                ?: emptyList(),
         )
     }
 
@@ -168,7 +215,25 @@ object ContentParser {
                 else Card(cid, id, c.str("q", 1000), nodes(c.optJSONArray("a")), c.str("src", 60))
             }?.distinctBy { it.id } ?: emptyList(),
             exams = o.optJSONArray("exams")?.strings()?.filter { EXAM.matches(it) }?.distinct() ?: emptyList(),
+            checks = o.optJSONArray("checks")?.objects()?.mapNotNull(::check)?.take(20) ?: emptyList(),
         )
+    }
+
+    /** Invalid checks are dropped instead of failing the whole content. */
+    private fun check(c: JSONObject): Check? {
+        val q = c.str("q", 1000)
+        if (q.isBlank()) return null
+        val why = nodes(c.optJSONArray("why"))
+        if (c.has("num")) {
+            val v = c.optDouble("num")
+            val tol = c.optDouble("tol", 0.0)
+            if (v.isNaN() || v.isInfinite() || tol.isNaN() || tol < 0) return null
+            return Check(q, value = v, tol = tol, unit = c.str("unit", 30), why = why)
+        }
+        val options = c.optJSONArray("options")?.strings()?.map { it.take(500) } ?: return null
+        val correct = c.optJSONArray("correct")?.let { a -> (0 until a.length()).map { a.optInt(it, -1) } }?.toSet() ?: return null
+        if (options.size !in 2..8 || correct.isEmpty() || correct.any { it !in options.indices }) return null
+        return Check(q, options = options, correct = correct, why = why)
     }
 
     private fun nodes(arr: JSONArray?): List<Node> = arr?.objects()?.mapNotNull { n ->
@@ -178,6 +243,8 @@ object ContentParser {
             "ul", "ol" -> Node.ListBlock(n.getJSONArray("items").strings(), ordered = n.optString("t") == "ol")
             "table" -> Node.Table(n.getJSONArray("rows").let { rows -> (0 until rows.length()).map { rows.getJSONArray(it).strings() } })
             "diagram" -> diagram(n)
+            "math" -> Node.Math(n.str("s", 4000))
+            "h" -> Node.Heading(n.str("s", 200))
             else -> null // unknown node types from newer content are skipped, not fatal
         }
     } ?: emptyList()

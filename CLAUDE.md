@@ -6,7 +6,7 @@ nach dem Muster von DesignLanguages.
 
 - `haeppchen/`: die Lerneinheiten (Markdown, Format siehe vorhandene Dateien; Reihenfolge/Blöcke aus `README.md`).
 - `am_rechner/`: VHDL-Beispiele mit Testbenches, alle mit GHDL geprüft (`./am_rechner/alle_testen.sh`).
-- `content/haeppchen.json`: von `tools/build_content.py` erzeugt (beide Fächer), wird in die APK gepackt.
+- `content/haeppchen.json`: von `tools/build_content.py` erzeugt (alle Fächer), wird in die APK gepackt.
 - `app/`: Android-App (Kotlin/Compose). Inhalte werden nativ gerendert, nie als HTML/WebView.
 
 Konventionen: UI-Texte Deutsch, Code/Kommentare Englisch. Versionen nur in `gradle/libs.versions.toml`.
@@ -27,6 +27,10 @@ Bei HTTP 429 von Maven Central: warten und wiederholen.
 - Gilt genauso für die RA-Häppchen im Repo Rechnerarchtektur_Lernen.
 - `## Kurzfragen` enthält Karteikarten als `<details><summary>Frage (F24 A1 F2)</summary>Antwort</details>`; die Quelle in Klammern am Ende ist optional.
   Die Karten-ID hängt am Fragetext: Frage umformulieren = neue Karte (Lernstand der alten geht verloren).
+- Formeln (nur Fächer in `MATH_COURSES` von `build_content.py`, derzeit `rt`): inline `$K_{w} = 1$`, als Block
+  `$$\frac{K}{1 + pT}$$` (mehrzeilig: `\\` trennt Zeilen, `&` richtet Spalten aus). Syntax siehe `logic/Math.kt`
+  (Indizes `_`, Exponenten `^`, `\frac`, `\sqrt`, griechische Buchstaben; Leerzeichen bleiben erhalten).
+  In Tabellen `\vert` statt `|`. Code-Chips (Backticks) nur für echten Code.
 - Prüfungsfragen nur sinngemäß und in eigenen Worten übernehmen, nie die Prüfungs-PDFs oder Musterlösungen ins Repo.
 
 ## Sicherheit (öffentliches Repo)

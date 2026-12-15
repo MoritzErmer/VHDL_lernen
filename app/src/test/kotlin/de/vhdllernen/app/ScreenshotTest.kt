@@ -2,10 +2,17 @@ package de.vhdllernen.app
 
 import android.graphics.Bitmap
 import androidx.activity.ComponentActivity
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextInput
 import de.vhdllernen.app.data.Progress
 import de.vhdllernen.app.data.Rating
 import de.vhdllernen.app.data.ThemeMode
+import de.vhdllernen.app.data.LessonLayout
 import org.junit.Assume.assumeTrue
 import org.junit.Rule
 import org.junit.Test
@@ -56,12 +63,16 @@ class ScreenshotTest {
         }
         compose.setContent { VhdlApp(state) }
 
-        fun shot(name: String, theme: ThemeMode, vararg screens: Screen) {
+        fun show(theme: ThemeMode, vararg screens: Screen, layout: LessonLayout = LessonLayout.TABS) {
             compose.runOnUiThread {
-                state.changeSettings { it.copy(theme = theme, openBlocks = setOf("vhdl:A")) }
+                state.changeSettings { it.copy(theme = theme, openBlocks = setOf("vhdl:A"), lessonLayout = layout) }
                 state.stack.clear()
                 state.stack.addAll(screens)
             }
+            compose.waitForIdle()
+        }
+
+        fun capture(name: String) {
             compose.waitForIdle()
             val content = compose.activity.window.decorView.findViewById<android.view.ViewGroup>(android.R.id.content)
             val bitmap = Bitmap.createBitmap(content.width, content.height, Bitmap.Config.ARGB_8888)
@@ -69,9 +80,16 @@ class ScreenshotTest {
             File(dir, "$name.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
         }
 
+        fun shot(name: String, theme: ThemeMode, vararg screens: Screen) {
+            show(theme, *screens)
+            capture(name)
+        }
+
         shot("1-faecher", ThemeMode.LIGHT, Screen.Courses)
         shot("2-vhdl-uebersicht", ThemeMode.LIGHT, Screen.Courses, Screen.Home("vhdl"))
-        shot("3-haeppchen-abgleich", ThemeMode.LIGHT, Screen.Courses, Screen.Lesson("vhdl", "A03"))
+        show(ThemeMode.LIGHT, Screen.Courses, Screen.Lesson("vhdl", "A03"))
+        compose.onNodeWithText("Üben").performClick()
+        capture("3-haeppchen-abgleich")
         shot("4-haeppchen-dunkel", ThemeMode.DARK, Screen.Courses, Screen.Lesson("vhdl", "C02"))
         shot("5-ra-haeppchen", ThemeMode.LIGHT, Screen.Courses, Screen.Lesson("ra", "B06"))
         shot("6-export", ThemeMode.DARK, Screen.Courses, Screen.Export("vhdl"))
@@ -82,6 +100,44 @@ class ScreenshotTest {
         shot("11-kurzfragen", ThemeMode.LIGHT, Screen.Courses, Screen.Home("vhdl"), Screen.Quiz("vhdl"))
         shot("12-ra-uebersicht", ThemeMode.DARK, Screen.Courses, Screen.Home("ra"))
         shot("13-ra-kurzfragen", ThemeMode.LIGHT, Screen.Courses, Screen.Home("ra"), Screen.Quiz("ra"))
+        shot("14-rt-tabelle", ThemeMode.LIGHT, Screen.Courses, Screen.Lesson("rt", "A01"))
+        shot("15-rt-formeln", ThemeMode.LIGHT, Screen.Courses, Screen.Lesson("rt", "A07"))
+        shot("16-rt-zeitdiskret-dunkel", ThemeMode.DARK, Screen.Courses, Screen.Lesson("rt", "E04"))
+        shot("17-rt-kompakt", ThemeMode.LIGHT, Screen.Courses, Screen.Lesson("rt", "A02"))
+
+        // Solution deck and quick checks, operated like a user would.
+        compose.runOnUiThread { state.progress.update("rt:A07") { it.copy(revealed = true) } }
+        show(ThemeMode.LIGHT, Screen.Courses, Screen.Lesson("rt", "A07"))
+        compose.onNodeWithText("Üben").performClick()
+        compose.onNodeWithText("Hatte ich auch").performScrollTo().performClick()
+        compose.onNodeWithText("Hatte ich auch").performScrollTo().performClick()
+        compose.onNodeWithText("Anders").performScrollTo().performClick()
+        compose.onNodeWithText("Hatte ich auch").performScrollTo()
+        capture("18-rt-schritte")
+        compose.onAllNodesWithText("Prüfen")[0].performClick()
+        compose.onNodeWithText("höchste Potenz", substring = true).performScrollTo().performClick()
+        compose.onAllNodesWithText("Prüfen")[1].performScrollTo().performClick()
+        compose.onNodeWithText("Nächste Aufgabe").performScrollTo().performClick()
+        compose.onAllNodes(hasSetTextAction())[0].performScrollTo().performTextInput("15")
+        compose.onAllNodesWithText("Prüfen")[1].performScrollTo().performClick()
+        compose.onNodeWithText("Handy-Aufgaben").performScrollTo()
+        capture("19-rt-pruefen")
+        shot("20-rt-uebersicht", ThemeMode.LIGHT, Screen.Courses, Screen.Home("rt"))
+
+        // The other lesson layouts (settings).
+        show(ThemeMode.LIGHT, Screen.Courses, Screen.Lesson("rt", "A07"), layout = LessonLayout.FOCUS)
+        compose.onNodeWithText("Weiter: Üben").performClick()
+        capture("21-variante-fokus")
+        show(ThemeMode.DARK, Screen.Courses, Screen.Lesson("rt", "A02"), layout = LessonLayout.PAGE)
+        capture("22-variante-eine-seite-dunkel")
+        // Old exams catalog per course.
+        show(ThemeMode.LIGHT, Screen.Courses, Screen.Home("rt"))
+        compose.onNodeWithText("Altklausuren (", substring = true).performClick()
+        compose.onNodeWithText("Herbst 2026").performClick()
+        capture("23-rt-altklausuren")
+        show(ThemeMode.DARK, Screen.Courses, Screen.Home("ra"), Screen.Exams("ra"))
+        capture("24-ra-altklausuren-dunkel")
+        show(ThemeMode.LIGHT, Screen.Courses)
         state.progress.reset()
     }
 }

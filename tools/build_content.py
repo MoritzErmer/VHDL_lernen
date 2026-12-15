@@ -14,6 +14,10 @@ Optional section "## Kurzfragen": flash cards for quick exam questions, each wri
 parentheses becomes the card's source. Each lesson also gets "exams": the exam codes (F24, H19, ...) named in its
 Klausur section and in its cards, so the app can group lessons by exam.
 
+Optional section "## Check": quick self-tests that need no typing of formulas. Each item starts with "? question";
+"= 0,08 s ±5 %" makes it a number question (tolerance absolute or in %, default 2 %), "- [x] right" / "- [ ] wrong"
+lines make it a choice question; "> text" explains the answer.
+
 Usage (repo root):  python3 tools/build_content.py [--ra PATH] [--revision N]
                     python3 tools/build_content.py --check   -> exit 1 if the file is outdated
 """
@@ -35,6 +39,8 @@ COURSES = [
     # Regelungstechnik II lives in this repository (rt/); text answers only, no code language
     ("rt", "Regelungstechnik II", "Regelungstechnik II", "rt", "rt"),
 ]
+# Courses whose texts contain formulas as $...$ / $$...$$ (rendered by the app, see logic/Math.kt)
+MATH_COURSES = {"rt"}
 EMOJI = re.compile("[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF\u23E9-\u23FA\uFE0F\u200D]")
 ID_RE = re.compile(r"^[A-Z]\d\d$")
 # Exam codes like F24 (Frühjahr 2024) or H19 (Herbst 2019). Question numbers such as "A1 F10" are excluded.
@@ -58,6 +64,53 @@ def cards(hid: str, md: str) -> list:
             raise SystemExit(f"{hid}: Kurzfrage doppelt oder ohne Antwort: {question}")
         seen.add(cid)
         out.append({"id": cid, "q": question, "a": to_nodes(a), "src": src.group(1) if src else ""})
+    return out
+
+
+NUM_RE = re.compile(r"^=\s*([-−+]?[0-9.,]+(?:\s*[·*x×]\s*10\^\{?[-−+]?\d+\}?|e[-−+]?\d+)?)\s*([^±]*?)\s*(?:±\s*([0-9.,]+)\s*(%)?)?\s*$")
+
+
+def number(s: str) -> float:
+    s = s.replace("−", "-").replace(",", ".").replace(" ", "").replace("{", "").replace("}", "")
+    s = re.sub(r"[·*x×]10\^", "e", s)
+    return float(s)
+
+
+def checks(hid: str, md: str) -> list:
+    out = []
+    for chunk in re.split(r"(?m)^\?\s+", md)[1:]:
+        lines = [l.strip() for l in chunk.strip().split("\n")]
+        q, item, why = lines[0], {}, []
+        options, correct = [], []
+        for line in lines[1:]:
+            opt = re.match(r"^- \[([ xX])\]\s+(.*)$", line)
+            num = NUM_RE.match(line)
+            if opt:
+                if opt.group(1) != " ":
+                    correct.append(len(options))
+                options.append(opt.group(2))
+            elif num:
+                value = number(num.group(1))
+                tol = num.group(3)
+                tol = (abs(value) * number(tol) / 100 if num.group(4) else number(tol)) if tol else abs(value) * 0.02
+                item = {"num": value, "tol": tol, "unit": num.group(2)}
+            elif line.startswith(">"):
+                why.append(line[1:].strip())
+            elif line:
+                q += " " + line
+        if options:
+            if not correct or item:
+                raise SystemExit(f"{hid}: Check ohne richtige Antwort oder gemischt: {q}")
+            # Rotate deterministically so the right answer is not always on top.
+            shift = int(hashlib.sha1(q.encode()).hexdigest(), 16) % len(options)
+            options = options[shift:] + options[:shift]
+            correct = sorted((c - shift) % len(options) for c in correct)
+            item = {"options": options, "correct": correct}
+        if not item:
+            raise SystemExit(f"{hid}: Check ohne Antwort: {q}")
+        item["q"] = q
+        item["why"] = to_nodes("\n".join(why))
+        out.append(item)
     return out
 
 
@@ -109,6 +162,25 @@ def to_nodes(md: str) -> list:
         if diagram:
             flush_para(); flush_list()
             nodes.append(diagram_node(diagram.group(2), diagram.group(1)))
+            i += 1
+            continue
+        if stripped.startswith("$$"):               # display formula, may span several lines
+            flush_para(); flush_list()
+            tex = stripped[2:]
+            while not tex.rstrip().endswith("$$") and i + 1 < len(lines):
+                i += 1
+                tex += "\n" + lines[i].strip()
+            tex = tex.rstrip()
+            tex = tex[:-2] if tex.endswith("$$") else tex
+            # each source line is a formula line (like an explicit \\)
+            tex = re.sub(r"\s*(?:\\\\)?\s*\n\s*", r" \\\\ ", tex.strip())
+            nodes.append({"t": "math", "s": tex})
+            i += 1
+            continue
+        heading = re.match(r"^###\s+(.+?)\s*$", line)
+        if heading:                                 # sub heading; in a solution it starts a step
+            flush_para(); flush_list()
+            nodes.append({"t": "h", "s": heading.group(1)})
             i += 1
             continue
         fence = re.match(r"^(\s*)```(\w*)\s*$", line)
@@ -187,7 +259,7 @@ def parse(path: str, lang: str) -> dict:
     for line in lines[3:]:
         if line.startswith("## "):
             head = line[3:]
-            current = next((k for k in ("Ziel", "Erklärung", "Aufgabe", "Klausur", "Kurzfragen") if k in head), head)
+            current = next((k for k in ("Ziel", "Erklärung", "Aufgabe", "Klausur", "Kurzfragen", "Check") if k in head), head)
             sections[current] = []
         elif current:
             sections[current].append(line)
@@ -217,8 +289,57 @@ def parse(path: str, lang: str) -> dict:
         "loesungMd": clean(loesung),
         "klausur": to_nodes(sec.get("Klausur", "")),
         "cards": (deck := cards(hid, sec.get("Kurzfragen", ""))),
+        "checks": checks(hid, sec.get("Check", "")),
         "exams": exam_codes(sec.get("Klausur", "") + " " + " ".join(c["src"] for c in deck)),
     }
+
+
+EXAM_NAME = {"F": "Frühjahr", "H": "Herbst"}
+
+
+def exam_catalog(cid: str, lesson_ids: set) -> list:
+    """klausuren/<course>.md: every old exam with its tasks, in own words (never the exam text itself).
+
+    ## H24                      -> exam (code; the name is derived)
+    ### A1 · Title (30 P)       -> task
+    text / bullets             -> short description of the sub questions
+    → A05, E04                  -> lessons that train the task
+    """
+    path = os.path.join(ROOT, "klausuren", cid + ".md")
+    if not os.path.exists(path):
+        return []
+    exams, exam, task = [], None, None
+    body = []
+
+    def flush():
+        nonlocal body
+        if task is not None:
+            task["body"] = to_nodes("\n".join(body))
+        body = []
+
+    for line in open(path, encoding="utf-8").read().split("\n"):
+        m = re.match(r"^## ([FH]\d\d)\b", line)
+        t = re.match(r"^### (A\d+)\s*[·-]\s*(.+?)\s*$", line)
+        links = re.match(r"^\s*(?:→|->)\s*(.+)$", line)
+        if m:
+            flush(); task = None
+            code = m.group(1)
+            exam = {"code": code, "name": f"{EXAM_NAME[code[0]]} 20{code[1:]}", "tasks": []}
+            exams.append(exam)
+        elif t and exam is not None:
+            flush()
+            task = {"id": t.group(1), "title": t.group(2), "lessons": []}
+            exam["tasks"].append(task)
+        elif links and task is not None:
+            ids = re.findall(r"\b([A-Z]\d\d)\b", links.group(1))
+            bad = [i for i in ids if i not in lesson_ids]
+            if bad:
+                raise SystemExit(f"klausuren/{cid}.md {exam['code']} {task['id']}: unbekannte Häppchen {bad}")
+            task["lessons"] = ids
+        elif task is not None:
+            body.append(line)
+    flush()
+    return exams
 
 
 def build(ra_path: str, revision: int) -> str:
@@ -234,7 +355,8 @@ def build(ra_path: str, revision: int) -> str:
         blocks = readme_blocks(root)
         items = [parse(f, lang) for _, _, files in blocks for f in files]
         courses.append({
-            "id": cid, "name": name, "exam": exam, "lang": lang,
+            "id": cid, "name": name, "exam": exam, "lang": lang, "math": cid in MATH_COURSES,
+            "klausuren": exam_catalog(cid, {i["id"] for i in items}),
             "blocks": [{"id": b, "name": n} for b, n, _ in blocks],
             "items": items,
         })

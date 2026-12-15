@@ -47,6 +47,20 @@ Ein Ausgangsbit eines CRC-Netzwerks ist das XOR von
    ⌈log₂ 5⌉ = 3 auch, aber nicht mehr.)
 </details>
 
+## Check
+? 16 Bits per XOR als Binärbaum verknüpfen. Logiktiefe?
+= 4 ±0
+> ⌈log₂ 16⌉ = 4, Gatterzahl bleibt 15
+
+? Gleiche 16 Bits als Kette. Wie viele XOR-Gatter liegen im längsten Pfad?
+= 15 ±0
+> Kette: n − 1
+
+? Was verkürzt den kritischen Pfad, ohne die Funktion zu ändern?
+- [x] Register dazwischen (Pipelining)
+- [ ] mehr Signale statt Variablen
+- [ ] eine längere Sensitivity-Liste
+
 ## Klausur
 **F24 A1 F10**, F21 A2 F6, F22 A2 F9a.
 

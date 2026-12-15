@@ -42,6 +42,13 @@ class MainActivity : ComponentActivity() {
         val state = (application as VhdlApplication).state
         setContent { VhdlApp(state) }
     }
+
+    override fun onStop() {
+        super.onStop()
+        // Keep the progress file for Claude current (no-op unless the learner chose a file in the settings).
+        val state = (application as VhdlApplication).state
+        Thread { state.writeResults() }.start()
+    }
 }
 
 @Composable

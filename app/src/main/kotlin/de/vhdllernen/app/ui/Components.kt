@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -43,13 +44,52 @@ import de.vhdllernen.app.data.Rating
 import de.vhdllernen.app.logic.Inline
 import de.vhdllernen.app.logic.InlineParser
 import de.vhdllernen.app.logic.Highlighter
+import de.vhdllernen.app.logic.MathParser
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.ui.layout.Layout
+import android.graphics.BlurMaskFilter
+import androidx.compose.ui.composed
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.graphics.Paint
+import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
+import androidx.compose.ui.graphics.nativeCanvas
+import androidx.compose.ui.unit.Dp
 
 val Corner = RoundedCornerShape(12.dp)
 
 /** Material 3 shapes: cards are rounder than small elements, buttons and chips are pills. */
 val CardShape = RoundedCornerShape(20.dp)
 val Pill = RoundedCornerShape(percent = 50)
+
+/**
+ * A soft drop shadow drawn with a blur filter (also in software rendering, so screenshots show it).
+ * [dy] moves it down, a negative value lifts it above (for bars at the bottom).
+ */
+fun Modifier.softShadow(blur: Dp, dy: Dp, alpha: Float, corner: Dp) = drawBehind {
+    drawIntoCanvas { c ->
+        val paint = Paint().asFrameworkPaint().apply {
+            isAntiAlias = true
+            color = android.graphics.Color.argb((alpha * 255).toInt().coerceIn(0, 255), 12, 16, 28)
+            if (blur.toPx() > 0f) maskFilter = BlurMaskFilter(blur.toPx(), BlurMaskFilter.Blur.NORMAL)
+        }
+        val r = corner.toPx()
+        c.nativeCanvas.drawRoundRect(0f, dy.toPx(), size.width, size.height + dy.toPx(), r, r, paint)
+    }
+}
+
+/**
+ * Visual levels of the design: 1 = card on the page, 2 = raised card (current step, main action).
+ * Neutral surface, rounded, with a soft two-part shadow; in dark mode a faint outline replaces most of the shadow.
+ */
+fun Modifier.layer(level: Int = 1, corner: Dp = 20.dp): Modifier = composed {
+    val p = LocalPalette.current
+    val shape = RoundedCornerShape(corner)
+    val k = if (p.dark) 2.2f else 1f
+    val shadow = if (level >= 2) this.softShadow(2.dp, 1.dp, 0.07f * k, corner).softShadow(18.dp, 8.dp, 0.10f * k, corner)
+    else this.softShadow(1.5.dp, 0.5.dp, 0.06f * k, corner).softShadow(8.dp, 3.dp, 0.05f * k, corner)
+    shadow.clip(shape).background(if (level >= 2) p.raised else p.surface)
+        .then(if (p.dark) Modifier.border(1.dp, Color.White.copy(alpha = if (level >= 2) 0.07f else 0.05f), shape) else Modifier)
+}
 
 /** Source code (VHDL or IKR assembler) as coloured text. */
 fun highlight(code: String, p: Palette, lang: String = "vhdl"): AnnotatedString = buildAnnotatedString {
@@ -60,14 +100,19 @@ fun highlight(code: String, p: Palette, lang: String = "vhdl"): AnnotatedString 
 }
 
 /** Inline markdown -> AnnotatedString. Links to "#C02" open lessons, https links the browser. */
-fun inlineText(text: String, p: Palette, onLesson: (String) -> Unit): AnnotatedString = buildAnnotatedString {
+fun inlineText(text: String, p: Palette, math: Boolean = false, onLesson: (String) -> Unit): AnnotatedString = buildAnnotatedString {
     val linkStyle = TextLinkStyles(SpanStyle(color = p.accent, textDecoration = TextDecoration.Underline))
-    InlineParser.parse(text).forEach { part ->
+    InlineParser.parse(text, math).forEach { part ->
         when (part) {
             is Inline.Text -> if (part.bold) withStyle(SpanStyle(fontWeight = FontWeight.SemiBold)) { append(part.text) }
             else append(part.text)
-            is Inline.Code -> withStyle(SpanStyle(fontFamily = Type.mono, background = p.sunken, fontSize = 14.5.sp)) {
-                append(" " + part.text + " ")
+            is Inline.Math -> if (part.bold) withStyle(SpanStyle(fontWeight = FontWeight.SemiBold)) { appendMath(MathParser.parse(part.tex)) }
+            else appendMath(MathParser.parse(part.tex))
+            // Thin padding in the text font: in the monospace font a thin space is as wide as a letter.
+            is Inline.Code -> withStyle(SpanStyle(background = p.sunken, color = p.accent)) {
+                append("\u2009")
+                withStyle(SpanStyle(fontFamily = Type.mono, fontSize = 14.5.sp)) { append(part.text) }
+                append("\u2009")
             }
             is Inline.Link -> when {
                 part.target.startsWith("#") && part.target.length > 1 ->
@@ -80,12 +125,12 @@ fun inlineText(text: String, p: Palette, onLesson: (String) -> Unit): AnnotatedS
 }
 
 @Composable
-fun Nodes(nodes: List<Node>, onLesson: (String) -> Unit, modifier: Modifier = Modifier, lang: String = "vhdl") {
+fun Nodes(nodes: List<Node>, onLesson: (String) -> Unit, modifier: Modifier = Modifier, lang: String = "vhdl", math: Boolean = false) {
     val p = LocalPalette.current
     Column(modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
         nodes.forEach { node ->
             when (node) {
-                is Node.Paragraph -> Text(inlineText(node.text, p, onLesson), style = Type.body, color = p.ink)
+                is Node.Paragraph -> Text(inlineText(node.text, p, math, onLesson), style = Type.body, color = p.ink)
                 is Node.Code -> CodeBlock(node.code, lang = if (node.lang == "vhdl" || node.lang == "ikr") node.lang else if (node.lang.isEmpty()) lang else "")
                 is Node.ListBlock -> Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     node.items.forEachIndexed { i, item ->
@@ -94,12 +139,15 @@ fun Nodes(nodes: List<Node>, onLesson: (String) -> Unit, modifier: Modifier = Mo
                                 if (node.ordered) "${i + 1}." else "–",
                                 style = Type.body, color = p.muted, modifier = Modifier.width(26.dp),
                             )
-                            Text(inlineText(item, p, onLesson), style = Type.body, color = p.ink, modifier = Modifier.weight(1f))
+                            Text(inlineText(item, p, math, onLesson), style = Type.body, color = p.ink, modifier = Modifier.weight(1f))
                         }
                     }
                 }
-                is Node.Table -> TableBlock(node.rows, onLesson)
+                is Node.Table -> TableBlock(node.rows, math, onLesson)
                 is Node.Diagram -> DiagramView(node)
+                is Node.Math -> MathBlock(node.tex)
+                is Node.Heading -> Text(inlineText(node.text, p, math, onLesson), style = Type.body.copy(fontWeight = FontWeight.SemiBold),
+                    color = p.ink, modifier = Modifier.padding(top = 4.dp))
             }
         }
     }
@@ -126,56 +174,78 @@ fun CodeBlock(code: AnnotatedString, modifier: Modifier = Modifier) {
 }
 
 /**
- * Table with aligned rows and columns. Wider than the screen it scrolls sideways; the scroll bar below shows
- * that more columns follow.
+ * Table with aligned rows and columns. Cells wrap so the table fits the screen width; only when even the longest
+ * words do not fit, it scrolls sideways (the scroll bar below shows that more columns follow).
  */
 @Composable
-private fun TableBlock(rows: List<List<String>>, onLesson: (String) -> Unit) {
+private fun TableBlock(rows: List<List<String>>, math: Boolean, onLesson: (String) -> Unit) {
     if (rows.isEmpty()) return
     val p = LocalPalette.current
     val cols = rows.maxOf { it.size }
     val h = rememberScrollState()
-    Box(
-        Modifier.fillMaxWidth().clip(Corner).border(1.dp, p.line, Corner)
-            .scrollbars(h, null, p.line.copy(alpha = 0.5f), p.muted)
-            .horizontalScroll(h).padding(bottom = if (h.maxValue > 0) 8.dp else 0.dp)
-    ) {
-        Layout(content = {
-            rows.forEachIndexed { r, row ->
-                for (c in 0 until cols) {
-                    Box(Modifier.background(if (r == 0) p.accentSoft else p.surface).padding(horizontal = 10.dp, vertical = 8.dp)) {
-                        Text(
-                            inlineText(row.getOrElse(c) { "" }, p, onLesson),
-                            style = Type.small.copy(fontWeight = if (r == 0) FontWeight.SemiBold else FontWeight.Normal),
-                            color = if (r == 0) p.onAccentSoft else p.ink, softWrap = false,
-                        )
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val avail = constraints.maxWidth - 2 // border
+        Box(
+            Modifier.fillMaxWidth().clip(Corner).border(1.dp, p.line, Corner)
+                .scrollbars(h, null, p.line.copy(alpha = 0.5f), p.muted)
+                .horizontalScroll(h).padding(bottom = if (h.maxValue > 0) 8.dp else 0.dp)
+        ) {
+            Layout(content = {
+                rows.forEachIndexed { r, row ->
+                    for (c in 0 until cols) {
+                        Box(Modifier.background(if (r == 0) p.container else p.surface).padding(horizontal = 10.dp, vertical = 8.dp)) {
+                            Text(
+                                inlineText(row.getOrElse(c) { "" }, p, math, onLesson),
+                                style = Type.small.copy(fontWeight = if (r == 0) FontWeight.SemiBold else FontWeight.Normal),
+                                color = p.ink,
+                            )
+                        }
                     }
                 }
-            }
-        }) { measurables, constraints ->
-            // Intrinsic sizes first (a child may only be measured once), then every cell with its final size.
-            val w = measurables.map { it.maxIntrinsicWidth(Int.MAX_VALUE) }
-            val widths = IntArray(cols) { c -> rows.indices.maxOf { r -> w[r * cols + c] } }
-            val heights = IntArray(rows.size) { r -> (0 until cols).maxOf { c -> measurables[r * cols + c].maxIntrinsicHeight(widths[c]) } }
-            // Fill the available width when the table is narrower than the screen.
-            val total = widths.sum()
-            if (constraints.hasBoundedWidth && total < constraints.maxWidth) widths[cols - 1] += constraints.maxWidth - total
-            val placeables = measurables.mapIndexed { i, m ->
-                m.measure(androidx.compose.ui.unit.Constraints.fixed(widths[i % cols], heights[i / cols]))
-            }
-            layout(widths.sum(), heights.sum()) {
-                var y = 0
-                for (r in rows.indices) {
-                    var x = 0
-                    for (c in 0 until cols) {
-                        placeables[r * cols + c].place(x, y)
-                        x += widths[c]
+            }) { measurables, _ ->
+                // Intrinsic sizes first (a child may only be measured once), then every cell with its final size.
+                val maxW = measurables.map { it.maxIntrinsicWidth(Int.MAX_VALUE) }
+                val minW = measurables.map { it.minIntrinsicWidth(Int.MAX_VALUE) }
+                val natural = IntArray(cols) { c -> rows.indices.maxOf { r -> maxW[r * cols + c] } }
+                val least = IntArray(cols) { c -> rows.indices.maxOf { r -> minW[r * cols + c] } }
+                val widths = tableWidths(natural, least, avail)
+                val heights = IntArray(rows.size) { r -> (0 until cols).maxOf { c -> measurables[r * cols + c].maxIntrinsicHeight(widths[c]) } }
+                val placeables = measurables.mapIndexed { i, m ->
+                    m.measure(androidx.compose.ui.unit.Constraints.fixed(widths[i % cols], heights[i / cols]))
+                }
+                layout(widths.sum(), heights.sum()) {
+                    var y = 0
+                    for (r in rows.indices) {
+                        var x = 0
+                        for (c in 0 until cols) {
+                            placeables[r * cols + c].place(x, y)
+                            x += widths[c]
+                        }
+                        y += heights[r]
                     }
-                    y += heights[r]
                 }
             }
         }
     }
+}
+
+/**
+ * Column widths for a table: natural widths when they fit (the last column takes the rest), otherwise every column
+ * keeps its longest word and the remaining space goes to the columns that can wrap most. Only if the longest words
+ * alone are too wide, the table is wider than [avail] and scrolls.
+ */
+internal fun tableWidths(natural: IntArray, least: IntArray, avail: Int): IntArray {
+    val cols = natural.size
+    val total = natural.sum()
+    if (total <= avail) return natural.copyOf().also { it[cols - 1] += avail - total }
+    val minTotal = least.sum()
+    if (minTotal >= avail) return least.copyOf()
+    val slack = IntArray(cols) { natural[it] - least[it] }
+    val slackTotal = slack.sum().coerceAtLeast(1)
+    val extra = avail - minTotal
+    val widths = IntArray(cols) { least[it] + (extra.toLong() * slack[it] / slackTotal).toInt() }
+    widths[cols - 1] += avail - widths.sum()
+    return widths
 }
 
 /** Section label in the accent colour, e.g. "Aufgabe". */
@@ -281,5 +351,34 @@ fun <T> Segmented(options: List<T>, selected: T, label: (T) -> String, onSelect:
                     color = if (on) p.onSecondarySoft else p.ink, maxLines = 1)
             }
         }
+    }
+}
+
+
+/** Simple top tabs (icon + label) with an accent underline under the selected one. */
+@Composable
+fun TabStrip(tabs: List<Pair<String, androidx.compose.ui.graphics.vector.ImageVector>>, current: Int, onSelect: (Int) -> Unit) {
+    val p = LocalPalette.current
+    Column(Modifier.fillMaxWidth().background(p.bg)) {
+        Row(Modifier.fillMaxWidth()) {
+            tabs.forEachIndexed { i, (label, icon) ->
+                val on = i == current
+                Column(
+                    Modifier.weight(1f).height(52.dp).clickable { onSelect(i) },
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center,
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(icon, null, tint = if (on) p.accent else p.muted, modifier = Modifier.size(18.dp))
+                        Text(label, style = Type.small.copy(fontWeight = if (on) FontWeight.SemiBold else FontWeight.Medium),
+                            color = if (on) p.accent else p.muted, modifier = Modifier.padding(start = 6.dp))
+                    }
+                    Spacer(Modifier.height(6.dp))
+                    Box(Modifier.width(56.dp).height(3.dp).clip(RoundedCornerShape(topStart = 3.dp, topEnd = 3.dp))
+                        .background(if (on) p.accent else Color.Transparent))
+                }
+            }
+        }
+        Box(Modifier.fillMaxWidth().height(1.dp).background(p.line))
     }
 }
