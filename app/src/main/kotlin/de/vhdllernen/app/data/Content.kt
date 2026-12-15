@@ -29,6 +29,9 @@ enum class AnswerMode { CODE, TEXT }
 
 data class Block(val id: String, val name: String)
 
+/** A flash card for a quick exam question ("Kurzfrage"); src names the exam, e.g. "F24 A1 F2". */
+data class Card(val id: String, val lesson: String, val q: String, val a: List<Node>, val src: String)
+
 data class Lesson(
     val id: String,
     val block: String,
@@ -44,6 +47,9 @@ data class Lesson(
     val loesung: List<Node>,
     val loesungMd: String,
     val klausur: List<Node>,
+    val cards: List<Card> = emptyList(),
+    /** Exam codes (F24, H19, ...) this lesson prepares for. */
+    val exams: List<String> = emptyList(),
 )
 
 /** Newest app release, added to the downloaded content by the release workflow. */
@@ -64,6 +70,13 @@ data class Course(
     fun previous(id: String): Lesson? = index[id]?.let { lessons.getOrNull(it - 1) }
     fun next(id: String): Lesson? = index[id]?.let { lessons.getOrNull(it + 1) }
     fun blockName(id: String): String = blocks.firstOrNull { it.id == id }?.name ?: id
+    val cards: List<Card> get() = lessons.flatMap { it.cards }
+    /** Exams with the lessons that prepare for them, newest first (H19 after F20, before F19). */
+    val exams: List<Pair<String, List<Lesson>>> by lazy {
+        lessons.flatMap { l -> l.exams.map { it to l } }.groupBy({ it.first }, { it.second })
+            .toList().sortedWith(compareByDescending<Pair<String, List<Lesson>>> { it.first.drop(1).toIntOrNull() ?: 0 }
+                .thenByDescending { it.first.first() == 'H' })
+    }
     /** Key for the progress store, e.g. "vhdl:C02". */
     fun key(lessonId: String) = "$id:$lessonId"
 }
@@ -86,6 +99,8 @@ class ContentFormatException(message: String) : Exception(message)
 object ContentParser {
     const val SUPPORTED_SCHEMA = 1
     private val ID = Regex("^[A-Z]\\d\\d$")
+    private val CARD_ID = Regex("^[A-Z]\\d\\d\\.[0-9a-f]{6}$")
+    private val EXAM = Regex("^[FH]\\d\\d$")
     private val COURSE_ID = Regex("^[a-z]{1,16}$")
     private const val MAX_TEXT = 20_000
 
@@ -147,6 +162,12 @@ object ContentParser {
             loesung = nodes(o.optJSONArray("loesung")),
             loesungMd = o.str("loesungMd"),
             klausur = nodes(o.optJSONArray("klausur")),
+            cards = o.optJSONArray("cards")?.objects()?.mapNotNull { c ->
+                val cid = c.str("id", 12)
+                if (!CARD_ID.matches(cid) || !cid.startsWith(id)) null
+                else Card(cid, id, c.str("q", 1000), nodes(c.optJSONArray("a")), c.str("src", 60))
+            }?.distinctBy { it.id } ?: emptyList(),
+            exams = o.optJSONArray("exams")?.strings()?.filter { EXAM.matches(it) }?.distinct() ?: emptyList(),
         )
     }
 

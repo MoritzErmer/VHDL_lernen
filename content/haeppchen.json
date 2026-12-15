@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "version": "161ae3ddf69b",
+ "version": "e4c084fd972e",
  "revision": 0,
  "courses": [
   {
@@ -156,7 +156,9 @@
        "t": "p",
        "s": "Fast jede Klausur beginnt mit „Geben Sie eine Entity … an“ und „Geben Sie eine Architecture … an“."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "A02",
@@ -218,6 +220,10 @@
        "t": "p",
        "s": "Wörtlich so in **Herbst 2019, A1 F1** (4 Punkte). Ähnlich: F24 A1 F1a (`single_step`), F24 A2 F2."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F24"
      ]
     },
     {
@@ -658,7 +664,9 @@
        "t": "p",
        "s": "**Frühjahr 2024, A1 F1b** – genau diese Aufgabe."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "A04",
@@ -747,7 +755,9 @@
        "t": "p",
        "s": "Frage 2 ist **Herbst 2019, A1 F3** (3 Punkte)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "A05",
@@ -931,6 +941,11 @@
        "t": "p",
        "s": "Am Rechner (Repo-Ordner): `am_rechner/L02/vektor_spiele.vhd`"
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F20",
+      "F24"
      ]
     },
     {
@@ -1006,7 +1021,9 @@
        "t": "p",
        "s": "„Geben Sie … vollständig an“ heißt: inklusive `library`/`use`. Fehlt das, gibt es Abzug."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "B01",
@@ -1085,7 +1102,9 @@
        "t": "p",
        "s": "**Herbst 2019, A1 F10** (6 Punkte), Grundlage für den rekursiven Encoder in F11."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "B02",
@@ -1165,6 +1184,10 @@
        "t": "p",
        "s": "Am Rechner (Repo-Ordner): `am_rechner/L03/mux4.vhd`, `siebenseg.vhd`"
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F20"
      ]
     },
     {
@@ -1238,6 +1261,10 @@
        "t": "p",
        "s": "Wichtig für Fragen wie „Zu welcher Zeit …“ und „Welche Werte haben die Signale …“ (z.B. F20 A1 F3/F4)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F20"
      ]
     },
     {
@@ -1309,7 +1336,9 @@
        "t": "p",
        "s": "Wird gern bei „Finden Sie die Fehler“ oder „Warum ist … nicht synthetisierbar?“ abgefragt."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "C01",
@@ -1372,7 +1401,9 @@
        "t": "p",
        "s": "**Frühjahr 2024, A2 F8b** – fast wörtlich."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "C02",
@@ -1457,7 +1488,9 @@
        "t": "p",
        "s": "**Frühjahr 2024, A2 F3**: „Spielt die Reihenfolge der Zuweisungen eine Rolle?“ – Dort ist `state` eine **Variable**: `y` liest den alten Zustand, also muss `y` **vor** `state := …` stehen → **ja**. Bei reinen Signalzuweisungen an *verschiedene* Signale wäre die Reihenfolge egal."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "C03",
@@ -1554,6 +1587,12 @@
        "t": "p",
        "s": "Werte von Variablen/Signalen in Tabellen eintragen kommt sehr oft: F19 A1 F7, F23 A2 F3, F22 A1 F7."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F19",
+      "F22",
+      "F23"
      ]
     },
     {
@@ -1894,7 +1933,9 @@
        "t": "p",
        "s": "**Frühjahr 2020, A1 F4b** – genau diese Frage."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "C05",
@@ -1960,6 +2001,10 @@
        "t": "p",
        "s": "H19 A1 F4: „Verwenden Sie ausschließlich If-Statements“. Automaten (Block F) bestehen fast nur aus `case`."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "H19"
      ]
     },
     {
@@ -2031,7 +2076,9 @@
        "t": "p",
        "s": "„Synthetisierbar / was erzeugt das Synthese-Tool?“ – Latch vs. Flipflop vs. kombinatorisch muss sitzen."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "C07",
@@ -2100,7 +2147,9 @@
        "t": "p",
        "s": "**Herbst 2019, A1 F5, F7, F8** (17 Punkte zusammen!)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "C08",
@@ -2164,6 +2213,10 @@
        "t": "p",
        "s": "**Frühjahr 2024, A1 F6b**. Ähnlich: F20 A1 F6 (Multiplizierer mit Variable `ac`)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F20"
      ]
     },
     {
@@ -2226,7 +2279,9 @@
        "t": "p",
        "s": "Am Rechner (Repo-Ordner): `am_rechner/L05/d_ff.vhd`"
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "D02",
@@ -2298,7 +2353,9 @@
        "t": "p",
        "s": "**Frühjahr 2024, A1 F9** (Teil der Gesamtschaltung)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "D03",
@@ -2367,6 +2424,11 @@
        "t": "p",
        "s": "Generischer Binärzähler: **F20 A2 F5**; Zähler mit Variablen: F23 A2 F3 (`counter`)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F20",
+      "F23"
      ]
     },
     {
@@ -2455,6 +2517,13 @@
        "t": "p",
        "s": "F19 A1 F6, F21 A2 F4, F22 A2 F8/F10, F23 A2 F2 – fast **jedes Jahr**."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F19",
+      "F21",
+      "F22",
+      "F23"
      ]
     },
     {
@@ -2811,6 +2880,10 @@
        "t": "p",
        "s": "**Frühjahr 2019, A1 F5a** (Variablen `ser_in_d`, `ser_in_dd`), F20 A2 F9 (Tastatur-Eingänge). Designrichtlinien: Skript Kap. 6.1."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F20"
      ]
     },
     {
@@ -3229,6 +3302,12 @@
        "t": "p",
        "s": "**F24 A1 F4** (CRC-Werte nach 5 Flanken), H19 A2 F4/F5 (FIFO-Inhalt nach jeder Flanke), F23 A1 F3, F23 A2 F3/F8."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F23",
+      "F24",
+      "H19"
      ]
     },
     {
@@ -3674,6 +3753,12 @@
        "t": "p",
        "s": "Automatentyp begründen: **F24 A1 F2**, F23 A2 F1, F21 A2 F3."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F21",
+      "F23",
+      "F24"
      ]
     },
     {
@@ -3752,6 +3837,12 @@
        "t": "p",
        "s": "**F19 A1 F3a** (`BAUD_RATE` positive), **F19 A2 F10a** (`ADDR_WIDTH` natural), F20 A1 F1b („Konstante N geeigneten Typs“), F23 A1 F6a."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F19",
+      "F20",
+      "F23"
      ]
     },
     {
@@ -4200,6 +4291,12 @@
        "t": "p",
        "s": "Am Rechner (Repo-Ordner): `am_rechner/L02/rechner_8bit.vhd`"
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F20",
+      "F24",
+      "H19"
      ]
     },
     {
@@ -4269,6 +4366,10 @@
        "t": "p",
        "s": "**F24 A2 F1c** (output_type angeben), F24 A2 F1d/e, Morsedetektor im Skript (Kap. 3.4)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F24"
      ]
     },
     {
@@ -4362,6 +4463,12 @@
        "t": "p",
        "s": "**H19 A2 F6** (memory_type für FIFO), **F24 A2 F1a** (Dimensionen von `transition_table_type`), F23 A1 F5."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F23",
+      "F24",
+      "H19"
      ]
     },
     {
@@ -4438,6 +4545,12 @@
        "t": "p",
        "s": "**F24 A1 F11** (Kapazität), **F19 A2 F3/F4** (ROM synthetisierbar angeben), F23 A2 F5 (`period_rom`)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F19",
+      "F23",
+      "F24"
      ]
     },
     {
@@ -4509,6 +4622,10 @@
        "t": "p",
        "s": "**F24 A2** (`state_output_pair_type`, Zugriff `transition_table(state, x).state` in F9)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F24"
      ]
     },
     {
@@ -4584,6 +4701,10 @@
        "t": "p",
        "s": "**F24 A2 F1b und F1e** – fast wörtlich."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F24"
      ]
     },
     {
@@ -4699,6 +4820,12 @@
        "t": "p",
        "s": "**F22 A1 F2a** (alle Attribute durch M, N ersetzen), H19 A1 F11 (`e'length / 2`, `a'left`), F24 A2 F10 (`sp_type'low`)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F22",
+      "F24",
+      "H19"
      ]
     },
     {
@@ -5651,6 +5778,12 @@
        "t": "p",
        "s": "**F24 A1 F2** (calc_crc → Medwedew), F23 A2 F1, F21 A2 F3, Skript Kap. 3.4."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F21",
+      "F23",
+      "F24"
      ]
     },
     {
@@ -6183,6 +6316,10 @@
        "t": "p",
        "s": "Am Rechner (Repo-Ordner): `am_rechner/L07/detektor.vhd`"
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F24"
      ]
     },
     {
@@ -6619,6 +6756,10 @@
        "t": "p",
        "s": "Skript Kap. 3.4.1 (Morsedetektor als Mealy), **F24 A1 F8** (Steuerwerk als Mealy: weniger Takte)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F24"
      ]
     },
     {
@@ -6682,6 +6823,11 @@
        "t": "p",
        "s": "Skript Kap. 3.4.3, **F24 A1 F2**, F21 A2 F3 (busy-Ausgang als Medwedew mit 2 Zuständen)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F21",
+      "F24"
      ]
     },
     {
@@ -6749,6 +6895,10 @@
        "t": "p",
        "s": "Musterlösung **F24 A1 F8** benutzt genau diese Defaults (`next_state <= current_state;`, `sel_k4 <= '-';`)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F24"
      ]
     },
     {
@@ -7334,6 +7484,10 @@
        "t": "p",
        "s": "**F24 A1 F7–F9** (calc_11bit_crc, 4 Takte: 3 rechnen + 1 löschen). Siehe auch K02."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F24"
      ]
     },
     {
@@ -7394,6 +7548,10 @@
        "t": "p",
        "s": "**F24 A2 F9** (exakt das), Skript Kap. 3.4.1 („Alternative Implementierung für Prozess f“)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F24"
      ]
     },
     {
@@ -7994,6 +8152,11 @@
        "t": "p",
        "s": "Am Rechner (Repo-Ordner): `am_rechner/L07/garagentor.vhd`"
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F20",
+      "F23"
      ]
     },
     {
@@ -8112,6 +8275,10 @@
        "t": "p",
        "s": "**F24 A2 F6** (Ausgabefolge zu Tester-Sequenz), F24 A2 F5 (Diagramm aus Tabelle zeichnen), F24 A2 F7."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F24"
      ]
     },
     {
@@ -8175,6 +8342,13 @@
        "t": "p",
        "s": "**F24 A1 F3/F9**, F20 A1 F1b, F19 A1 F2, F23 A1 F2b – in jeder Klausur."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F19",
+      "F20",
+      "F23",
+      "F24"
      ]
     },
     {
@@ -8251,7 +8425,9 @@
        "t": "p",
        "s": "Skript Kap. 3.6 (Components und Strukturbeschreibungen). Die Musterlösungen nutzen meist die direkte Form."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "G03",
@@ -8323,6 +8499,13 @@
        "t": "p",
        "s": "**F20 A1 F1**, **F19 A1 F1/F2**, F23 A1 F2, F21 A2 F2 – praktisch jedes Jahr!"
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F19",
+      "F20",
+      "F21",
+      "F23"
      ]
     },
     {
@@ -8394,6 +8577,12 @@
        "t": "p",
        "s": "**F24 A1 F6a**, F21 A1 F4 (Generics statt Eingänge – was ändert sich?), F21 A2 F1, F23 A1 F6a."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F21",
+      "F23",
+      "F24"
      ]
     },
     {
@@ -8789,6 +8978,12 @@
        "t": "p",
        "s": "Am Rechner (Repo-Ordner): `am_rechner/L08/adder_n.vhd`"
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F20",
+      "F21",
+      "H19"
      ]
     },
     {
@@ -8856,6 +9051,11 @@
        "t": "p",
        "s": "**H19 A1 F11** (25 Punkte!), **F23 A1 F8/F10** (rekursive `det_plru_element`, `update_tree`)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F23",
+      "H19"
      ]
     },
     {
@@ -9516,6 +9716,11 @@
        "t": "p",
        "s": "In fast jeder Klausur steht ein „Bild“ mit Schaltplan, aus dem du Code machst, z.B. **F24 A1 F1** (`single_step`, siehe A03), F20 A1 F9 (Schaltplan selbst zeichnen), Skript Kap. 2.3.4."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F20",
+      "F24"
      ]
     },
     {
@@ -9897,6 +10102,12 @@
        "t": "p",
        "s": "Am Rechner (Repo-Ordner): `am_rechner/L10/kombinatorik.vhd`"
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F19",
+      "F20",
+      "F24"
      ]
     },
     {
@@ -10462,6 +10673,11 @@
        "t": "p",
        "s": "**F24 A1 F1b** (Architecture behav für das kombinatorische Netzwerk in Bild 1), H19 A1 F10."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F24",
+      "H19"
      ]
     },
     {
@@ -11019,6 +11235,11 @@
        "t": "p",
        "s": "Skript Kap. 2.3.4 (Zähler aus `not_1`, `and_2`, `xor_2`, `d_ff`), **F24 A1 F3**, F20 A1 F9."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F20",
+      "F24"
      ]
     },
     {
@@ -11363,6 +11584,10 @@
        "t": "p",
        "s": "Genau dieses Muster: F24 A1 F3 (`crc <= q;`), Skript Kap. 2.3.4 (`q0_int`)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F24"
      ]
     },
     {
@@ -11976,6 +12201,11 @@
        "t": "p",
        "s": "Freie Entwurfsaufgaben wie H19 A1 (Prioritätsencoder aus der Funktionsbeschreibung), F20 A2 F1–F3 (Decoder, Multiplexer)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F20",
+      "H19"
      ]
     },
     {
@@ -12532,6 +12762,11 @@
        "t": "p",
        "s": "F20 A1 Bild 4 (Multiplizierwerk aus Volladdierern), F23 A1 F7 (`det_plru_element` aus zwei Komponenten), G05 (dasselbe mit `generate`)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F20",
+      "F23"
      ]
     },
     {
@@ -13654,6 +13889,12 @@
        "t": "p",
        "s": "**F20 A2 F3/F4** (4:1-Multiplexer, generische Variante), F19 A2 F7 (Lesemultiplexer), H19 A1 Bild 3."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F19",
+      "F20",
+      "H19"
      ]
     },
     {
@@ -14390,6 +14631,10 @@
        "t": "p",
        "s": "Am Rechner (Repo-Ordner): `am_rechner/L10/getaktet.vhd`"
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F21"
      ]
     },
     {
@@ -15064,6 +15309,12 @@
        "t": "p",
        "s": "Am Rechner (Repo-Ordner): `am_rechner/L10/modular.vhd`"
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F21",
+      "F23",
+      "F24"
      ]
     },
     {
@@ -15131,6 +15382,12 @@
        "t": "p",
        "s": "Hilft bei jeder Struktur-Aufgabe (F19 A1 F2, F20 A1 F1b, F24 A1 F9) – und beim Lesen fremder Codes in Fragen wie „Was ist hier falsch?“."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F19",
+      "F20",
+      "F24"
      ]
     },
     {
@@ -15622,6 +15879,11 @@
        "t": "p",
        "s": "Am Rechner (Repo-Ordner): `am_rechner/L10/getaktet.vhd`"
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F23",
+      "F24"
      ]
     },
     {
@@ -15685,6 +15947,12 @@
        "t": "p",
        "s": "Am Rechner (Repo-Ordner): `am_rechner/L11/bausteine.vhd`"
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F23",
+      "F24",
+      "H19"
      ]
     },
     {
@@ -16525,6 +16793,11 @@
        "t": "p",
        "s": "F19 A1 (serieller Empfänger mit Schieberegister), D05 (Synchronisierer = Schieberegister der Länge 2), F24 A1 (CRC-Register mit Rückkopplung)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F19",
+      "F24"
      ]
     },
     {
@@ -16580,6 +16853,11 @@
        "t": "p",
        "s": "F20 A2 F5 (generischer Binärzähler), F23 A2 (Oszillator mit Zähler), Skript Kap. 2.3.9."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F20",
+      "F23"
      ]
     },
     {
@@ -16961,6 +17239,11 @@
        "t": "p",
        "s": "F23 A2 F4 (Frequenz eines Oszillators bei 50 MHz berechnen), F19 A1 F4 (Bitzeit aus Baudrate)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F19",
+      "F23"
      ]
     },
     {
@@ -17024,6 +17307,10 @@
        "t": "p",
        "s": "F20 A2 F9 (asynchrone Tastatureingänge), Skript Kap. 6.1 (Metastabilität)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F20"
      ]
     },
     {
@@ -17080,6 +17367,11 @@
        "t": "p",
        "s": "Zähler + Vergleicher: F23 A2 (Oszillator `osc` mit `period`), F21 A2 (Zählerbasierte Steuerung)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F21",
+      "F23"
      ]
     },
     {
@@ -17143,7 +17435,9 @@
        "t": "p",
        "s": "**Herbst 2019, Aufgabe 2** (synchroner FIFO: Entity, `memory_type`, `windex`/`rindex` nach jeder Flanke)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "M08",
@@ -17215,6 +17509,11 @@
        "t": "p",
        "s": "**F19 A2 F5–F7** (`ram` mit `ADDR_WIDTH`, `DATA_WIDTH`, Lesemultiplexer), F24 A2 F10 (Stack)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F19",
+      "F24"
      ]
     },
     {
@@ -17780,6 +18079,12 @@
        "t": "p",
        "s": "F24 A1 F8 (Steuerwerk), F21 A2 (Linienzeichner mit Zählern), F23 A2 (Synthesizer-Steuerung)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F21",
+      "F23",
+      "F24"
      ]
     },
     {
@@ -18096,7 +18401,9 @@
        "t": "p",
        "s": "**Frühjahr 2019, Aufgabe 1** (asynchrone serielle Schnittstelle: Empfänger, `send_byte`, Parität). Achtung: Dort sind Ruhe- und Startpegel anders herum definiert – immer die Aufgabenstellung lesen."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "H01",
@@ -18154,6 +18461,11 @@
        "t": "p",
        "s": "**F22 A1 F11** (`clz`), F24 A1 F12 (`init_rom`), F22 A2 F3–F6."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F22",
+      "F24"
      ]
     },
     {
@@ -18242,6 +18554,11 @@
        "t": "p",
        "s": "**F19 A1 F3b/c, F9** (`send_byte`, `send_byte_with_parity`), **F22 A1** (`divstep`), F19 A2 F2 (`init`)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F19",
+      "F22"
      ]
     },
     {
@@ -18335,6 +18652,10 @@
        "t": "p",
        "s": "**F19 A2 F1a/b** – genau diese Frage."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F19"
      ]
     },
     {
@@ -18398,6 +18719,11 @@
        "t": "p",
        "s": "**F22 A2 F1a** (fractional/complex im Package), F22 A2 F2 (Header ergänzen), F24 A2 F2."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F22",
+      "F24"
      ]
     },
     {
@@ -18463,6 +18789,10 @@
        "t": "p",
        "s": "**F22 A2 F3, F5, F6** (Operatoren für `fractional` und `complex`)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F22"
      ]
     },
     {
@@ -18514,6 +18844,10 @@
        "t": "p",
        "s": "**F24 A1 F12** (CRC-ROM mit 2048 Einträgen über `init_rom`)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F24"
      ]
     },
     {
@@ -18936,6 +19270,11 @@
        "t": "p",
        "s": "Skript Kap. 2.3.5, F19 A1 F2 (`clock_reset: entity clk_res_gen`), F23 A2 F4 (50 MHz-Rechnung)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F19",
+      "F23"
      ]
     },
     {
@@ -19016,6 +19355,10 @@
        "t": "p",
        "s": "**F20 A1 F2b** (ohne Wait-Statement), Skript Kap. 3.3."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F20"
      ]
     },
     {
@@ -19085,6 +19428,10 @@
        "t": "p",
        "s": "Am Rechner (Repo-Ordner): `am_rechner/L01/tb_volladdierer.vhd`"
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F20"
      ]
     },
     {
@@ -19146,6 +19493,10 @@
        "t": "p",
        "s": "**F20 A1 F2a** (640 ns)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F20"
      ]
     },
     {
@@ -19217,7 +19568,9 @@
        "t": "p",
        "s": "Hintergrund für alle Fragen „Welchen Wert hat … nach der Flanke?“ und für Metastabilität (D05, Skript Kap. 6.1)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "I06",
@@ -19292,6 +19645,10 @@
        "t": "p",
        "s": "**F24 A2 F4 und F8a** – wörtlich."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F24"
      ]
     },
     {
@@ -19374,6 +19731,11 @@
        "t": "p",
        "s": "**F24 A2 F4**, **F19 A1 F3c** (`wait for`), F24 A2 F9 („synthetisierbar angeben“)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F19",
+      "F24"
      ]
     },
     {
@@ -19465,6 +19827,12 @@
        "t": "p",
        "s": "**F24 A1 F10**, F21 A2 F6, F22 A2 F9a."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F21",
+      "F22",
+      "F24"
      ]
     },
     {
@@ -19562,6 +19930,11 @@
        "t": "p",
        "s": "**F21 A2 F6/F7** (Bresenham), F22 A1 (Dividierwerke)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F21",
+      "F22"
      ]
     },
     {
@@ -19645,6 +20018,10 @@
        "t": "p",
        "s": "**H19 A2 F1a–c** (5 Punkte)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "H19"
      ]
     },
     {
@@ -19692,6 +20069,10 @@
        "t": "p",
        "s": "F20 A2 F1/F3 (Entity-Namen `3_to_8_decoder`, `4_to_1_mux`). Kleine Fehler, die Punkte kosten."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F20"
      ]
     },
     {
@@ -20039,6 +20420,10 @@
        "t": "p",
        "s": "Am Rechner (Repo-Ordner): `am_rechner/L09/crc.vhd`"
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F24"
      ]
     },
     {
@@ -20096,6 +20481,10 @@
        "t": "p",
        "s": "**F24 A1 F7/F8**."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F24"
      ]
     },
     {
@@ -20155,6 +20544,10 @@
        "t": "p",
        "s": "**H19 A1 F8** (10 Punkte), dazu F5–F7."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "H19"
      ]
     },
     {
@@ -20242,6 +20635,10 @@
        "t": "p",
        "s": "Am Rechner (Repo-Ordner): `am_rechner/L09/mult.vhd`"
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F20"
      ]
     },
     {
@@ -20306,6 +20703,10 @@
        "t": "p",
        "s": "**F20 A1 F7**."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F20"
      ]
     },
     {
@@ -20364,6 +20765,10 @@
        "t": "p",
        "s": "**F24 A1 F11/F12**."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F24"
      ]
     },
     {
@@ -20445,6 +20850,11 @@
        "t": "p",
        "s": "Fast jede Klausur hat eine Automaten- oder Steuerwerksaufgabe, z.B. F24 A1 (Steuerwerk, siehe K02) und F19 A1 (serieller Empfänger, ab P11)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F19",
+      "F24"
      ]
     },
     {
@@ -21286,7 +21696,9 @@
        "t": "p",
        "s": "Zustandsdiagramme aus Text oder Code ableiten gehört zu fast jeder Automatenaufgabe (siehe auch F08)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "P03",
@@ -22077,6 +22489,10 @@
        "t": "p",
        "s": "Automat nach Schema programmieren: wie im Steuerwerk aus F24 A1 (K02). Simulierbar in `am_rechner/L12/projekte_fsm.vhd`."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F24"
      ]
     },
     {
@@ -22154,6 +22570,10 @@
        "t": "p",
        "s": "Testbench-Prozeduren: F19 A1 (`send_byte`, siehe P11). Komplette Testbench in `am_rechner/L12/tb_projekte.vhd`."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F19"
      ]
     },
     {
@@ -22237,6 +22657,11 @@
        "t": "p",
        "s": "Automat plus Zähler/Register ist das Grundmuster vieler Klausuraufgaben, z.B. das CRC-Steuerwerk in F24 A1 (K02) oder der Empfänger in F19 A1 (P11)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F19",
+      "F24"
      ]
     },
     {
@@ -22292,6 +22717,10 @@
        "t": "p",
        "s": "Zähler im Zustandsprozess wie im Steuerwerk aus F24 A1 (K02). Simulierbar in `am_rechner/L12/projekte_fsm.vhd`."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F24"
      ]
     },
     {
@@ -22884,6 +23313,10 @@
        "t": "p",
        "s": "**F20 A2** (Tastatur, Decoder und Multiplexer). Simulierbar in `am_rechner/L12/projekte_klausur.vhd`."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F20"
      ]
     },
     {
@@ -22945,6 +23378,10 @@
        "t": "p",
        "s": "**F20 A2** (Line Counter, Column Counter)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F20"
      ]
     },
     {
@@ -23015,6 +23452,10 @@
        "t": "p",
        "s": "**F20 A2** (Keyboard State)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F20"
      ]
     },
     {
@@ -23615,6 +24056,10 @@
        "t": "p",
        "s": "**F20 A2** (Top-Level und Frage nach dem Synchronisierer). Simulierbar mit `am_rechner/L12/tb_projekte.vhd`."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F20"
      ]
     },
     {
@@ -23923,6 +24368,10 @@
        "t": "p",
        "s": "**F19 A1** (Rahmenformat, Testbench mit Sende-Prozedur)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F19"
      ]
     },
     {
@@ -24236,6 +24685,10 @@
        "t": "p",
        "s": "**F19 A1** (Empfänger-Prozess, Synchronisierer, Abtastzeitpunkt). Simulierbar in `am_rechner/L12/projekte_klausur.vhd`."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F19"
      ]
     },
     {
@@ -24329,6 +24782,10 @@
        "t": "p",
        "s": "**F22 A1 F1–F7** (Prozedur `divstep` analysieren, Werte von `f` angeben). Prozeduren: H02."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F22"
      ]
     },
     {
@@ -24409,6 +24866,10 @@
        "t": "p",
        "s": "**F22 A1 F9/F10** (N- und K-schrittiges Dividierwerk). Simulierbar in `am_rechner/L12/projekte_klausur.vhd`."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F22"
      ]
     },
     {
@@ -24480,6 +24941,10 @@
        "t": "p",
        "s": "**F23 A2 F1–F4** (Automatentyp, Flipflops, Frequenz und Breite). Automatentypen: F01."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F23"
      ]
     },
     {
@@ -24575,6 +25040,10 @@
        "t": "p",
        "s": "**F23 A2 F5** (Entity und Architecture `period_rom`). Simulierbar in `am_rechner/L12/projekte_klausur.vhd`."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F23"
      ]
     },
     {
@@ -24644,6 +25113,10 @@
        "t": "p",
        "s": "**F24 A2 F10** (Entity und Architecture `stack` mit Asserts)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F24"
      ]
     },
     {
@@ -24730,6 +25203,10 @@
        "t": "p",
        "s": "**F24 A2 F11** (Architecture `fsm`, Mealy, drei Zustände). Simulierbar in `am_rechner/L12/projekte_klausur.vhd` mit elf Testfolgen in `tb_projekte.vhd`."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F24"
      ]
     },
     {
@@ -25532,6 +26009,12 @@
        "t": "p",
        "s": "Systeme aus mehreren Komponenten mit Steuerwerk gibt es in fast jeder Klausur (F20 A2 Tastatur, F23 A2 Synthesizer, F24 A1 CRC). Alles simulierbar in `am_rechner/L13/senso.vhd`."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F20",
+      "F23",
+      "F24"
      ]
     },
     {
@@ -25603,6 +26086,10 @@
        "t": "p",
        "s": "Zähler mit Zeitbedingung wie in M04 (Taktteiler) und M09 (Ampel). Frequenz in Takte umrechnen: F23 A2 F4."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F23"
      ]
     },
     {
@@ -25670,7 +26157,9 @@
        "t": "p",
        "s": "Testbench-Prozeduren und `assert` (I03, P04). Ganze Testbench in `am_rechner/L13/tb_senso.vhd`."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "S04",
@@ -25936,7 +26425,9 @@
        "t": "p",
        "s": "Register mit Vorrang (`if … elsif`, D02). Simulierbar in `am_rechner/L13/senso.vhd`."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "S05",
@@ -25999,7 +26490,9 @@
        "t": "p",
        "s": "Signal vs. Variable im getakteten Prozess (C03, D04): typische Klausurfrage, z.B. „Wie viele Flipflops?“."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "S06",
@@ -26590,7 +27083,9 @@
        "t": "p",
        "s": "Moore-Automat aus Text entwerfen (F02, P01). Gleiches Muster wie die Flankenerkennung in D07."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "S07",
@@ -26648,7 +27143,9 @@
        "t": "p",
        "s": "Testbenches mit Schleifen und `assert` (I03). Simulierbar mit `am_rechner/L13/tb_senso.vhd`."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "S08",
@@ -26722,6 +27219,10 @@
        "t": "p",
        "s": "`generate` und Instanzen (G05, L10). Strukturbeschreibung mit Zusatzlogik wie in F20 A2 (P10)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F20"
      ]
     },
     {
@@ -27418,6 +27919,10 @@
        "t": "p",
        "s": "Schaltungen von Hand simulieren (D06), LFSR (D06, CRC in F24 A1)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F24"
      ]
     },
     {
@@ -27485,7 +27990,9 @@
        "t": "p",
        "s": "Synchroner vs. asynchroner Reset (D01, D02), Variable als Register (D04)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "S11",
@@ -27546,7 +28053,9 @@
        "t": "p",
        "s": "Synthetisierbare Schleifen (C07, J01). Zwei Architectures zu einer Entity, Auswahl mit `entity work.galois_lfsr(loop_version)` (G01)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "S12",
@@ -27621,7 +28130,9 @@
        "t": "p",
        "s": "`wait`-Formen und Testbench-Aufbau (I02, I03). Testbench als Strukturbeschreibung: G03."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "S13",
@@ -27685,7 +28196,9 @@
        "t": "p",
        "s": "Testbench als Strukturbeschreibung (G03, L10). Simulierbar: `STOP=1ms ./sim.sh galois_lfsr_tb am_rechner/L13/senso.vhd am_rechner/L13/lfsr_test.vhd`."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "S14",
@@ -27751,7 +28264,9 @@
        "t": "p",
        "s": "Register mit Enable und Multiplexer (D02, M01), RTL-Bild in VHDL übersetzen (K01)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "S15",
@@ -27818,7 +28333,9 @@
        "t": "p",
        "s": "Eigene Typen und Arrays mit Aufzählungs-Index (E03, E04), `with … select` (B02)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "S16",
@@ -27884,7 +28401,9 @@
        "t": "p",
        "s": "Behav vs. struct abwägen (L02, G01), Zähler mit Reset und Enable (D02, M03)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "S17",
@@ -27954,7 +28473,9 @@
        "t": "p",
        "s": "Gatter aus Text ableiten (L06), Decoder mit Index (P07), letzte Zuweisung gewinnt (C02)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "S18",
@@ -29401,7 +29922,9 @@
        "t": "p",
        "s": "Steuerwerk aus Ablaufbeschreibung (F06, K02), Moore-Ausgänge pro Zustand angeben (F02)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "S19",
@@ -30843,7 +31366,9 @@
        "t": "p",
        "s": "Großer Automat nach Schema (F02, F05, K02, P03). Simulierbar in `am_rechner/L13/senso.vhd`."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "S20",
@@ -31646,7 +32171,9 @@
        "t": "p",
        "s": "Top-Level verdrahten (G01, P10, L10). Das ganze Spiel simulierst du mit `./sim.sh tb_senso am_rechner/L13/senso.vhd am_rechner/L13/tb_senso.vhd`."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "W01",
@@ -31714,6 +32241,10 @@
        "t": "p",
        "s": "In der Klausur schreibst du ganze Architectures auf Papier, z.B. Steuerwerk und ROM in F24 A1 (K02, K06) oder den Stack in F24 A2 (P17)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F24"
      ]
     },
     {
@@ -31777,7 +32308,9 @@
        "t": "p",
        "s": "Zähler und Teiler (M03, M04), Index mit Integer (P07)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "W03",
@@ -31848,7 +32381,9 @@
        "t": "p",
        "s": "Automat mit Zähler (P05, F06), Mealy-Ausgänge (F03)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "W04",
@@ -31914,7 +32449,9 @@
        "t": "p",
        "s": "Modulo-Zähler mit Übertrag (M03), Taktteiler (M04)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "W05",
@@ -31982,7 +32519,9 @@
        "t": "p",
        "s": "Automat mit Timer (M09), Moore-Ausgänge mit Defaults (F05)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "W06",
@@ -32042,7 +32581,9 @@
        "t": "p",
        "s": "Automat plus Register (F06, P05), Schleife über einen Vektor (C07)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "W07",
@@ -32114,7 +32655,9 @@
        "t": "p",
        "s": "Taktteiler als Enable (M04), LFSR (S09), Automat mit Zählern (P05)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "W08",
@@ -32184,6 +32727,10 @@
        "t": "p",
        "s": "Serielle Schnittstellen (F19 A1, P11/P12, M10), XOR-Schleife (C08)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F19"
      ]
     },
     {
@@ -32255,7 +32802,9 @@
        "t": "p",
        "s": "Schieberegister (M02), Taktteiler (M04), Sender (M10)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "W10",
@@ -32321,7 +32870,9 @@
        "t": "p",
        "s": "Steuerwerk + Rechenwerk (F06, K01/K02), Dividierwerk (P14)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "W11",
@@ -32391,6 +32942,10 @@
        "t": "p",
        "s": "Multiplizierer (F20, K04), Hardware-Aufwand (J03)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F20"
      ]
     },
     {
@@ -32453,7 +33008,9 @@
        "t": "p",
        "s": "Synchronisierer (D05), Flankenerkennung (D07), Torzeit = Taktteiler (M04)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "W13",
@@ -32515,7 +33072,9 @@
        "t": "p",
        "s": "Schleifen mit Variablen (C08), Prioritätsencoder (K03)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "W14",
@@ -32633,7 +33192,9 @@
        "t": "p",
        "s": "ROM und RAM (E05, M08), großer `case` (C05), Rechnerarchitektur: Akkumulator-Maschine."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "W15",
@@ -32700,7 +33261,9 @@
        "t": "p",
        "s": "Testbenches mit Schleifen, `assert`/`report` und Prozeduren (I01–I05, P04, S12). Simulierbar: `STOP=1ms ./sim.sh tb_ggt am_rechner/L14/werkstatt.vhd am_rechner/L14/tb_ggt.vhd`."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     }
    ]
   },
@@ -32808,6 +33371,10 @@
        "t": "p",
        "s": "Steckt hinter vielen Begründungsfragen, z.B. **F26 A1 F11**: *„In welchen Einheiten sind Änderungen nötig, um neue Befehle zu implementieren?“* Neue Befehle ändern die ISA, und die Mikroarchitektur muss nachziehen (Decoder und ALU erweitern)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F26"
      ]
     },
     {
@@ -32908,7 +33475,9 @@
        "t": "p",
        "s": "Jedes Klausurprogramm beginnt mit Zeilen wie `add r3 := r0,r0` (Summe nullen) oder endet mit `add r1 := r0,r3` (Ergebnis nach r1 kopieren). Das musst du flüssig lesen können."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "A03",
@@ -32991,6 +33560,13 @@
        "t": "p",
        "s": "b) ist wörtlich **F26 A2 F1**. *„Wie viele Worte belegt das Unterprogramm im Programmspeicher?“* steht so ähnlich auch in F21, F24 und F25: geschenkte Punkte."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F21",
+      "F24",
+      "F25",
+      "F26"
      ]
     },
     {
@@ -33085,6 +33661,10 @@
        "t": "p",
        "s": "c) stammt aus **F26 A1** (SIMD-Teil): Dort steht A = {1, 2, −5, 3, …} gepackt als `{0102FB03, FD0205FC, FE0800F9}`. Ohne flüssiges Zweierkomplement kann man da nichts tracen."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F26"
      ]
     },
     {
@@ -33181,7 +33761,9 @@
        "t": "p",
        "s": "Wenn du in der Klausur selbst Code schreiben musst und eine Konstante > 32767 brauchst, ist das der Weg. Vorzeichenrichtig/vorzeichenlos taucht außerdem bei `cmpsi`/`cmpui` wieder auf."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "A06",
@@ -33265,6 +33847,10 @@
        "t": "p",
        "s": "`cmps` + `asr` zusammen ergeben einen berühmten Trick aus **F26 A1 F9**, kommt in [C04](#C04)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F26"
      ]
     },
     {
@@ -33354,6 +33940,10 @@
        "t": "p",
        "s": "Jedes Klausurprogramm läuft mit `ldd`/`std` über Arrays. Die Syntax muss sitzen, wenn du in der Klausur selbst Code schreibst (z.B. F26 A1 F15)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F26"
      ]
     },
     {
@@ -33425,6 +34015,14 @@
        "t": "p",
        "s": "Wörtlich **F26 A2 F4**. Aufgaben mit Speicherzugriffsfolgen stehen auch in F21, F23, F24 und F25, meist als Einstieg in eine Cache-Aufgabe."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F21",
+      "F23",
+      "F24",
+      "F25",
+      "F26"
      ]
     },
     {
@@ -33530,6 +34128,10 @@
        "t": "p",
        "s": "Kommt in jedem Klausurprogramm vor, z.B. `bge r5,greater` (F26) oder `cmpu r3 := r2,r1` + `ble r3,end` (F26 A2)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F26"
      ]
     },
     {
@@ -33641,6 +34243,10 @@
        "t": "p",
        "s": "Wörtlich **F26 A1 F4a**. Die Straftakt-Tabelle ist **F26 A2 F3a** (ble 2, bra 1, jmp 2)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F26"
      ]
     },
     {
@@ -33708,6 +34314,15 @@
        "t": "p",
        "s": "Kam in **sechs** Klausuren: H20, F22, F23, F24, F25 und F26 (A1 F1d), oft zusammen mit *„Wie oft wird die Schleife ausgeführt?“*"
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F22",
+      "F23",
+      "F24",
+      "F25",
+      "F26",
+      "H20"
      ]
     },
     {
@@ -33780,6 +34395,10 @@
        "t": "p",
        "s": "Selbst Code schreiben kommt in fast jeder Klausur als letzte Frage einer Aufgabe, z.B. **F26 A1 F15** (`count` mit SIMD-Befehlen). Das Gerüst ist immer dieses."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F26"
      ]
     },
     {
@@ -33872,6 +34491,10 @@
        "t": "p",
        "s": "Rücksprung mit `jmp r31` steht am Ende jedes Klausurprogramms. Bei der Sprungvorhersage heißt es später: *„jmp r31 ist mit einem Return Address Stack gut vorhersagbar“* (F26 A1 F4b)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F26"
      ]
     },
     {
@@ -33953,6 +34576,11 @@
        "t": "p",
        "s": "**F26 A1 F1a–c** und **F19**. Der Begründungssatz in c) ist der Punktebringer."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F19",
+      "F26"
      ]
     },
     {
@@ -34050,6 +34678,10 @@
        "t": "p",
        "s": "**F26 A1 F2** mit 12 Elementen (Ergebnis 42). Probier die volle Version im Simulator: Beispiel `betragssumme.s`."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F26"
      ]
     },
     {
@@ -34133,6 +34765,10 @@
        "t": "p",
        "s": "**F26 A1 F7–F10**, die ganze zweite Hälfte von Aufgabe 1. Im Simulator: `branchless.s` (zeigt 13 Takte pro Durchlauf mit idealer Sprungvorhersage)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F26"
      ]
     },
     {
@@ -34205,7 +34841,9 @@
        "t": "p",
        "s": "Stapel und Unterprogrammaufrufe sind Grundlage für C01/C02. Im IKR RISC II landet die Rücksprungadresse in `r31`, auf den Stapel muss sie erst bei verschachtelten Aufrufen (U04)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "U02",
@@ -34269,7 +34907,9 @@
        "t": "p",
        "s": "Caller- vs. Callee-Save ist ein Dauerbrenner (C02)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "U03",
@@ -34341,7 +34981,9 @@
        "t": "p",
        "s": "Übersetzen C → Assembler (B06, C03). Als Unterprogramm ohne weitere Aufrufe braucht `streq` nichts zu sichern."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "U04",
@@ -34409,7 +35051,9 @@
        "t": "p",
        "s": "Calling Convention und Stapel (C01, C02), verschachtelte Aufrufe."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "U05",
@@ -34513,7 +35157,9 @@
        "t": "p",
        "s": "Speicherzugriffe auflisten (B02), Adressrechnung im wortadressierten Speicher (A03)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "U06",
@@ -34576,7 +35222,9 @@
        "t": "p",
        "s": "Schleifen (B05, B06), Unterprogramme (C01, C02)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "U07",
@@ -34708,7 +35356,9 @@
        "t": "p",
        "s": "**Ü1 A1.1 F2/F3.** Abhängigkeiten tabellarisch angeben ist ein häufiger Klausurtyp. Prüfe es im Simulator mit `add` statt `mulu`."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "U08",
@@ -34777,7 +35427,9 @@
        "t": "p",
        "s": "**Ü1 A1.1 F4, F5, F8.** Pipeline-Latenzen und Takte ausrechnen. Das Modell (Latenzen je Einheit) steht in der Klausur immer im Aufgabentext. Erst lesen, dann rechnen."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "U09",
@@ -34852,7 +35504,9 @@
        "t": "p",
        "s": "**Ü1 A1.2 F1.** LRU begegnet dir wieder bei Caches."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "U10",
@@ -34927,7 +35581,9 @@
        "t": "p",
        "s": "**Ü1 A1.2 F2.** Schleifen mit indiziertem Zugriff (B01, B06)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "U11",
@@ -34989,7 +35645,9 @@
        "t": "p",
        "s": "**Ü1 A1.2 F3/F4.**"
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "U12",
@@ -35060,7 +35718,9 @@
        "t": "p",
        "s": "Konstanten erweitern (A05), indizierte Zugriffe (B01)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "U13",
@@ -35128,7 +35788,9 @@
        "t": "p",
        "s": "**PÜ1 F4** (warum nicht auf dem Stapel). Branchless mit Masken (C04)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "U14",
@@ -35202,7 +35864,9 @@
        "t": "p",
        "s": "**PÜ1 F6.** Zeiger und Schrittweite als Parameter."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "U15",
@@ -35269,7 +35933,9 @@
        "t": "p",
        "s": "**PÜ1 F6/F8.** Unterprogramme kombinieren (C01, C02)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "U16",
@@ -35337,7 +36003,9 @@
        "t": "p",
        "s": "**PÜ1 F5.** Unterprogramm mit Zustand (U13), Schleifen."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "W01",
@@ -35401,7 +36069,9 @@
        "t": "p",
        "s": "In der Klausur werden fast immer kleine Unterprogramme verlangt (B06, C03)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "W02",
@@ -35456,7 +36126,9 @@
        "t": "p",
        "s": "Vergleichen (A06), Schleifen (B06)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "W03",
@@ -35511,7 +36183,9 @@
        "t": "p",
        "s": "Zeiger (B01)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "W04",
@@ -35566,7 +36240,9 @@
        "t": "p",
        "s": "Bedingte Sprünge (B03)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "W05",
@@ -35621,7 +36297,9 @@
        "t": "p",
        "s": "Speicherzugriffe (B02)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "W06",
@@ -35675,7 +36353,9 @@
        "t": "p",
        "s": "Schieben (A06), Multiplizierer im VHDL-Teil (W11)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "W07",
@@ -35729,6 +36409,10 @@
        "t": "p",
        "s": "Gleiche Idee wie das Dividierwerk aus F22 im VHDL-Teil (P13)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F22"
      ]
     },
     {
@@ -35775,7 +36459,9 @@
        "t": "p",
        "s": "Schieben (A06)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "W09",
@@ -35838,7 +36524,9 @@
        "t": "p",
        "s": "Schleifen und Speicherzugriffe (B02, B05)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "W10",
@@ -35900,7 +36588,9 @@
        "t": "p",
        "s": "Vergleichen (A06), Sprünge (B03)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "W11",
@@ -35971,7 +36661,9 @@
        "t": "p",
        "s": "Stapel (U01, U04), Calling Convention (C02)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "W12",
@@ -36042,7 +36734,9 @@
        "t": "p",
        "s": "Unterprogramme und Konvention (C01, C02)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "W13",
@@ -36092,7 +36786,9 @@
        "t": "p",
        "s": "`addx` (Spickzettel), Zweierkomplement (A04)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "W14",
@@ -36155,7 +36851,9 @@
        "t": "p",
        "s": "Schieben (A06), Konstanten (A05)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "W15",
@@ -36212,7 +36910,9 @@
        "t": "p",
        "s": "Schleifen und indizierte Zugriffe (B01, B06)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "W16",
@@ -36279,7 +36979,9 @@
        "t": "p",
        "s": "Alles zusammen: Schleifen, Adressrechnung, Konvention."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     }
    ]
   }

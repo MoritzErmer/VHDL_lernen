@@ -21,7 +21,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import de.vhdllernen.app.ui.CourseTheme
 import de.vhdllernen.app.ui.CoursesScreen
+import de.vhdllernen.app.ui.ExamsScreen
 import de.vhdllernen.app.ui.ExportScreen
+import de.vhdllernen.app.ui.QuizScreen
+import de.vhdllernen.app.ui.SearchScreen
 import de.vhdllernen.app.ui.HomeScreen
 import de.vhdllernen.app.ui.InfoScreen
 import de.vhdllernen.app.ui.LessonScreen
@@ -58,6 +61,9 @@ fun VhdlApp(state: AppState) {
                     is Screen.Home -> CourseTheme(screen.course) { HomeScreen(state, screen.course, progress) }
                     is Screen.Lesson -> CourseTheme(screen.course) { LessonScreen(state, screen.course, screen.id, progress) }
                     is Screen.Export -> CourseTheme(screen.course) { ExportScreen(state, screen.course, progress) }
+                    is Screen.Exams -> CourseTheme(screen.course) { ExamsScreen(state, screen.course, progress) }
+                    is Screen.Quiz -> CourseTheme(screen.course) { QuizScreen(state, screen.course, screen.scope) }
+                    is Screen.Search -> CourseTheme(screen.course) { SearchScreen(state, screen.course, progress) }
                     Screen.Info -> InfoScreen(state)
                 }
             }

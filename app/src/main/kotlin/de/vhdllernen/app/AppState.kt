@@ -23,6 +23,14 @@ sealed interface Screen {
     data class Home(val course: String) : Screen
     data class Lesson(val course: String, val id: String) : Screen
     data class Export(val course: String) : Screen
+    /** Lessons grouped by the exams they prepare for. */
+    data class Exams(val course: String) : Screen
+    /**
+     * Flash card training. scope: "" = all due cards of the course, "B:x" = block x, "E:F24" = exam,
+     * "L:A01" = one lesson.
+     */
+    data class Quiz(val course: String, val scope: String = "") : Screen
+    data class Search(val course: String) : Screen
     data object Info : Screen
 }
 
@@ -94,6 +102,9 @@ class AppState(context: Context) {
                         when (sc) {
                             is Screen.Home -> content.course(sc.course) != null
                             is Screen.Export -> content.course(sc.course) != null
+                            is Screen.Exams -> content.course(sc.course) != null
+                            is Screen.Quiz -> content.course(sc.course) != null
+                            is Screen.Search -> content.course(sc.course) != null
                             is Screen.Lesson -> content.course(sc.course)?.lesson(sc.id) != null
                             else -> true
                         }
