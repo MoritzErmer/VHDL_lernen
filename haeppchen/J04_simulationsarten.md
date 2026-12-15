@@ -40,3 +40,14 @@ Beantworte in je einem Satz:
 
 ## Klausur
 **H19 A2 F1a–c** (5 Punkte).
+
+## Kurzfragen
+<details><summary>Welche Simulationsart verwendet man auf Register-Transfer-Ebene fast ausschließlich? (H19 A2 F1b)</summary>
+
+Die funktionale Simulation.
+</details>
+
+<details><summary>Warum ist die Timing-Simulation selten nützlich? (H19 A2 F1c)</summary>
+
+Taktfrequenz und Verzögerungen werden erst bei der Synthese als Constraints vorgegeben und vom Tool eingehalten. Man müsste alle Fälle simulieren, um maximale Verzögerungen zu finden.
+</details>

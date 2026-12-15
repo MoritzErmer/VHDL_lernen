@@ -184,21 +184,54 @@ fun SectionLabel(text: String, modifier: Modifier = Modifier) {
     Text(text, style = Type.section, color = LocalPalette.current.accent, modifier = modifier)
 }
 
-/** A std_logic cell showing the self assessment (U, 1, X, 0). */
+/** A std_logic cell showing the self assessment (U, 1, X, 0); worked on but not rated yet shows a check mark. */
 @Composable
-fun RatingCell(r: Rating, size: Int = 18, modifier: Modifier = Modifier) {
+fun RatingCell(r: Rating, size: Int = 18, modifier: Modifier = Modifier, worked: Boolean = false) {
     val p = LocalPalette.current
-    val c = p.rating(r)
+    val started = r == Rating.U && worked
+    val c = if (started) p.accent else p.rating(r)
     Box(
         modifier.size(size.dp)
-            .background(if (r == Rating.U) p.surface else c.copy(alpha = if (p.dark) 0.22f else 0.13f), RoundedCornerShape(3.dp))
-            .border(1.dp, if (r == Rating.U) p.line else c, RoundedCornerShape(3.dp)),
+            .background(
+                when {
+                    started -> p.accentSoft
+                    r == Rating.U -> p.surface
+                    else -> c.copy(alpha = if (p.dark) 0.22f else 0.13f)
+                },
+                RoundedCornerShape(3.dp),
+            )
+            .border(1.dp, if (r == Rating.U && !started) p.line else c, RoundedCornerShape(3.dp)),
         contentAlignment = Alignment.Center,
     ) {
-        Text(
+        if (started) Icon(Icons.Filled.Check, null, tint = c, modifier = Modifier.size((size * 0.72f).dp))
+        else Text(
             r.symbol, color = c, textAlign = TextAlign.Center,
             style = Type.label.copy(fontSize = (size * 0.6f).sp, lineHeight = (size * 0.7f).sp),
         )
+    }
+}
+
+/** Small rounded label, e.g. "F24" or "3 fällig". */
+@Composable
+fun Chip(text: String, background: Color, color: Color, modifier: Modifier = Modifier) {
+    Text(
+        text, style = Type.label, color = color, maxLines = 1,
+        modifier = modifier.clip(Pill).background(background).padding(horizontal = 8.dp, vertical = 3.dp),
+    )
+}
+
+/** Selectable Material 3 filter chip. */
+@Composable
+fun FilterChip(text: String, selected: Boolean, onClick: () -> Unit) {
+    val p = LocalPalette.current
+    Row(
+        Modifier.heightIn(min = 36.dp).clip(Pill).background(if (selected) p.secondarySoft else Color.Transparent)
+            .border(1.dp, if (selected) p.secondarySoft else p.outline, Pill).clickable(onClick = onClick)
+            .padding(horizontal = 12.dp, vertical = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        if (selected) Icon(Icons.Filled.Check, null, tint = p.onSecondarySoft, modifier = Modifier.size(16.dp).padding(end = 4.dp))
+        Text(text, style = Type.small.copy(fontWeight = FontWeight.Medium), color = if (selected) p.onSecondarySoft else p.ink)
     }
 }
 

@@ -58,3 +58,14 @@ Dazu kommt der Registerprozess aus D01 und
 ## Klausur
 **F24 A1 F3/F9**, F20 A1 F1b, F19 A1 F2,
 F23 A1 F2b – in jeder Klausur.
+
+## Kurzfragen
+<details><summary>Was bedeutet DUT? (H20 A1 F3a)</summary>
+
+Device under Test, der zu testende Baustein in der Testbench.
+</details>
+
+<details><summary>Wie instanziiert man eine Entity direkt?</summary>
+
+`u1: entity work.name(arch) port map (…);`
+</details>

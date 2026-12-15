@@ -62,3 +62,14 @@ Dieses Template kommt in **jeder** Klausur vor –
 in Registern, Zählern und Automaten.
 
 Am Rechner: `am_rechner/L05/d_ff.vhd`
+
+## Kurzfragen
+<details><summary>Wie lautet die Bedingung für eine steigende Flanke im Stil des Skripts?</summary>
+
+`clk'event and clk = '1'`.
+</details>
+
+<details><summary>Was unterscheidet einen asynchronen von einem synchronen Reset im Code?</summary>
+
+Asynchron: `if res_n = '0' then … elsif clk'event and clk = '1' then`, res_n in der Sensitivitätsliste. Synchron: Reset-Abfrage innerhalb der Flankenabfrage.
+</details>

@@ -49,3 +49,19 @@ Welcher Typ? Begründe in einem Satz.
 ## Klausur
 **F24 A1 F2** (calc_crc → Medwedew), F23 A2 F1,
 F21 A2 F3, Skript Kap. 3.4.
+
+## Kurzfragen
+<details><summary>Was unterscheidet Moore und Mealy?</summary>
+
+Moore: Ausgänge hängen nur vom Zustand ab. Mealy: auch direkt von den Eingängen.
+</details>
+
+<details><summary>Was ist ein Medwedew-Automat?</summary>
+
+Die Ausgänge sind direkt die Zustandsbits (Register), es gibt keine Ausgangslogik.
+</details>
+
+<details><summary>Welche Signale sind die Eingänge eines Automaten? (F21 A2 F3a)</summary>
+
+Alle Signale, die in die Berechnung des Folgezustands eingehen (z. B. start, x_int, x1_reg in F21).
+</details>

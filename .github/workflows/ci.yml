@@ -74,10 +74,12 @@ jobs:
           if grep -q "(assertion error)" /tmp/sim.log; then echo "::error::Assertion fehlgeschlagen"; exit 1; fi
 
   screenshots:
-    # Renders the app screens (Robolectric, no emulator) and commits them to docs/screenshots on the
-    # default branch, so layout changes can be reviewed without a phone. Pushes made with the workflow
-    # token do not start new workflow runs.
-    if: github.event_name == 'push' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    # Renders the app screens (Robolectric, no emulator) and commits them to docs/screenshots of the pushed
+    # branch (default branch and claude/* feature branches), so layout changes can be reviewed without a phone.
+    # Pushes made with the workflow token do not start new workflow runs.
+    if: >-
+      github.event_name == 'push' && (github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+      || startsWith(github.ref, 'refs/heads/claude/'))
     needs: app
     runs-on: ubuntu-latest
     timeout-minutes: 30

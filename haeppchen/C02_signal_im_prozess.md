@@ -60,3 +60,14 @@ eine **Variable**: `y` liest den alten Zustand, also
 muss `y` **vor** `state := …` stehen → **ja**.
 Bei reinen Signalzuweisungen an *verschiedene*
 Signale wäre die Reihenfolge egal.
+
+## Kurzfragen
+<details><summary>Wann bekommt ein Signal im Prozess seinen neuen Wert?</summary>
+
+Erst wenn der Prozess suspendiert (am Ende bzw. beim nächsten wait), nach einem Delta-Zyklus. Bis dahin liest man den alten Wert.
+</details>
+
+<details><summary>Ein Prozess weist einem Signal zweimal einen Wert zu. Welcher gilt?</summary>
+
+Die letzte Zuweisung.
+</details>

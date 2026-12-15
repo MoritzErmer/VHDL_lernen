@@ -42,3 +42,14 @@ teuer.
 
 ## Klausur
 **F21 A2 F6/F7** (Bresenham), F22 A1 (Dividierwerke).
+
+## Kurzfragen
+<details><summary>Welche Operatoren sind teuer in Hardware?</summary>
+
+Multiplikation (quadratisch) und vor allem Division und Modulo mit beliebigen Werten. Schieben um Konstanten ist kostenlos.
+</details>
+
+<details><summary>Was passiert mit den abgeschnittenen Bits, wenn das Ergebnis einer Multiplikation verkürzt wird? (F22 A2 F4a)</summary>
+
+Das Ergebnis ist nur richtig, wenn die abgeschnittenen Bits alle 0 waren.
+</details>

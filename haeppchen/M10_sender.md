@@ -82,3 +82,9 @@ Weiter üben: Paritätsbit vor dem Stoppbit ergänzen (vgl. F19 A1 F9/F10); den 
 
 ## Klausur
 **Frühjahr 2019, Aufgabe 1** (asynchrone serielle Schnittstelle: Empfänger, `send_byte`, Parität). Achtung: Dort sind Ruhe- und Startpegel anders herum definiert – immer die Aufgabenstellung lesen.
+
+## Kurzfragen
+<details><summary>Wozu dient eine Variable, die jede Bitdauer in zwei Hälften teilt? (F19 A1 F7b/c)</summary>
+
+Damit der Empfänger etwa in der Mitte eines seriellen Bits abtastet.
+</details>

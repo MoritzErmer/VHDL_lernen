@@ -1,6 +1,7 @@
 package de.vhdllernen.app.logic
 
 import de.vhdllernen.app.data.AnswerMode
+import de.vhdllernen.app.data.CardProgress
 import de.vhdllernen.app.data.Course
 import de.vhdllernen.app.data.Lesson
 import de.vhdllernen.app.data.Progress
@@ -16,6 +17,7 @@ data class ExportOptions(
     val scope: ExportScope = ExportScope.TOUCHED,
     val includeTask: Boolean = true,
     val includeSolution: Boolean = false,
+    val includeCards: Boolean = true,
 )
 
 /** Builds a Markdown text the learner can paste into a chat with Claude to discuss the answers. */
@@ -35,6 +37,7 @@ object Export {
         progress: Map<String, Progress>,
         options: ExportOptions,
         date: String,
+        cards: Map<String, CardProgress> = emptyMap(),
     ): String {
         val lessons = course.lessons
         val chosen = select(course, progress, options.scope)
@@ -55,6 +58,17 @@ object Export {
             if (chosen.isEmpty()) {
                 appendLine()
                 appendLine("_(Für diese Auswahl gibt es noch keine Einträge.)_")
+            }
+            val missed = if (options.includeCards) course.cards.filter { c ->
+                cards[course.key(c.id)]?.let { it.seen && !it.lastKnown } == true
+            } else emptyList()
+            if (missed.isNotEmpty()) {
+                appendLine()
+                appendLine("---")
+                appendLine()
+                appendLine("## Kurzfragen, die ich nicht wusste")
+                appendLine("Bitte erklär mir diese noch einmal anders, mit einem kleinen Beispiel.")
+                missed.forEach { c -> appendLine("- ${c.lesson}: ${c.q}" + if (c.src.isNotEmpty()) " (${c.src})" else "") }
             }
             chosen.forEach { l ->
                 val p = progress.getValue(course.key(l.id))

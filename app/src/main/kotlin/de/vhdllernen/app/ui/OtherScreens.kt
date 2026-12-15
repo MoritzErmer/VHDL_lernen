@@ -25,6 +25,7 @@ import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -49,7 +50,14 @@ import de.vhdllernen.app.logic.ExportOptions
 import de.vhdllernen.app.logic.ExportScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import androidx.compose.material3.DatePicker
+import androidx.compose.material3.DatePickerDialog
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberDatePickerState
 import java.text.SimpleDateFormat
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
 import java.util.Date
 import java.util.Locale
 
@@ -63,7 +71,8 @@ fun ExportScreen(state: AppState, courseId: String, progress: Map<String, Progre
     var options by remember { mutableStateOf(ExportOptions()) }
     var copied by remember { mutableStateOf(false) }
     val date = remember { SimpleDateFormat("dd.MM.yyyy", Locale.GERMANY).format(Date()) }
-    val text = remember(options, progress) { Export.build(course, progress, options, date) }
+    val cards by state.progress.cards.collectAsState()
+    val text = remember(options, progress, cards) { Export.build(course, progress, options, date, cards) }
     val count = remember(options, progress) { Export.select(course, progress, options.scope).size }
 
     Column(Modifier.fillMaxSize()) {
@@ -98,6 +107,7 @@ fun ExportScreen(state: AppState, courseId: String, progress: Map<String, Progre
             }
             ToggleRow("Aufgabentext mitschicken", options.includeTask) { options = options.copy(includeTask = it) }
             ToggleRow("Musterlösung mitschicken", options.includeSolution) { options = options.copy(includeSolution = it) }
+            ToggleRow("Kurzfragen, die ich nicht wusste", options.includeCards) { options = options.copy(includeCards = it) }
 
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 PrimaryButton("Teilen …", modifier = Modifier.weight(1f), onClick = {
@@ -139,6 +149,61 @@ private fun ToggleRow(label: String, checked: Boolean, onChange: (Boolean) -> Un
     }
 }
 
+/** Exam date per course: the app counts down and suggests a daily pace. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun ExamDates(state: AppState) {
+    val p = LocalPalette.current
+    var picking by remember { mutableStateOf<String?>(null) }
+    Column(
+        Modifier.fillMaxWidth().background(p.container, CardShape).padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        state.content.courses.forEach { c ->
+            val day = state.settings.examDates[c.id]
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text(c.name, style = Type.body.copy(fontWeight = FontWeight.Medium), color = p.ink)
+                    Text(
+                        day?.let { LocalDate.ofEpochDay(it).format(DateTimeFormatter.ofPattern("EEEE, d. MMMM yyyy", Locale.GERMANY)) }
+                            ?: "kein Termin", style = Type.small, color = p.muted,
+                    )
+                }
+                if (day != null) Text(
+                    "Löschen", style = Type.small, color = p.muted,
+                    modifier = Modifier.clip(Pill).clickable { state.changeSettings { it.copy(examDates = it.examDates - c.id) } }
+                        .padding(horizontal = 10.dp, vertical = 8.dp),
+                )
+                Text(
+                    if (day == null) "Festlegen" else "Ändern", style = Type.small.copy(fontWeight = FontWeight.SemiBold),
+                    color = p.onSecondarySoft,
+                    modifier = Modifier.clip(Pill).background(p.secondarySoft).clickable { picking = c.id }
+                        .padding(horizontal = 14.dp, vertical = 8.dp),
+                )
+            }
+        }
+        Text(
+            "Mit Termin zeigt die App, wie viele Tage bleiben und wie viele neue Häppchen pro Tag du schaffen solltest.",
+            style = Type.small, color = p.muted,
+        )
+    }
+    val course = picking ?: return
+    val initial = (state.settings.examDates[course] ?: LocalDate.now().plusDays(30).toEpochDay()) * 86_400_000L
+    val picker = rememberDatePickerState(initialSelectedDateMillis = initial)
+    DatePickerDialog(
+        onDismissRequest = { picking = null },
+        confirmButton = {
+            TextButton(onClick = {
+                picker.selectedDateMillis?.let { ms ->
+                    state.changeSettings { it.copy(examDates = it.examDates + (course to Math.floorDiv(ms, 86_400_000L))) }
+                }
+                picking = null
+            }) { Text("OK") }
+        },
+        dismissButton = { TextButton(onClick = { picking = null }) { Text("Abbrechen") } },
+    ) { DatePicker(state = picker) }
+}
+
 private data class ResetTarget(val courseId: String?, val label: String)
 
 @Composable
@@ -163,6 +228,9 @@ fun InfoScreen(state: AppState) {
                     }
                 }
             }
+
+            SectionLabel("Klausurtermine", Modifier.padding(top = 10.dp))
+            ExamDates(state)
 
             SectionLabel("Inhalte", Modifier.padding(top = 10.dp))
             Column(

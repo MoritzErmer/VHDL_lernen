@@ -42,3 +42,14 @@ Kombinationen an und endet mit `wait;`.
 ## Klausur
 **F20 A1 F2b** (ohne Wait-Statement), Skript Kap.
 3.3.
+
+## Kurzfragen
+<details><summary>Warum ist ein Prozess mit `wait for` nicht synthetisierbar? (F19 A1 F3c)</summary>
+
+Hardware kennt keine absoluten Wartezeiten. `wait for` ist nur in der Simulation sinnvoll.
+</details>
+
+<details><summary>Welche vier Formen von wait gibt es?</summary>
+
+`wait;` (für immer), `wait for t;`, `wait on s;`, `wait until bedingung;`.
+</details>

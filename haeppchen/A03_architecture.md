@@ -59,3 +59,14 @@ Das ist ein Schritt einer CRC-Berechnung
 
 ## Klausur
 **Frühjahr 2024, A1 F1b** – genau diese Aufgabe.
+
+## Kurzfragen
+<details><summary>Was steht zwischen `architecture … is` und `begin`?</summary>
+
+Der Deklarationsteil: interne Signale, Konstanten, Typen, Komponenten, Funktionen.
+</details>
+
+<details><summary>Kann eine Entity mehrere Architectures haben?</summary>
+
+Ja, z. B. behav und struct. Bei der Instanziierung bzw. Konfiguration wird eine ausgewählt.
+</details>

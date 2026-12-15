@@ -55,3 +55,9 @@ end function "-";
 ## Klausur
 **F22 A2 F3, F5, F6** (Operatoren für `fractional`
 und `complex`).
+
+## Kurzfragen
+<details><summary>Was bedeutet eine Funktion mit Namen in Anführungszeichen, z. B. `"+"`? (F22 A2 F3)</summary>
+
+Sie überlädt den Operator und kann in Infix-Notation aufgerufen werden, z. B. `a + b`.
+</details>

@@ -55,3 +55,9 @@ Kein Reset: Speicher werden in Hardware nicht gelöscht (zu teuer).
 
 ## Klausur
 **F19 A2 F5–F7** (`ram` mit `ADDR_WIDTH`, `DATA_WIDTH`, Lesemultiplexer), F24 A2 F10 (Stack).
+
+## Kurzfragen
+<details><summary>Warum modelliert man Lesen und Schreiben eines RAM in zwei Prozessen? (F19 A2 F5b)</summary>
+
+Das Schreiben erfolgt synchron zum Takt, das Lesen asynchron (kombinatorisch).
+</details>

@@ -64,3 +64,14 @@ end process;
 H19 A1 F4: „Verwenden Sie ausschließlich
 If-Statements“. Automaten (Block F) bestehen fast
 nur aus `case`.
+
+## Kurzfragen
+<details><summary>Was muss eine case-Anweisung abdecken?</summary>
+
+Alle Werte des Ausdrucks, sonst `when others =>`.
+</details>
+
+<details><summary>if-elsif oder case: was erzeugt eine Prioritätslogik?</summary>
+
+if-elsif: Die Bedingungen werden der Reihe nach geprüft. case ist ein Multiplexer ohne Priorität.
+</details>

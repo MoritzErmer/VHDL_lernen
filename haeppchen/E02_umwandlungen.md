@@ -56,3 +56,14 @@ In fast jeder Architecture nötig, z.B. **H19 A1 F8**
 (`r(to_integer(unsigned(s)))`), F20 A1 F5.
 
 Am Rechner: `am_rechner/L02/rechner_8bit.vhd`
+
+## Kurzfragen
+<details><summary>Wie wandelt man std_logic_vector in integer um?</summary>
+
+`to_integer(unsigned(v))` (bzw. signed).
+</details>
+
+<details><summary>Wie wandelt man integer in einen std_logic_vector der Breite N um?</summary>
+
+`std_logic_vector(to_unsigned(i, N))`.
+</details>

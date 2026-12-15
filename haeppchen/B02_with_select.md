@@ -57,3 +57,9 @@ Decoder: **Frühjahr 2020, A2 F1/F2**,
 Multiplexer: **F20 A2 F3/F4**.
 
 Am Rechner: `am_rechner/L03/mux4.vhd`, `siebenseg.vhd`
+
+## Kurzfragen
+<details><summary>Was muss bei `with … select` immer abgedeckt sein?</summary>
+
+Alle möglichen Werte des Auswahlausdrucks, meist mit `when others`.
+</details>

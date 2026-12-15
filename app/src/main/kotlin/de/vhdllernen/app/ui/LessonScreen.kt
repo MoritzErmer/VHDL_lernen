@@ -48,6 +48,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.runtime.collectAsState
 
 private enum class SolutionTab(val label: String) { COMPARE("Abgleich"), SOLUTION("Musterlösung") }
 
@@ -75,6 +76,11 @@ fun LessonScreen(state: AppState, courseId: String, id: String, progress: Map<St
                         modifier = Modifier.clip(Pill).background(p.secondarySoft).padding(horizontal = 10.dp, vertical = 4.dp))
                 }
                 Text(lesson.title, style = Type.title, color = p.ink)
+                val now = remember(prog) { System.currentTimeMillis() }
+                lessonStatus(prog, now)?.let { Text(it, style = Type.small, color = p.muted) }
+                if (lesson.exams.isNotEmpty()) Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    lesson.exams.forEach { Chip(it, p.tertiarySoft, p.onTertiarySoft) }
+                }
             }
             if (lesson.ziel.isNotEmpty()) {
                 Column(Modifier.fillMaxWidth().background(p.accentSoft, CardShape).padding(16.dp),
@@ -100,8 +106,54 @@ fun LessonScreen(state: AppState, courseId: String, id: String, progress: Map<St
                     Nodes(lesson.klausur, openLesson, lang = course.lang)
                 }
             }
+            if (lesson.cards.isNotEmpty()) LessonCards(state, course, lesson)
             PrevNext(course, lesson) { openLesson(it) }
             Spacer(Modifier.navigationBarsPadding())
+        }
+    }
+}
+
+/** The flash cards of a lesson: tap to see the answer, then say whether you knew it. */
+@Composable
+private fun LessonCards(state: AppState, course: Course, lesson: Lesson) {
+    val p = LocalPalette.current
+    val cards by state.progress.cards.collectAsState()
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            SectionLabel("Kurzfragen · ${lesson.cards.size}", Modifier.weight(1f))
+            Text(
+                "Als Training", style = Type.small.copy(fontWeight = FontWeight.SemiBold), color = p.onSecondarySoft,
+                modifier = Modifier.clip(Pill).background(p.secondarySoft)
+                    .clickable { state.open(Screen.Quiz(course.id, "L:${lesson.id}")) }
+                    .padding(horizontal = 16.dp, vertical = 8.dp),
+            )
+        }
+        Text("Erst selbst antworten, dann aufdecken.", style = Type.small, color = p.muted)
+        lesson.cards.forEach { c ->
+            val key = course.key(c.id)
+            val cp = cards[key]
+            var open by rememberSaveable(key) { mutableStateOf(false) }
+            Column(
+                Modifier.fillMaxWidth().clip(CardShape).background(p.container).clickable { open = !open }.padding(14.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Row(verticalAlignment = Alignment.Top) {
+                    Text(inlineText(c.q, p) {}, style = Type.body.copy(fontWeight = FontWeight.Medium), color = p.ink,
+                        modifier = Modifier.weight(1f))
+                    if (cp?.seen == true) Text(
+                        if (cp.lastKnown) "gewusst" else "nochmal", style = Type.label,
+                        color = if (cp.lastKnown) p.ok else p.bad, modifier = Modifier.padding(start = 8.dp),
+                    )
+                }
+                if (c.src.isNotEmpty()) Chip(c.src, p.tertiarySoft, p.onTertiarySoft)
+                if (open) {
+                    Nodes(c.a, { state.open(Screen.Lesson(course.id, it)) }, lang = course.lang)
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        SecondaryButton("Nicht gewusst", { state.progress.answerCard(key, false); open = false }, Modifier.weight(1f))
+                        PrimaryButton("Gewusst", { state.progress.answerCard(key, true); open = false }, Modifier.weight(1f))
+                    }
+                } else Text("Antwort zeigen", style = Type.small.copy(fontWeight = FontWeight.SemiBold), color = p.accent)
+            }
         }
     }
 }
@@ -126,7 +178,10 @@ private fun AnswerArea(state: AppState, course: Course, lesson: Lesson, key: Str
             value = answer,
             onChange = { v ->
                 answer = v
-                if (v.text != prog.answer) state.progress.update(key) { it.copy(answer = v.text) }
+                if (v.text != prog.answer) {
+                    state.progress.noteWork(key)
+                    state.progress.update(key) { it.copy(answer = v.text) }
+                }
             },
             code = code,
             lang = course.lang,
@@ -136,7 +191,10 @@ private fun AnswerArea(state: AppState, course: Course, lesson: Lesson, key: Str
         if (!prog.revealed) {
             PrimaryButton(
                 if (answer.text.isBlank()) "Lösung zeigen" else "Mit Lösung abgleichen",
-                onClick = { state.progress.update(key) { it.copy(revealed = true) } },
+                onClick = {
+                    state.progress.noteWork(key)
+                    state.progress.update(key) { it.copy(revealed = true) }
+                },
                 modifier = Modifier.fillMaxWidth(),
             )
         }
@@ -181,7 +239,7 @@ private fun AnswerArea(state: AppState, course: Course, lesson: Lesson, key: Str
                     Modifier.weight(1f).clip(Pill)
                         .background(c.copy(alpha = if (on) (if (p.dark) 0.34f else 0.22f) else (if (p.dark) 0.12f else 0.08f)))
                         .then(if (on) Modifier.border(2.dp, c, Pill) else Modifier)
-                        .clickable { state.progress.update(key) { it.copy(rating = if (on) Rating.U else r) } }
+                        .clickable { state.progress.rate(key, if (on) Rating.U else r) }
                         .padding(vertical = 10.dp, horizontal = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.Center,
