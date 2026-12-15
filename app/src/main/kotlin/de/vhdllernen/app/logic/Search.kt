@@ -15,6 +15,7 @@ object Search {
             is Node.ListBlock -> n.items.joinToString("\n")
             is Node.Table -> n.rows.joinToString("\n") { it.joinToString(" ") }
             is Node.Diagram -> n.alt
+            is Node.Heading -> n.text
             is Node.Math -> MathParser.plain(MathParser.parse(n.tex.replace("\\\\", " ").replace("&", " ")))
         }
     }

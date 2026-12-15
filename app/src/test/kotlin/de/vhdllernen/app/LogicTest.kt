@@ -21,6 +21,7 @@ import de.vhdllernen.app.logic.MathItem
 import de.vhdllernen.app.logic.MathParser
 import de.vhdllernen.app.ui.tableWidths
 import de.vhdllernen.app.ui.firstSteps
+import de.vhdllernen.app.ui.headingSteps
 import de.vhdllernen.app.ui.solutionSteps
 import de.vhdllernen.app.logic.Checks
 import de.vhdllernen.app.data.Check
@@ -388,6 +389,11 @@ class LogicTest {
         assertEquals(2, two.size)
         assertEquals(listOf("1"), (two[1] as Node.ListBlock).items)
         assertEquals(nodes, firstSteps(nodes, 5))
+        val titled = listOf(Node.Paragraph("Vorab"), Node.Heading("Ansatz"), Node.Math("x"), Node.Heading("Ergebnis"), Node.Paragraph("y"))
+        val steps = headingSteps(titled)!!
+        assertEquals(listOf("", "Ansatz", "Ergebnis"), steps.map { it.first })
+        assertEquals(3, solutionSteps(titled))
+        assertEquals(null, headingSteps(nodes))
     }
 
     @Test

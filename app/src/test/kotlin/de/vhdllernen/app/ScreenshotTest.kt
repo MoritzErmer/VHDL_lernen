@@ -12,6 +12,7 @@ import androidx.compose.ui.test.performTextInput
 import de.vhdllernen.app.data.Progress
 import de.vhdllernen.app.data.Rating
 import de.vhdllernen.app.data.ThemeMode
+import de.vhdllernen.app.data.LessonLayout
 import org.junit.Assume.assumeTrue
 import org.junit.Rule
 import org.junit.Test
@@ -62,9 +63,9 @@ class ScreenshotTest {
         }
         compose.setContent { VhdlApp(state) }
 
-        fun show(theme: ThemeMode, vararg screens: Screen) {
+        fun show(theme: ThemeMode, vararg screens: Screen, layout: LessonLayout = LessonLayout.PAGE) {
             compose.runOnUiThread {
-                state.changeSettings { it.copy(theme = theme, openBlocks = setOf("vhdl:A")) }
+                state.changeSettings { it.copy(theme = theme, openBlocks = setOf("vhdl:A"), lessonLayout = layout) }
                 state.stack.clear()
                 state.stack.addAll(screens)
             }
@@ -105,8 +106,10 @@ class ScreenshotTest {
         // Step-by-step solution and the quick checks, operated like a user would.
         compose.runOnUiThread { state.progress.update("rt:A07") { it.copy(revealed = true) } }
         show(ThemeMode.LIGHT, Screen.Courses, Screen.Lesson("rt", "A07"))
-        compose.onNodeWithText("Nächster Schritt").performScrollTo().performClick()
-        compose.onNodeWithText("Nächster Schritt").performScrollTo().performClick()
+        repeat(3) { compose.onNodeWithText("Nächster Schritt").performScrollTo().performClick() }
+        compose.onAllNodesWithText("Hatte ich auch")[0].performScrollTo().performClick()
+        compose.onAllNodesWithText("Hatte ich auch")[1].performScrollTo().performClick()
+        compose.onAllNodesWithText("Anders")[2].performScrollTo().performClick()
         compose.onNodeWithText("Nächster Schritt").performScrollTo()
         capture("18-rt-schritte")
         compose.onNodeWithText("höchste Potenz", substring = true).performScrollTo().performClick()
@@ -119,6 +122,21 @@ class ScreenshotTest {
         compose.onNodeWithText("Kurz prüfen", substring = true).performScrollTo()
         capture("19-rt-pruefen")
         shot("20-rt-uebersicht", ThemeMode.LIGHT, Screen.Courses, Screen.Home("rt"))
+
+        // Layout variants of the lesson screen.
+        show(ThemeMode.LIGHT, Screen.Courses, Screen.Lesson("rt", "A02"), layout = LessonLayout.TABS)
+        capture("21-variante-reiter-lernen")
+        compose.onNodeWithText("Üben").performClick()
+        capture("22-variante-reiter-ueben")
+        show(ThemeMode.LIGHT, Screen.Courses, Screen.Lesson("rt", "A07"), layout = LessonLayout.FOCUS)
+        capture("23-variante-fokus-start")
+        compose.onNodeWithText("Weiter: Üben").performClick()
+        capture("24-variante-fokus-ueben")
+        show(ThemeMode.DARK, Screen.Courses, Screen.Lesson("rt", "A02"), layout = LessonLayout.FOCUS)
+        compose.onNodeWithText("Weiter: Üben").performClick()
+        compose.onNodeWithText("Weiter: Prüfen").performClick()
+        capture("25-variante-fokus-pruefen-dunkel")
+        show(ThemeMode.LIGHT, Screen.Courses)
         state.progress.reset()
     }
 }

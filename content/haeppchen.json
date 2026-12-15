@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "version": "7361835cf282",
+ "version": "c7e9eac82004",
  "revision": 0,
  "courses": [
   {
@@ -46714,7 +46714,7 @@
        "s": "**Rezept** (Beispiel [A06](#A06), N = 1 + $KK_{1}$ + $KK_{2}$):"
       },
       {
-       "t": "ol",
+       "t": "ul",
        "items": [
         "Koeffizientenvergleich pro Potenz von p:"
        ]
@@ -46724,42 +46724,111 @@
        "s": "p^{2}:  q_{2}T^{2} & = \\frac{T_{1}T_{2}}{N} \\\\ p^{1}:  T & = \\frac{T_{1} + T_{2} + KK_{2}T_{1}}{N} \\\\ p^{0}:  K_{w} & = \\frac{K}{N}"
       },
       {
-       "t": "ol",
+       "t": "ul",
        "items": [
-        "Start beim höchsten p: erst N, dann K = $K_{w}$·N, dann $KK_{2}$, zuletzt $KK_{1}$ = N − 1 − $KK_{2}$."
+        "Start beim höchsten p: erst N, dann K = $K_{w}$·N, dann $KK_{2}$, zuletzt $KK_{1}$ = N − 1 − $KK_{2}$"
        ]
       }
      ],
      "aufgabe": [
       {
        "t": "p",
-       "s": "$T_{1}$ = 10 ms, $T_{2}$ = 2 ms. Gefordert: $K_{w}$ = 1, T = 2 ms, $q_{2}$ = 0,5. Gesucht: N, K, $K_{2}$, $K_{1}$."
+       "s": "Regelkreis aus [A06](#A06): $T_{1}$ = 10 ms, $T_{2}$ = 2 ms. Gefordert: $K_{w}$ = 1, T = 2 ms, Butterworth ($q_{2}$ = 0,5)."
+      },
+      {
+       "t": "ol",
+       "items": [
+        "Sollübertragungsfunktion aufstellen.",
+        "N, K, $K_{2}$, $K_{1}$ berechnen.",
+        "Probe."
+       ]
       }
      ],
-     "aufgabeMd": "$T_{1}$ = 10 ms, $T_{2}$ = 2 ms. Gefordert: $K_{w}$ = 1, T = 2 ms, $q_{2}$ = 0,5. Gesucht: N, K, $K_{2}$, $K_{1}$.",
+     "aufgabeMd": "Regelkreis aus [A06](#A06): $T_{1}$ = 10 ms, $T_{2}$ = 2 ms. Gefordert: $K_{w}$ = 1, T = 2 ms, Butterworth ($q_{2}$ = 0,5).\n1. Sollübertragungsfunktion aufstellen.\n2. N, K, $K_{2}$, $K_{1}$ berechnen.\n3. Probe.",
      "loesung": [
       {
-       "t": "math",
-       "s": "N = \\frac{T_{1}T_{2}}{q_{2}T^{2}} = \\frac{20 ms^{2}}{0,5·4 ms^{2}} = 10"
+       "t": "h",
+       "s": "Sollübertragungsfunktion (n = 2)"
       },
       {
        "t": "math",
-       "s": "K = K_{w}·N = 10"
+       "s": "\\frac{x}{w} \\overset{!}{=} \\frac{1}{1 + pT + p^{2}·0,5·T^{2}}"
       },
       {
-       "t": "math",
-       "s": "KK_{2} = \\frac{T·N − T_{1} − T_{2}}{T_{1}} = \\frac{20 − 12}{10} = 0,8  →  K_{2} = 0,08"
+       "t": "ul",
+       "items": [
+        "Ordnung n = 2 → nur $q_{2}$ nötig",
+        "Butterworth: $q_{2}$ = 0,5 aus der Tabelle"
+       ]
       },
       {
-       "t": "math",
-       "s": "KK_{1} = N − 1 − KK_{2} = 8,2  →  K_{1} = 0,82"
+       "t": "h",
+       "s": "Koeffizienten gegenüberstellen"
       },
       {
        "t": "p",
-       "s": "Probe: K/N = 1"
+       "s": "Ist-ÜF aus A06 durch N teilen, damit vorne 1 steht:"
+      },
+      {
+       "t": "math",
+       "s": "\\frac{x}{w} = \\frac{K/N}{1 + p\\frac{T_{1} + T_{2} + KK_{2}T_{1}}{N} + p^{2}\\frac{T_{1}T_{2}}{N}}"
+      },
+      {
+       "t": "h",
+       "s": "$p^{2}$: N bestimmen"
+      },
+      {
+       "t": "math",
+       "s": "q_{2}T^{2} = \\frac{T_{1}T_{2}}{N}  →  N = \\frac{T_{1}T_{2}}{q_{2}T^{2}} = \\frac{20 ms^{2}}{0,5·4 ms^{2}} = 10"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "Einheiten kürzen sich (ms² / ms²) → N dimensionslos "
+       ]
+      },
+      {
+       "t": "h",
+       "s": "$p^{0}$: K bestimmen"
+      },
+      {
+       "t": "math",
+       "s": "K_{w} = \\frac{K}{N}  →  K = K_{w}·N = 10"
+      },
+      {
+       "t": "h",
+       "s": "$p^{1}$: $K_{2}$ bestimmen"
+      },
+      {
+       "t": "math",
+       "s": "T·N = T_{1} + T_{2} + KK_{2}T_{1}  →  KK_{2} = \\frac{T·N − T_{1} − T_{2}}{T_{1}} = \\frac{20 − 12}{10} = 0,8"
+      },
+      {
+       "t": "math",
+       "s": "K_{2} = \\frac{0,8}{K} = 0,08"
+      },
+      {
+       "t": "h",
+       "s": "$K_{1}$ aus N"
+      },
+      {
+       "t": "math",
+       "s": "KK_{1} = N − 1 − KK_{2} = 10 − 1 − 0,8 = 8,2  →  K_{1} = 0,82"
+      },
+      {
+       "t": "h",
+       "s": "Probe"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "$p^{0}$: K/N = 10/10 = 1 = $K_{w}$ ",
+        "$p^{1}$: (10 + 2 + 0,8·10)/10 = 2 ms = T ",
+        "typischer Fehler: $KK_{2}$ mit $K_{2}$ verwechseln (Faktor K vergessen)"
+       ]
       }
      ],
-     "loesungMd": "$$N = \\frac{T_{1}T_{2}}{q_{2}T^{2}} = \\frac{20 ms^{2}}{0,5·4 ms^{2}} = 10$$\n\n$$K = K_{w}·N = 10$$\n\n$$KK_{2} = \\frac{T·N − T_{1} − T_{2}}{T_{1}} = \\frac{20 − 12}{10} = 0,8  →  K_{2} = 0,08$$\n\n$$KK_{1} = N − 1 − KK_{2} = 8,2  →  K_{1} = 0,82$$\n\nProbe: K/N = 1",
+     "loesungMd": "### Sollübertragungsfunktion (n = 2)\n$$\\frac{x}{w} \\overset{!}{=} \\frac{1}{1 + pT + p^{2}·0,5·T^{2}}$$\n- Ordnung n = 2 → nur $q_{2}$ nötig\n- Butterworth: $q_{2}$ = 0,5 aus der Tabelle\n\n### Koeffizienten gegenüberstellen\nIst-ÜF aus A06 durch N teilen, damit vorne 1 steht:\n$$\\frac{x}{w} = \\frac{K/N}{1 + p\\frac{T_{1} + T_{2} + KK_{2}T_{1}}{N} + p^{2}\\frac{T_{1}T_{2}}{N}}$$\n\n### $p^{2}$: N bestimmen\n$$q_{2}T^{2} = \\frac{T_{1}T_{2}}{N}  →  N = \\frac{T_{1}T_{2}}{q_{2}T^{2}} = \\frac{20 ms^{2}}{0,5·4 ms^{2}} = 10$$\n- Einheiten kürzen sich (ms² / ms²) → N dimensionslos \n\n### $p^{0}$: K bestimmen\n$$K_{w} = \\frac{K}{N}  →  K = K_{w}·N = 10$$\n\n### $p^{1}$: $K_{2}$ bestimmen\n$$T·N = T_{1} + T_{2} + KK_{2}T_{1}  →  KK_{2} = \\frac{T·N − T_{1} − T_{2}}{T_{1}} = \\frac{20 − 12}{10} = 0,8$$\n$$K_{2} = \\frac{0,8}{K} = 0,08$$\n\n### $K_{1}$ aus N\n$$KK_{1} = N − 1 − KK_{2} = 10 − 1 − 0,8 = 8,2  →  K_{1} = 0,82$$\n\n### Probe\n- $p^{0}$: K/N = 10/10 = 1 = $K_{w}$ \n- $p^{1}$: (10 + 2 + 0,8·10)/10 = 2 ms = T \n- typischer Fehler: $KK_{2}$ mit $K_{2}$ verwechseln (Faktor K vergessen)",
      "klausur": [
       {
        "t": "p",

@@ -45,6 +45,7 @@ import de.vhdllernen.app.data.ContentRepository
 import de.vhdllernen.app.data.ContentSource
 import de.vhdllernen.app.data.Progress
 import de.vhdllernen.app.data.ThemeMode
+import de.vhdllernen.app.data.LessonLayout
 import de.vhdllernen.app.logic.Export
 import de.vhdllernen.app.logic.ExportOptions
 import de.vhdllernen.app.logic.ExportScope
@@ -228,6 +229,17 @@ fun InfoScreen(state: AppState) {
                     }
                 }
             }
+
+            SectionLabel("Häppchen-Ansicht", Modifier.padding(top = 10.dp))
+            Segmented(LessonLayout.entries, state.settings.lessonLayout, { it.label },
+                { m -> state.changeSettings { it.copy(lessonLayout = m) } }, Modifier.fillMaxWidth())
+            Text(
+                when (state.settings.lessonLayout) {
+                    LessonLayout.PAGE -> "Alles untereinander, zum Durchscrollen."
+                    LessonLayout.TABS -> "Reiter Lernen · Üben · Prüfen, wenig Scrollen."
+                    LessonLayout.FOCUS -> "Ein Schritt pro Bildschirm, mit Fortschrittsbalken."
+                }, style = Type.small, color = p.muted,
+            )
 
             SectionLabel("Klausurtermine", Modifier.padding(top = 10.dp))
             ExamDates(state)

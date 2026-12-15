@@ -20,28 +20,49 @@ $$\frac{x}{w} \overset{!}{=} K_{w} · \frac{1}{1 + pT + p^{2}q_{2}T^{2} + … + 
 | ITAE | 0,5 | 0,3786 · 0,1006 |
 
 **Rezept** (Beispiel [A06](A06_fuehrungs_uef.md), N = 1 + $KK_{1}$ + $KK_{2}$):
-1. Koeffizientenvergleich pro Potenz von p:
+- Koeffizientenvergleich pro Potenz von p:
 $$
 p^{2}:  q_{2}T^{2} & = \frac{T_{1}T_{2}}{N} \\
 p^{1}:  T & = \frac{T_{1} + T_{2} + KK_{2}T_{1}}{N} \\
 p^{0}:  K_{w} & = \frac{K}{N}
 $$
-2. Start beim höchsten p: erst N, dann K = $K_{w}$·N, dann $KK_{2}$, zuletzt $KK_{1}$ = N − 1 − $KK_{2}$.
+- Start beim höchsten p: erst N, dann K = $K_{w}$·N, dann $KK_{2}$, zuletzt $KK_{1}$ = N − 1 − $KK_{2}$
 
 ## Aufgabe
-$T_{1}$ = 10 ms, $T_{2}$ = 2 ms. Gefordert: $K_{w}$ = 1, T = 2 ms, $q_{2}$ = 0,5. Gesucht: N, K, $K_{2}$, $K_{1}$.
+Regelkreis aus [A06](A06_fuehrungs_uef.md): $T_{1}$ = 10 ms, $T_{2}$ = 2 ms. Gefordert: $K_{w}$ = 1, T = 2 ms, Butterworth ($q_{2}$ = 0,5).
+1. Sollübertragungsfunktion aufstellen.
+2. N, K, $K_{2}$, $K_{1}$ berechnen.
+3. Probe.
 
 <details><summary>Lösung</summary>
 
-$$N = \frac{T_{1}T_{2}}{q_{2}T^{2}} = \frac{20 ms^{2}}{0,5·4 ms^{2}} = 10$$
+### Sollübertragungsfunktion (n = 2)
+$$\frac{x}{w} \overset{!}{=} \frac{1}{1 + pT + p^{2}·0,5·T^{2}}$$
+- Ordnung n = 2 → nur $q_{2}$ nötig
+- Butterworth: $q_{2}$ = 0,5 aus der Tabelle
 
-$$K = K_{w}·N = 10$$
+### Koeffizienten gegenüberstellen
+Ist-ÜF aus A06 durch N teilen, damit vorne 1 steht:
+$$\frac{x}{w} = \frac{K/N}{1 + p\frac{T_{1} + T_{2} + KK_{2}T_{1}}{N} + p^{2}\frac{T_{1}T_{2}}{N}}$$
 
-$$KK_{2} = \frac{T·N − T_{1} − T_{2}}{T_{1}} = \frac{20 − 12}{10} = 0,8  →  K_{2} = 0,08$$
+### $p^{2}$: N bestimmen
+$$q_{2}T^{2} = \frac{T_{1}T_{2}}{N}  →  N = \frac{T_{1}T_{2}}{q_{2}T^{2}} = \frac{20 ms^{2}}{0,5·4 ms^{2}} = 10$$
+- Einheiten kürzen sich (ms² / ms²) → N dimensionslos ✓
 
-$$KK_{1} = N − 1 − KK_{2} = 8,2  →  K_{1} = 0,82$$
+### $p^{0}$: K bestimmen
+$$K_{w} = \frac{K}{N}  →  K = K_{w}·N = 10$$
 
-Probe: K/N = 1 ✓
+### $p^{1}$: $K_{2}$ bestimmen
+$$T·N = T_{1} + T_{2} + KK_{2}T_{1}  →  KK_{2} = \frac{T·N − T_{1} − T_{2}}{T_{1}} = \frac{20 − 12}{10} = 0,8$$
+$$K_{2} = \frac{0,8}{K} = 0,08$$
+
+### $K_{1}$ aus N
+$$KK_{1} = N − 1 − KK_{2} = 10 − 1 − 0,8 = 8,2  →  K_{1} = 0,82$$
+
+### Probe
+- $p^{0}$: K/N = 10/10 = 1 = $K_{w}$ ✓
+- $p^{1}$: (10 + 2 + 0,8·10)/10 = 2 ms = T ✓
+- typischer Fehler: $KK_{2}$ mit $K_{2}$ verwechseln (Faktor K vergessen)
 </details>
 
 ## Check

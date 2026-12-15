@@ -11,6 +11,8 @@ sealed interface Node {
     data class Table(val rows: List<List<String>>) : Node
     /** A display formula in the syntax of logic.MathParser (lines separated by \\, cells by &). */
     data class Math(val tex: String) : Node
+    /** A sub heading; in a solution it starts a step ("### Ansatz"). */
+    data class Heading(val text: String) : Node
     /** A diagram as drawing primitives in diagram units (see tools/build_diagrams.py). */
     data class Diagram(val id: String, val alt: String, val width: Float, val height: Float, val prims: List<Prim>) : Node
 }
@@ -219,6 +221,7 @@ object ContentParser {
             "table" -> Node.Table(n.getJSONArray("rows").let { rows -> (0 until rows.length()).map { rows.getJSONArray(it).strings() } })
             "diagram" -> diagram(n)
             "math" -> Node.Math(n.str("s", 4000))
+            "h" -> Node.Heading(n.str("s", 200))
             else -> null // unknown node types from newer content are skipped, not fatal
         }
     } ?: emptyList()

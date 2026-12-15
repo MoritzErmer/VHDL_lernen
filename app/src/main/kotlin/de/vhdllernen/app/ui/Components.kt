@@ -108,6 +108,8 @@ fun Nodes(nodes: List<Node>, onLesson: (String) -> Unit, modifier: Modifier = Mo
                 is Node.Table -> TableBlock(node.rows, math, onLesson)
                 is Node.Diagram -> DiagramView(node)
                 is Node.Math -> MathBlock(node.tex)
+                is Node.Heading -> Text(inlineText(node.text, p, math, onLesson), style = Type.body.copy(fontWeight = FontWeight.SemiBold),
+                    color = p.ink, modifier = Modifier.padding(top = 4.dp))
             }
         }
     }

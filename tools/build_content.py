@@ -173,6 +173,12 @@ def to_nodes(md: str) -> list:
             nodes.append({"t": "math", "s": tex})
             i += 1
             continue
+        heading = re.match(r"^###\s+(.+?)\s*$", line)
+        if heading:                                 # sub heading; in a solution it starts a step
+            flush_para(); flush_list()
+            nodes.append({"t": "h", "s": heading.group(1)})
+            i += 1
+            continue
         fence = re.match(r"^(\s*)```(\w*)\s*$", line)
         if fence:
             flush_para(); flush_list()
