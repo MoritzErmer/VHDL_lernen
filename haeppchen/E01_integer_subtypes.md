@@ -56,3 +56,14 @@ Faustregel für Generics und Konstanten:
 **F19 A1 F3a** (`BAUD_RATE` positive), **F19 A2 F10a**
 (`ADDR_WIDTH` natural), F20 A1 F1b („Konstante N
 geeigneten Typs“), F23 A1 F6a.
+
+## Kurzfragen
+<details><summary>Warum hat eine Konstante BAUD_RATE den Typ positive? (F19 A1 F3a)</summary>
+
+Nur Baud-Raten größer 0 ergeben Sinn.
+</details>
+
+<details><summary>Wie viele Bit synthetisiert das Tool für `integer range 0 to 9`?</summary>
+
+4 Bit.
+</details>

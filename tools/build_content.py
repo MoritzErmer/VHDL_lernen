@@ -9,6 +9,11 @@ The app renders this JSON natively (no HTML/WebView), so downloaded content can
 never execute code. Supported markdown subset: paragraphs, fenced code blocks,
 tables, bullet/numbered lists and inline **bold**, `code`, [links](...).
 
+Optional section "## Kurzfragen": flash cards for quick exam questions, each written as
+<details><summary>Question (F24 A1 F2)</summary> answer markdown </details>. A trailing exam code in
+parentheses becomes the card's source. Each lesson also gets "exams": the exam codes (F24, H19, ...) named in its
+Klausur section and in its cards, so the app can group lessons by exam.
+
 Usage (repo root):  python3 tools/build_content.py [--ra PATH] [--revision N]
                     python3 tools/build_content.py --check   -> exit 1 if the file is outdated
 """
@@ -32,6 +37,28 @@ COURSES = [
 ]
 EMOJI = re.compile("[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF\u23E9-\u23FA\uFE0F\u200D]")
 ID_RE = re.compile(r"^[A-Z]\d\d$")
+# Exam codes like F24 (Frühjahr 2024) or H19 (Herbst 2019). Question numbers such as "A1 F10" are excluded.
+EXAM_RE = re.compile(r"(?<![A-Za-z0-9])(?<!A\d )(?<!A\d\d )([FH](?:1[5-9]|2\d))(?![0-9])")
+CARD_RE = re.compile(r"<details><summary>(.*?)</summary>(.*?)</details>", re.S)
+SOURCE_RE = re.compile(r"\s*\(((?:[FH]\d\d|Ü\d+)(?:[ ,][^()]*)?)\)\s*$")
+
+
+def exam_codes(text: str) -> list:
+    return sorted(set(EXAM_RE.findall(text)))
+
+
+def cards(hid: str, md: str) -> list:
+    out, seen = [], set()
+    for q, a in CARD_RE.findall(md):
+        q = EMOJI.sub("", q).strip()
+        src = SOURCE_RE.search(q)
+        question = SOURCE_RE.sub("", q).strip() if src else q
+        cid = hid + "." + hashlib.sha1(question.encode()).hexdigest()[:6]
+        if cid in seen or not a.strip():
+            raise SystemExit(f"{hid}: Kurzfrage doppelt oder ohne Antwort: {question}")
+        seen.add(cid)
+        out.append({"id": cid, "q": question, "a": to_nodes(a), "src": src.group(1) if src else ""})
+    return out
 
 
 def clean(md: str) -> str:
@@ -160,7 +187,7 @@ def parse(path: str, lang: str) -> dict:
     for line in lines[3:]:
         if line.startswith("## "):
             head = line[3:]
-            current = next((k for k in ("Ziel", "Erklärung", "Aufgabe", "Klausur") if k in head), head)
+            current = next((k for k in ("Ziel", "Erklärung", "Aufgabe", "Klausur", "Kurzfragen") if k in head), head)
             sections[current] = []
         elif current:
             sections[current].append(line)
@@ -189,6 +216,8 @@ def parse(path: str, lang: str) -> dict:
         "loesung": to_nodes(loesung),
         "loesungMd": clean(loesung),
         "klausur": to_nodes(sec.get("Klausur", "")),
+        "cards": (deck := cards(hid, sec.get("Kurzfragen", ""))),
+        "exams": exam_codes(sec.get("Klausur", "") + " " + " ".join(c["src"] for c in deck)),
     }
 
 

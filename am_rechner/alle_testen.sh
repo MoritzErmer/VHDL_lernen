@@ -24,6 +24,7 @@ r=am_rechner
          $r/L10/modular.vhd $r/L10/tb_block_l.vhd
 ./sim.sh tb_bausteine          $r/L11/bausteine.vhd $r/L11/tb_bausteine.vhd
 ./sim.sh tb_klausur            $r/L09/crc.vhd $r/L09/mult.vhd $r/L09/tb_klausur.vhd
+./sim.sh tb_lru               $r/L09/lru.vhd $r/L09/tb_lru.vhd
 ./sim.sh tb_projekte           $r/L12/projekte_fsm.vhd $r/L12/projekte_klausur.vhd $r/L12/tb_projekte.vhd
 ./sim.sh tb_senso              $r/L13/senso.vhd $r/L13/tb_senso.vhd
 STOP=1ms ./sim.sh galois_lfsr_tb $r/L13/senso.vhd $r/L13/lfsr_test.vhd

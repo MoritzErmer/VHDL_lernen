@@ -50,3 +50,14 @@ y <= a when s = "00" else
 ## Klausur
 Wird gern bei „Finden Sie die Fehler“ oder „Warum
 ist … nicht synthetisierbar?“ abgefragt.
+
+## Kurzfragen
+<details><summary>Was passiert, wenn zwei Prozesse dasselbe std_logic-Signal treiben?</summary>
+
+Zwei Treiber: Die Auflösungsfunktion bestimmt den Wert, bei 0 gegen 1 entsteht X. Bei der Synthese ist das ein Fehler (außer bei Tristate).
+</details>
+
+<details><summary>Was passiert bei zwei Treibern auf einem std_ulogic-Signal?</summary>
+
+Fehler schon beim Übersetzen bzw. Elaborieren, weil der Typ nicht aufgelöst ist.
+</details>

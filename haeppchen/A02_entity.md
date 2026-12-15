@@ -59,3 +59,19 @@ Check: `library/use` da? Letzter Port ohne `;`?
 ## Klausur
 Wörtlich so in **Herbst 2019, A1 F1** (4 Punkte).
 Ähnlich: F24 A1 F1a (`single_step`), F24 A2 F2.
+
+## Kurzfragen
+<details><summary>Was beschreibt eine Entity?</summary>
+
+Die Schnittstelle eines Bausteins nach außen: Name, Ports (mit Richtung und Typ) und ggf. Generics.
+</details>
+
+<details><summary>Welche Port-Richtungen gibt es, und welche verwendet man in der Vorlesung praktisch nur?</summary>
+
+in, out, inout, buffer. Verwendet werden in und out (inout nur für bidirektionale Leitungen).
+</details>
+
+<details><summary>Darf man einen out-Port innerhalb der Architecture lesen?</summary>
+
+Bis VHDL-2008 nicht. Man verwendet ein internes Signal und weist es dem Port zu.
+</details>

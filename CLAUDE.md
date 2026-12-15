@@ -22,6 +22,13 @@ python3 tools/build_content.py --ra ../moritzermer/rechnerarchtektur_lernen   # 
 Nach sichtbaren Änderungen Screenshots neu erzeugen und ansehen (kein Emulator nötig).
 Bei HTTP 429 von Maven Central: warten und wiederholen.
 
+## Klausurbezug und Kurzfragen
+- Jedes Häppchen nennt unter `## Klausur` die Altklausuren (Kürzel F24 = Frühjahr 2024, H20 = Herbst 2020); `build_content.py` liest die Kürzel für die Altklausuren-Übersicht der App aus.
+- Gilt genauso für die RA-Häppchen im Repo Rechnerarchtektur_Lernen.
+- `## Kurzfragen` enthält Karteikarten als `<details><summary>Frage (F24 A1 F2)</summary>Antwort</details>`; die Quelle in Klammern am Ende ist optional.
+  Die Karten-ID hängt am Fragetext: Frage umformulieren = neue Karte (Lernstand der alten geht verloren).
+- Prüfungsfragen nur sinngemäß und in eigenen Worten übernehmen, nie die Prüfungs-PDFs oder Musterlösungen ins Repo.
+
 ## Sicherheit (öffentliches Repo)
 - Niemals Signaturschlüssel, Passwörter oder Tokens committen. Der Release-Schlüssel liegt nur in den
   GitHub-Secrets `VHDL_KEYSTORE_BASE64` / `VHDL_KEYSTORE_PASSWORD`; `.github/release-cert-sha256.txt` ist

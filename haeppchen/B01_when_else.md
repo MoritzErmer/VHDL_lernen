@@ -52,3 +52,14 @@ Beachte: `v` ist `out` → nicht lesen! Deshalb wird
 ## Klausur
 **Herbst 2019, A1 F10** (6 Punkte), Grundlage für
 den rekursiven Encoder in F11.
+
+## Kurzfragen
+<details><summary>Welche Schaltung beschreibt `y <= a when s = '1' else b;`?</summary>
+
+Einen Multiplexer (kombinatorisch). Mehrere when-Zweige mit Prioritätsreihenfolge.
+</details>
+
+<details><summary>Wodurch unterscheidet sich `when … else` von `with … select`?</summary>
+
+when-else prüft Bedingungen der Reihe nach (Priorität), with-select wählt nach dem Wert eines Ausdrucks, alle Fälle müssen abgedeckt sein.
+</details>

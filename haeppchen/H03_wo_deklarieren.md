@@ -46,3 +46,9 @@ Ein Testprozess `testp` nutzt Prozeduren `read` und
 
 ## Klausur
 **F19 A2 F1a/b** – genau diese Frage.
+
+## Kurzfragen
+<details><summary>Wo kann man Unterprogramme deklarieren?</summary>
+
+In Packages, im Deklarationsteil der Architecture oder eines Prozesses (bzw. eines anderen Unterprogramms).
+</details>

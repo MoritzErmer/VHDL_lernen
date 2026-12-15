@@ -53,3 +53,19 @@ vorigen Takt – daher zwei verschiedene Register.)
 ## Klausur
 F19 A1 F6, F21 A2 F4, F22 A2 F8/F10, F23 A2 F2 –
 fast **jedes Jahr**.
+
+## Kurzfragen
+<details><summary>Welche Signale und Variablen werden zu Flipflops?</summary>
+
+Signale, die im getakteten Prozess zugewiesen werden, und Variablen, die dort vor dem Schreiben gelesen werden. Pro Bit ein Flipflop.
+</details>
+
+<details><summary>Wie viele Flipflops hat ein Zähler `integer range 0 to 5207`?</summary>
+
+13 (2^12 = 4096 < 5208 ≤ 8192 = 2^13).
+</details>
+
+<details><summary>Eine Architecture hat N Bit breite Register x, y und e sowie ein busy-Flag. Wie zählt man die Flipflops? (F21 A2 F4)</summary>
+
+Jedes im getakteten Prozess gespeicherte Signal mit seiner Bitbreite addieren, z. B. 7N + 1 in F21.
+</details>

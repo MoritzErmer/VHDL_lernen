@@ -49,3 +49,19 @@ Ein Ausgangsbit eines CRC-Netzwerks ist das XOR von
 
 ## Klausur
 **F24 A1 F10**, F21 A2 F6, F22 A2 F9a.
+
+## Kurzfragen
+<details><summary>Wie wächst der kritische Pfad einer N-Bit-Multiplikation mit N? (F22 A2 F9a)</summary>
+
+Quadratisch mit N, weil zwei N Bit breite Zahlen multipliziert werden.
+</details>
+
+<details><summary>Wie wächst der kritische Pfad eines G-Bit-Addierers mit G? (F22 A2 F9b)</summary>
+
+Linear mit G (Übertragskette).
+</details>
+
+<details><summary>Was bestimmt den kritischen Pfad einer synchronen Schaltung?</summary>
+
+Der längste kombinatorische Weg zwischen zwei Registern. Er begrenzt die maximale Taktfrequenz.
+</details>

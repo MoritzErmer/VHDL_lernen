@@ -48,6 +48,21 @@ import de.vhdllernen.app.data.Course
 import de.vhdllernen.app.data.Lesson
 import de.vhdllernen.app.data.Progress
 import de.vhdllernen.app.data.Rating
+import de.vhdllernen.app.data.AppSettings
+import de.vhdllernen.app.logic.Review
+import androidx.compose.foundation.layout.wrapContentWidth
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.outlined.School
+import androidx.compose.material.icons.outlined.Style
+import androidx.compose.material.icons.outlined.LocalFireDepartment
+import androidx.compose.material.icons.outlined.Event
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import java.time.LocalDate
+import java.time.temporal.ChronoUnit
 
 @Composable
 fun TopBar(title: String, onBack: (() -> Unit)?, actions: @Composable RowScope.() -> Unit = {}) {
@@ -113,20 +128,36 @@ fun UpdateBanner(state: AppState) {
 @Composable
 fun ProgressVector(course: Course, progress: Map<String, Progress>, cell: Int = 12) {
     FlowRow(horizontalArrangement = Arrangement.spacedBy(3.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-        course.lessons.forEach { l -> RatingCell(progress[course.key(l.id)]?.rating ?: Rating.U, size = cell) }
+        course.lessons.forEach { l ->
+            val pr = progress[course.key(l.id)]
+            RatingCell(pr?.rating ?: Rating.U, size = cell, worked = pr?.worked == true)
+        }
     }
 }
 
-fun nextLesson(course: Course, progress: Map<String, Progress>): Lesson? {
-    fun r(l: Lesson) = progress[course.key(l.id)]?.rating ?: Rating.U
-    return course.lessons.firstOrNull { r(it) == Rating.U }
-        ?: course.lessons.firstOrNull { r(it) == Rating.ZERO }
-        ?: course.lessons.firstOrNull { r(it) == Rating.X }
+/** Days until the exam of a course and a suggested pace, or null if no date is set. */
+fun examCountdown(settings: AppSettings, course: Course, progress: Map<String, Progress>, today: LocalDate): String? {
+    val day = settings.examDates[course.id] ?: return null
+    val days = ChronoUnit.DAYS.between(today, LocalDate.ofEpochDay(day))
+    val open = course.lessons.count { progress[course.key(it.id)]?.worked != true }
+    return when {
+        days < 0 -> null
+        days == 0L -> "Heute ist die Klausur. Viel Erfolg!"
+        else -> {
+            val pace = if (open == 0) "alles bearbeitet, jetzt wiederholen"
+            else "etwa ${(open + days - 1) / days} neue Häppchen pro Tag"
+            "Klausur in $days ${if (days == 1L) "Tag" else "Tagen"} · $pace"
+        }
+    }
 }
 
 @Composable
 fun CoursesScreen(state: AppState, progress: Map<String, Progress>) {
     val p = LocalPalette.current
+    val days by state.progress.days.collectAsState()
+    val now = remember { System.currentTimeMillis() }
+    val streak = Review.streak(days, now)
+    val today = days[Review.day(now)] ?: 0
     Column(Modifier.fillMaxSize()) {
         TopBar("Lern-Häppchen", onBack = null) {
             IconAction(Icons.Outlined.Settings, "Einstellungen") { state.open(Screen.Info) }
@@ -139,23 +170,39 @@ fun CoursesScreen(state: AppState, progress: Map<String, Progress>) {
             item {
                 Text(
                     "Lernen in 5-Minuten-Einheiten: Erklärung lesen, Aufgabe lösen, mit der Musterlösung abgleichen. " +
-                        "Alles funktioniert offline, neue Inhalte kommen im WLAN automatisch.",
+                        "Kurzfragen aus den Altklausuren trainieren, Fälliges wiederholen.",
                     style = Type.body, color = p.muted,
                 )
             }
+            if (streak > 0 || today > 0) item {
+                Row(
+                    Modifier.fillMaxWidth().background(p.tertiarySoft, CardShape).padding(horizontal = 16.dp, vertical = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Icon(Icons.Outlined.LocalFireDepartment, null, tint = p.onTertiarySoft, modifier = Modifier.size(22.dp))
+                    Text(
+                        (if (streak > 0) "$streak ${if (streak == 1) "Lerntag" else "Lerntage"} in Folge" else "Heute gestartet") +
+                            (if (today > 0) " · heute $today ${if (today == 1) "Schritt" else "Schritte"}" else " · heute noch nichts"),
+                        style = Type.small.copy(fontWeight = FontWeight.Medium), color = p.onTertiarySoft,
+                        modifier = Modifier.padding(start = 10.dp),
+                    )
+                }
+            }
             item { UpdateBanner(state) }
             items(state.content.courses, key = { it.id }) { course ->
-                CourseTheme(course.id) { CourseCard(state, course, progress) }
+                CourseTheme(course.id) { CourseCard(state, course, progress, now) }
             }
         }
     }
 }
 
 @Composable
-private fun CourseCard(state: AppState, course: Course, progress: Map<String, Progress>) {
+private fun CourseCard(state: AppState, course: Course, progress: Map<String, Progress>, now: Long) {
     val p = LocalPalette.current
-    val done = course.lessons.count { (progress[course.key(it.id)]?.rating ?: Rating.U) == Rating.ONE }
-    val next = nextLesson(course, progress)
+    val worked = course.lessons.count { progress[course.key(it.id)]?.worked == true }
+    val due = Review.dueLessons(course, progress, now).size
+    val next = Review.nextLesson(course, progress, now)
+    val countdown = examCountdown(state.settings, course, progress, Review.date(now))
     Column(
         Modifier.fillMaxWidth().clip(CardShape).background(p.accentSoft)
             .clickable { state.open(Screen.Home(course.id)) }.padding(20.dp),
@@ -164,16 +211,21 @@ private fun CourseCard(state: AppState, course: Course, progress: Map<String, Pr
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(course.name, style = Type.title, color = p.onAccentSoft, modifier = Modifier.weight(1f))
             Box(Modifier.clip(Pill).background(p.accent).padding(horizontal = 10.dp, vertical = 4.dp)) {
-                Text("$done/${course.lessons.size}", style = Type.label, color = p.onAccent)
+                Text("$worked/${course.lessons.size}", style = Type.label, color = p.onAccent)
             }
         }
-        Text(course.exam, style = Type.small, color = p.onAccentSoft.copy(alpha = 0.8f))
+        Text(
+            course.exam + " · $worked bearbeitet" + (if (due > 0) " · $due fällig" else ""),
+            style = Type.small, color = p.onAccentSoft.copy(alpha = 0.8f),
+        )
+        if (countdown != null) Text(countdown, style = Type.small.copy(fontWeight = FontWeight.SemiBold), color = p.onAccentSoft)
         Box(Modifier.fillMaxWidth().clip(Corner).background(p.surface).padding(10.dp)) {
             ProgressVector(course, progress, cell = 11)
         }
         if (next != null) {
             Row(
-                Modifier.clip(Pill).background(p.accent).padding(horizontal = 16.dp, vertical = 10.dp),
+                Modifier.clip(Pill).background(p.accent).clickable { state.open(Screen.Home(course.id)); state.open(Screen.Lesson(course.id, next.id)) }
+                    .padding(horizontal = 16.dp, vertical = 10.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Icon(Icons.Filled.PlayArrow, null, tint = p.onAccent, modifier = Modifier.size(18.dp))
@@ -186,15 +238,37 @@ private fun CourseCard(state: AppState, course: Course, progress: Map<String, Pr
     }
 }
 
+/** Which lessons the list shows. */
+enum class LessonFilter(val label: String) {
+    ALL("Alle"), OPEN("Offen"), WORKED("Bearbeitet"), WEAK("Unsicher/Nochmal"), DUE("Fällig");
+
+    fun matches(pr: Progress?, now: Long): Boolean = when (this) {
+        ALL -> true
+        OPEN -> pr?.worked != true
+        WORKED -> pr?.worked == true
+        WEAK -> pr?.rating == Rating.X || pr?.rating == Rating.ZERO
+        DUE -> Review.isDue(pr, now)
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun HomeScreen(state: AppState, courseId: String, progress: Map<String, Progress>) {
     val course = state.content.course(courseId) ?: return
     val p = LocalPalette.current
-    fun rating(l: Lesson) = progress[course.key(l.id)]?.rating ?: Rating.U
-    val next = nextLesson(course, progress)
-    val review = course.lessons.filter { rating(it) == Rating.ZERO || rating(it) == Rating.X }.take(5)
+    val cards by state.progress.cards.collectAsState()
+    val now = remember(progress) { System.currentTimeMillis() }
+    fun pr(l: Lesson) = progress[course.key(l.id)]
+    val next = Review.nextLesson(course, progress, now)
+    val due = Review.dueLessons(course, progress, now)
+    val allCards = course.cards
+    val cardsDue = allCards.count { c -> cards[course.key(c.id)]?.let { it.due <= now || !it.lastKnown } == true }
+    val cardsNew = allCards.count { cards[course.key(it.id)]?.seen != true }
+    val countdown = examCountdown(state.settings, course, progress, Review.date(now))
+    var filter by androidx.compose.runtime.saveable.rememberSaveable(courseId) { androidx.compose.runtime.mutableStateOf(LessonFilter.ALL) }
     Column(Modifier.fillMaxSize()) {
         TopBar(course.name, onBack = { state.back() }) {
+            IconAction(Icons.Outlined.Search, "Suchen") { state.open(Screen.Search(course.id)) }
             IconAction(Icons.Outlined.IosShare, "Export für den Chat") { state.open(Screen.Export(course.id)) }
             IconAction(Icons.Outlined.Settings, "Einstellungen") { state.open(Screen.Info) }
         }
@@ -204,40 +278,101 @@ fun HomeScreen(state: AppState, courseId: String, progress: Map<String, Progress
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             item { UpdateBanner(state) }
+            if (countdown != null) item {
+                Row(
+                    Modifier.fillMaxWidth().background(p.tertiarySoft, CardShape).clickable { state.open(Screen.Info) }
+                        .padding(horizontal = 16.dp, vertical = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Icon(Icons.Outlined.Event, null, tint = p.onTertiarySoft, modifier = Modifier.size(20.dp))
+                    Text(countdown, style = Type.small.copy(fontWeight = FontWeight.Medium), color = p.onTertiarySoft,
+                        modifier = Modifier.padding(start = 10.dp))
+                }
+            }
             if (next != null) item {
+                val worked = pr(next)?.worked == true
                 Column(
                     Modifier.fillMaxWidth().clip(CardShape).background(p.accent)
                         .clickable { state.open(Screen.Lesson(course.id, next.id)) }.padding(20.dp),
                     verticalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
                     Text(
-                        if (rating(next) == Rating.U) "Weiter mit" else "Nochmal üben",
+                        if (!worked) "Weiter mit" else "Wiederholen",
                         style = Type.section, color = p.onAccent.copy(alpha = 0.8f),
                     )
                     Text("${next.id} · ${next.title}", style = Type.body.copy(fontWeight = FontWeight.SemiBold), color = p.onAccent)
                     Text("${next.minutes} min · ${course.blockName(next.block)}", style = Type.small, color = p.onAccent.copy(alpha = 0.8f))
                 }
             }
-            item { Summary(course, progress) }
-            if (review.isNotEmpty()) {
-                item { SectionLabel("Wiederholen", Modifier.padding(top = 8.dp)) }
-                items(review, key = { "r" + it.id }) { l -> LessonRow(l, rating(l)) { state.open(Screen.Lesson(course.id, l.id)) } }
-            }
-            item { SectionLabel("Alle Häppchen", Modifier.padding(top = 8.dp)) }
-            course.blocks.forEach { block ->
-                val key = "${course.id}:${block.id}"
-                val open = key in state.settings.openBlocks
-                val lessons = course.lessons.filter { it.block == block.id }
-                item(key = "b$key") {
-                    BlockHeader(block.id, block.name, lessons.count { rating(it) == Rating.ONE }, lessons.size, open) {
-                        state.changeSettings { s -> s.copy(openBlocks = if (open) s.openBlocks - key else s.openBlocks + key) }
+            item {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    ActionTile(
+                        Icons.Outlined.Style, "Kurzfragen",
+                        when {
+                            allCards.isEmpty() -> "noch keine"
+                            cardsDue > 0 -> "$cardsDue fällig"
+                            cardsNew > 0 -> "$cardsNew neu"
+                            else -> "alle gelernt"
+                        },
+                        Modifier.weight(1f),
+                    ) { state.open(Screen.Quiz(course.id)) }
+                    ActionTile(Icons.Outlined.School, "Altklausuren", "${course.exams.size} Klausuren", Modifier.weight(1f)) {
+                        state.open(Screen.Exams(course.id))
                     }
                 }
-                if (open) items(lessons, key = { "l" + it.id }) { l ->
-                    LessonRow(l, rating(l)) { state.open(Screen.Lesson(course.id, l.id)) }
+            }
+            item { Summary(course, progress) }
+            if (due.isNotEmpty()) {
+                item { SectionLabel("Heute wiederholen · ${due.size}", Modifier.padding(top = 8.dp)) }
+                items(due.take(5), key = { "r" + it.id }) { l -> LessonRow(l, pr(l), now) { state.open(Screen.Lesson(course.id, l.id)) } }
+                if (due.size > 5) item {
+                    Text(
+                        "alle ${due.size} fälligen zeigen", style = Type.small.copy(fontWeight = FontWeight.SemiBold), color = p.accent,
+                        modifier = Modifier.clip(Pill).clickable { filter = LessonFilter.DUE }.padding(horizontal = 8.dp, vertical = 6.dp),
+                    )
                 }
             }
+            item { SectionLabel("Alle Häppchen", Modifier.padding(top = 8.dp)) }
+            item {
+                LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    items(LessonFilter.entries.toList()) { f -> FilterChip(f.label, filter == f) { filter = f } }
+                }
+            }
+            course.blocks.forEach { block ->
+                val key = "${course.id}:${block.id}"
+                val lessons = course.lessons.filter { it.block == block.id }
+                val shown = lessons.filter { filter.matches(pr(it), now) }
+                if (shown.isEmpty()) return@forEach
+                val open = filter != LessonFilter.ALL || key in state.settings.openBlocks
+                item(key = "b$key") {
+                    BlockHeader(block.id, block.name, lessons.count { pr(it)?.worked == true }, lessons.size, open) {
+                        if (filter == LessonFilter.ALL)
+                            state.changeSettings { s -> s.copy(openBlocks = if (open) s.openBlocks - key else s.openBlocks + key) }
+                    }
+                }
+                if (open) items(shown, key = { "l" + it.id }) { l ->
+                    LessonRow(l, pr(l), now) { state.open(Screen.Lesson(course.id, l.id)) }
+                }
+            }
+            if (filter != LessonFilter.ALL && course.lessons.none { filter.matches(pr(it), now) }) item {
+                Text("Keine Häppchen in dieser Auswahl.", style = Type.small, color = p.muted, modifier = Modifier.padding(8.dp))
+            }
             item { Spacer(Modifier.navigationBarsPadding()) }
+        }
+    }
+}
+
+@Composable
+private fun ActionTile(icon: ImageVector, title: String, sub: String, modifier: Modifier, onClick: () -> Unit) {
+    val p = LocalPalette.current
+    Row(
+        modifier.clip(CardShape).background(p.secondarySoft).clickable(onClick = onClick).padding(14.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(icon, null, tint = p.onSecondarySoft, modifier = Modifier.size(24.dp))
+        Column(Modifier.padding(start = 10.dp)) {
+            Text(title, style = Type.body.copy(fontWeight = FontWeight.SemiBold), color = p.onSecondarySoft, maxLines = 1)
+            Text(sub, style = Type.small, color = p.onSecondarySoft.copy(alpha = 0.8f), maxLines = 1)
         }
     }
 }
@@ -247,17 +382,26 @@ fun HomeScreen(state: AppState, courseId: String, progress: Map<String, Progress
 private fun Summary(course: Course, progress: Map<String, Progress>) {
     val p = LocalPalette.current
     val counts = Rating.entries.associateWith { r -> course.lessons.count { (progress[course.key(it.id)]?.rating ?: Rating.U) == r } }
+    val started = course.lessons.count { progress[course.key(it.id)]?.let { it.worked && it.rating == Rating.U } == true }
     Column(
         Modifier.fillMaxWidth().background(p.container, CardShape).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         ProgressVector(course, progress)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            listOf(Rating.ONE, Rating.X, Rating.ZERO, Rating.U).forEach { r ->
+            listOf(Rating.ONE, Rating.X, Rating.ZERO).forEach { r ->
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
                     RatingCell(r, size = 16)
                     Text("${counts[r]} ${r.label}", style = Type.small, color = p.ink)
                 }
+            }
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                RatingCell(Rating.U, size = 16, worked = true)
+                Text("$started bearbeitet", style = Type.small, color = p.ink)
+            }
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                RatingCell(Rating.U, size = 16)
+                Text("${counts.getValue(Rating.U) - started} offen", style = Type.small, color = p.ink)
             }
         }
     }
@@ -280,16 +424,53 @@ private fun BlockHeader(id: String, name: String, done: Int, total: Int, open: B
     }
 }
 
+/** "heute", "gestern", "vor 3 Tagen" or a date. */
+fun ago(t: Long, now: Long): String {
+    val d = ChronoUnit.DAYS.between(Review.date(t), Review.date(now))
+    return when {
+        d <= 0L -> "heute"
+        d == 1L -> "gestern"
+        d < 14 -> "vor $d Tagen"
+        else -> Review.date(t).let { "%02d.%02d.".format(it.dayOfMonth, it.monthValue) }
+    }
+}
+
+/** Status line under a lesson title: when it was worked on and when it comes back. */
+fun lessonStatus(pr: Progress?, now: Long): String? {
+    if (pr == null || !pr.worked) return null
+    val parts = mutableListOf("bearbeitet ${ago(pr.updated, now)}")
+    when {
+        pr.rating == Rating.U -> parts += "noch nicht bewertet"
+        Review.isDue(pr, now) -> parts += "wiederholen fällig"
+        else -> {
+            val d = ChronoUnit.DAYS.between(Review.date(now), Review.date(Review.dueAt(pr)))
+            parts += if (d <= 1) "wiederholen morgen" else "wiederholen in $d Tagen"
+        }
+    }
+    return parts.joinToString(" · ")
+}
+
 @Composable
-fun LessonRow(l: Lesson, rating: Rating, onClick: () -> Unit) {
+fun LessonRow(l: Lesson, pr: Progress?, now: Long, onClick: () -> Unit) {
     val p = LocalPalette.current
+    val status = lessonStatus(pr, now)
     Row(
         Modifier.fillMaxWidth().clip(Corner).clickable(onClick = onClick).padding(horizontal = 8.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        RatingCell(rating, size = 20)
+        RatingCell(pr?.rating ?: Rating.U, size = 20, worked = pr?.worked == true)
         Text(l.id, style = Type.label, color = p.muted, modifier = Modifier.padding(start = 12.dp).width(34.dp))
-        Text(l.title, style = Type.body, color = p.ink, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+        Column(Modifier.weight(1f)) {
+            Text(l.title, style = Type.body, color = p.ink, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            if (status != null) Text(status, style = Type.small, color = if (Review.isDue(pr, now)) p.accent else p.muted, maxLines = 1)
+            else if (l.cards.isNotEmpty() || l.exams.isNotEmpty()) Text(
+                listOfNotNull(
+                    l.cards.size.takeIf { it > 0 }?.let { "$it Kurzfragen" },
+                    l.exams.takeIf { it.isNotEmpty() }?.joinToString(", ", prefix = "Klausur "),
+                ).joinToString(" · "),
+                style = Type.small, color = p.muted, maxLines = 1, overflow = TextOverflow.Ellipsis,
+            )
+        }
         Text("${l.minutes}′", style = Type.label, color = p.muted, modifier = Modifier.padding(start = 8.dp))
     }
 }

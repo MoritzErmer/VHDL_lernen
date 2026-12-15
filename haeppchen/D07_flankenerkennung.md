@@ -54,3 +54,9 @@ einen Synchronisierer, D05!)
 ## Klausur
 Automatentyp begründen: **F24 A1 F2**, F23 A2 F1,
 F21 A2 F3.
+
+## Kurzfragen
+<details><summary>Wie erkennt man eine steigende Flanke eines synchronisierten Eingangs x?</summary>
+
+x um einen Takt verzögern (Register x_old) und `x = '1' and x_old = '0'` auswerten. Ergebnis ist ein Puls von einer Taktperiode.
+</details>

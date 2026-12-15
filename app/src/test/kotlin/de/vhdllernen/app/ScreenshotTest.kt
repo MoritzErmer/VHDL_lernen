@@ -36,8 +36,13 @@ class ScreenshotTest {
         // Example progress so the screens show their working state.
         val ratings = listOf(Rating.ONE, Rating.ONE, Rating.ONE, Rating.X, Rating.ONE, Rating.ZERO, Rating.ONE, Rating.ONE, Rating.X)
         state.content.course("vhdl")!!.lessons.take(ratings.size).forEachIndexed { i, l ->
-            state.progress.update("vhdl:${l.id}") { it.copy(rating = ratings[i]) }
+            state.progress.rate("vhdl:${l.id}", ratings[i])
         }
+        // Worked on but not rated yet, and a few answered flash cards.
+        state.content.course("vhdl")!!.lessons.drop(ratings.size).take(3).forEach { l ->
+            state.progress.update("vhdl:${l.id}") { it.copy(revealed = true) }
+        }
+        state.content.course("vhdl")!!.cards.take(4).forEachIndexed { i, c -> state.progress.answerCard("vhdl:${c.id}", i != 1) }
         state.progress.update("ra:A01") { it.copy(rating = Rating.ONE) }
         state.progress.update("vhdl:A03") {
             Progress(
@@ -73,6 +78,10 @@ class ScreenshotTest {
         shot("7-einstellungen", ThemeMode.LIGHT, Screen.Courses, Screen.Info)
         shot("8-tabelle-dunkel", ThemeMode.DARK, Screen.Courses, Screen.Lesson("vhdl", "A05"))
         shot("9-senso-diagramm", ThemeMode.LIGHT, Screen.Courses, Screen.Lesson("vhdl", "S18"))
+        shot("10-altklausuren", ThemeMode.LIGHT, Screen.Courses, Screen.Home("vhdl"), Screen.Exams("vhdl"))
+        shot("11-kurzfragen", ThemeMode.LIGHT, Screen.Courses, Screen.Home("vhdl"), Screen.Quiz("vhdl"))
+        shot("12-ra-uebersicht", ThemeMode.DARK, Screen.Courses, Screen.Home("ra"))
+        shot("13-ra-kurzfragen", ThemeMode.LIGHT, Screen.Courses, Screen.Home("ra"), Screen.Quiz("ra"))
         state.progress.reset()
     }
 }

@@ -56,3 +56,14 @@ end architecture behav;
 
 ## Klausur
 F23 A2 F4 (Frequenz eines Oszillators bei 50 MHz berechnen), F19 A1 F4 (Bitzeit aus Baudrate).
+
+## Kurzfragen
+<details><summary>Welchen Teilerwert braucht man für 250 Hz aus 50 MHz? (F23 A2 F4a)</summary>
+
+50 MHz / 250 Hz = 200 000.
+</details>
+
+<details><summary>Wie viele Takte dauert ein Bit bei 9600 Baud und 50 MHz? (F19 A1 F4a)</summary>
+
+50 000 000 / 9600 ≈ 5208 Takte (T ≈ 104,16 µs).
+</details>

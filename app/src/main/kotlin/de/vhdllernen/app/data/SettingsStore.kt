@@ -12,6 +12,8 @@ data class AppSettings(
     val openBlocks: Set<String> = emptySet(),
     /** Material You: take the colours from the wallpaper (Android 12+). */
     val dynamicColor: Boolean = true,
+    /** Exam date per course id as epoch day (LocalDate.toEpochDay). */
+    val examDates: Map<String, Long> = emptyMap(),
 )
 
 class SettingsStore(context: Context) {
@@ -23,6 +25,9 @@ class SettingsStore(context: Context) {
         lastCheck = prefs.getLong("lastCheck", 0),
         openBlocks = prefs.getStringSet("openBlocks", emptySet())?.toSet() ?: emptySet(),
         dynamicColor = prefs.getBoolean("dynamicColor", true),
+        examDates = prefs.getStringSet("examDates", emptySet()).orEmpty().mapNotNull { e ->
+            e.split('=').takeIf { it.size == 2 }?.let { (c, d) -> d.toLongOrNull()?.let { c to it } }
+        }.toMap(),
     )
 
     fun save(s: AppSettings) {
@@ -32,6 +37,7 @@ class SettingsStore(context: Context) {
             .putLong("lastCheck", s.lastCheck)
             .putStringSet("openBlocks", s.openBlocks)
             .putBoolean("dynamicColor", s.dynamicColor)
+            .putStringSet("examDates", s.examDates.map { (c, d) -> "$c=$d" }.toSet())
             .apply()
     }
 }

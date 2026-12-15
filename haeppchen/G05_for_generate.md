@@ -66,3 +66,9 @@ F20 A1 F10 (Multiplizierer für allgemeine N),
 F21 A1 F10 (LAB generisch), H19 A1 F11.
 
 Am Rechner: `am_rechner/L08/adder_n.vhd`
+
+## Kurzfragen
+<details><summary>Unterschied zwischen for-generate und for-Schleife?</summary>
+
+for-generate ist nebenläufig und erzeugt Instanzen oder Anweisungen (Struktur). Die for-Schleife steht in einem Prozess (sequentiell).
+</details>

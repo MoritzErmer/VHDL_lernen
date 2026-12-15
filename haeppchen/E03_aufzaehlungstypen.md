@@ -47,3 +47,14 @@ type output_type is ('*', '0', '1');
 ## Klausur
 **F24 A2 F1c** (output_type angeben), F24 A2 F1d/e,
 Morsedetektor im Skript (Kap. 3.4).
+
+## Kurzfragen
+<details><summary>Warum verwendet man für Zustände einen Aufzählungstyp?</summary>
+
+Lesbarer Code, die Codierung bleibt dem Synthese-Tool überlassen (z. B. binär oder one-hot).
+</details>
+
+<details><summary>Wie erkennt man die Anzahl der Werte eines Aufzählungstyps, der als Index einer Zustandstabelle dient? (F24 A2 F1d)</summary>
+
+An der Anzahl der Einträge pro Zeile im Array-Literal (in F24 drei).
+</details>

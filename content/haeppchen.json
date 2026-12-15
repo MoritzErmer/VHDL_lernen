@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "version": "2a392044085f",
+ "version": "228d8fff0a7d",
  "revision": 0,
  "courses": [
   {
@@ -156,7 +156,32 @@
        "t": "p",
        "s": "Fast jede Klausur beginnt mit „Geben Sie eine Entity … an“ und „Geben Sie eine Architecture … an“."
       }
-     ]
+     ],
+     "cards": [
+      {
+       "id": "A01.6b31ac",
+       "q": "Was ist der wichtigste Unterschied zwischen VHDL und einer Programmiersprache?",
+       "a": [
+        {
+         "t": "p",
+         "s": "VHDL beschreibt Hardware: Alle nebenläufigen Anweisungen sind gleichzeitig aktive Schaltungsteile, nicht nacheinander ausgeführte Befehle."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "A01.39648a",
+       "q": "Wofür steht VHDL?",
+       "a": [
+        {
+         "t": "p",
+         "s": "VHSIC Hardware Description Language (VHSIC = Very High Speed Integrated Circuit)."
+        }
+       ],
+       "src": ""
+      }
+     ],
+     "exams": []
     },
     {
      "id": "A02",
@@ -218,6 +243,44 @@
        "t": "p",
        "s": "Wörtlich so in **Herbst 2019, A1 F1** (4 Punkte). Ähnlich: F24 A1 F1a (`single_step`), F24 A2 F2."
       }
+     ],
+     "cards": [
+      {
+       "id": "A02.76f7b3",
+       "q": "Was beschreibt eine Entity?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Die Schnittstelle eines Bausteins nach außen: Name, Ports (mit Richtung und Typ) und ggf. Generics."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "A02.e16f5a",
+       "q": "Welche Port-Richtungen gibt es, und welche verwendet man in der Vorlesung praktisch nur?",
+       "a": [
+        {
+         "t": "p",
+         "s": "in, out, inout, buffer. Verwendet werden in und out (inout nur für bidirektionale Leitungen)."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "A02.0804a9",
+       "q": "Darf man einen out-Port innerhalb der Architecture lesen?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Bis VHDL-2008 nicht. Man verwendet ein internes Signal und weist es dem Port zu."
+        }
+       ],
+       "src": ""
+      }
+     ],
+     "exams": [
+      "F24"
      ]
     },
     {
@@ -658,7 +721,32 @@
        "t": "p",
        "s": "**Frühjahr 2024, A1 F1b** – genau diese Aufgabe."
       }
-     ]
+     ],
+     "cards": [
+      {
+       "id": "A03.1b24c2",
+       "q": "Was steht zwischen `architecture … is` und `begin`?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Der Deklarationsteil: interne Signale, Konstanten, Typen, Komponenten, Funktionen."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "A03.a0f681",
+       "q": "Kann eine Entity mehrere Architectures haben?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Ja, z. B. behav und struct. Bei der Instanziierung bzw. Konfiguration wird eine ausgewählt."
+        }
+       ],
+       "src": ""
+      }
+     ],
+     "exams": []
     },
     {
      "id": "A04",
@@ -747,6 +835,55 @@
        "t": "p",
        "s": "Frage 2 ist **Herbst 2019, A1 F3** (3 Punkte)."
       }
+     ],
+     "cards": [
+      {
+       "id": "A04.70a4d3",
+       "q": "Welche neun Werte hat std_logic?",
+       "a": [
+        {
+         "t": "p",
+         "s": "U, X, 0, 1, Z, W, L, H, - (uninitialisiert, unbekannt, 0, 1, hochohmig, schwach unbekannt, schwach 0, schwach 1, don't care)."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "A04.282c5a",
+       "q": "Welchen Vorteil bietet der Wert '-' bei der Modellierung eines Ausgangs?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Problemangepasste Beschreibung: Es ist dokumentiert, dass der Fall nicht auftritt bzw. der Wert nicht ausgewertet wird. Das Synthese-Tool hat mehr Freiheit zur Optimierung."
+        }
+       ],
+       "src": "H19 A1 F3"
+      },
+      {
+       "id": "A04.be3dc3",
+       "q": "Warum ist std_logic ein aufgelöster (resolved) Typ?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Mehrere Treiber sind erlaubt, eine Auflösungsfunktion bestimmt den resultierenden Wert (z. B. 0 und Z ergibt 0, 0 und 1 ergibt X)."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "A04.17cf70",
+       "q": "Welchen Wert hat ein std_logic-Signal zu Simulationsbeginn ohne Initialwert?",
+       "a": [
+        {
+         "t": "p",
+         "s": "'U' (uninitialized), den ersten Wert des Typs."
+        }
+       ],
+       "src": ""
+      }
+     ],
+     "exams": [
+      "H19"
      ]
     },
     {
@@ -931,6 +1068,35 @@
        "t": "p",
        "s": "Am Rechner (Repo-Ordner): `am_rechner/L02/vektor_spiele.vhd`"
       }
+     ],
+     "cards": [
+      {
+       "id": "A05.eba9ec",
+       "q": "Welcher Typ hat ein Ausgang a, der einen Index 0 bis 7 binär ausgibt?",
+       "a": [
+        {
+         "t": "p",
+         "s": "`std_logic_vector(2 downto 0)`."
+        }
+       ],
+       "src": "H19 A1 F6"
+      },
+      {
+       "id": "A05.421a12",
+       "q": "Was bedeutet `downto` bei `std_logic_vector(7 downto 0)`?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Das linke Element hat den höchsten Index (7), das ist das MSB."
+        }
+       ],
+       "src": ""
+      }
+     ],
+     "exams": [
+      "F20",
+      "F24",
+      "H19"
      ]
     },
     {
@@ -1006,6 +1172,33 @@
        "t": "p",
        "s": "„Geben Sie … vollständig an“ heißt: inklusive `library`/`use`. Fehlt das, gibt es Abzug."
       }
+     ],
+     "cards": [
+      {
+       "id": "A06.cbf158",
+       "q": "Welche Library- und use-Zeilen braucht man für std_logic und unsigned?",
+       "a": [
+        {
+         "t": "p",
+         "s": "`library ieee;` `use ieee.std_logic_1164.all;` `use ieee.numeric_std.all;`"
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "A06.1ca530",
+       "q": "Welche Packages der Library ieee braucht eine Prozedur mit std_logic_vector und unsigned?",
+       "a": [
+        {
+         "t": "p",
+         "s": "std_logic_1164 und numeric_std."
+        }
+       ],
+       "src": "F22 A1 F1a"
+      }
+     ],
+     "exams": [
+      "F22"
      ]
     },
     {
@@ -1085,7 +1278,32 @@
        "t": "p",
        "s": "**Herbst 2019, A1 F10** (6 Punkte), Grundlage für den rekursiven Encoder in F11."
       }
-     ]
+     ],
+     "cards": [
+      {
+       "id": "B01.667a35",
+       "q": "Welche Schaltung beschreibt `y <= a when s = '1' else b;`?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Einen Multiplexer (kombinatorisch). Mehrere when-Zweige mit Prioritätsreihenfolge."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "B01.d15ad6",
+       "q": "Wodurch unterscheidet sich `when … else` von `with … select`?",
+       "a": [
+        {
+         "t": "p",
+         "s": "when-else prüft Bedingungen der Reihe nach (Priorität), with-select wählt nach dem Wert eines Ausdrucks, alle Fälle müssen abgedeckt sein."
+        }
+       ],
+       "src": ""
+      }
+     ],
+     "exams": []
     },
     {
      "id": "B02",
@@ -1165,6 +1383,22 @@
        "t": "p",
        "s": "Am Rechner (Repo-Ordner): `am_rechner/L03/mux4.vhd`, `siebenseg.vhd`"
       }
+     ],
+     "cards": [
+      {
+       "id": "B02.6af77f",
+       "q": "Was muss bei `with … select` immer abgedeckt sein?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Alle möglichen Werte des Auswahlausdrucks, meist mit `when others`."
+        }
+       ],
+       "src": ""
+      }
+     ],
+     "exams": [
+      "F20"
      ]
     },
     {
@@ -1238,6 +1472,22 @@
        "t": "p",
        "s": "Wichtig für Fragen wie „Zu welcher Zeit …“ und „Welche Werte haben die Signale …“ (z.B. F20 A1 F3/F4)."
       }
+     ],
+     "cards": [
+      {
+       "id": "B03.ade0c1",
+       "q": "Was ist eine nebenläufige Signalzuweisung aus Sicht der Simulation?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Ein Prozess, der auf alle Signale auf der rechten Seite sensitiv ist."
+        }
+       ],
+       "src": ""
+      }
+     ],
+     "exams": [
+      "F20"
      ]
     },
     {
@@ -1309,7 +1559,32 @@
        "t": "p",
        "s": "Wird gern bei „Finden Sie die Fehler“ oder „Warum ist … nicht synthetisierbar?“ abgefragt."
       }
-     ]
+     ],
+     "cards": [
+      {
+       "id": "B04.27f40f",
+       "q": "Was passiert, wenn zwei Prozesse dasselbe std_logic-Signal treiben?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Zwei Treiber: Die Auflösungsfunktion bestimmt den Wert, bei 0 gegen 1 entsteht X. Bei der Synthese ist das ein Fehler (außer bei Tristate)."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "B04.f86f1f",
+       "q": "Was passiert bei zwei Treibern auf einem std_ulogic-Signal?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Fehler schon beim Übersetzen bzw. Elaborieren, weil der Typ nicht aufgelöst ist."
+        }
+       ],
+       "src": ""
+      }
+     ],
+     "exams": []
     },
     {
      "id": "C01",
@@ -1372,6 +1647,55 @@
        "t": "p",
        "s": "**Frühjahr 2024, A2 F8b** – fast wörtlich."
       }
+     ],
+     "cards": [
+      {
+       "id": "C01.46f472",
+       "q": "Was gehört in die Sensitivitätsliste eines kombinatorischen Prozesses?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Alle Signale, die im Prozess gelesen werden."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "C01.0d685e",
+       "q": "Was gehört in die Sensitivitätsliste eines getakteten Prozesses mit asynchronem Reset?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Nur clk und res_n."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "C01.eb50fe",
+       "q": "Darf ein Prozess eine Sensitivitätsliste und wait-Anweisungen haben?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Nein, entweder oder."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "C01.9ebdf5",
+       "q": "Warum rät die Vorlesung von einem einzigen Prozess für Register und Kombinatorik ab?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Er modelliert sowohl rein kombinatorische Pfade als auch Pfade über Register und ist nicht mehr eindeutig als kombinatorisches Netz oder Netz mit registrierten Ausgängen erkennbar. Das verschlechtert die Modularisierung."
+        }
+       ],
+       "src": "F21 A1 F3d"
+      }
+     ],
+     "exams": [
+      "F21"
      ]
     },
     {
@@ -1457,7 +1781,32 @@
        "t": "p",
        "s": "**Frühjahr 2024, A2 F3**: „Spielt die Reihenfolge der Zuweisungen eine Rolle?“ – Dort ist `state` eine **Variable**: `y` liest den alten Zustand, also muss `y` **vor** `state := …` stehen → **ja**. Bei reinen Signalzuweisungen an *verschiedene* Signale wäre die Reihenfolge egal."
       }
-     ]
+     ],
+     "cards": [
+      {
+       "id": "C02.780de6",
+       "q": "Wann bekommt ein Signal im Prozess seinen neuen Wert?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Erst wenn der Prozess suspendiert (am Ende bzw. beim nächsten wait), nach einem Delta-Zyklus. Bis dahin liest man den alten Wert."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "C02.5dfcd6",
+       "q": "Ein Prozess weist einem Signal zweimal einen Wert zu. Welcher gilt?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Die letzte Zuweisung."
+        }
+       ],
+       "src": ""
+      }
+     ],
+     "exams": []
     },
     {
      "id": "C03",
@@ -1554,6 +1903,46 @@
        "t": "p",
        "s": "Werte von Variablen/Signalen in Tabellen eintragen kommt sehr oft: F19 A1 F7, F23 A2 F3, F22 A1 F7."
       }
+     ],
+     "cards": [
+      {
+       "id": "C03.0701ec",
+       "q": "Wann übernimmt eine Variable den neuen Wert?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Sofort bei der Zuweisung mit `:=`."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "C03.806121",
+       "q": "Warum werden Zähler oder Flags in einem Prozess als Variablen statt als Signale realisiert?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Sie modellieren Zustand, der nur innerhalb des Prozesses gebraucht wird."
+        }
+       ],
+       "src": "F19 A1 F4b"
+      },
+      {
+       "id": "C03.28829c",
+       "q": "Wird eine Variable in einem getakteten Prozess zu einem Flipflop?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Ja, wenn sie gelesen wird, bevor sie im selben Durchlauf geschrieben wurde (sie muss ihren Wert bis zur nächsten Flanke halten). Sonst wird sie zu Kombinatorik."
+        }
+       ],
+       "src": ""
+      }
+     ],
+     "exams": [
+      "F19",
+      "F22",
+      "F23"
      ]
     },
     {
@@ -1894,6 +2283,33 @@
        "t": "p",
        "s": "**Frühjahr 2020, A1 F4b** – genau diese Frage."
       }
+     ],
+     "cards": [
+      {
+       "id": "C04.3178c7",
+       "q": "Was macht `wait for 0 ns;`?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Der Prozess wird genau für einen Delta-Zyklus suspendiert. In dieser Pause werden die Signalzuweisungen ausgeführt."
+        }
+       ],
+       "src": "F20 A1 F4a"
+      },
+      {
+       "id": "C04.6885a7",
+       "q": "Was ist ein Delta-Zyklus?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Ein Simulationszyklus ohne Fortschritt der Simulationszeit: Signale werden aktualisiert, dann laufen die dadurch aktivierten Prozesse."
+        }
+       ],
+       "src": ""
+      }
+     ],
+     "exams": [
+      "F20"
      ]
     },
     {
@@ -1960,6 +2376,33 @@
        "t": "p",
        "s": "H19 A1 F4: „Verwenden Sie ausschließlich If-Statements“. Automaten (Block F) bestehen fast nur aus `case`."
       }
+     ],
+     "cards": [
+      {
+       "id": "C05.81920b",
+       "q": "Was muss eine case-Anweisung abdecken?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Alle Werte des Ausdrucks, sonst `when others =>`."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "C05.171eb2",
+       "q": "if-elsif oder case: was erzeugt eine Prioritätslogik?",
+       "a": [
+        {
+         "t": "p",
+         "s": "if-elsif: Die Bedingungen werden der Reihe nach geprüft. case ist ein Multiplexer ohne Priorität."
+        }
+       ],
+       "src": ""
+      }
+     ],
+     "exams": [
+      "H19"
      ]
     },
     {
@@ -2031,7 +2474,32 @@
        "t": "p",
        "s": "„Synthetisierbar / was erzeugt das Synthese-Tool?“ – Latch vs. Flipflop vs. kombinatorisch muss sitzen."
       }
-     ]
+     ],
+     "cards": [
+      {
+       "id": "C06.0efe6c",
+       "q": "Wann entsteht in einem kombinatorischen Prozess ein Latch?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Wenn ein Signal nicht in jedem Zweig einen Wert bekommt, muss es seinen alten Wert halten."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "C06.4c1d57",
+       "q": "Wie verhindert man Latches sicher?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Am Anfang des Prozesses allen Ausgängen Default-Werte zuweisen, oder in jedem if- und case-Zweig zuweisen."
+        }
+       ],
+       "src": ""
+      }
+     ],
+     "exams": []
     },
     {
      "id": "C07",
@@ -2100,6 +2568,45 @@
        "t": "p",
        "s": "**Herbst 2019, A1 F5, F7, F8** (17 Punkte zusammen!)."
       }
+     ],
+     "cards": [
+      {
+       "id": "C07.068ea6",
+       "q": "Wann ist eine for-Schleife synthetisierbar?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Wenn die Grenzen konstant sind. Die Schleife wird dann ausgerollt, jede Iteration wird eigene Hardware."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "C07.7cb063",
+       "q": "Warum ist eine Schleife mit variabler linker Grenze nicht synthetisierbar?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Die Anzahl der Iterationen ist nicht konstant, das Synthese-Tool kann sie nicht in feste Hardware ausrollen."
+        }
+       ],
+       "src": "H20 A1 F7a"
+      },
+      {
+       "id": "C07.bfe988",
+       "q": "Warum lässt sich eine Beschreibung mit Schleife leichter auf 8 Bit erweitern als eine mit if-elsif?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Nur der Wertebereich der Schleifenvariable wird angepasst. Bei if-elsif braucht jedes weitere Element einen elsif-Zweig."
+        }
+       ],
+       "src": "H19 A1 F7"
+      }
+     ],
+     "exams": [
+      "H19",
+      "H20"
      ]
     },
     {
@@ -2164,6 +2671,22 @@
        "t": "p",
        "s": "**Frühjahr 2024, A1 F6b**. Ähnlich: F20 A1 F6 (Multiplizierer mit Variable `ac`)."
       }
+     ],
+     "cards": [
+      {
+       "id": "C08.b44229",
+       "q": "Warum verwendet man in einer Schleife zum Aufsummieren eine Variable statt eines Signals?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Die Variable nimmt in jeder Iteration sofort den neuen Wert an. Ein Signal hätte erst nach dem Prozess den letzten zugewiesenen Wert."
+        }
+       ],
+       "src": ""
+      }
+     ],
+     "exams": [
+      "F20"
      ]
     },
     {
@@ -2226,7 +2749,32 @@
        "t": "p",
        "s": "Am Rechner (Repo-Ordner): `am_rechner/L05/d_ff.vhd`"
       }
-     ]
+     ],
+     "cards": [
+      {
+       "id": "D01.220557",
+       "q": "Wie lautet die Bedingung für eine steigende Flanke im Stil des Skripts?",
+       "a": [
+        {
+         "t": "p",
+         "s": "`clk'event and clk = '1'`."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "D01.9931fe",
+       "q": "Was unterscheidet einen asynchronen von einem synchronen Reset im Code?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Asynchron: `if res_n = '0' then … elsif clk'event and clk = '1' then`, res_n in der Sensitivitätsliste. Synchron: Reset-Abfrage innerhalb der Flankenabfrage."
+        }
+       ],
+       "src": ""
+      }
+     ],
+     "exams": []
     },
     {
      "id": "D02",
@@ -2298,7 +2846,21 @@
        "t": "p",
        "s": "**Frühjahr 2024, A1 F9** (Teil der Gesamtschaltung)."
       }
-     ]
+     ],
+     "cards": [
+      {
+       "id": "D02.771c9a",
+       "q": "Wie beschreibt man ein Register mit Enable?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Innerhalb der Flankenabfrage `if ena = '1' then q <= d; end if;` Ohne Enable behält q seinen Wert."
+        }
+       ],
+       "src": ""
+      }
+     ],
+     "exams": []
     },
     {
      "id": "D03",
@@ -2367,6 +2929,11 @@
        "t": "p",
        "s": "Generischer Binärzähler: **F20 A2 F5**; Zähler mit Variablen: F23 A2 F3 (`counter`)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F20",
+      "F23"
      ]
     },
     {
@@ -2455,6 +3022,47 @@
        "t": "p",
        "s": "F19 A1 F6, F21 A2 F4, F22 A2 F8/F10, F23 A2 F2 – fast **jedes Jahr**."
       }
+     ],
+     "cards": [
+      {
+       "id": "D04.0d586b",
+       "q": "Welche Signale und Variablen werden zu Flipflops?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Signale, die im getakteten Prozess zugewiesen werden, und Variablen, die dort vor dem Schreiben gelesen werden. Pro Bit ein Flipflop."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "D04.557032",
+       "q": "Wie viele Flipflops hat ein Zähler `integer range 0 to 5207`?",
+       "a": [
+        {
+         "t": "p",
+         "s": "13 (2^12 = 4096 < 5208 ≤ 8192 = 2^13)."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "D04.39519c",
+       "q": "Eine Architecture hat N Bit breite Register x, y und e sowie ein busy-Flag. Wie zählt man die Flipflops?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Jedes im getakteten Prozess gespeicherte Signal mit seiner Bitbreite addieren, z. B. 7N + 1 in F21."
+        }
+       ],
+       "src": "F21 A2 F4"
+      }
+     ],
+     "exams": [
+      "F19",
+      "F21",
+      "F22",
+      "F23"
      ]
     },
     {
@@ -2811,6 +3419,45 @@
        "t": "p",
        "s": "**Frühjahr 2019, A1 F5a** (Variablen `ser_in_d`, `ser_in_dd`), F20 A2 F9 (Tastatur-Eingänge). Designrichtlinien: Skript Kap. 6.1."
       }
+     ],
+     "cards": [
+      {
+       "id": "D05.ef36f4",
+       "q": "Warum braucht ein asynchrones Eingangssignal zwei Flipflops hintereinander?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Das Signal ist asynchron zum Takt, das erste Flipflop kann metastabil werden. Das zweite gibt ihm eine Taktperiode Zeit, sich zu stabilisieren."
+        }
+       ],
+       "src": "F19 A1 F5b"
+      },
+      {
+       "id": "D05.ddafc1",
+       "q": "Warum sind Tastatur-Eingänge asynchron, obwohl die Spalten mit dem Takt umgeschaltet werden?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Durch Drücken einer Taste ändern sie sich unabhängig vom Systemtakt."
+        }
+       ],
+       "src": "F20 A2 F9a"
+      },
+      {
+       "id": "D05.29aa3c",
+       "q": "Welches Problem entsteht durch einen Synchronisierer in einer Tastaturmatrix?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Die synchronisierten Zeilen zeigen das Umschalten der Spalte verzögert. Die Auswertung sieht noch die Werte der vorigen Spalte."
+        }
+       ],
+       "src": "F20 A2 F9c"
+      }
+     ],
+     "exams": [
+      "F19",
+      "F20"
      ]
     },
     {
@@ -3229,6 +3876,25 @@
        "t": "p",
        "s": "**F24 A1 F4** (CRC-Werte nach 5 Flanken), H19 A2 F4/F5 (FIFO-Inhalt nach jeder Flanke), F23 A1 F3, F23 A2 F3/F8."
       }
+     ],
+     "cards": [
+      {
+       "id": "D06.3906f8",
+       "q": "Wie lange ist ein Puls aktiv, der in einem getakteten Prozess für einen Durchlauf auf '1' gesetzt wird?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Genau eine Taktperiode."
+        }
+       ],
+       "src": "F19 A1 F7d"
+      }
+     ],
+     "exams": [
+      "F19",
+      "F23",
+      "F24",
+      "H19"
      ]
     },
     {
@@ -3674,6 +4340,24 @@
        "t": "p",
        "s": "Automatentyp begründen: **F24 A1 F2**, F23 A2 F1, F21 A2 F3."
       }
+     ],
+     "cards": [
+      {
+       "id": "D07.cca1d3",
+       "q": "Wie erkennt man eine steigende Flanke eines synchronisierten Eingangs x?",
+       "a": [
+        {
+         "t": "p",
+         "s": "x um einen Takt verzögern (Register x_old) und `x = '1' and x_old = '0'` auswerten. Ergebnis ist ein Puls von einer Taktperiode."
+        }
+       ],
+       "src": ""
+      }
+     ],
+     "exams": [
+      "F21",
+      "F23",
+      "F24"
      ]
     },
     {
@@ -3752,6 +4436,35 @@
        "t": "p",
        "s": "**F19 A1 F3a** (`BAUD_RATE` positive), **F19 A2 F10a** (`ADDR_WIDTH` natural), F20 A1 F1b („Konstante N geeigneten Typs“), F23 A1 F6a."
       }
+     ],
+     "cards": [
+      {
+       "id": "E01.e33b93",
+       "q": "Warum hat eine Konstante BAUD_RATE den Typ positive?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Nur Baud-Raten größer 0 ergeben Sinn."
+        }
+       ],
+       "src": "F19 A1 F3a"
+      },
+      {
+       "id": "E01.7bb9e8",
+       "q": "Wie viele Bit synthetisiert das Tool für `integer range 0 to 9`?",
+       "a": [
+        {
+         "t": "p",
+         "s": "4 Bit."
+        }
+       ],
+       "src": ""
+      }
+     ],
+     "exams": [
+      "F19",
+      "F20",
+      "F23"
      ]
     },
     {
@@ -4200,6 +4913,35 @@
        "t": "p",
        "s": "Am Rechner (Repo-Ordner): `am_rechner/L02/rechner_8bit.vhd`"
       }
+     ],
+     "cards": [
+      {
+       "id": "E02.3638e2",
+       "q": "Wie wandelt man std_logic_vector in integer um?",
+       "a": [
+        {
+         "t": "p",
+         "s": "`to_integer(unsigned(v))` (bzw. signed)."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "E02.d76352",
+       "q": "Wie wandelt man integer in einen std_logic_vector der Breite N um?",
+       "a": [
+        {
+         "t": "p",
+         "s": "`std_logic_vector(to_unsigned(i, N))`."
+        }
+       ],
+       "src": ""
+      }
+     ],
+     "exams": [
+      "F20",
+      "F24",
+      "H19"
      ]
     },
     {
@@ -4269,6 +5011,33 @@
        "t": "p",
        "s": "**F24 A2 F1c** (output_type angeben), F24 A2 F1d/e, Morsedetektor im Skript (Kap. 3.4)."
       }
+     ],
+     "cards": [
+      {
+       "id": "E03.df13fa",
+       "q": "Warum verwendet man für Zustände einen Aufzählungstyp?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Lesbarer Code, die Codierung bleibt dem Synthese-Tool überlassen (z. B. binär oder one-hot)."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "E03.e8f2e6",
+       "q": "Wie erkennt man die Anzahl der Werte eines Aufzählungstyps, der als Index einer Zustandstabelle dient?",
+       "a": [
+        {
+         "t": "p",
+         "s": "An der Anzahl der Einträge pro Zeile im Array-Literal (in F24 drei)."
+        }
+       ],
+       "src": "F24 A2 F1d"
+      }
+     ],
+     "exams": [
+      "F24"
      ]
     },
     {
@@ -4362,6 +5131,36 @@
        "t": "p",
        "s": "**H19 A2 F6** (memory_type für FIFO), **F24 A2 F1a** (Dimensionen von `transition_table_type`), F23 A1 F5."
       }
+     ],
+     "cards": [
+      {
+       "id": "E04.062ac2",
+       "q": "Wie viele Dimensionen hat `array (state_type, input_type) of state_type`?",
+       "a": [
+        {
+         "t": "p",
+         "s": "2."
+        }
+       ],
+       "src": "F24 A2 F1a"
+      },
+      {
+       "id": "E04.dac700",
+       "q": "Welche Kapazität hat ein Speicher mit ADDR_WIDTH Adressbits und DATA_WIDTH Datenbits?",
+       "a": [
+        {
+         "t": "p",
+         "s": "2^ADDR_WIDTH · DATA_WIDTH Bit."
+        }
+       ],
+       "src": "F19 A2 F5a"
+      }
+     ],
+     "exams": [
+      "F19",
+      "F23",
+      "F24",
+      "H19"
      ]
     },
     {
@@ -4438,6 +5237,35 @@
        "t": "p",
        "s": "**F24 A1 F11** (Kapazität), **F19 A2 F3/F4** (ROM synthetisierbar angeben), F23 A2 F5 (`period_rom`)."
       }
+     ],
+     "cards": [
+      {
+       "id": "E05.18f0c6",
+       "q": "Welche Kapazität hat ein ROM mit 512 Adressen und 8 Bit breiten Daten?",
+       "a": [
+        {
+         "t": "p",
+         "s": "512 Byte."
+        }
+       ],
+       "src": "F19 A2 F3a"
+      },
+      {
+       "id": "E05.62e840",
+       "q": "Warum ist ein ROM als konstantes Array synthetisierbar?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Der Inhalt steht zur Übersetzungszeit fest, das Tool erzeugt eine Tabelle (Kombinatorik oder Block-ROM)."
+        }
+       ],
+       "src": ""
+      }
+     ],
+     "exams": [
+      "F19",
+      "F23",
+      "F24"
      ]
     },
     {
@@ -4509,6 +5337,10 @@
        "t": "p",
        "s": "**F24 A2** (`state_output_pair_type`, Zugriff `transition_table(state, x).state` in F9)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F24"
      ]
     },
     {
@@ -4584,6 +5416,33 @@
        "t": "p",
        "s": "**F24 A2 F1b und F1e** – fast wörtlich."
       }
+     ],
+     "cards": [
+      {
+       "id": "E07.1ce12c",
+       "q": "Warum kann man aus einem Array-Literal mit positional association den Aufzählungstyp nicht rekonstruieren?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Die Werte des Typs werden nirgends genannt, nur die Reihenfolge der Elemente."
+        }
+       ],
+       "src": "F24 A2 F1e"
+      },
+      {
+       "id": "E07.454eda",
+       "q": "Was ist named association?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Zuordnung über den Namen, z. B. `(0 => '1', others => '0')` oder `port map (a => x)`. Die Reihenfolge ist dann egal."
+        }
+       ],
+       "src": ""
+      }
+     ],
+     "exams": [
+      "F24"
      ]
     },
     {
@@ -4699,6 +5558,35 @@
        "t": "p",
        "s": "**F22 A1 F2a** (alle Attribute durch M, N ersetzen), H19 A1 F11 (`e'length / 2`, `a'left`), F24 A2 F10 (`sp_type'low`)."
       }
+     ],
+     "cards": [
+      {
+       "id": "E08.db0b79",
+       "q": "Was liefert `s'event`?",
+       "a": [
+        {
+         "t": "p",
+         "s": "true, wenn sich s im aktuellen Simulationszyklus geändert hat (Event)."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "E08.599840",
+       "q": "Was liefern `v'length` und `v'range`?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Die Anzahl der Elemente bzw. den Indexbereich des Vektors."
+        }
+       ],
+       "src": ""
+      }
+     ],
+     "exams": [
+      "F22",
+      "F24",
+      "H19"
      ]
     },
     {
@@ -5651,6 +6539,46 @@
        "t": "p",
        "s": "**F24 A1 F2** (calc_crc → Medwedew), F23 A2 F1, F21 A2 F3, Skript Kap. 3.4."
       }
+     ],
+     "cards": [
+      {
+       "id": "F01.7c47c0",
+       "q": "Was unterscheidet Moore und Mealy?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Moore: Ausgänge hängen nur vom Zustand ab. Mealy: auch direkt von den Eingängen."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "F01.09f924",
+       "q": "Was ist ein Medwedew-Automat?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Die Ausgänge sind direkt die Zustandsbits (Register), es gibt keine Ausgangslogik."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "F01.03174e",
+       "q": "Welche Signale sind die Eingänge eines Automaten?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Alle Signale, die in die Berechnung des Folgezustands eingehen (z. B. start, x_int, x1_reg in F21)."
+        }
+       ],
+       "src": "F21 A2 F3a"
+      }
+     ],
+     "exams": [
+      "F21",
+      "F23",
+      "F24"
      ]
     },
     {
@@ -6183,6 +7111,22 @@
        "t": "p",
        "s": "Am Rechner (Repo-Ordner): `am_rechner/L07/detektor.vhd`"
       }
+     ],
+     "cards": [
+      {
+       "id": "F02.5412f1",
+       "q": "Welche drei Prozesse hat das Automaten-Template?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Zustandsregister (getaktet), Folgezustandslogik (kombinatorisch), Ausgangslogik (kombinatorisch)."
+        }
+       ],
+       "src": ""
+      }
+     ],
+     "exams": [
+      "F24"
      ]
     },
     {
@@ -6619,6 +7563,10 @@
        "t": "p",
        "s": "Skript Kap. 3.4.1 (Morsedetektor als Mealy), **F24 A1 F8** (Steuerwerk als Mealy: weniger Takte)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F24"
      ]
     },
     {
@@ -6682,6 +7630,23 @@
        "t": "p",
        "s": "Skript Kap. 3.4.3, **F24 A1 F2**, F21 A2 F3 (busy-Ausgang als Medwedew mit 2 Zuständen)."
       }
+     ],
+     "cards": [
+      {
+       "id": "F04.1c9b6e",
+       "q": "Welchen Vorteil haben registrierte Ausgänge?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Sie sind glitchfrei und starten am Taktanfang, der kombinatorische Pfad zum nächsten Baustein wird kurz."
+        }
+       ],
+       "src": ""
+      }
+     ],
+     "exams": [
+      "F21",
+      "F24"
      ]
     },
     {
@@ -6749,6 +7714,22 @@
        "t": "p",
        "s": "Musterlösung **F24 A1 F8** benutzt genau diese Defaults (`next_state <= current_state;`, `sel_k4 <= '-';`)."
       }
+     ],
+     "cards": [
+      {
+       "id": "F05.b5104a",
+       "q": "Warum setzt man im Folgezustandsprozess am Anfang `next_state <= state;`?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Damit in Zweigen ohne Zuweisung kein Latch entsteht und der Automat im Zustand bleibt."
+        }
+       ],
+       "src": ""
+      }
+     ],
+     "exams": [
+      "F24"
      ]
     },
     {
@@ -7334,6 +8315,22 @@
        "t": "p",
        "s": "**F24 A1 F7–F9** (calc_11bit_crc, 4 Takte: 3 rechnen + 1 löschen). Siehe auch K02."
       }
+     ],
+     "cards": [
+      {
+       "id": "F06.b929bf",
+       "q": "Was macht das Steuerwerk, was das Rechenwerk?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Das Steuerwerk (Automat) erzeugt Steuersignale wie Enable und Auswahl. Das Rechenwerk enthält Register, Addierer, Multiplexer und meldet Statussignale zurück."
+        }
+       ],
+       "src": ""
+      }
+     ],
+     "exams": [
+      "F24"
      ]
     },
     {
@@ -7394,6 +8391,10 @@
        "t": "p",
        "s": "**F24 A2 F9** (exakt das), Skript Kap. 3.4.1 („Alternative Implementierung für Prozess f“)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F24"
      ]
     },
     {
@@ -7994,6 +8995,11 @@
        "t": "p",
        "s": "Am Rechner (Repo-Ordner): `am_rechner/L07/garagentor.vhd`"
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F20",
+      "F23"
      ]
     },
     {
@@ -8112,6 +9118,10 @@
        "t": "p",
        "s": "**F24 A2 F6** (Ausgabefolge zu Tester-Sequenz), F24 A2 F5 (Diagramm aus Tabelle zeichnen), F24 A2 F7."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F24"
      ]
     },
     {
@@ -8175,6 +9185,37 @@
        "t": "p",
        "s": "**F24 A1 F3/F9**, F20 A1 F1b, F19 A1 F2, F23 A1 F2b – in jeder Klausur."
       }
+     ],
+     "cards": [
+      {
+       "id": "G01.5e2458",
+       "q": "Was bedeutet DUT?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Device under Test, der zu testende Baustein in der Testbench."
+        }
+       ],
+       "src": "H20 A1 F3a"
+      },
+      {
+       "id": "G01.352005",
+       "q": "Wie instanziiert man eine Entity direkt?",
+       "a": [
+        {
+         "t": "p",
+         "s": "`u1: entity work.name(arch) port map (…);`"
+        }
+       ],
+       "src": ""
+      }
+     ],
+     "exams": [
+      "F19",
+      "F20",
+      "F23",
+      "F24",
+      "H20"
      ]
     },
     {
@@ -8251,7 +9292,9 @@
        "t": "p",
        "s": "Skript Kap. 3.6 (Components und Strukturbeschreibungen). Die Musterlösungen nutzen meist die direkte Form."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "G03",
@@ -8323,6 +9366,13 @@
        "t": "p",
        "s": "**F20 A1 F1**, **F19 A1 F1/F2**, F23 A1 F2, F21 A2 F2 – praktisch jedes Jahr!"
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F19",
+      "F20",
+      "F21",
+      "F23"
      ]
     },
     {
@@ -8394,6 +9444,24 @@
        "t": "p",
        "s": "**F24 A1 F6a**, F21 A1 F4 (Generics statt Eingänge – was ändert sich?), F21 A2 F1, F23 A1 F6a."
       }
+     ],
+     "cards": [
+      {
+       "id": "G04.6d9da1",
+       "q": "Wozu dienen Generics?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Parameter wie Breiten oder Teilerwerte, die bei der Instanziierung festgelegt werden. So wird ein Baustein wiederverwendbar."
+        }
+       ],
+       "src": ""
+      }
+     ],
+     "exams": [
+      "F21",
+      "F23",
+      "F24"
      ]
     },
     {
@@ -8789,6 +9857,24 @@
        "t": "p",
        "s": "Am Rechner (Repo-Ordner): `am_rechner/L08/adder_n.vhd`"
       }
+     ],
+     "cards": [
+      {
+       "id": "G05.8a0748",
+       "q": "Unterschied zwischen for-generate und for-Schleife?",
+       "a": [
+        {
+         "t": "p",
+         "s": "for-generate ist nebenläufig und erzeugt Instanzen oder Anweisungen (Struktur). Die for-Schleife steht in einem Prozess (sequentiell)."
+        }
+       ],
+       "src": ""
+      }
+     ],
+     "exams": [
+      "F20",
+      "F21",
+      "H19"
      ]
     },
     {
@@ -8856,6 +9942,11 @@
        "t": "p",
        "s": "**H19 A1 F11** (25 Punkte!), **F23 A1 F8/F10** (rekursive `det_plru_element`, `update_tree`)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F23",
+      "H19"
      ]
     },
     {
@@ -9516,6 +10607,11 @@
        "t": "p",
        "s": "In fast jeder Klausur steht ein „Bild“ mit Schaltplan, aus dem du Code machst, z.B. **F24 A1 F1** (`single_step`, siehe A03), F20 A1 F9 (Schaltplan selbst zeichnen), Skript Kap. 2.3.4."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F20",
+      "F24"
      ]
     },
     {
@@ -9897,6 +10993,12 @@
        "t": "p",
        "s": "Am Rechner (Repo-Ordner): `am_rechner/L10/kombinatorik.vhd`"
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F19",
+      "F20",
+      "F24"
      ]
     },
     {
@@ -10462,6 +11564,11 @@
        "t": "p",
        "s": "**F24 A1 F1b** (Architecture behav für das kombinatorische Netzwerk in Bild 1), H19 A1 F10."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F24",
+      "H19"
      ]
     },
     {
@@ -11019,6 +12126,11 @@
        "t": "p",
        "s": "Skript Kap. 2.3.4 (Zähler aus `not_1`, `and_2`, `xor_2`, `d_ff`), **F24 A1 F3**, F20 A1 F9."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F20",
+      "F24"
      ]
     },
     {
@@ -11363,6 +12475,10 @@
        "t": "p",
        "s": "Genau dieses Muster: F24 A1 F3 (`crc <= q;`), Skript Kap. 2.3.4 (`q0_int`)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F24"
      ]
     },
     {
@@ -11976,6 +13092,11 @@
        "t": "p",
        "s": "Freie Entwurfsaufgaben wie H19 A1 (Prioritätsencoder aus der Funktionsbeschreibung), F20 A2 F1–F3 (Decoder, Multiplexer)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F20",
+      "H19"
      ]
     },
     {
@@ -12532,6 +13653,11 @@
        "t": "p",
        "s": "F20 A1 Bild 4 (Multiplizierwerk aus Volladdierern), F23 A1 F7 (`det_plru_element` aus zwei Komponenten), G05 (dasselbe mit `generate`)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F20",
+      "F23"
      ]
     },
     {
@@ -13654,6 +14780,12 @@
        "t": "p",
        "s": "**F20 A2 F3/F4** (4:1-Multiplexer, generische Variante), F19 A2 F7 (Lesemultiplexer), H19 A1 Bild 3."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F19",
+      "F20",
+      "H19"
      ]
     },
     {
@@ -14390,6 +15522,10 @@
        "t": "p",
        "s": "Am Rechner (Repo-Ordner): `am_rechner/L10/getaktet.vhd`"
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F21"
      ]
     },
     {
@@ -15064,6 +16200,12 @@
        "t": "p",
        "s": "Am Rechner (Repo-Ordner): `am_rechner/L10/modular.vhd`"
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F21",
+      "F23",
+      "F24"
      ]
     },
     {
@@ -15131,6 +16273,12 @@
        "t": "p",
        "s": "Hilft bei jeder Struktur-Aufgabe (F19 A1 F2, F20 A1 F1b, F24 A1 F9) – und beim Lesen fremder Codes in Fragen wie „Was ist hier falsch?“."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F19",
+      "F20",
+      "F24"
      ]
     },
     {
@@ -15622,6 +16770,11 @@
        "t": "p",
        "s": "Am Rechner (Repo-Ordner): `am_rechner/L10/getaktet.vhd`"
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F23",
+      "F24"
      ]
     },
     {
@@ -15685,6 +16838,12 @@
        "t": "p",
        "s": "Am Rechner (Repo-Ordner): `am_rechner/L11/bausteine.vhd`"
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F23",
+      "F24",
+      "H19"
      ]
     },
     {
@@ -16525,6 +17684,11 @@
        "t": "p",
        "s": "F19 A1 (serieller Empfänger mit Schieberegister), D05 (Synchronisierer = Schieberegister der Länge 2), F24 A1 (CRC-Register mit Rückkopplung)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F19",
+      "F24"
      ]
     },
     {
@@ -16580,6 +17744,11 @@
        "t": "p",
        "s": "F20 A2 F5 (generischer Binärzähler), F23 A2 (Oszillator mit Zähler), Skript Kap. 2.3.9."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F20",
+      "F23"
      ]
     },
     {
@@ -16961,6 +18130,34 @@
        "t": "p",
        "s": "F23 A2 F4 (Frequenz eines Oszillators bei 50 MHz berechnen), F19 A1 F4 (Bitzeit aus Baudrate)."
       }
+     ],
+     "cards": [
+      {
+       "id": "M04.a3fbbf",
+       "q": "Welchen Teilerwert braucht man für 250 Hz aus 50 MHz?",
+       "a": [
+        {
+         "t": "p",
+         "s": "50 MHz / 250 Hz = 200 000."
+        }
+       ],
+       "src": "F23 A2 F4a"
+      },
+      {
+       "id": "M04.909b5a",
+       "q": "Wie viele Takte dauert ein Bit bei 9600 Baud und 50 MHz?",
+       "a": [
+        {
+         "t": "p",
+         "s": "50 000 000 / 9600 ≈ 5208 Takte (T ≈ 104,16 µs)."
+        }
+       ],
+       "src": "F19 A1 F4a"
+      }
+     ],
+     "exams": [
+      "F19",
+      "F23"
      ]
     },
     {
@@ -17024,6 +18221,10 @@
        "t": "p",
        "s": "F20 A2 F9 (asynchrone Tastatureingänge), Skript Kap. 6.1 (Metastabilität)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F20"
      ]
     },
     {
@@ -17080,6 +18281,11 @@
        "t": "p",
        "s": "Zähler + Vergleicher: F23 A2 (Oszillator `osc` mit `period`), F21 A2 (Zählerbasierte Steuerung)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F21",
+      "F23"
      ]
     },
     {
@@ -17143,7 +18349,9 @@
        "t": "p",
        "s": "**Herbst 2019, Aufgabe 2** (synchroner FIFO: Entity, `memory_type`, `windex`/`rindex` nach jeder Flanke)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "M08",
@@ -17215,6 +18423,23 @@
        "t": "p",
        "s": "**F19 A2 F5–F7** (`ram` mit `ADDR_WIDTH`, `DATA_WIDTH`, Lesemultiplexer), F24 A2 F10 (Stack)."
       }
+     ],
+     "cards": [
+      {
+       "id": "M08.174873",
+       "q": "Warum modelliert man Lesen und Schreiben eines RAM in zwei Prozessen?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Das Schreiben erfolgt synchron zum Takt, das Lesen asynchron (kombinatorisch)."
+        }
+       ],
+       "src": "F19 A2 F5b"
+      }
+     ],
+     "exams": [
+      "F19",
+      "F24"
      ]
     },
     {
@@ -17780,6 +19005,12 @@
        "t": "p",
        "s": "F24 A1 F8 (Steuerwerk), F21 A2 (Linienzeichner mit Zählern), F23 A2 (Synthesizer-Steuerung)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F21",
+      "F23",
+      "F24"
      ]
     },
     {
@@ -18096,6 +19327,22 @@
        "t": "p",
        "s": "**Frühjahr 2019, Aufgabe 1** (asynchrone serielle Schnittstelle: Empfänger, `send_byte`, Parität). Achtung: Dort sind Ruhe- und Startpegel anders herum definiert – immer die Aufgabenstellung lesen."
       }
+     ],
+     "cards": [
+      {
+       "id": "M10.8d5a40",
+       "q": "Wozu dient eine Variable, die jede Bitdauer in zwei Hälften teilt?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Damit der Empfänger etwa in der Mitte eines seriellen Bits abtastet."
+        }
+       ],
+       "src": "F19 A1 F7b/c"
+      }
+     ],
+     "exams": [
+      "F19"
      ]
     },
     {
@@ -18154,6 +19401,23 @@
        "t": "p",
        "s": "**F22 A1 F11** (`clz`), F24 A1 F12 (`init_rom`), F22 A2 F3–F6."
       }
+     ],
+     "cards": [
+      {
+       "id": "H01.abc8e4",
+       "q": "Was unterscheidet Funktionen von Prozeduren?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Funktionen geben genau einen Wert zurück, haben nur in-Parameter und kein wait. Prozeduren haben in, out und inout und können Signale zuweisen."
+        }
+       ],
+       "src": ""
+      }
+     ],
+     "exams": [
+      "F22",
+      "F24"
      ]
     },
     {
@@ -18242,6 +19506,34 @@
        "t": "p",
        "s": "**F19 A1 F3b/c, F9** (`send_byte`, `send_byte_with_parity`), **F22 A1** (`divstep`), F19 A2 F2 (`init`)."
       }
+     ],
+     "cards": [
+      {
+       "id": "H02.f94228",
+       "q": "Wo deklariert man eine Prozedur, die nur in einem Prozess gebraucht wird?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Im Deklarationsteil dieses Prozesses."
+        }
+       ],
+       "src": "F19 A2 F1b"
+      },
+      {
+       "id": "H02.16750d",
+       "q": "Welchen Wert hat ein inout-Parameter am Ende einer Prozedur?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Den Wert, der ihm in der Prozedur zuletzt zugewiesen wurde, er wird an den Aufrufer zurückgegeben."
+        }
+       ],
+       "src": ""
+      }
+     ],
+     "exams": [
+      "F19",
+      "F22"
      ]
     },
     {
@@ -18335,6 +19627,22 @@
        "t": "p",
        "s": "**F19 A2 F1a/b** – genau diese Frage."
       }
+     ],
+     "cards": [
+      {
+       "id": "H03.f9dd4f",
+       "q": "Wo kann man Unterprogramme deklarieren?",
+       "a": [
+        {
+         "t": "p",
+         "s": "In Packages, im Deklarationsteil der Architecture oder eines Prozesses (bzw. eines anderen Unterprogramms)."
+        }
+       ],
+       "src": ""
+      }
+     ],
+     "exams": [
+      "F19"
      ]
     },
     {
@@ -18398,6 +19706,11 @@
        "t": "p",
        "s": "**F22 A2 F1a** (fractional/complex im Package), F22 A2 F2 (Header ergänzen), F24 A2 F2."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F22",
+      "F24"
      ]
     },
     {
@@ -18463,6 +19776,22 @@
        "t": "p",
        "s": "**F22 A2 F3, F5, F6** (Operatoren für `fractional` und `complex`)."
       }
+     ],
+     "cards": [
+      {
+       "id": "H05.107ef3",
+       "q": "Was bedeutet eine Funktion mit Namen in Anführungszeichen, z. B. `\"+\"`?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Sie überlädt den Operator und kann in Infix-Notation aufgerufen werden, z. B. `a + b`."
+        }
+       ],
+       "src": "F22 A2 F3"
+      }
+     ],
+     "exams": [
+      "F22"
      ]
     },
     {
@@ -18514,6 +19843,10 @@
        "t": "p",
        "s": "**F24 A1 F12** (CRC-ROM mit 2048 Einträgen über `init_rom`)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F24"
      ]
     },
     {
@@ -18936,6 +20269,11 @@
        "t": "p",
        "s": "Skript Kap. 2.3.5, F19 A1 F2 (`clock_reset: entity clk_res_gen`), F23 A2 F4 (50 MHz-Rechnung)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F19",
+      "F23"
      ]
     },
     {
@@ -19016,6 +20354,34 @@
        "t": "p",
        "s": "**F20 A1 F2b** (ohne Wait-Statement), Skript Kap. 3.3."
       }
+     ],
+     "cards": [
+      {
+       "id": "I02.d50cc8",
+       "q": "Warum ist ein Prozess mit `wait for` nicht synthetisierbar?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Hardware kennt keine absoluten Wartezeiten. `wait for` ist nur in der Simulation sinnvoll."
+        }
+       ],
+       "src": "F19 A1 F3c"
+      },
+      {
+       "id": "I02.a52d31",
+       "q": "Welche vier Formen von wait gibt es?",
+       "a": [
+        {
+         "t": "p",
+         "s": "`wait;` (für immer), `wait for t;`, `wait on s;`, `wait until bedingung;`."
+        }
+       ],
+       "src": ""
+      }
+     ],
+     "exams": [
+      "F19",
+      "F20"
      ]
     },
     {
@@ -19085,6 +20451,34 @@
        "t": "p",
        "s": "Am Rechner (Repo-Ordner): `am_rechner/L01/tb_volladdierer.vhd`"
       }
+     ],
+     "cards": [
+      {
+       "id": "I03.6b267c",
+       "q": "Was stellen assert-Anweisungen in einer Suchschleife sicher?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Dass das gesuchte Element genau einmal in der Liste vorkommt."
+        }
+       ],
+       "src": "H20 A1 F1c"
+      },
+      {
+       "id": "I03.de4e39",
+       "q": "Was passiert bei `assert bedingung report \"…\" severity error;`, wenn die Bedingung falsch ist?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Die Meldung wird ausgegeben. Ab severity failure bricht der Simulator ab."
+        }
+       ],
+       "src": ""
+      }
+     ],
+     "exams": [
+      "F20",
+      "H20"
      ]
     },
     {
@@ -19146,6 +20540,10 @@
        "t": "p",
        "s": "**F20 A1 F2a** (640 ns)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F20"
      ]
     },
     {
@@ -19217,7 +20615,9 @@
        "t": "p",
        "s": "Hintergrund für alle Fragen „Welchen Wert hat … nach der Flanke?“ und für Metastabilität (D05, Skript Kap. 6.1)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "I06",
@@ -19292,6 +20692,33 @@
        "t": "p",
        "s": "**F24 A2 F4 und F8a** – wörtlich."
       }
+     ],
+     "cards": [
+      {
+       "id": "I06.ea1b0f",
+       "q": "Warum ist eine Beschreibung mit dem Attribut transaction nicht synthetisierbar?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Schaltungen können keine Transaktionen erkennen, sie reagieren nur auf Events (Wertänderungen)."
+        }
+       ],
+       "src": "F24 A2 F4"
+      },
+      {
+       "id": "I06.a1ab35",
+       "q": "Was ist der Unterschied zwischen Event und Transaction?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Transaction: Ein Signal bekommt einen Wert zugewiesen. Event: Der Wert ändert sich dabei tatsächlich."
+        }
+       ],
+       "src": ""
+      }
+     ],
+     "exams": [
+      "F24"
      ]
     },
     {
@@ -19374,6 +20801,35 @@
        "t": "p",
        "s": "**F24 A2 F4**, **F19 A1 F3c** (`wait for`), F24 A2 F9 („synthetisierbar angeben“)."
       }
+     ],
+     "cards": [
+      {
+       "id": "J01.b84e3a",
+       "q": "Nenne drei nicht synthetisierbare Konstrukte.",
+       "a": [
+        {
+         "t": "p",
+         "s": "`wait for`, Initialwerte bei Signalen (meist), Schleifen mit variabler Iterationszahl, das Attribut transaction, Dateizugriffe, `after`."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "J01.bc7848",
+       "q": "Warum ist eine Division durch 2 bei der Synthese unproblematisch?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Sie ist ein einfaches Rechtsschieben um eine Stelle, keine Logik nötig."
+        }
+       ],
+       "src": "F21 A2 F7"
+      }
+     ],
+     "exams": [
+      "F19",
+      "F21",
+      "F24"
      ]
     },
     {
@@ -19465,6 +20921,46 @@
        "t": "p",
        "s": "**F24 A1 F10**, F21 A2 F6, F22 A2 F9a."
       }
+     ],
+     "cards": [
+      {
+       "id": "J02.235bc7",
+       "q": "Wie wächst der kritische Pfad einer N-Bit-Multiplikation mit N?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Quadratisch mit N, weil zwei N Bit breite Zahlen multipliziert werden."
+        }
+       ],
+       "src": "F22 A2 F9a"
+      },
+      {
+       "id": "J02.1d0734",
+       "q": "Wie wächst der kritische Pfad eines G-Bit-Addierers mit G?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Linear mit G (Übertragskette)."
+        }
+       ],
+       "src": "F22 A2 F9b"
+      },
+      {
+       "id": "J02.075cf1",
+       "q": "Was bestimmt den kritischen Pfad einer synchronen Schaltung?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Der längste kombinatorische Weg zwischen zwei Registern. Er begrenzt die maximale Taktfrequenz."
+        }
+       ],
+       "src": ""
+      }
+     ],
+     "exams": [
+      "F21",
+      "F22",
+      "F24"
      ]
     },
     {
@@ -19562,6 +21058,34 @@
        "t": "p",
        "s": "**F21 A2 F6/F7** (Bresenham), F22 A1 (Dividierwerke)."
       }
+     ],
+     "cards": [
+      {
+       "id": "J03.ca828e",
+       "q": "Welche Operatoren sind teuer in Hardware?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Multiplikation (quadratisch) und vor allem Division und Modulo mit beliebigen Werten. Schieben um Konstanten ist kostenlos."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "J03.a8b2bb",
+       "q": "Was passiert mit den abgeschnittenen Bits, wenn das Ergebnis einer Multiplikation verkürzt wird?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Das Ergebnis ist nur richtig, wenn die abgeschnittenen Bits alle 0 waren."
+        }
+       ],
+       "src": "F22 A2 F4a"
+      }
+     ],
+     "exams": [
+      "F21",
+      "F22"
      ]
     },
     {
@@ -19645,6 +21169,33 @@
        "t": "p",
        "s": "**H19 A2 F1a–c** (5 Punkte)."
       }
+     ],
+     "cards": [
+      {
+       "id": "J04.2a70e5",
+       "q": "Welche Simulationsart verwendet man auf Register-Transfer-Ebene fast ausschließlich?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Die funktionale Simulation."
+        }
+       ],
+       "src": "H19 A2 F1b"
+      },
+      {
+       "id": "J04.dc4845",
+       "q": "Warum ist die Timing-Simulation selten nützlich?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Taktfrequenz und Verzögerungen werden erst bei der Synthese als Constraints vorgegeben und vom Tool eingehalten. Man müsste alle Fälle simulieren, um maximale Verzögerungen zu finden."
+        }
+       ],
+       "src": "H19 A2 F1c"
+      }
+     ],
+     "exams": [
+      "H19"
      ]
     },
     {
@@ -19692,6 +21243,10 @@
        "t": "p",
        "s": "F20 A2 F1/F3 (Entity-Namen `3_to_8_decoder`, `4_to_1_mux`). Kleine Fehler, die Punkte kosten."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F20"
      ]
     },
     {
@@ -20039,6 +21594,10 @@
        "t": "p",
        "s": "Am Rechner (Repo-Ordner): `am_rechner/L09/crc.vhd`"
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F24"
      ]
     },
     {
@@ -20096,6 +21655,10 @@
        "t": "p",
        "s": "**F24 A1 F7/F8**."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F24"
      ]
     },
     {
@@ -20155,6 +21718,10 @@
        "t": "p",
        "s": "**H19 A1 F8** (10 Punkte), dazu F5–F7."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "H19"
      ]
     },
     {
@@ -20242,6 +21809,10 @@
        "t": "p",
        "s": "Am Rechner (Repo-Ordner): `am_rechner/L09/mult.vhd`"
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F20"
      ]
     },
     {
@@ -20306,6 +21877,10 @@
        "t": "p",
        "s": "**F20 A1 F7**."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F20"
      ]
     },
     {
@@ -20364,6 +21939,324 @@
        "t": "p",
        "s": "**F24 A1 F11/F12**."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F24"
+     ]
+    },
+    {
+     "id": "K07",
+     "block": "K",
+     "title": "Klausur H20: LRU-Einheit mit Liste",
+     "min": 12,
+     "mode": "code",
+     "starter": "",
+     "solutionCode": "shift_loop: for i in 3 downto 1 loop\n  if i <= e then\n    list(i) := list(i - 1);\n  end if;\nend loop shift_loop;",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Eine Verhaltensbeschreibung mit Variablen, Schleifen und `assert` von Hand simulieren und eine Schleife mit variabler Grenze synthetisierbar umschreiben."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "p",
+       "s": "Eine **LRU-Einheit** merkt sich, welches von N Elementen am längsten nicht benutzt wurde (z. B. für Cache-Ersetzung). Idee: Eine Liste, vorne das zuletzt benutzte Element, hinten das LRU-Element. Bei jedem Zugriff auf x:"
+      },
+      {
+       "t": "ol",
+       "items": [
+        "Position e von x in der Liste suchen (`search_loop`),",
+        "alle Elemente vor e um eins nach hinten schieben (`shift_loop`),",
+        "x vorne eintragen, hinten steht das neue LRU-Element."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "So sieht das für K = 2 Bit (N = 4 Elemente) im Stil des Skripts aus:"
+      },
+      {
+       "t": "code",
+       "lang": "vhdl",
+       "s": "architecture behav of lru_unit is\nbegin\n  process(clk, res_n) is\n    subtype index_type is natural range 0 to 3;\n    type list_type is array(index_type) of index_type;\n    variable list  : list_type;\n    variable e     : index_type;\n    variable found : boolean;\n  begin\n    if res_n = '0' then\n      for i in index_type loop\n        list(i) := i;\n      end loop;\n    elsif clk'event and clk = '1' then\n      found := false;\n      search_loop: for i in index_type loop\n        if list(i) = to_integer(unsigned(x)) then\n          assert not found;          -- x only once in the list\n          found := true;\n          e := i;\n        end if;\n      end loop search_loop;\n      assert found;                  -- x must be in the list\n      shift_loop: for i in e downto 1 loop\n        list(i) := list(i - 1);\n      end loop shift_loop;\n      list(0) := to_integer(unsigned(x));\n      lru <= std_logic_vector(to_unsigned(list(3), 2));\n    end if;\n  end process;\nend architecture behav;"
+      },
+      {
+       "t": "p",
+       "s": "`list` und `e` sind **Variablen**: Sie ändern sich sofort, die Schleifen sehen die neuen Werte."
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "ol",
+       "items": [
+        "Welchen Inhalt hat `list` nach dem Reset?",
+        "Nach dem Reset liegt an x nacheinander (je eine Taktflanke) 2, 1, 3, 1, 0 an. Gib `list` und `lru` nach jeder Flanke an.",
+        "Warum ist `shift_loop` nicht synthetisierbar? Schreibe sie synthetisierbar."
+       ]
+      }
+     ],
+     "aufgabeMd": "1. Welchen Inhalt hat `list` nach dem Reset?\n2. Nach dem Reset liegt an x nacheinander (je eine Taktflanke) 2, 1, 3, 1, 0 an. Gib `list` und `lru` nach jeder Flanke an.\n3. Warum ist `shift_loop` nicht synthetisierbar? Schreibe sie synthetisierbar.",
+     "loesung": [
+      {
+       "t": "ol",
+       "items": [
+        "(0, 1, 2, 3), also lru = 3."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "2."
+      },
+      {
+       "t": "table",
+       "rows": [
+        [
+         "x",
+         "e",
+         "list nach der Flanke",
+         "lru"
+        ],
+        [
+         "2",
+         "2",
+         "(2, 0, 1, 3)",
+         "3"
+        ],
+        [
+         "1",
+         "2",
+         "(1, 2, 0, 3)",
+         "3"
+        ],
+        [
+         "3",
+         "3",
+         "(3, 1, 2, 0)",
+         "0"
+        ],
+        [
+         "1",
+         "1",
+         "(1, 3, 2, 0)",
+         "0"
+        ],
+        [
+         "0",
+         "3",
+         "(0, 1, 3, 2)",
+         "2"
+        ]
+       ]
+      },
+      {
+       "t": "ol",
+       "items": [
+        "Die linke Grenze e ist variabel, die Anzahl der Iterationen also nicht konstant. Lösung: über alle Indizes laufen und innen abfragen:"
+       ]
+      },
+      {
+       "t": "code",
+       "lang": "vhdl",
+       "s": "shift_loop: for i in 3 downto 1 loop\n  if i <= e then\n    list(i) := list(i - 1);\n  end if;\nend loop shift_loop;"
+      }
+     ],
+     "loesungMd": "1. (0, 1, 2, 3), also lru = 3.\n2.\n\n| x | e | list nach der Flanke | lru |\n|---|---|---|---|\n| 2 | 2 | (2, 0, 1, 3) | 3 |\n| 1 | 2 | (1, 2, 0, 3) | 3 |\n| 3 | 3 | (3, 1, 2, 0) | 0 |\n| 1 | 1 | (1, 3, 2, 0) | 0 |\n| 0 | 3 | (0, 1, 3, 2) | 2 |\n\n3. Die linke Grenze e ist variabel, die Anzahl der Iterationen also nicht konstant. Lösung: über alle Indizes laufen und innen abfragen:\n```vhdl\nshift_loop: for i in 3 downto 1 loop\n  if i <= e then\n    list(i) := list(i - 1);\n  end if;\nend loop shift_loop;\n```",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "**H20 A1 F1–F7** (Wert nach Reset, Zweck der Schleifen und der Asserts, Entity und Testbench, Simulation von Hand über 14 Takte, generisch mit K, synthetisierbare Schleife). Sinngemäß nacherzählt mit kleinerem N."
+      }
+     ],
+     "cards": [
+      {
+       "id": "K07.aa7ce2",
+       "q": "Wozu dient die Schleife `search_loop`?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Sie sucht x in der Liste und liefert dessen Index e."
+        }
+       ],
+       "src": "H20 A1 F1b"
+      },
+      {
+       "id": "K07.93aaba",
+       "q": "Wozu dient die Schleife `shift_loop`?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Sie verschiebt alle Elemente mit Index kleiner als e um eine Position zu höheren Indizes."
+        }
+       ],
+       "src": "H20 A1 F1d"
+      },
+      {
+       "id": "K07.423eb5",
+       "q": "Welcher Typ passt für den Generic K (Bitbreite von x)?",
+       "a": [
+        {
+         "t": "p",
+         "s": "`positive`. Daraus folgt `constant N : positive := 2 ** K;`"
+        }
+       ],
+       "src": "H20 A1 F6a"
+      },
+      {
+       "id": "K07.4ed9f7",
+       "q": "Wie schreibt man den lru-Ausgang generisch mit K?",
+       "a": [
+        {
+         "t": "p",
+         "s": "`lru <= std_logic_vector(to_unsigned(list(N - 1), K));`"
+        }
+       ],
+       "src": "H20 A1 F6b"
+      }
+     ],
+     "exams": [
+      "H20"
+     ]
+    },
+    {
+     "id": "K08",
+     "block": "K",
+     "title": "Klausur H20: LRU mit Matrix",
+     "min": 12,
+     "mode": "code",
+     "starter": "",
+     "solutionCode": "find_lru: process(matrix) is\n  variable all_zero : boolean;\nbegin\n  lru <= (others => '0');\n  for i in 0 to 3 loop\n    all_zero := true;\n    for j in 0 to 3 loop\n      if matrix(i, j) then\n        all_zero := false;\n      end if;\n    end loop;\n    if all_zero then\n      lru <= std_logic_vector(to_unsigned(i, 2));\n    end if;\n  end loop;\nend process find_lru;",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Den Matrix-Algorithmus für LRU verstehen, von Hand simulieren und die Auswertung synthetisierbar beschreiben."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "p",
+       "s": "Statt einer Liste speichert man eine N × N-Matrix aus Bits (boolean). Bei einem Zugriff auf x:"
+      },
+      {
+       "t": "ol",
+       "items": [
+        "**Zeile x** komplett auf 1 setzen,",
+        "danach **Spalte x** komplett auf 0 setzen."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Die Zeile des zuletzt benutzten Elements enthält dann am meisten Einsen, die des **LRU-Elements nur Nullen**."
+      },
+      {
+       "t": "p",
+       "s": "Invarianten (gelten nach jedem Schritt): Für jedes k ∈ {0 … N−1} gibt es genau eine Zeile mit k Einsen und genau eine Spalte mit k Einsen, die Diagonale ist 0."
+      },
+      {
+       "t": "p",
+       "s": "Reset passend zur Liste (0, 1, 2, 3): `matrix(i, j) <= j > i;` (obere Dreiecksmatrix ohne Diagonale)."
+      },
+      {
+       "t": "p",
+       "s": "Weil beide Schleifen im selben getakteten Prozess dem **Signal** `matrix` zuweisen, gewinnt beim Element (x, x) die spätere Zuweisung (Spalte löschen)."
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "p",
+       "s": "N = 4."
+      },
+      {
+       "t": "ol",
+       "items": [
+        "Gib die Matrix nach dem Reset an. Welches Element ist LRU?",
+        "Gib die Matrix nach den Zugriffen x = 2, dann 1, dann 3 an und jeweils das LRU-Element.",
+        "Schreibe einen kombinatorischen Prozess, der `lru` (2 Bit) aus `matrix` bestimmt."
+       ]
+      }
+     ],
+     "aufgabeMd": "N = 4.\n1. Gib die Matrix nach dem Reset an. Welches Element ist LRU?\n2. Gib die Matrix nach den Zugriffen x = 2, dann 1, dann 3 an und jeweils das LRU-Element.\n3. Schreibe einen kombinatorischen Prozess, der `lru` (2 Bit) aus `matrix` bestimmt.",
+     "loesung": [
+      {
+       "t": "ol",
+       "items": [
+        "Zeilen 0 bis 3: 0111, 0011, 0001, 0000. LRU = **3**."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "2."
+      },
+      {
+       "t": "ul",
+       "items": [
+        "x = 2: 0101, 0001, 1101, 0000, LRU = 3",
+        "x = 1: 0001, 1011, 1001, 0000, LRU = 3",
+        "x = 3: 0000, 1010, 1000, 1110, LRU = **0**"
+       ]
+      },
+      {
+       "t": "p",
+       "s": "(Gleiches Ergebnis wie die Liste in K07: (3, 1, 2, 0).)"
+      },
+      {
+       "t": "p",
+       "s": "3."
+      },
+      {
+       "t": "code",
+       "lang": "vhdl",
+       "s": "find_lru: process(matrix) is\n  variable all_zero : boolean;\nbegin\n  lru <= (others => '0');\n  for i in 0 to 3 loop\n    all_zero := true;\n    for j in 0 to 3 loop\n      if matrix(i, j) then\n        all_zero := false;\n      end if;\n    end loop;\n    if all_zero then\n      lru <= std_logic_vector(to_unsigned(i, 2));\n    end if;\n  end loop;\nend process find_lru;"
+      },
+      {
+       "t": "p",
+       "s": "Der Default am Anfang verhindert ein Latch. Beide Schleifen haben konstante Grenzen und sind synthetisierbar."
+      }
+     ],
+     "loesungMd": "1. Zeilen 0 bis 3: 0111, 0011, 0001, 0000. LRU = **3**.\n2.\n- x = 2: 0101, 0001, 1101, 0000, LRU = 3\n- x = 1: 0001, 1011, 1001, 0000, LRU = 3\n- x = 3: 0000, 1010, 1000, 1110, LRU = **0**\n\n(Gleiches Ergebnis wie die Liste in K07: (3, 1, 2, 0).)\n\n3.\n```vhdl\nfind_lru: process(matrix) is\n  variable all_zero : boolean;\nbegin\n  lru <= (others => '0');\n  for i in 0 to 3 loop\n    all_zero := true;\n    for j in 0 to 3 loop\n      if matrix(i, j) then\n        all_zero := false;\n      end if;\n    end loop;\n    if all_zero then\n      lru <= std_logic_vector(to_unsigned(i, 2));\n    end if;\n  end loop;\nend process find_lru;\n```\nDer Default am Anfang verhindert ein Latch. Beide Schleifen haben konstante Grenzen und sind synthetisierbar.",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "**H20 A1 F8/F9** (Invarianten der Matrix, woran man das LRU-Element erkennt, synthetisierbare Architecture mit Matrix). Sinngemäß nacherzählt."
+      }
+     ],
+     "cards": [
+      {
+       "id": "K08.c68f03",
+       "q": "Welche Invarianten gelten für die LRU-Matrix?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Für jedes k von 0 bis N−1 genau eine Zeile mit k Einsen und genau eine Spalte mit k Einsen. Die Diagonale enthält nur Nullen."
+        }
+       ],
+       "src": "H20 A1 F8a"
+      },
+      {
+       "id": "K08.60e6d3",
+       "q": "Woran erkennt man in der Matrix das LRU-Element?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Seine Zeile enthält nur Nullen."
+        }
+       ],
+       "src": "H20 A1 F8b"
+      },
+      {
+       "id": "K08.b7e200",
+       "q": "Wie deklariert man eine N × N-Matrix aus boolean?",
+       "a": [
+        {
+         "t": "p",
+         "s": "`type matrix_type is array(index_type, index_type) of boolean;` Zugriff mit `matrix(i, j)`, Bereiche mit `matrix'range(1)` und `matrix'range(2)`."
+        }
+       ],
+       "src": ""
+      }
+     ],
+     "exams": [
+      "H20"
      ]
     },
     {
@@ -20445,6 +22338,11 @@
        "t": "p",
        "s": "Fast jede Klausur hat eine Automaten- oder Steuerwerksaufgabe, z.B. F24 A1 (Steuerwerk, siehe K02) und F19 A1 (serieller Empfänger, ab P11)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F19",
+      "F24"
      ]
     },
     {
@@ -21286,7 +23184,9 @@
        "t": "p",
        "s": "Zustandsdiagramme aus Text oder Code ableiten gehört zu fast jeder Automatenaufgabe (siehe auch F08)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "P03",
@@ -22077,6 +23977,10 @@
        "t": "p",
        "s": "Automat nach Schema programmieren: wie im Steuerwerk aus F24 A1 (K02). Simulierbar in `am_rechner/L12/projekte_fsm.vhd`."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F24"
      ]
     },
     {
@@ -22154,6 +24058,10 @@
        "t": "p",
        "s": "Testbench-Prozeduren: F19 A1 (`send_byte`, siehe P11). Komplette Testbench in `am_rechner/L12/tb_projekte.vhd`."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F19"
      ]
     },
     {
@@ -22237,6 +24145,11 @@
        "t": "p",
        "s": "Automat plus Zähler/Register ist das Grundmuster vieler Klausuraufgaben, z.B. das CRC-Steuerwerk in F24 A1 (K02) oder der Empfänger in F19 A1 (P11)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F19",
+      "F24"
      ]
     },
     {
@@ -22292,6 +24205,10 @@
        "t": "p",
        "s": "Zähler im Zustandsprozess wie im Steuerwerk aus F24 A1 (K02). Simulierbar in `am_rechner/L12/projekte_fsm.vhd`."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F24"
      ]
     },
     {
@@ -22884,6 +24801,10 @@
        "t": "p",
        "s": "**F20 A2** (Tastatur, Decoder und Multiplexer). Simulierbar in `am_rechner/L12/projekte_klausur.vhd`."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F20"
      ]
     },
     {
@@ -22945,6 +24866,10 @@
        "t": "p",
        "s": "**F20 A2** (Line Counter, Column Counter)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F20"
      ]
     },
     {
@@ -23015,6 +24940,10 @@
        "t": "p",
        "s": "**F20 A2** (Keyboard State)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F20"
      ]
     },
     {
@@ -23615,6 +25544,10 @@
        "t": "p",
        "s": "**F20 A2** (Top-Level und Frage nach dem Synchronisierer). Simulierbar mit `am_rechner/L12/tb_projekte.vhd`."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F20"
      ]
     },
     {
@@ -23923,6 +25856,10 @@
        "t": "p",
        "s": "**F19 A1** (Rahmenformat, Testbench mit Sende-Prozedur)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F19"
      ]
     },
     {
@@ -24236,6 +26173,10 @@
        "t": "p",
        "s": "**F19 A1** (Empfänger-Prozess, Synchronisierer, Abtastzeitpunkt). Simulierbar in `am_rechner/L12/projekte_klausur.vhd`."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F19"
      ]
     },
     {
@@ -24329,6 +26270,10 @@
        "t": "p",
        "s": "**F22 A1 F1–F7** (Prozedur `divstep` analysieren, Werte von `f` angeben). Prozeduren: H02."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F22"
      ]
     },
     {
@@ -24409,6 +26354,10 @@
        "t": "p",
        "s": "**F22 A1 F9/F10** (N- und K-schrittiges Dividierwerk). Simulierbar in `am_rechner/L12/projekte_klausur.vhd`."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F22"
      ]
     },
     {
@@ -24480,6 +26429,10 @@
        "t": "p",
        "s": "**F23 A2 F1–F4** (Automatentyp, Flipflops, Frequenz und Breite). Automatentypen: F01."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F23"
      ]
     },
     {
@@ -24575,6 +26528,10 @@
        "t": "p",
        "s": "**F23 A2 F5** (Entity und Architecture `period_rom`). Simulierbar in `am_rechner/L12/projekte_klausur.vhd`."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F23"
      ]
     },
     {
@@ -24644,6 +26601,10 @@
        "t": "p",
        "s": "**F24 A2 F10** (Entity und Architecture `stack` mit Asserts)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F24"
      ]
     },
     {
@@ -24730,6 +26691,10 @@
        "t": "p",
        "s": "**F24 A2 F11** (Architecture `fsm`, Mealy, drei Zustände). Simulierbar in `am_rechner/L12/projekte_klausur.vhd` mit elf Testfolgen in `tb_projekte.vhd`."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F24"
      ]
     },
     {
@@ -25532,6 +27497,12 @@
        "t": "p",
        "s": "Systeme aus mehreren Komponenten mit Steuerwerk gibt es in fast jeder Klausur (F20 A2 Tastatur, F23 A2 Synthesizer, F24 A1 CRC). Alles simulierbar in `am_rechner/L13/senso.vhd`."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F20",
+      "F23",
+      "F24"
      ]
     },
     {
@@ -25603,6 +27574,10 @@
        "t": "p",
        "s": "Zähler mit Zeitbedingung wie in M04 (Taktteiler) und M09 (Ampel). Frequenz in Takte umrechnen: F23 A2 F4."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F23"
      ]
     },
     {
@@ -25670,7 +27645,9 @@
        "t": "p",
        "s": "Testbench-Prozeduren und `assert` (I03, P04). Ganze Testbench in `am_rechner/L13/tb_senso.vhd`."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "S04",
@@ -25936,7 +27913,9 @@
        "t": "p",
        "s": "Register mit Vorrang (`if … elsif`, D02). Simulierbar in `am_rechner/L13/senso.vhd`."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "S05",
@@ -25999,7 +27978,9 @@
        "t": "p",
        "s": "Signal vs. Variable im getakteten Prozess (C03, D04): typische Klausurfrage, z.B. „Wie viele Flipflops?“."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "S06",
@@ -26590,7 +28571,9 @@
        "t": "p",
        "s": "Moore-Automat aus Text entwerfen (F02, P01). Gleiches Muster wie die Flankenerkennung in D07."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "S07",
@@ -26648,7 +28631,9 @@
        "t": "p",
        "s": "Testbenches mit Schleifen und `assert` (I03). Simulierbar mit `am_rechner/L13/tb_senso.vhd`."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "S08",
@@ -26722,6 +28707,10 @@
        "t": "p",
        "s": "`generate` und Instanzen (G05, L10). Strukturbeschreibung mit Zusatzlogik wie in F20 A2 (P10)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F20"
      ]
     },
     {
@@ -27418,6 +29407,10 @@
        "t": "p",
        "s": "Schaltungen von Hand simulieren (D06), LFSR (D06, CRC in F24 A1)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F24"
      ]
     },
     {
@@ -27485,7 +29478,9 @@
        "t": "p",
        "s": "Synchroner vs. asynchroner Reset (D01, D02), Variable als Register (D04)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "S11",
@@ -27546,7 +29541,9 @@
        "t": "p",
        "s": "Synthetisierbare Schleifen (C07, J01). Zwei Architectures zu einer Entity, Auswahl mit `entity work.galois_lfsr(loop_version)` (G01)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "S12",
@@ -27621,7 +29618,9 @@
        "t": "p",
        "s": "`wait`-Formen und Testbench-Aufbau (I02, I03). Testbench als Strukturbeschreibung: G03."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "S13",
@@ -27685,7 +29684,9 @@
        "t": "p",
        "s": "Testbench als Strukturbeschreibung (G03, L10). Simulierbar: `STOP=1ms ./sim.sh galois_lfsr_tb am_rechner/L13/senso.vhd am_rechner/L13/lfsr_test.vhd`."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "S14",
@@ -27751,7 +29752,9 @@
        "t": "p",
        "s": "Register mit Enable und Multiplexer (D02, M01), RTL-Bild in VHDL übersetzen (K01)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "S15",
@@ -27818,7 +29821,9 @@
        "t": "p",
        "s": "Eigene Typen und Arrays mit Aufzählungs-Index (E03, E04), `with … select` (B02)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "S16",
@@ -27884,7 +29889,9 @@
        "t": "p",
        "s": "Behav vs. struct abwägen (L02, G01), Zähler mit Reset und Enable (D02, M03)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "S17",
@@ -27954,7 +29961,9 @@
        "t": "p",
        "s": "Gatter aus Text ableiten (L06), Decoder mit Index (P07), letzte Zuweisung gewinnt (C02)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "S18",
@@ -29401,7 +31410,9 @@
        "t": "p",
        "s": "Steuerwerk aus Ablaufbeschreibung (F06, K02), Moore-Ausgänge pro Zustand angeben (F02)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "S19",
@@ -30843,7 +32854,9 @@
        "t": "p",
        "s": "Großer Automat nach Schema (F02, F05, K02, P03). Simulierbar in `am_rechner/L13/senso.vhd`."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "S20",
@@ -31646,7 +33659,9 @@
        "t": "p",
        "s": "Top-Level verdrahten (G01, P10, L10). Das ganze Spiel simulierst du mit `./sim.sh tb_senso am_rechner/L13/senso.vhd am_rechner/L13/tb_senso.vhd`."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "W01",
@@ -31714,6 +33729,10 @@
        "t": "p",
        "s": "In der Klausur schreibst du ganze Architectures auf Papier, z.B. Steuerwerk und ROM in F24 A1 (K02, K06) oder den Stack in F24 A2 (P17)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F24"
      ]
     },
     {
@@ -31777,7 +33796,9 @@
        "t": "p",
        "s": "Zähler und Teiler (M03, M04), Index mit Integer (P07)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "W03",
@@ -31848,7 +33869,9 @@
        "t": "p",
        "s": "Automat mit Zähler (P05, F06), Mealy-Ausgänge (F03)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "W04",
@@ -31914,7 +33937,9 @@
        "t": "p",
        "s": "Modulo-Zähler mit Übertrag (M03), Taktteiler (M04)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "W05",
@@ -31982,7 +34007,9 @@
        "t": "p",
        "s": "Automat mit Timer (M09), Moore-Ausgänge mit Defaults (F05)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "W06",
@@ -32042,7 +34069,9 @@
        "t": "p",
        "s": "Automat plus Register (F06, P05), Schleife über einen Vektor (C07)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "W07",
@@ -32114,7 +34143,9 @@
        "t": "p",
        "s": "Taktteiler als Enable (M04), LFSR (S09), Automat mit Zählern (P05)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "W08",
@@ -32184,6 +34215,10 @@
        "t": "p",
        "s": "Serielle Schnittstellen (F19 A1, P11/P12, M10), XOR-Schleife (C08)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F19"
      ]
     },
     {
@@ -32255,7 +34290,9 @@
        "t": "p",
        "s": "Schieberegister (M02), Taktteiler (M04), Sender (M10)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "W10",
@@ -32321,7 +34358,9 @@
        "t": "p",
        "s": "Steuerwerk + Rechenwerk (F06, K01/K02), Dividierwerk (P14)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "W11",
@@ -32391,6 +34430,10 @@
        "t": "p",
        "s": "Multiplizierer (F20, K04), Hardware-Aufwand (J03)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F20"
      ]
     },
     {
@@ -32453,7 +34496,9 @@
        "t": "p",
        "s": "Synchronisierer (D05), Flankenerkennung (D07), Torzeit = Taktteiler (M04)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "W13",
@@ -32515,7 +34560,9 @@
        "t": "p",
        "s": "Schleifen mit Variablen (C08), Prioritätsencoder (K03)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "W14",
@@ -32633,7 +34680,9 @@
        "t": "p",
        "s": "ROM und RAM (E05, M08), großer `case` (C05), Rechnerarchitektur: Akkumulator-Maschine."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "W15",
@@ -32700,7 +34749,9 @@
        "t": "p",
        "s": "Testbenches mit Schleifen, `assert`/`report` und Prozeduren (I01–I05, P04, S12). Simulierbar: `STOP=1ms ./sim.sh tb_ggt am_rechner/L14/werkstatt.vhd am_rechner/L14/tb_ggt.vhd`."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     }
    ]
   },
@@ -32840,6 +34891,10 @@
        "t": "p",
        "s": "Steckt hinter vielen Begründungsfragen, z.B. **F26 A1 F11**: *„In welchen Einheiten sind Änderungen nötig, um neue Befehle zu implementieren?“* Neue Befehle ändern die ISA, und die Mikroarchitektur muss nachziehen (Decoder und ALU erweitern)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F26"
      ]
     },
     {
@@ -32940,7 +34995,9 @@
        "t": "p",
        "s": "Jedes Klausurprogramm beginnt mit Zeilen wie `add r3 := r0,r0` (Summe nullen) oder endet mit `add r1 := r0,r3` (Ergebnis nach r1 kopieren). Das musst du flüssig lesen können."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "A03",
@@ -33023,6 +35080,13 @@
        "t": "p",
        "s": "b) ist wörtlich **F26 A2 F1**. *„Wie viele Worte belegt das Unterprogramm im Programmspeicher?“* steht so ähnlich auch in F21, F24 und F25: geschenkte Punkte."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F21",
+      "F24",
+      "F25",
+      "F26"
      ]
     },
     {
@@ -33117,6 +35181,10 @@
        "t": "p",
        "s": "c) stammt aus **F26 A1** (SIMD-Teil): Dort steht A = {1, 2, −5, 3, …} gepackt als `{0102FB03, FD0205FC, FE0800F9}`. Ohne flüssiges Zweierkomplement kann man da nichts tracen."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F26"
      ]
     },
     {
@@ -33213,7 +35281,9 @@
        "t": "p",
        "s": "Wenn du in der Klausur selbst Code schreiben musst und eine Konstante > 32767 brauchst, ist das der Weg. Vorzeichenrichtig/vorzeichenlos taucht außerdem bei `cmpsi`/`cmpui` wieder auf."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "A06",
@@ -33297,6 +35367,10 @@
        "t": "p",
        "s": "`cmps` + `asr` zusammen ergeben einen berühmten Trick aus **F26 A1 F9**, kommt in [C04](#C04)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F26"
      ]
     },
     {
@@ -33386,6 +35460,10 @@
        "t": "p",
        "s": "Jedes Klausurprogramm läuft mit `ldd`/`std` über Arrays. Die Syntax muss sitzen, wenn du in der Klausur selbst Code schreibst (z.B. F26 A1 F15)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F26"
      ]
     },
     {
@@ -33457,6 +35535,14 @@
        "t": "p",
        "s": "Wörtlich **F26 A2 F4**. Aufgaben mit Speicherzugriffsfolgen stehen auch in F21, F23, F24 und F25, meist als Einstieg in eine Cache-Aufgabe."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F21",
+      "F23",
+      "F24",
+      "F25",
+      "F26"
      ]
     },
     {
@@ -33562,6 +35648,10 @@
        "t": "p",
        "s": "Kommt in jedem Klausurprogramm vor, z.B. `bge r5,greater` (F26) oder `cmpu r3 := r2,r1` + `ble r3,end` (F26 A2)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F26"
      ]
     },
     {
@@ -33673,6 +35763,10 @@
        "t": "p",
        "s": "Wörtlich **F26 A1 F4a**. Die Straftakt-Tabelle ist **F26 A2 F3a** (ble 2, bra 1, jmp 2)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F26"
      ]
     },
     {
@@ -33740,6 +35834,15 @@
        "t": "p",
        "s": "Kam in **sechs** Klausuren: H20, F22, F23, F24, F25 und F26 (A1 F1d), oft zusammen mit *„Wie oft wird die Schleife ausgeführt?“*"
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F22",
+      "F23",
+      "F24",
+      "F25",
+      "F26",
+      "H20"
      ]
     },
     {
@@ -33812,6 +35915,10 @@
        "t": "p",
        "s": "Selbst Code schreiben kommt in fast jeder Klausur als letzte Frage einer Aufgabe, z.B. **F26 A1 F15** (`count` mit SIMD-Befehlen). Das Gerüst ist immer dieses."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F26"
      ]
     },
     {
@@ -33904,6 +36011,10 @@
        "t": "p",
        "s": "Rücksprung mit `jmp r31` steht am Ende jedes Klausurprogramms. Bei der Sprungvorhersage heißt es später: *„jmp r31 ist mit einem Return Address Stack gut vorhersagbar“* (F26 A1 F4b)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F26"
      ]
     },
     {
@@ -33985,6 +36096,11 @@
        "t": "p",
        "s": "**F26 A1 F1a–c** und **F19**. Der Begründungssatz in c) ist der Punktebringer."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F19",
+      "F26"
      ]
     },
     {
@@ -34082,6 +36198,10 @@
        "t": "p",
        "s": "**F26 A1 F2** mit 12 Elementen (Ergebnis 42). Probier die volle Version im Simulator: Beispiel `betragssumme.s`."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F26"
      ]
     },
     {
@@ -34165,6 +36285,10 @@
        "t": "p",
        "s": "**F26 A1 F7–F10**, die ganze zweite Hälfte von Aufgabe 1. Im Simulator: `branchless.s` (zeigt 13 Takte pro Durchlauf mit idealer Sprungvorhersage)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F26"
      ]
     },
     {
@@ -34231,7 +36355,9 @@
        "t": "p",
        "s": "Takte für ein Programmstück ausrechnen ist Teil fast jeder Aufgabe 1. Der Simulator zählt die 4 Takte „Pipeline-Auslauf“ am Ende genau so mit."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "D02",
@@ -34330,7 +36456,54 @@
        "t": "p",
        "s": "Grundlage für alle Fragen nach Forwarding und Straftakten."
       }
-     ]
+     ],
+     "cards": [
+      {
+       "id": "D02.faf4eb",
+       "q": "Welche fünf Stufen hat die Pipeline des IKR RISC II?",
+       "a": [
+        {
+         "t": "p",
+         "s": "IF (Fetch), DC (Decode), EX (Execute), ME (Memory), WB (Write Back)."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "D02.2a633f",
+       "q": "Verkürzt Pipelining die Bearbeitungszeit (Latenz) eines einzelnen Befehls?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Nein. Ein Befehl braucht weiterhin 5 Takte. Pipelining erhöht den **Durchsatz**: ideal wird in jedem Takt ein Befehl fertig (CPI = 1)."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "D02.d244fd",
+       "q": "In welcher Stufe wird ein bedingter Sprung entschieden, in welcher ein bra?",
+       "a": [
+        {
+         "t": "p",
+         "s": "`beq`/`bne`/… und `jmp`/`jsr` in **EX**, `bra`/`bsr` schon in **DC** (das Ziel steht im Befehl)."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "D02.af4eaa",
+       "q": "Welche Eigenschaften eines RISC-Befehlssatzes machen Pipelining einfach?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Feste Befehlslänge (1 Wort), wenige einheitliche Befehlsformate, Load/Store-Architektur (Speicherzugriff nur in ME), viele Register, einfache Adressierungsarten."
+        }
+       ],
+       "src": ""
+      }
+     ],
+     "exams": []
     },
     {
      "id": "D03",
@@ -34389,7 +36562,9 @@
        "t": "p",
        "s": "Rechenaufgaben zu Amdahl tauchen als kurze Teilfragen auf."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "D04",
@@ -34445,7 +36620,9 @@
        "t": "p",
        "s": "Begründungsfragen zu RISC-Merkmalen (siehe auch A01, A03)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "D05",
@@ -34605,6 +36782,10 @@
        "t": "p",
        "s": "Genau so ein Diagramm (mit Werten) steht im Skript zu den Pipeline Hazards. In der Klausur werden solche Tabellen gegeben und ergänzt (z.B. F20 Frage 14)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F20"
      ]
     },
     {
@@ -34692,6 +36873,57 @@
        "t": "p",
        "s": "**H18 F2, F20 F5, F21 F4:** „Welche Befehle forwarden einen Operanden aus dem Pipeline-Register hinter der Execute-Stufe?“"
       }
+     ],
+     "cards": [
+      {
+       "id": "E01.5970dc",
+       "q": "Was ist Forwarding?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Ein Ergebnis wird aus einem Pipeline-Register (hinter EX oder ME) direkt an den Eingang der ALU geführt, bevor es in WB ins Register geschrieben ist. So müssen abhängige ALU-Befehle nicht warten."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "E01.c0573e",
+       "q": "Ein ALU-Befehl braucht das Ergebnis des direkt davor stehenden ALU-Befehls. Wie viele Takte Verlust?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Keinen. Der Wert kommt per Forwarding aus dem Pipeline-Register hinter EX."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "E01.639c55",
+       "q": "Ab welchem Abstand braucht ein Befehl kein Forwarding mehr?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Ab drei Befehlen Abstand (zwei Befehle dazwischen): Dann ist der Erzeuger in WB, während der Verbraucher in DC den Registersatz liest, und der Wert ist rechtzeitig im Register."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "E01.f55dc1",
+       "q": "Kann Umsortieren ein Programm ohne Load-Befehle auf der klassischen 5-Stufen-Pipeline schneller machen?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Nein. Ohne Loads gibt es keine Read-after-Load-Bubbles, alle anderen Abhängigkeiten löst Forwarding ohne Verlust. Es gibt keine Latenz, die man verbergen könnte."
+        }
+       ],
+       "src": "F21 A1 F4"
+      }
+     ],
+     "exams": [
+      "F20",
+      "F21",
+      "H18"
      ]
     },
     {
@@ -34765,6 +36997,57 @@
        "t": "p",
        "s": "**F20 F4, F21 F2, F25 A2 F4:** „Welcher Befehl muss einen Takt auf seinen Operanden warten?“"
       }
+     ],
+     "cards": [
+      {
+       "id": "E02.dc8e0f",
+       "q": "Wann entsteht eine Read-after-Load-Bubble?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Wenn der Befehl **direkt nach** einem Load das geladene Register in EX braucht. Der Wert ist erst nach ME verfügbar: 1 Takt Wartezeit."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "E02.4b75a7",
+       "q": "Kostet ldd r5 := (r1,0) direkt gefolgt von std (r2,0) := r5 einen Takt?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Nein (Store after Load): `std` braucht den Wert erst in ME, er wird dorthin geforwardet."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "E02.819b5f",
+       "q": "Wie kann man eine Read-after-Load-Latenz durch Optimierung des Programmcodes verbergen?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Durch Umsortieren (statisches Scheduling): einen unabhängigen Befehl zwischen Load und Verbraucher schieben."
+        }
+       ],
+       "src": "F25 A2 F6"
+      },
+      {
+       "id": "E02.103271",
+       "q": "Was darf ein Befehl beim Umsortieren nicht überspringen?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Befehle, mit denen er über ein Register abhängig ist (RAW, WAR, WAW), und Sprünge, wenn sich dadurch ändert, wann er ausgeführt wird."
+        }
+       ],
+       "src": ""
+      }
+     ],
+     "exams": [
+      "F20",
+      "F21",
+      "F25"
      ]
     },
     {
@@ -34843,6 +37126,10 @@
        "t": "p",
        "s": "**F26 A2 F3** (Straftakte jedes Sprungs), **F26 A1 F4** (Sprungarten), B04."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F26"
      ]
     },
     {
@@ -34919,6 +37206,62 @@
        "t": "p",
        "s": "In jeder Klausur: **H18, F19 F4, F20 F6, F21 F5, F23 F2, F24 A2 F5, F25 A2 F5, F26**. Das wichtigste Rezept des ganzen Fachs."
       }
+     ],
+     "cards": [
+      {
+       "id": "E04.142108",
+       "q": "Wie viele Straftakte kostet ein verzweigender bedingter Sprung ohne Sprungvorhersage?",
+       "a": [
+        {
+         "t": "p",
+         "s": "2 Takte (Entscheidung in EX, zwei bereits geholte Befehle werden verworfen)."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "E04.67da76",
+       "q": "Wie viele Straftakte kosten bra und jmp ohne Sprungvorhersage?",
+       "a": [
+        {
+         "t": "p",
+         "s": "`bra`/`bsr`: 1 Takt (Ziel in DC bekannt). `jmp`/`jsr`: 2 Takte (Ziel erst in EX bekannt)."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "E04.8a84ef",
+       "q": "Was bedeutet „Canceling Branches“?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Die Pipeline holt nach einem Sprung einfach die folgenden Befehle (predict not taken). Verzweigt der Sprung, werden diese Befehle annulliert. Das kostet die Straftakte."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "E04.8009e9",
+       "q": "Wie setzt sich die Taktzahl einer Iteration zusammen?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Anzahl ausgeführter Befehle auf dem Pfad + Read-after-Load-Bubbles + Straftakte der verzweigenden Sprünge."
+        }
+       ],
+       "src": ""
+      }
+     ],
+     "exams": [
+      "F19",
+      "F20",
+      "F21",
+      "F23",
+      "F24",
+      "F25",
+      "F26",
+      "H18"
      ]
     },
     {
@@ -34982,6 +37325,12 @@
        "t": "p",
        "s": "**F25 A2 F6** („Wie kann eine Read-after-Load-Latenz verborgen werden?“), **F26 A1 F3**, F19 F7."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F19",
+      "F25",
+      "F26"
      ]
     },
     {
@@ -35050,6 +37399,13 @@
        "t": "p",
        "s": "**F22 F1, F23 A2 F2, F24 A2 F2, F25 F2:** „kopf- oder fußgesteuert? Begründen Sie!“ (B05)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F22",
+      "F23",
+      "F24",
+      "F25"
      ]
     },
     {
@@ -35120,6 +37476,176 @@
        "t": "p",
        "s": "**F19 F5, F20 F2, F21 F2, F23 A2 F5, F25 A2 F2, H18 F5:** CFG zeichnen kommt in fast jeder Klausur."
       }
+     ],
+     "cards": [
+      {
+       "id": "E07.adf5a8",
+       "q": "Was ist ein Basic Block?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Eine Befehlsfolge mit genau einem Eingang (erster Befehl) und einem Ausgang (letzter Befehl): kein Sprungziel mitten drin, kein Sprung vor dem Ende."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "E07.80cf41",
+       "q": "Wo beginnt ein neuer Basic Block?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Am Programmanfang, an jedem Sprungziel und beim Befehl direkt nach einem Sprungbefehl."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "E07.480062",
+       "q": "Warum sind große Basic Blocks gut für das Scheduling?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Innerhalb eines Basic Blocks dürfen Befehle frei (nur durch Datenabhängigkeiten beschränkt) umsortiert und parallel ausgeführt werden. Mehr Befehle pro Block = mehr Parallelität."
+        }
+       ],
+       "src": ""
+      }
+     ],
+     "exams": [
+      "F19",
+      "F20",
+      "F21",
+      "F23",
+      "F25",
+      "H18"
+     ]
+    },
+    {
+     "id": "E08",
+     "block": "E",
+     "title": "Best case, worst case und Gesamtzeit",
+     "min": 8,
+     "mode": "text",
+     "starter": "",
+     "solutionCode": "",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Für ein Unterprogramm mit datenabhängigen Sprüngen die kürzeste und längste Laufzeit angeben und sagen, bei welchen Eingaben sie eintreten."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "p",
+       "s": "Hat der Schleifenkörper ein `if`, hängt die Iterationsdauer von den Daten ab. Klausurfragen:"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "*Wie lange dauert das Unterprogramm im „best case“? Für welchen Wert welches Parameterregisters?*",
+        "*… im „worst case“?*"
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Vorgehen:"
+      },
+      {
+       "t": "ol",
+       "items": [
+        "Iterationsdauer für jeden Pfad bestimmen (E04).",
+        "Wie oft läuft die Schleife? Ist sie fix (z.B. 32 Bits) oder datenabhängig?",
+        "Best case: immer der kurze Pfad. Worst case: immer der lange Pfad.",
+        "Die letzte Iteration gesondert behandeln (Schleifensprung verzweigt nicht).",
+        "Befehle davor und danach plus `jmp r31` (2 Straftakte) addieren."
+       ]
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "p",
+       "s": "Ein Unterprogramm zählt die gesetzten Bits in `r1` (immer 32 Durchläufe):"
+      },
+      {
+       "t": "code",
+       "lang": "ikr",
+       "s": "1  pop:   add  r3 := r0,r0\n2         addi r4 := r0,#32\n3  loop:  and0i r5 := r1,#1\n4         beq  r5,next\n5         addi r3 := r3,#1\n6  next:  lsr  r1 := r1\n7         addi r4 := r4,#-1\n8         bne  r4,loop\n9         add  r1 := r3,r0\n10        jmp  r31"
+      },
+      {
+       "t": "ol",
+       "items": [
+        "Takte einer Iteration, wenn das Bit gesetzt ist bzw. nicht gesetzt ist (Schleife läuft weiter)?",
+        "Best case: wie viele Takte, für welchen Wert von r1?",
+        "Worst case: wie viele Takte, für welchen Wert von r1?"
+       ]
+      }
+     ],
+     "aufgabeMd": "Ein Unterprogramm zählt die gesetzten Bits in `r1` (immer 32 Durchläufe):\n```ikr\n1  pop:   add  r3 := r0,r0\n2         addi r4 := r0,#32\n3  loop:  and0i r5 := r1,#1\n4         beq  r5,next\n5         addi r3 := r3,#1\n6  next:  lsr  r1 := r1\n7         addi r4 := r4,#-1\n8         bne  r4,loop\n9         add  r1 := r3,r0\n10        jmp  r31\n```\n1. Takte einer Iteration, wenn das Bit gesetzt ist bzw. nicht gesetzt ist (Schleife läuft weiter)?\n2. Best case: wie viele Takte, für welchen Wert von r1?\n3. Worst case: wie viele Takte, für welchen Wert von r1?",
+     "loesung": [
+      {
+       "t": "ol",
+       "items": [
+        "Bit gesetzt: Zeilen 3–8 = 6 Befehle, **6 + 2 bne = 8 Takte**. Bit nicht gesetzt: 5 Befehle, **5 + 2 beq + 2 bne = 9 Takte**. Keine Loads, also keine Bubbles.",
+        "Best case: alle Bits gesetzt, **r1 = $FFFFFFFF**: 2 + 31 · 8 + 6 + 2 + 2 jmp = **260 Takte** (letzte Iteration 6 Befehle, bne verzweigt nicht; dann `add` und `jmp`).",
+        "Worst case: kein Bit gesetzt, **r1 = 0**: 2 + 31 · 9 + (5 + 2 beq) + 2 + 2 jmp = **292 Takte**."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Der Simulator zeigt 264 und 296, also jeweils 4 Takte mehr für den Pipeline-Auslauf."
+      },
+      {
+       "t": "p",
+       "s": "Spannend: Hier ist „Bit gesetzt“ schneller, obwohl ein Befehl mehr läuft. Der Sprung über Zeile 5 kostet 2 Straftakte, Zeile 5 selbst nur einen Takt. Genau das nutzt Branchless Programming (C04)."
+      }
+     ],
+     "loesungMd": "1. Bit gesetzt: Zeilen 3–8 = 6 Befehle, **6 + 2 bne = 8 Takte**. Bit nicht gesetzt: 5 Befehle, **5 + 2 beq + 2 bne = 9 Takte**. Keine Loads, also keine Bubbles.\n2. Best case: alle Bits gesetzt, **r1 = $FFFFFFFF**: 2 + 31 · 8 + 6 + 2 + 2 jmp = **260 Takte** (letzte Iteration 6 Befehle, bne verzweigt nicht; dann `add` und `jmp`).\n3. Worst case: kein Bit gesetzt, **r1 = 0**: 2 + 31 · 9 + (5 + 2 beq) + 2 + 2 jmp = **292 Takte**.\n\nDer Simulator zeigt 264 und 296, also jeweils 4 Takte mehr für den Pipeline-Auslauf.\n\nSpannend: Hier ist „Bit gesetzt“ schneller, obwohl ein Befehl mehr läuft. Der Sprung über Zeile 5 kostet 2 Straftakte, Zeile 5 selbst nur einen Takt. Genau das nutzt Branchless Programming (C04).",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "**F21 A1 F5c/d** (Multiplikation mit 32 Durchläufen: best case 292 Takte für r2 = $FFFFFFFF, worst case 324 für r2 = 0), **F20 A1 F6** (jede Iteration einzeln, gesamt 76 Takte), **F23 A1 F2d**."
+      }
+     ],
+     "cards": [
+      {
+       "id": "E08.fb27d5",
+       "q": "Warum kann eine Iteration mit einem Befehl mehr schneller sein?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Weil der übersprungene Befehl nur einen Takt kostet, der verzweigende Sprung darüber aber 2 Straftakte."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "E08.c9c957",
+       "q": "Was muss man bei der letzten Iteration einer fußgesteuerten Schleife beachten?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Der Schleifensprung am Ende verzweigt nicht mehr: keine 2 Straftakte für ihn."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "E08.400a36",
+       "q": "Welche Straftakte gehören ans Ende jeder Gesamtrechnung für ein Unterprogramm?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Die 2 Straftakte von `jmp r31` (Rücksprung, dynamisches Ziel, entschieden in EX)."
+        }
+       ],
+       "src": ""
+      }
+     ],
+     "exams": [
+      "F20",
+      "F21",
+      "F23"
      ]
     },
     {
@@ -35192,6 +37718,44 @@
        "t": "p",
        "s": "Skript Kap. 3.1.1. Gut zu kombinieren mit F23 F4 („welche Sprünge lassen sich gut vorhersagen?“)."
       }
+     ],
+     "cards": [
+      {
+       "id": "F01.8215db",
+       "q": "Warum lassen sich Sprünge in if-Anweisungen auf Daten oft schlecht vorhersagen?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Ihr Verhalten ist datenabhängig und hat oft keine Vorzugsrichtung, die Vergangenheit sagt wenig über die nächste Ausführung."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "F01.56fbb3",
+       "q": "Warum profitiert ein Abbruchtest am Kopf einer Schleife kaum von einer Sprungvorhersage?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Er verzweigt ohnehin fast nie; die Pipeline holt ohne Vorhersage sowieso den Fall-Through. Nur beim Schleifenende gibt es Straftakte, und die sagt auch der Predictor falsch voraus."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "F01.09df99",
+       "q": "Warum wirkt sich ein schlecht vorhersagbarer Sprung in einem superskalaren Out-of-Order-Prozessor besonders stark aus?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Bei jeder Fehlvorhersage müssen alle nachfolgenden „in-flight“-Befehle (in Ausführungseinheiten, Reservation Stations, Reorder-Buffer) gelöscht werden. Das kostet viele Takte."
+        }
+       ],
+       "src": "F23 A2 F11"
+      }
+     ],
+     "exams": [
+      "F23"
      ]
     },
     {
@@ -35262,6 +37826,56 @@
        "t": "p",
        "s": "**F23 F6** (Tabelle mit den Einträgen nach jeder Iteration), F21 F4."
       }
+     ],
+     "cards": [
+      {
+       "id": "F02.b0ea53",
+       "q": "Warum hat ein Branch Prediction Buffer keine Tags?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Er ist bewusst billig: Er speichert nur 1 oder 2 Bit pro Eintrag. Ohne Tag weiß er nicht sicher, ob ein Eintrag zum aktuellen Sprung gehört. Eine Kollision liefert dann eben eine schlechtere Vorhersage, aber kein falsches Ergebnis."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "F02.af64d5",
+       "q": "Welches Problem hat ein 1-Bit-Predictor bei Schleifensprüngen?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Eine einmalige Abweichung (Schleifenende) ändert sofort das Bit: Beim Verlassen und beim nächsten Wiedereintritt in die Schleife wird je einmal falsch vorhergesagt, also zweimal pro Abweichung."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "F02.bbb96c",
+       "q": "Nenne vier Verfahren der statischen Sprungvorhersage.",
+       "a": [
+        {
+         "t": "p",
+         "s": "Always not taken, always taken, implizit (Rückwärtssprünge taken, Vorwärtssprünge not taken) und explizit (Befehlsvarianten „branch likely“/„branch unlikely“ vom Compiler gewählt)."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "F02.a09e0c",
+       "q": "Wie viele Straftakte kostet ein Sprung mit dynamischer Vorhersage?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Richtig vorhergesagt 0, falsch vorhergesagt 2 (die Entscheidung fällt erst in EX)."
+        }
+       ],
+       "src": ""
+      }
+     ],
+     "exams": [
+      "F21",
+      "F23"
      ]
     },
     {
@@ -35354,6 +37968,67 @@
        "t": "p",
        "s": "**F23 F7/F8** (2-Bit-Tabelle, Vorteil gegenüber 1 Bit), F26 F6."
       }
+     ],
+     "cards": [
+      {
+       "id": "F03.337f52",
+       "q": "Welchen Vorteil hat ein 2-Bit-Predictor gegenüber einem 1-Bit-Predictor?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Eine einmalige Abweichung vom Regelfall ändert die Vorhersage nicht. Pro Abweichung gibt es nur eine Fehlvorhersage statt zwei."
+        }
+       ],
+       "src": "F23 A1 F7"
+      },
+      {
+       "id": "F03.d39aec",
+       "q": "Ein Eintrag steht auf 01. Der Sprung verzweigt. Neuer Zustand?",
+       "a": [
+        {
+         "t": "p",
+         "s": "**11** (nicht 10): Aus dem Übergangszustand 01 geht es bei *taken* direkt in den stabilen Zustand 11."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "F03.ed553f",
+       "q": "Ein Eintrag steht auf 10. Der Sprung verzweigt nicht. Neuer Zustand?",
+       "a": [
+        {
+         "t": "p",
+         "s": "**00**: Aus dem Übergangszustand 10 geht es bei *not taken* direkt in den stabilen Zustand 00."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "F03.e3e2ea",
+       "q": "Welche Zustände sagen „taken“ voraus?",
+       "a": [
+        {
+         "t": "p",
+         "s": "11 und 10 (das obere Bit)."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "F03.8eb866",
+       "q": "Lohnt sich ein 3- oder 4-Bit-Predictor?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Nein, laut Skript keine Vorteile gegenüber 2 Bit."
+        }
+       ],
+       "src": ""
+      }
+     ],
+     "exams": [
+      "F23",
+      "F26"
      ]
     },
     {
@@ -35427,6 +38102,44 @@
        "t": "p",
        "s": "**F23 F9–F12** (genau dieser Typ: Korrelation erklären, Bits der History bestimmen)."
       }
+     ],
+     "cards": [
+      {
+       "id": "F04.b31212",
+       "q": "Was speichert die Global Branch History?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Das Verhalten (verzweigt/nicht verzweigt) der letzten n ausgeführten bedingten Sprünge, egal welche Sprünge das waren, als n-Bit-Schieberegister."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "F04.a82eca",
+       "q": "Wozu dient die Global Branch History beim Correlating Predictor?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Sie wählt einen von 2ⁿ Prediction-Buffern (bzw. Einträgen) aus. So bekommt ein Sprung je nach Verhalten der vorherigen Sprünge eine eigene Vorhersage."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "F04.d15d0d",
+       "q": "Wie viel besser sind Correlating Predictors typischerweise?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Laut Skript bis zu 50 % weniger Fehlvorhersagen als ein Predictor ohne Korrelation."
+        }
+       ],
+       "src": ""
+      }
+     ],
+     "exams": [
+      "F23"
      ]
     },
     {
@@ -35490,6 +38203,67 @@
        "t": "p",
        "s": "**F21 F4, F23 F5** (Größe N bzw. M bestimmen), F21 F9/F10 (BTC-Signale hit, index, target)."
       }
+     ],
+     "cards": [
+      {
+       "id": "F05.2dfa5f",
+       "q": "Was speichert ein Eintrag im Branch Target Cache?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Valid-Bit, Tag (obere Bits der Sprungadresse) und das vorhergesagte Sprungziel (Predicted PC)."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "F05.e868f5",
+       "q": "Was bedeutet ein Miss im Branch Target Cache?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Vorhersage *not taken*: Die Pipeline holt den nächsten Befehl (PC + 1)."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "F05.b5eb28",
+       "q": "Warum wählt man den BPB oft größer als den BTC?",
+       "a": [
+        {
+         "t": "p",
+         "s": "In den BPB müssen alle bedingten Sprünge, nicht nur die verzweigenden. Außerdem ist ein BPB billiger (kein Tag, kein Sprungziel, nur 1–2 Bit)."
+        }
+       ],
+       "src": "F23 A1 F5c"
+      },
+      {
+       "id": "F05.041565",
+       "q": "Spielt die Startadresse eines Programms für die Kollisionsfreiheit im BPB eine Rolle?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Nein, nur die Abstände der Sprungbefehle zueinander."
+        }
+       ],
+       "src": "F21 A2 F4b"
+      },
+      {
+       "id": "F05.1e1490",
+       "q": "Warum kostet ein richtig vorhergesagter Sprung mit reinem BPB trotzdem einen Takt?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Das Sprungziel ist erst in DC bekannt. Erst der Branch Target Cache liefert das Ziel schon in IF."
+        }
+       ],
+       "src": ""
+      }
+     ],
+     "exams": [
+      "F21",
+      "F23"
      ]
     },
     {
@@ -35556,6 +38330,44 @@
        "t": "p",
        "s": "Skript Kap. 3.1.4. Passt zu Fragen nach dynamischen Sprungzielen (F26 A1 F4)."
       }
+     ],
+     "cards": [
+      {
+       "id": "F06.ec2ebb",
+       "q": "Warum sagt ein Branch Target Cache Rücksprünge aus Unterprogrammen schlecht voraus?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Ein Unterprogramm wird von verschiedenen Stellen aufgerufen, das Ziel von `jmp r31` wechselt. Der BTC kennt nur das Ziel der letzten Ausführung."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "F06.a3a4a4",
+       "q": "Wie arbeitet ein Return Address Stack?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Bei jedem `bsr`/`jsr` wird die Rücksprungadresse auf einen kleinen internen Stapel gelegt; ein Rücksprung (`rts`) wird mit dem obersten Eintrag vorhergesagt, der dann entfernt wird."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "F06.f1eb66",
+       "q": "Warum braucht man für Return Address Prediction einen eigenen Opcode rts?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Damit der Prozessor Rücksprünge von anderen dynamischen Sprüngen (`jmp rb`) unterscheiden und anders vorhersagen kann."
+        }
+       ],
+       "src": ""
+      }
+     ],
+     "exams": [
+      "F26"
      ]
     },
     {
@@ -35624,6 +38436,67 @@
        "t": "p",
        "s": "**F24 F6, F25 F10:** „Ist der Hit auf zeitliche oder räumliche Lokalität zurückzuführen?“"
       }
+     ],
+     "cards": [
+      {
+       "id": "G01.53a1b9",
+       "q": "Was ist zeitliche Lokalität?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Auf ein Speicherwort, auf das zugegriffen wurde, wird mit hoher Wahrscheinlichkeit bald wieder zugegriffen."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "G01.64712f",
+       "q": "Was ist räumliche Lokalität?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Nach einem Zugriff wird mit hoher Wahrscheinlichkeit bald auf benachbarte Speicherworte zugegriffen. Deshalb lädt ein Cache ganze Zeilen."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "G01.0cb854",
+       "q": "Welche Nutzkapazität hat ein Cache mit 4 Zeilen zu je 4 Worten?",
+       "a": [
+        {
+         "t": "p",
+         "s": "16 Worte bzw. 64 Byte."
+        }
+       ],
+       "src": "F25 A1 F6a"
+      },
+      {
+       "id": "G01.10df7d",
+       "q": "Wie viele Zeilen hat ein Cache mit 1024 Worten Nutzkapazität und 8 Worten pro Zeile?",
+       "a": [
+        {
+         "t": "p",
+         "s": "1024 / 8 = 128 Zeilen."
+        }
+       ],
+       "src": "F24 A1 F2a"
+      },
+      {
+       "id": "G01.5b35bf",
+       "q": "Warum hat ein Befehl wie `add` keinen Zugriff auf den Daten-Cache, aber auf den Befehls-Cache?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Jeder Befehl muss aus dem Speicher geholt werden (Befehls-Cache). Auf Daten im Speicher greifen nur Load- und Store-Befehle zu."
+        }
+       ],
+       "src": ""
+      }
+     ],
+     "exams": [
+      "F24",
+      "F25"
      ]
     },
     {
@@ -35703,6 +38576,79 @@
        "t": "p",
        "s": "**F24 F2/F3/F5** (Zeilen, Feldbreiten, Index und Tag von Programm und Daten), **F26 A2 F5**, F25 F6."
       }
+     ],
+     "cards": [
+      {
+       "id": "G02.624bac",
+       "q": "Cache mit 128 Zeilen à 8 Worten, direct mapped, 32-Bit-Wortadressen: Feldbreiten?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Offset 3 Bit, Index 7 Bit, Tag 22 Bit."
+        }
+       ],
+       "src": "F24 A1 F2b"
+      },
+      {
+       "id": "G02.884866",
+       "q": "Cache mit 4 Zeilen à 4 Worten, direct mapped: Feldbreiten?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Tag 28 Bit, Index 2 Bit, Offset 2 Bit."
+        }
+       ],
+       "src": "F25 A1 F6c"
+      },
+      {
+       "id": "G02.8b4ab8",
+       "q": "Cache mit 8 Zeilen à 4 Worten, direct mapped: Feldbreiten?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Tag 27 Bit, Index 3 Bit, Offset 2 Bit."
+        }
+       ],
+       "src": "F26 A2 F5"
+      },
+      {
+       "id": "G02.f734fb",
+       "q": "Was ändert sich an den Feldern, wenn derselbe Cache 2-fach satzassoziativ wird?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Halb so viele Sätze: Index 1 Bit schmaler, Tag 1 Bit breiter. Offset bleibt."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "G02.346948",
+       "q": "Warum braucht ein vollassoziativer Cache keinen Index?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Jede Zeile kann jeden Block aufnehmen. Es wird in allen Zeilen gleichzeitig das Tag verglichen."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "G02.a5a260",
+       "q": "Cache 128 Zeilen à 8 Worte: Adresse $000188FF. Index und Offset?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Zeilenadresse $311F, Index $1F, Tag $62, Offset 7 (letztes Wort der Zeile)."
+        }
+       ],
+       "src": ""
+      }
+     ],
+     "exams": [
+      "F24",
+      "F25",
+      "F26"
      ]
     },
     {
@@ -35771,6 +38717,12 @@
        "t": "p",
        "s": "**F24 F6, F25 F7–F10, F26 A2 F7:** Zugriffsfolgen auf Hit/Miss untersuchen."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F24",
+      "F25",
+      "F26"
      ]
     },
     {
@@ -35834,6 +38786,66 @@
        "t": "p",
        "s": "Skript Kap. 2.2.3/2.2.4, F23 A2 (Pseudo-LRU), Ü1 (LRU)."
       }
+     ],
+     "cards": [
+      {
+       "id": "G04.da8db5",
+       "q": "Wie viele Bits braucht LRU pro Satz bei 2 Wegen?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Ein Bit: Es zeigt auf den Weg, der als nächstes ersetzt wird."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "G04.875723",
+       "q": "Wie viele Bits braucht Pseudo-LRU pro Satz bei 4 Wegen?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Drei Bits, als Binärbaum (eines für die Hälfte, je eines pro Hälfte)."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "G04.238fd5",
+       "q": "Vorteil satzassoziativ gegenüber direct mapped?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Weniger adressbedingte Konflikte (Conflict Misses), weil ein Block in mehreren Wegen liegen kann."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "G04.ae7a5c",
+       "q": "Vorteil satzassoziativ gegenüber vollassoziativ?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Wesentlich effizienter implementierbar: nur m Tag-Vergleicher statt einer pro Zeile, LRU für kleine m billig."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "G04.45db34",
+       "q": "Wie werden die PLRU-Bits bei einem Zugriff auf Weg 2 gesetzt?",
+       "a": [
+        {
+         "t": "p",
+         "s": "b0 zeigt nach links (weg von der rechten Hälfte), b2 zeigt auf Weg 3. b1 bleibt."
+        }
+       ],
+       "src": ""
+      }
+     ],
+     "exams": [
+      "F23"
      ]
     },
     {
@@ -35905,6 +38917,67 @@
        "t": "p",
        "s": "**F25 F6** (Write Through oder Copy Back? Begründung), **F26 A2 F6** (braucht der Cache Dirty-Bits?)."
       }
+     ],
+     "cards": [
+      {
+       "id": "G05.7ba40c",
+       "q": "Woran erkennt man an einem Cache-Bild, dass Copy Back verwendet wird?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Der Cache hat Dirty-Bits. Sie kennzeichnen Worte, die aktueller sind als im Hauptspeicher."
+        }
+       ],
+       "src": "F25 A1 F6b"
+      },
+      {
+       "id": "G05.3b4a0d",
+       "q": "Welchen Vorteil haben vier Dirty-Bits pro Zeile gegenüber einem?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Beim Ersetzen muss nicht immer die ganze Zeile zurückgeschrieben werden, sondern nur die geänderten Worte."
+        }
+       ],
+       "src": "F25 A1 F6d"
+      },
+      {
+       "id": "G05.187c73",
+       "q": "Benötigt ein Write-Back-Cache Dirty-Bits?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Ja. Sonst wüsste man beim Verdrängen nicht, ob die Zeile in den Hauptspeicher zurückgeschrieben werden muss."
+        }
+       ],
+       "src": "F26 A2 F6"
+      },
+      {
+       "id": "G05.292411",
+       "q": "Was macht Write Allocate bei einem Store-Miss?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Die Zeile wird zuerst in den Cache geladen und dann im Cache beschrieben."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "G05.cf793d",
+       "q": "Nachteil von Write Through?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Jeder Store erzeugt einen Hauptspeicherzugriff, viel Busverkehr. Abhilfe: Schreibpuffer."
+        }
+       ],
+       "src": ""
+      }
+     ],
+     "exams": [
+      "F25",
+      "F26"
      ]
     },
     {
@@ -35966,6 +39039,11 @@
        "t": "p",
        "s": "**F25 F10, F26 A2 F7:** „Erstzugriff, Kapazität oder Adresskonflikt?“"
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F25",
+      "F26"
      ]
     },
     {
@@ -36025,6 +39103,282 @@
        "t": "p",
        "s": "**F24 F4** (Hit-Rate in Abhängigkeit von L), **F26 A2 F8** (Ausführungszeit mit 11 Takten Miss-Latenz)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F24",
+      "F26"
+     ]
+    },
+    {
+     "id": "G08",
+     "block": "G",
+     "title": "Cache-Inhalt von Hand verfolgen",
+     "min": 15,
+     "mode": "text",
+     "starter": "",
+     "solutionCode": "",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Für eine Folge von Datenzugriffen Hit/Miss, die Ursache jedes Misses und den Cache-Inhalt mit valid, tag und dirty angeben. Das ist der Kern fast jeder Cache-Klausuraufgabe."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "p",
+       "s": "Vorgehen pro Zugriff:"
+      },
+      {
+       "t": "ol",
+       "items": [
+        "Index und Tag bestimmen (→ G02).",
+        "Zeile valid und Tag gleich? **Hit**. Sonst **Miss**.",
+        "Bei Miss mit Copy Back: dirty Worte der alten Zeile zurückschreiben, neue Zeile laden, dirty = 0000.",
+        "Bei Store: Wort schreiben, sein Dirty-Bit setzen."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Ursachen von Misses (die **3 C**):"
+      },
+      {
+       "t": "table",
+       "rows": [
+        [
+         "Miss",
+         "Ursache"
+        ],
+        [
+         "**Compulsory** (Kaltstart)",
+         "Der Block war noch nie im Cache."
+        ],
+        [
+         "**Conflict**",
+         "Der Block war schon da, wurde aber von einem Block mit *gleichem Index* verdrängt, obwohl der Cache insgesamt groß genug wäre."
+        ],
+        [
+         "**Capacity**",
+         "Der Block wurde verdrängt, weil der Cache insgesamt zu klein ist (würde auch vollassoziativ passieren)."
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Hits ordnest du zu: **zeitlich**, wenn genau dieses Wort schon einmal benutzt wurde; **räumlich**, wenn nur ein Nachbarwort der Zeile vorher benutzt wurde."
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "p",
+       "s": "Daten-Cache, direct mapped, 4 Zeilen à 4 Worte, Copy Back, Write Allocate, ein Dirty-Bit pro Wort, anfangs leer. Die Schleife `C[i] := A[i] + B[i]` mit A ab $104, B ab $122, C ab $140 macht pro Iteration `load A[i]`, `load B[i]`, `store C[i]`."
+      },
+      {
+       "t": "ol",
+       "items": [
+        "Gib die Zugriffsfolge der ersten drei Iterationen an.",
+        "Bestimme für jeden Zugriff Index, Tag, Hit/Miss und Ursache (Miss: compulsory/conflict/capacity; Hit: zeitlich/räumlich).",
+        "Gib den Cache-Inhalt (tag, valid, dirty) nach der dritten Iteration an."
+       ]
+      }
+     ],
+     "aufgabeMd": "Daten-Cache, direct mapped, 4 Zeilen à 4 Worte, Copy Back, Write Allocate, ein Dirty-Bit pro Wort, anfangs leer. Die Schleife `C[i] := A[i] + B[i]` mit A ab $104, B ab $122, C ab $140 macht pro Iteration `load A[i]`, `load B[i]`, `store C[i]`.\n\n1. Gib die Zugriffsfolge der ersten drei Iterationen an.\n2. Bestimme für jeden Zugriff Index, Tag, Hit/Miss und Ursache (Miss: compulsory/conflict/capacity; Hit: zeitlich/räumlich).\n3. Gib den Cache-Inhalt (tag, valid, dirty) nach der dritten Iteration an.",
+     "loesung": [
+      {
+       "t": "ol",
+       "items": [
+        "load $104, load $122, store $140, load $105, load $123, store $141, load $106, load $124, store $142.",
+        "(Index = Bits 3..2, Tag = Adresse ÷ 16)"
+       ]
+      },
+      {
+       "t": "table",
+       "rows": [
+        [
+         "Zugriff",
+         "Index",
+         "Tag",
+         "Ergebnis"
+        ],
+        [
+         "load $104",
+         "1",
+         "$10",
+         "Miss, compulsory"
+        ],
+        [
+         "load $122",
+         "0",
+         "$12",
+         "Miss, compulsory"
+        ],
+        [
+         "store $140",
+         "0",
+         "$14",
+         "Miss, compulsory (verdrängt $12, dirty 1000)"
+        ],
+        [
+         "load $105",
+         "1",
+         "$10",
+         "Hit, räumlich"
+        ],
+        [
+         "load $123",
+         "0",
+         "$12",
+         "Miss, **conflict** ($140 wird zurückgeschrieben)"
+        ],
+        [
+         "store $141",
+         "0",
+         "$14",
+         "Miss, **conflict** (dirty 0100)"
+        ],
+        [
+         "load $106",
+         "1",
+         "$10",
+         "Hit, räumlich"
+        ],
+        [
+         "load $124",
+         "1",
+         "$12",
+         "Miss, compulsory (Block $124–$127 neu, verdrängt $10)"
+        ],
+        [
+         "store $142",
+         "0",
+         "$14",
+         "Hit, räumlich (dirty 0110)"
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "s": "3 Hits, 6 Misses, keine Capacity Misses (der Cache wäre groß genug, B und C kollidieren nur im Index 0)."
+      },
+      {
+       "t": "p",
+       "s": "3."
+      },
+      {
+       "t": "table",
+       "rows": [
+        [
+         "Index",
+         "tag",
+         "valid",
+         "dirty"
+        ],
+        [
+         "0",
+         "$14",
+         "1",
+         "0110"
+        ],
+        [
+         "1",
+         "$12",
+         "1",
+         "0000"
+        ],
+        [
+         "2",
+         "–",
+         "0",
+         "–"
+        ],
+        [
+         "3",
+         "–",
+         "0",
+         "–"
+        ]
+       ]
+      }
+     ],
+     "loesungMd": "1. load $104, load $122, store $140, load $105, load $123, store $141, load $106, load $124, store $142.\n2. (Index = Bits 3..2, Tag = Adresse ÷ 16)\n\n| Zugriff | Index | Tag | Ergebnis |\n|---|---|---|---|\n| load $104 | 1 | $10 | Miss, compulsory |\n| load $122 | 0 | $12 | Miss, compulsory |\n| store $140 | 0 | $14 | Miss, compulsory (verdrängt $12, dirty 1000) |\n| load $105 | 1 | $10 | Hit, räumlich |\n| load $123 | 0 | $12 | Miss, **conflict** ($140 wird zurückgeschrieben) |\n| store $141 | 0 | $14 | Miss, **conflict** (dirty 0100) |\n| load $106 | 1 | $10 | Hit, räumlich |\n| load $124 | 1 | $12 | Miss, compulsory (Block $124–$127 neu, verdrängt $10) |\n| store $142 | 0 | $14 | Hit, räumlich (dirty 0110) |\n\n3 Hits, 6 Misses, keine Capacity Misses (der Cache wäre groß genug, B und C kollidieren nur im Index 0).\n\n3.\n\n| Index | tag | valid | dirty |\n|---|---|---|---|\n| 0 | $14 | 1 | 0110 |\n| 1 | $12 | 1 | 0000 |\n| 2 | – | 0 | – |\n| 3 | – | 0 | – |",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "**F25 A1 F7–F10** (genau diese Aufgabenart: Zugriffsfolge, Cache-Inhalt nach Iteration 1, 2, 3 und am Ende, Hit/Miss mit Lokalität und Miss-Ursache), **F24 A1 F6** (zwölf Datenzugriffe, Hit zeitlich oder räumlich), **F26 A2 F7c/d** (gibt es je einen Conflict- oder Capacity-Miss?), **F26 A2 F8** (Ausführungszeit mit 11 Takten Miss-Latenz)."
+      }
+     ],
+     "cards": [
+      {
+       "id": "G08.170732",
+       "q": "Was ist ein Compulsory Miss?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Der erste Zugriff auf einen Block, der noch nie im Cache war (Kaltstart)."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "G08.3c060d",
+       "q": "Was ist ein Conflict Miss?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Der Block war schon im Cache, wurde aber von einem anderen Block mit gleichem Index verdrängt, obwohl insgesamt genug Platz wäre."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "G08.b92ec3",
+       "q": "Was ist ein Capacity Miss?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Der Block wurde verdrängt, weil die Kapazität des ganzen Caches nicht für die benötigten Daten reicht. Tritt auch bei vollassoziativem Cache auf."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "G08.5daba1",
+       "q": "Ein Programm braucht immer nur die zwei zuletzt geschriebenen Worte. Gibt es Conflict oder Capacity Misses?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Nein. Die beiden Worte passen immer konfliktfrei in den Cache, eine verdrängte Zeile wird nicht mehr gebraucht."
+        }
+       ],
+       "src": "F26 A2 F7c/d"
+      },
+      {
+       "id": "G08.309bd0",
+       "q": "Ein Load liest ein Wort, das zwei Iterationen vorher geschrieben wurde. Warum gibt es nie einen Miss?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Wegen des Zugriffsmusters kann die Zeile seither nicht verdrängt worden sein (Write Allocate hat sie beim Store geladen)."
+        }
+       ],
+       "src": "F26 A2 F7a"
+      },
+      {
+       "id": "G08.28d997",
+       "q": "Wie bezieht man Cache Misses in die Takte ein?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Takte ohne Misses berechnen, dann pro Miss die Miss-Latenz addieren (z. B. 11 Takte). Die Anzahl der Misses kann von der Lage des Arrays abhängen (Adresse mod Zeilenlänge)."
+        }
+       ],
+       "src": "F26 A2 F8"
+      }
+     ],
+     "exams": [
+      "F24",
+      "F25",
+      "F26"
      ]
     },
     {
@@ -36091,7 +39445,9 @@
        "t": "p",
        "s": "Skript Kap. 2.3.1–2.3.2. Rechnen mit Seiten ist das Gegenstück zu Tag/Index/Offset (G02)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "H02",
@@ -36146,7 +39502,9 @@
        "t": "p",
        "s": "Skript Kap. 2.3.3."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "H03",
@@ -36205,7 +39563,9 @@
        "t": "p",
        "s": "Skript Kap. 2.3.4."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "H04",
@@ -36268,7 +39628,9 @@
        "t": "p",
        "s": "Skript Kap. 2.3.4 (Bild mit Tag_v, Index, CLO)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "I01",
@@ -36338,6 +39700,83 @@
        "t": "p",
        "s": "In fast jeder Klausur: **F19 F6, F22 F4/F5, F23 A2 F7, F24 A2 F7, F25 F12, H18 F6/F7**."
       }
+     ],
+     "cards": [
+      {
+       "id": "I01.a90ee7",
+       "q": "Was ist eine Antiabhängigkeit?",
+       "a": [
+        {
+         "t": "p",
+         "s": "WAR: Ein späterer Befehl schreibt ein Register, das ein früherer Befehl noch lesen muss."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "I01.8ae642",
+       "q": "Was ist eine Ausgangsabhängigkeit?",
+       "a": [
+        {
+         "t": "p",
+         "s": "WAW: Zwei Befehle schreiben dasselbe Register, die Reihenfolge der Schreibvorgänge muss erhalten bleiben."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "I01.e119ea",
+       "q": "Welche Abhängigkeiten lassen sich durch Register Renaming entfernen?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Nur WAR und WAW (Namensabhängigkeiten). RAW ist echt, der Wert fließt tatsächlich."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "I01.bb079f",
+       "q": "Dürfen zwei Befehle, die nur über WAR verbunden sind, im selben Takt ausgeführt werden?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Ja. Der frühere Befehl liest seine Operanden zu Beginn, der spätere schreibt erst am Ende."
+        }
+       ],
+       "src": "F21 A1 F6a"
+      },
+      {
+       "id": "I01.a38683",
+       "q": "Warum darf ein Befehl, der über RAW von einem anderen abhängt, nicht in dieselbe Gruppe?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Er braucht das Ergebnis, das der andere erst im selben Takt berechnet."
+        }
+       ],
+       "src": "F21 A1 F6b"
+      },
+      {
+       "id": "I01.5ea563",
+       "q": "Was ist der kritische Pfad im Abhängigkeitsgraphen?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Der längste Pfad über RAW-Kanten (mit Latenzen). Er bestimmt die minimale Ausführungszeit bei unendlich vielen Ausführungseinheiten."
+        }
+       ],
+       "src": ""
+      }
+     ],
+     "exams": [
+      "F19",
+      "F21",
+      "F22",
+      "F23",
+      "F24",
+      "F25",
+      "H18"
      ]
     },
     {
@@ -36441,6 +39880,58 @@
        "t": "p",
        "s": "**F21 F6/F7, F22 F6, F23 A2 F9, F24 A2 F9/F12** (Schedule mit minimaler Ausführungszeit)."
       }
+     ],
+     "cards": [
+      {
+       "id": "I02.7388e7",
+       "q": "Was ist statisches Scheduling?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Der Compiler legt fest, welche Befehle parallel ausgeführt werden. Die Hardware prüft keine Abhängigkeiten."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "I02.a23a70",
+       "q": "Warum können ein bedingter Sprung und ein nachfolgender Befehl parallel ausgeführt werden? Was braucht der Prozessor dafür?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Beide sind gleichzeitig in ihren Execute-Stufen. Verzweigt der Sprung, darf der nachfolgende Befehl den architekturellen Zustand nicht ändern (kein Register, kein Speicher schreiben)."
+        }
+       ],
+       "src": "F21 A1 F6c"
+      },
+      {
+       "id": "I02.90030e",
+       "q": "Kann Umsortieren eine klassische 5-Stufen-Pipeline beschleunigen, wenn es keine Load-Befehle gibt?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Nein. Ohne Loads gibt es keine Latenzen (RAL), die man durch Umsortieren verbergen könnte, Forwarding löst alles andere."
+        }
+       ],
+       "src": "F21 A1 F4c"
+      },
+      {
+       "id": "I02.f35840",
+       "q": "Wie viele Takte braucht ein Schedule mit unendlich vielen Einheiten mindestens?",
+       "a": [
+        {
+         "t": "p",
+         "s": "So viele, wie der kritische Pfad im Abhängigkeitsgraphen lang ist (Latenzen aufsummiert)."
+        }
+       ],
+       "src": ""
+      }
+     ],
+     "exams": [
+      "F21",
+      "F22",
+      "F23",
+      "F24"
      ]
     },
     {
@@ -36511,6 +40002,55 @@
        "t": "p",
        "s": "**F21 F8** (Loop Unrolling anwenden und bewerten)."
       }
+     ],
+     "cards": [
+      {
+       "id": "I03.3c2b60",
+       "q": "Warum eignet sich eine Schleife mit konstant 32 Iterationen gut für Loop Unrolling?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Die Anzahl der Iterationen ist konstant und gerade (auch durch 4, 8, 16 teilbar), es braucht keine Restschleife."
+        }
+       ],
+       "src": "F21 A1 F8a"
+      },
+      {
+       "id": "I03.e125e0",
+       "q": "Warum bringt Loop Unrolling manchmal kaum etwas?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Wenn echte Datenabhängigkeiten (RAW) zwischen den Iterationen die Parallelität begrenzen."
+        }
+       ],
+       "src": "F21 A1 F8e"
+      },
+      {
+       "id": "I03.0d31f0",
+       "q": "Was sind die Vorteile von Loop Unrolling?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Weniger Schleifen-Overhead (Zähler, Sprünge, Straftakte), größerer Basic Block mit mehr Befehlen zum Parallelisieren."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "I03.394f3a",
+       "q": "Was kostet Loop Unrolling?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Mehr Programmspeicher, mehr Register (für Renaming), eine Restschleife, wenn die Iterationszahl nicht durch k teilbar ist."
+        }
+       ],
+       "src": ""
+      }
+     ],
+     "exams": [
+      "F21"
      ]
     },
     {
@@ -36584,6 +40124,24 @@
        "t": "p",
        "s": "**F19 F8, F23 A2 F8** (statisches Register Renaming), F21 F9 (wann es nichts bringt)."
       }
+     ],
+     "cards": [
+      {
+       "id": "I04.0b1519",
+       "q": "Warum bringt statisches Register Renaming bei einer reinen RAW-Kette keinen Vorteil?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Renaming entfernt nur Namensabhängigkeiten (WAR, WAW). Wird das Scheduling von RAW begrenzt, bleibt alles gleich."
+        }
+       ],
+       "src": "F21 A1 F9"
+      }
+     ],
+     "exams": [
+      "F19",
+      "F21",
+      "F23"
      ]
     },
     {
@@ -36666,6 +40224,70 @@
        "t": "p",
        "s": "**F21 F10–F12, F23 A2 F12–F15, F24 A2 F10/F11, F26 A1 F8** (Predication), C04."
       }
+     ],
+     "cards": [
+      {
+       "id": "I05.672070",
+       "q": "Wofür verwendet man bedingte Befehle und welche Vorteile bringen sie?",
+       "a": [
+        {
+         "t": "p",
+         "s": "if/else ohne bedingte Sprünge (if-Conversion). Sprungabhängigkeiten werden Datenabhängigkeiten, Basic Blocks werden größer, schlecht vorhersagbare Sprünge fallen weg."
+        }
+       ],
+       "src": "F21 A1 F10a"
+      },
+      {
+       "id": "I05.42bb95",
+       "q": "Welches Problem gibt es auf ISA-Ebene bei bedingten Befehlen?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Jeder Befehl braucht einen weiteren (meist vierten) Registeroperanden für das Prädikat, also z. B. 5 Bit mehr. Das passt nicht in 32-Bit-Befehlsworte mit 32 Registern."
+        }
+       ],
+       "src": "F21 A1 F10b, F23 A2 F15"
+      },
+      {
+       "id": "I05.0208b2",
+       "q": "Warum kann der Schleifensprung nicht durch bedingte Befehle ersetzt werden?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Er prüft die Schleifenbedingung und bestimmt die Anzahl der Durchläufe. Nur if-then-else-Sprünge lassen sich ersetzen."
+        }
+       ],
+       "src": "F23 A2 F12"
+      },
+      {
+       "id": "I05.6516b0",
+       "q": "Warum bringt ein bedingter Befehl manchmal nur die Straftakte als Vorteil?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Wenn Datenabhängigkeiten die Parallelität begrenzen, nützt der größere Basic Block nichts, es bleibt nur der Wegfall der Sprung-Straftakte."
+        }
+       ],
+       "src": "F21 A1 F12"
+      },
+      {
+       "id": "I05.7a1aee",
+       "q": "Warum werden if-Sprünge oft falsch vorhergesagt?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Sie hängen von Daten ab und haben oft keine Vorzugsrichtung (anders als Schleifensprünge)."
+        }
+       ],
+       "src": ""
+      }
+     ],
+     "exams": [
+      "F15",
+      "F21",
+      "F23",
+      "F24",
+      "F26"
      ]
     },
     {
@@ -36740,6 +40362,73 @@
        "t": "p",
        "s": "**F19 F9/F10, F20 F7, F22 F7/F8, F23 A2 F10, F24 A2 F13, F25 F13, F25 A2 F8/F9**."
       }
+     ],
+     "cards": [
+      {
+       "id": "I06.1dea18",
+       "q": "Wie berücksichtigt eine out-of-order-Implementierung RAW, WAR und WAW über Register?",
+       "a": [
+        {
+         "t": "p",
+         "s": "RAW über Register Renaming und Reservation Stations: Befehle warten, bis ihre Operanden verfügbar sind. WAR und WAW sind Namensabhängigkeiten und existieren nach dynamischem Renaming nicht mehr."
+        }
+       ],
+       "src": "F24 A1 F7"
+      },
+      {
+       "id": "I06.20ac8d",
+       "q": "Warum brauchen auch Sprungbefehle einen Namen?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Der Name ist mit einer Ressource verbunden (Reservation Station, Reorder-Buffer-Eintrag), die auch Befehle ohne Zielregister brauchen."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "I06.1c89bd",
+       "q": "Was ersetzt bei Tomasulo die Forwarding-Multiplexer der 5-Stufen-Pipeline?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Multiplexer in den Reservation Stations: Stimmt der Name eines Operanden mit einem Ergebnis auf dem CDB überein, wird der Name durch den Wert ersetzt."
+        }
+       ],
+       "src": "H20 A2 F12a"
+      },
+      {
+       "id": "I06.36efc1",
+       "q": "Warum lässt sich Tomasulo nicht auf Speicherabhängigkeiten anwenden?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Die Speicheradresse ist beim Dekodieren unbekannt (im Gegensatz zur Registernummer), also kann man sie dort nicht umbenennen."
+        }
+       ],
+       "src": "F26 A2 F9b"
+      },
+      {
+       "id": "I06.554dde",
+       "q": "Wozu verwendet man Register Renaming?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Um Namensabhängigkeiten (WAR, WAW) aufzulösen."
+        }
+       ],
+       "src": "F25 A1 F14a"
+      }
+     ],
+     "exams": [
+      "F19",
+      "F20",
+      "F22",
+      "F23",
+      "F24",
+      "F25",
+      "F26",
+      "H20"
      ]
     },
     {
@@ -36808,6 +40497,70 @@
        "t": "p",
        "s": "**F19 F11, F20 F9/F10, F25 A2 F10/F13** (ROB-Einträge, gleichzeitiges Commit, ROB-Größe)."
       }
+     ],
+     "cards": [
+      {
+       "id": "I07.f685ed",
+       "q": "Warum verwendet man Spekulation?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Befehle mit Sprungabhängigkeit können schon ausgeführt werden, bevor feststeht, ob der Sprung verzweigt. Basic Blocks werden dynamisch größer, mehr Befehle laufen parallel."
+        }
+       ],
+       "src": "F25 A1 F15a"
+      },
+      {
+       "id": "I07.da0732",
+       "q": "Wie stellt der Reorder-Buffer sicher, dass falsch vorhergesagte Werte korrigiert werden?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Befehle ändern den architekturellen Zustand erst vorne im ROB. Kommt dort ein falsch vorhergesagter Befehl an, werden alle nachfolgenden Befehle gelöscht und neu ausgeführt."
+        }
+       ],
+       "src": "F25 A1 F16"
+      },
+      {
+       "id": "I07.6337e8",
+       "q": "Warum ist ein Reorder-Buffer ohne Sprungvorhersage nicht sinnvoll?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Er hält spekulative Ergebnisse zurück, bis sie den Zustand ändern dürfen. Grundlage der Spekulation ist die Sprungvorhersage."
+        }
+       ],
+       "src": "H20 A2 F11"
+      },
+      {
+       "id": "I07.e2cf99",
+       "q": "Was muss bei einer Fehlspekulation gelöscht werden?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Alle jüngeren Befehle in Pipeline-Registern, Reservation Stations, Reorder-Buffer und Load-Buffer sowie die noch nicht committeten Einträge im Store-Buffer."
+        }
+       ],
+       "src": "F26 A2 F11a"
+      },
+      {
+       "id": "I07.3ee8ab",
+       "q": "Warum darf der Store-Buffer nicht komplett gelöscht werden?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Er kann schon committete Stores enthalten. Die gehören zum architekturellen Zustand und müssen noch in den Speicher."
+        }
+       ],
+       "src": "F26 A2 F11b"
+      }
+     ],
+     "exams": [
+      "F19",
+      "F20",
+      "F25",
+      "F26",
+      "H20"
      ]
     },
     {
@@ -36887,6 +40640,69 @@
        "t": "p",
        "s": "**F24 F7–F18, F26 A2 F11–F17** (Store-Buffer, Forwarding, WAR/WAW über Speicher)."
       }
+     ],
+     "cards": [
+      {
+       "id": "I08.b5b6d6",
+       "q": "Warum müssen Loads auf den Store-Buffer zugreifen?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Ältere Stores, die das zu ladende Wort überschreiben, können noch im Store-Buffer stehen und haben den Speicher (Cache) noch nicht aktualisiert."
+        }
+       ],
+       "src": "F24 A1 F10a"
+      },
+      {
+       "id": "I08.f08f8b",
+       "q": "Welche Store-Buffer-Einträge sind für einen Load relevant?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Nur Stores auf dieselbe Adresse, die älter als der Load sind. Bei mehreren der jüngste. Das Alter folgt aus den Namen bzw. der ROB-Position."
+        }
+       ],
+       "src": "F24 A1 F10b"
+      },
+      {
+       "id": "I08.707e69",
+       "q": "Wodurch behandelt der Store-Buffer WAR über Speicherworte korrekt?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Beim Forwarding aus dem Store-Buffer werden nur ältere Stores berücksichtigt."
+        }
+       ],
+       "src": "F24 A1 F11"
+      },
+      {
+       "id": "I08.8162a0",
+       "q": "Warum reicht der Store-Buffer allein nicht?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Ein älterer Store kann noch in einer RS warten oder seine Adresse gerade berechnen und steht noch nicht im Store-Buffer."
+        }
+       ],
+       "src": "F24 A1 F12"
+      },
+      {
+       "id": "I08.ba21a8",
+       "q": "Warum müssen fehlspekulierte Loads neu ausgeführt werden, falsch vorhergesagte Sprünge aber nicht?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Der Sprung wurde korrekt ausgeführt, sein Ziel ist bekannt. Der Load hat einen falschen Wert geladen und muss wiederholt werden."
+        }
+       ],
+       "src": "F26 A2 F11c"
+      }
+     ],
+     "exams": [
+      "F17",
+      "F18",
+      "F24",
+      "F26"
      ]
     },
     {
@@ -36938,6 +40754,146 @@
        "t": "p",
        "s": "**F26 A1 F12–F15** (SIMD-Erweiterung des IKR RISC II), F21 F6 (Befehlsgruppen)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F15",
+      "F21",
+      "F26"
+     ]
+    },
+    {
+     "id": "I10",
+     "block": "I",
+     "title": "Value Prediction und Trace Cache",
+     "min": 8,
+     "mode": "text",
+     "starter": "",
+     "solutionCode": "",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Zwei weiterführende Techniken der Superskalar-Kapitel erklären können."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "p",
+       "s": "**Value Prediction:** Manche Befehle liefern immer wieder denselben Wert (z. B. Loads von Konstanten, Zähler mit fester Schrittweite). Ein **Value Prediction Cache (VPC)**, adressiert mit der Befehlsadresse, liefert einen vorhergesagten Ergebniswert. Abhängige Befehle rechnen damit sofort weiter, die RAW-Kette wird gebrochen."
+      },
+      {
+       "t": "ul",
+       "items": [
+        "Lesen des VPC in **IF oder DC**: Dafür braucht man nur den PC, der Wert wird frühestens in EX gebraucht.",
+        "Die Einheit, die den Wert wirklich berechnet (z. B. ALU), vergleicht ihn mit der Vorhersage und vermerkt das Ergebnis im ROB.",
+        "Kommt ein falsch vorhergesagter Befehl vorne im ROB an, werden alle Folgebefehle gelöscht und neu ausgeführt (→ I07)."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "**Trace Cache:** Speichert *dynamische* Befehlsfolgen (Traces) über genommene Sprünge hinweg, so dass ein superskalarer Prozessor pro Takt viele Befehle holen kann, obwohl sie im Speicher nicht hintereinander liegen. Ein Eintrag enthält:"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "Startadresse,",
+        "das Sprungverhalten bei der Aufzeichnung (z. B. *taken, not taken*): Der Trace ist nur gültig, wenn die aktuelle Vorhersage dazu passt,",
+        "die Befehle,",
+        "die Adresse des Befehls **nach** dem Trace."
+       ]
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "p",
+       "s": "Eine Schleife `loop: ldd …; blt r5,isNeg; …; bne r2,loop` wird mit überwiegend positiven Werten durchlaufen."
+      },
+      {
+       "t": "ol",
+       "items": [
+        "Welcher Trace mit zwei bedingten Sprüngen liegt nahe? Welches Sprungverhalten wird gespeichert?",
+        "Was passiert, wenn das Array jetzt negative Werte enthält?"
+       ]
+      }
+     ],
+     "aufgabeMd": "Eine Schleife `loop: ldd …; blt r5,isNeg; …; bne r2,loop` wird mit überwiegend positiven Werten durchlaufen.\n1. Welcher Trace mit zwei bedingten Sprüngen liegt nahe? Welches Sprungverhalten wird gespeichert?\n2. Was passiert, wenn das Array jetzt negative Werte enthält?",
+     "loesung": [
+      {
+       "t": "ol",
+       "items": [
+        "Ab `loop` bis zum Ende inklusive `bne`, gespeichert: `blt` not taken, `bne` taken. Folgeadresse: `loop`.",
+        "Die Vorhersage für `blt` wird *taken*, der gespeicherte Trace passt nicht mehr zur Vorhersage und ist ungültig. Es muss normal aus dem Befehls-Cache geholt (und ggf. ein neuer Trace aufgezeichnet) werden."
+       ]
+      }
+     ],
+     "loesungMd": "1. Ab `loop` bis zum Ende inklusive `bne`, gespeichert: `blt` not taken, `bne` taken. Folgeadresse: `loop`.\n2. Die Vorhersage für `blt` wird *taken*, der gespeicherte Trace passt nicht mehr zur Vorhersage und ist ungültig. Es muss normal aus dem Befehls-Cache geholt (und ggf. ein neuer Trace aufgezeichnet) werden.",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "**F25 A1 F15–F17** (Value Prediction: in welchen Stufen VPC lesen, was die ALU tut, Korrektur über ROB), **F21 A2 F11** (Trace Cache: Felder P und Q, weiterer Trace mit Startadresse), **F21 A2 F9/F10** (BTC bei Befehlsgruppen)."
+      }
+     ],
+     "cards": [
+      {
+       "id": "I10.29adcb",
+       "q": "In welchen Pipeline-Stufen ist das Lesen eines Value Prediction Cache sinnvoll?",
+       "a": [
+        {
+         "t": "p",
+         "s": "In IF und DC: Man braucht nur die Befehlsadresse im PC, der Wert wird frühestens in EX gebraucht."
+        }
+       ],
+       "src": "F25 A1 F17a"
+      },
+      {
+       "id": "I10.f272d7",
+       "q": "Was tun die Ausführungseinheiten bei einem Befehl mit vorhergesagtem Wert?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Sie berechnen das Ergebnis trotzdem, vergleichen es mit der Vorhersage und vermerken im ROB, ob sie richtig war."
+        }
+       ],
+       "src": "F25 A1 F17b"
+      },
+      {
+       "id": "I10.79025a",
+       "q": "Welche Information braucht ein Trace-Cache-Eintrag, damit ein Trace eindeutig ist?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Ob die bedingten Sprünge im Trace bei der Aufzeichnung verzweigt haben. Gültig nur, wenn das zur aktuellen Vorhersage passt."
+        }
+       ],
+       "src": "F21 A2 F11a"
+      },
+      {
+       "id": "I10.35f4df",
+       "q": "Was sollte neben den Befehlen noch im Trace-Cache-Eintrag stehen?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Die Adresse des Befehls, der auf den Trace folgt."
+        }
+       ],
+       "src": "F21 A2 F11b"
+      },
+      {
+       "id": "I10.5825d3",
+       "q": "Warum hilft ein zweiter Lese-Port am BTC nicht, einen zweiten Sprung in derselben Befehlsgruppe vorherzusagen?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Ob der zweite Sprung überhaupt ausgeführt wird, hängt vom ersten, als verzweigt vorhergesagten Sprung ab."
+        }
+       ],
+       "src": "F21 A2 F9a"
+      }
+     ],
+     "exams": [
+      "F17",
+      "F21",
+      "F25"
      ]
     },
     {
@@ -37017,6 +40973,66 @@
        "t": "p",
        "s": "Skript Kap. 4.2, F20 A2 (Code für eine Nulladressmaschine erzeugen)."
       }
+     ],
+     "cards": [
+      {
+       "id": "J01.7c822f",
+       "q": "Warum nennt man die JVM eine Nulladressmaschine?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Arithmetische Befehle haben keine Operandenadressen, sie beziehen sich implizit auf den Operandenstapel."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "J01.b1a919",
+       "q": "Warum braucht die JVM Garbage Collection?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Es gibt Befehle zum Erzeugen von Objekten und Arrays, aber keine zum Löschen."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "J01.0bb9ef",
+       "q": "Was steht im Constant Pool?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Konstanten (Zahlen, Strings), Klassennamen, Feld- und Methodenreferenzen. Befehle verweisen per Index darauf."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "J01.165749",
+       "q": "Welche Prüfungen macht die JVM zur Laufzeit?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Arraygrenzen, Dereferenzieren von Null-Zeigern, Typkompatibilität (wenn erst zur Laufzeit möglich)."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "J01.a0bd11",
+       "q": "Was bedeutet „abstrakter Prozessor“?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Die Spezifikation legt nur die Schnittstelle (Befehlssatz, Verhalten) fest, nicht wie sie implementiert wird."
+        }
+       ],
+       "src": ""
+      }
+     ],
+     "exams": [
+      "F20"
      ]
     },
     {
@@ -37084,6 +41100,10 @@
        "t": "p",
        "s": "**F22 A2 F3** (GC für C), Skript Kap. 4.3."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F22"
      ]
     },
     {
@@ -37164,6 +41184,66 @@
        "t": "p",
        "s": "**F22 A2 F4** (Mark-Phase Schritt für Schritt), F22 A2 F1/F2 (Begriffe)."
       }
+     ],
+     "cards": [
+      {
+       "id": "J03.ecb176",
+       "q": "Was ist ein totes Objekt, was ein unerreichbares?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Tot: wird vom Programm sicher nicht mehr verwendet. Unerreichbar: von der Wurzelmenge aus über keinen Pfad mehr erreichbar."
+        }
+       ],
+       "src": "F22 A2 F1a"
+      },
+      {
+       "id": "J03.c9f60c",
+       "q": "Warum wäre es wünschenswert, tote Objekte zu erkennen, und warum geht es nicht?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Objekte sterben meist, bevor sie unerreichbar werden, und können sogar erreichbar bleiben: Man könnte Speicher früher freigeben. Dafür müsste man aber das zukünftige Programmverhalten kennen."
+        }
+       ],
+       "src": "F22 A2 F1b/c"
+      },
+      {
+       "id": "J03.f86457",
+       "q": "Welche Informationen über Objekte braucht jeder Garbage Collector?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Die Größe jedes Objekts und an welchen Stellen im Objekt Zeiger stehen."
+        }
+       ],
+       "src": "F22 A2 F2"
+      },
+      {
+       "id": "J03.b5ef41",
+       "q": "Warum ist ein GC für C schwierig bis unmöglich?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Worte lassen sich nicht eindeutig als Zeiger erkennen, und Zeiger können auf beliebige Stellen in einem Objekt zeigen. Man müsste jeder Adresse den Objektanfang zuordnen können."
+        }
+       ],
+       "src": "F22 A2 F3"
+      },
+      {
+       "id": "J03.69888b",
+       "q": "Was gehört zur Wurzelmenge?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Zeiger in Registern, auf dem Stapel und in globalen Variablen."
+        }
+       ],
+       "src": ""
+      }
+     ],
+     "exams": [
+      "F22"
      ]
     },
     {
@@ -37238,6 +41318,66 @@
        "t": "p",
        "s": "**F22 A2 F5–F7** (Farben, Read- und Write-Barrier, Varianten)."
       }
+     ],
+     "cards": [
+      {
+       "id": "J04.468297",
+       "q": "Was bedeutet grau beim Tri-Color-Marking?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Das Objekt ist erreicht, seine Zeiger wurden aber noch nicht bearbeitet (liegt auf dem Mark-Stack)."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "J04.320899",
+       "q": "Welche Invariante muss beim Tri-Color-Marking gelten?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Kein schwarzes Objekt darf auf ein weißes Objekt zeigen."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "J04.ec09ff",
+       "q": "Wie hilft eine Read Barrier?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Liest der Mutator eine Referenz auf ein weißes Objekt, färbt sie es grau, bevor der Mutator die Referenz sieht."
+        }
+       ],
+       "src": "F22 A2 F6a"
+      },
+      {
+       "id": "J04.7c77d0",
+       "q": "Welche zwei Varianten der Write Barrier gibt es, Vor- und Nachteile?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Ziel grau färben (konservativ, hilft dem GC, Objekt kann in diesem Zyklus nicht sterben) oder Quelle grau färben (GC muss Quelle erneut besuchen, Objekt kann im selben Zyklus noch freigegeben werden)."
+        }
+       ],
+       "src": "F22 A2 F6b"
+      },
+      {
+       "id": "J04.37027b",
+       "q": "Kann der GC trotz Verletzung der Invariante korrekt abschließen?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Ja, wenn das weiße Objekt noch über einen anderen Pfad von einem grauen Objekt aus erreichbar ist. Problematisch erst, wenn der Mutator diesen Pfad zerstört."
+        }
+       ],
+       "src": "F22 A2 F7"
+      }
+     ],
+     "exams": [
+      "F22"
      ]
     },
     {
@@ -37304,6 +41444,66 @@
        "t": "p",
        "s": "**F22 A2 F8–F12** (Zähler angeben, Löschen, Code zum Anpassen der Zähler)."
       }
+     ],
+     "cards": [
+      {
+       "id": "J05.51a9e6",
+       "q": "Welches Problem hat Reference Counting?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Speicher von zyklischen Strukturen wird nie zurückgegeben, weil die Zähler nicht auf 0 fallen."
+        }
+       ],
+       "src": "F22 A2 F9c"
+      },
+      {
+       "id": "J05.4577bd",
+       "q": "Was muss Code beim Kopieren eines Zeigers tun?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Zähler des neuen Ziels erhöhen (wenn nicht Null-Zeiger), Zähler des alten Ziels erniedrigen und bei 0 das Objekt löschen."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "J05.d538a3",
+       "q": "Was muss man bei Deferred Reference Counting beachten, wenn ein Zähler 0 wird?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Das Objekt darf erst gelöscht werden, wenn auch Stapel und Registersatz keine Referenz mehr darauf enthalten."
+        }
+       ],
+       "src": "F22 A2 F12b"
+      },
+      {
+       "id": "J05.c29026",
+       "q": "Vorteil und Nachteil von Copying Collection?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Vorteil: Heap danach kompakt, Aufwand nur für lebende Objekte. Nachteil: Nur die halbe Kapazität nutzbar, Objekte werden verschoben."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "J05.8ec72a",
+       "q": "Warum lohnt sich Generational Garbage Collection?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Die meisten Objekte sterben jung. Häufiges Sammeln der kleinen jungen Generation gibt viel Speicher mit wenig Aufwand frei."
+        }
+       ],
+       "src": ""
+      }
+     ],
+     "exams": [
+      "F22"
      ]
     },
     {
@@ -37370,6 +41570,13 @@
        "t": "p",
        "s": "Stil von **F19 A1, F20 A1, F21 A1, H18 A1**. Alle Zahlen mit dem Simulator geprüft."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F19",
+      "F20",
+      "F21",
+      "H18"
      ]
     },
     {
@@ -37430,6 +41637,10 @@
        "t": "p",
        "s": "Stil von **F23 A1**, Zahlen mit Simulator (`k03_ungerade.s`) und Skript geprüft. Die branchless Variante folgt in K06."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F23"
      ]
     },
     {
@@ -37492,6 +41703,56 @@
        "t": "p",
        "s": "Stil von **F24 A1 F2–F6**, **F26 A2 F5–F8**. Feldbreiten und Hit-Rate-Formel wie in den Musterlösungen."
       }
+     ],
+     "cards": [
+      {
+       "id": "K03.9e8769",
+       "q": "Ein Unterprogramm beginnt bei $000188FF, Cache 128 Zeilen à 8 Worte. Was ist an der ersten Zeile besonders?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Die Adresse hat Offset 7: Nur das letzte Wort der Zeile (Index $1F, Tag $62) gehört zum Unterprogramm."
+        }
+       ],
+       "src": "F24 A1 F3"
+      },
+      {
+       "id": "K03.33e06c",
+       "q": "Wie viele Befehlsspeicherzugriffe macht eine Schleife mit 9 Befehlen bei L − 2 Durchläufen?",
+       "a": [
+        {
+         "t": "p",
+         "s": "9 · (L − 2), jeder ausgeführte Befehl wird einmal geholt."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "K03.19dd10",
+       "q": "Wie viele Worte belegt ein Programmfragment im Programmspeicher?",
+       "a": [
+        {
+         "t": "p",
+         "s": "So viele Worte wie Befehle (jeder IKR-RISC-II-Befehl ist ein Wort). Daten und Pseudobefehle, die zu mehreren Befehlen werden, gesondert zählen."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "K03.9e7373",
+       "q": "Warum ist die Trefferquote eines Befehls-Caches bei Schleifen sehr hoch?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Die Schleifenbefehle werden immer wieder geholt (zeitliche Lokalität), nur der erste Durchlauf verursacht Misses."
+        }
+       ],
+       "src": ""
+      }
+     ],
+     "exams": [
+      "F24",
+      "F26"
      ]
     },
     {
@@ -37559,6 +41820,59 @@
        "t": "p",
        "s": "Stil von **F19 F9/F10, F22 F7/F8, F23 A2 F10, F25 F13**."
       }
+     ],
+     "cards": [
+      {
+       "id": "K04.867421",
+       "q": "Was bestimmt die Takte pro Iteration im eingeschwungenen Zustand?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Die längste RAW-Kette von einer Iteration zur nächsten (schleifenübergreifende Abhängigkeit), nicht die Länge des Körpers."
+        }
+       ],
+       "src": ""
+      },
+      {
+       "id": "K04.4d491b",
+       "q": "Warum verbessert Spekulation die Leistung bei einer Schleife?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Befehle mehrerer Iterationen können gleichzeitig bearbeitet werden, ohne auf das Ergebnis des Schleifensprungs zu warten."
+        }
+       ],
+       "src": "F25 A1 F15b"
+      },
+      {
+       "id": "K04.7c846e",
+       "q": "Warum hilft Register Renaming nicht, wenn nur RAW das Scheduling begrenzt?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Renaming entfernt nur Namensabhängigkeiten. (Die Reservation Stations erlauben aber out-of-order-Ausführung, das kann trotzdem helfen.)"
+        }
+       ],
+       "src": "F25 A1 F14b"
+      },
+      {
+       "id": "K04.7f976e",
+       "q": "Wie bestimmt man, wie viele Einheiten eines Typs eine reale Implementierung mindestens braucht?",
+       "a": [
+        {
+         "t": "p",
+         "s": "Im idealen Schedule die maximale Anzahl dieser Befehle in einem Takt zählen (z. B. Loads und Stores, Sprünge, Befehle pro Takt dekodieren)."
+        }
+       ],
+       "src": "F21 A2 F8"
+      }
+     ],
+     "exams": [
+      "F19",
+      "F21",
+      "F22",
+      "F23",
+      "F25"
      ]
     },
     {
@@ -37620,6 +41934,12 @@
        "t": "p",
        "s": "Stil von **F26 A2 F4, F13, F14** und **F24 F10, F18** (Programm so umschreiben, dass es weniger Speicherzugriffe braucht)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F18",
+      "F24",
+      "F26"
      ]
     },
     {
@@ -37674,6 +41994,11 @@
        "t": "p",
        "s": "Stil von **F26 A1 F3, F7–F10**, **F21 F10–F12**. Siehe auch C04 und I05."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F21",
+      "F26"
      ]
     },
     {
@@ -37747,6 +42072,10 @@
        "t": "p",
        "s": "Stil von **F22 A2 F4–F9** (Mark-Stack, Farben, Barrieren, Referenzzähler, Zyklen)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F22"
      ]
     },
     {
@@ -37819,7 +42148,9 @@
        "t": "p",
        "s": "Stapel und Unterprogrammaufrufe sind Grundlage für C01/C02. Im IKR RISC II landet die Rücksprungadresse in `r31`, auf den Stapel muss sie erst bei verschachtelten Aufrufen (U04)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "U02",
@@ -37883,7 +42214,9 @@
        "t": "p",
        "s": "Caller- vs. Callee-Save ist ein Dauerbrenner (C02)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "U03",
@@ -37955,7 +42288,9 @@
        "t": "p",
        "s": "Übersetzen C → Assembler (B06, C03). Als Unterprogramm ohne weitere Aufrufe braucht `streq` nichts zu sichern."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "U04",
@@ -38023,7 +42358,9 @@
        "t": "p",
        "s": "Calling Convention und Stapel (C01, C02), verschachtelte Aufrufe."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "U05",
@@ -38127,7 +42464,9 @@
        "t": "p",
        "s": "Speicherzugriffe auflisten (B02), Adressrechnung im wortadressierten Speicher (A03)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "U06",
@@ -38190,7 +42529,9 @@
        "t": "p",
        "s": "Schleifen (B05, B06), Unterprogramme (C01, C02)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "U07",
@@ -38322,7 +42663,9 @@
        "t": "p",
        "s": "**Ü1 A1.1 F2/F3.** Abhängigkeiten tabellarisch angeben ist ein häufiger Klausurtyp. Prüfe es im Simulator mit `add` statt `mulu`."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "U08",
@@ -38391,7 +42734,9 @@
        "t": "p",
        "s": "**Ü1 A1.1 F4, F5, F8.** Pipeline-Latenzen und Takte ausrechnen. Das Modell (Latenzen je Einheit) steht in der Klausur immer im Aufgabentext. Erst lesen, dann rechnen."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "U09",
@@ -38466,7 +42811,9 @@
        "t": "p",
        "s": "**Ü1 A1.2 F1.** LRU begegnet dir wieder bei Caches."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "U10",
@@ -38541,7 +42888,9 @@
        "t": "p",
        "s": "**Ü1 A1.2 F2.** Schleifen mit indiziertem Zugriff (B01, B06)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "U11",
@@ -38603,7 +42952,9 @@
        "t": "p",
        "s": "**Ü1 A1.2 F3/F4.**"
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "U12",
@@ -38674,7 +43025,9 @@
        "t": "p",
        "s": "Konstanten erweitern (A05), indizierte Zugriffe (B01)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "U13",
@@ -38742,7 +43095,9 @@
        "t": "p",
        "s": "**PÜ1 F4** (warum nicht auf dem Stapel). Branchless mit Masken (C04)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "U14",
@@ -38816,7 +43171,9 @@
        "t": "p",
        "s": "**PÜ1 F6.** Zeiger und Schrittweite als Parameter."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "U15",
@@ -38883,7 +43240,9 @@
        "t": "p",
        "s": "**PÜ1 F6/F8.** Unterprogramme kombinieren (C01, C02)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "U16",
@@ -38951,7 +43310,9 @@
        "t": "p",
        "s": "**PÜ1 F5.** Unterprogramm mit Zustand (U13), Schleifen."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "W01",
@@ -39015,7 +43376,9 @@
        "t": "p",
        "s": "In der Klausur werden fast immer kleine Unterprogramme verlangt (B06, C03)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "W02",
@@ -39070,7 +43433,9 @@
        "t": "p",
        "s": "Vergleichen (A06), Schleifen (B06)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "W03",
@@ -39125,7 +43490,9 @@
        "t": "p",
        "s": "Zeiger (B01)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "W04",
@@ -39180,7 +43547,9 @@
        "t": "p",
        "s": "Bedingte Sprünge (B03)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "W05",
@@ -39235,7 +43604,9 @@
        "t": "p",
        "s": "Speicherzugriffe (B02)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "W06",
@@ -39289,7 +43660,9 @@
        "t": "p",
        "s": "Schieben (A06), Multiplizierer im VHDL-Teil (W11)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "W07",
@@ -39343,6 +43716,10 @@
        "t": "p",
        "s": "Gleiche Idee wie das Dividierwerk aus F22 im VHDL-Teil (P13)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F22"
      ]
     },
     {
@@ -39389,7 +43766,9 @@
        "t": "p",
        "s": "Schieben (A06)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "W09",
@@ -39452,7 +43831,9 @@
        "t": "p",
        "s": "Schleifen und Speicherzugriffe (B02, B05)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "W10",
@@ -39514,7 +43895,9 @@
        "t": "p",
        "s": "Vergleichen (A06), Sprünge (B03)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "W11",
@@ -39585,7 +43968,9 @@
        "t": "p",
        "s": "Stapel (U01, U04), Calling Convention (C02)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "W12",
@@ -39656,7 +44041,9 @@
        "t": "p",
        "s": "Unterprogramme und Konvention (C01, C02)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "W13",
@@ -39706,7 +44093,9 @@
        "t": "p",
        "s": "`addx` (Spickzettel), Zweierkomplement (A04)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "W14",
@@ -39769,7 +44158,9 @@
        "t": "p",
        "s": "Schieben (A06), Konstanten (A05)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "W15",
@@ -39826,7 +44217,9 @@
        "t": "p",
        "s": "Schleifen und indizierte Zugriffe (B01, B06)."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     },
     {
      "id": "W16",
@@ -39893,7 +44286,9 @@
        "t": "p",
        "s": "Alles zusammen: Schleifen, Adressrechnung, Konvention."
       }
-     ]
+     ],
+     "cards": [],
+     "exams": []
     }
    ]
   },
@@ -40034,6 +44429,12 @@
        "t": "p",
        "s": "Jede Klausur (F22 bis H26) beginnt Aufgabenteile mit genau diesem Satz, z. B. **H25 A1 F1.1**, **H25 A2 F2.2**."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F22",
+      "H25",
+      "H26"
      ]
     },
     {
@@ -40702,6 +45103,11 @@
        "t": "p",
        "s": "Grundlage jeder Aufgabe. Direkt gefragt: Differenzialgleichungen aus dem BSB, z. B. **H24 A1 F1.4**, **H26 A1 F1.1**."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "H24",
+      "H26"
      ]
     },
     {
@@ -41052,6 +45458,14 @@
        "t": "p",
        "s": "„Geben Sie Fs(p) = x/y in Abhängigkeit der Streckenparameter an“: **H25 A2 F2.1**, **H24 A1 F1.1**, **F24 A1 F1.1**, **H26 A2 F2.1**, **F26 A2 F2.1**."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F24",
+      "F26",
+      "H24",
+      "H25",
+      "H26"
      ]
     },
     {
@@ -41138,6 +45552,13 @@
        "t": "p",
        "s": "„Geben Sie eine Differenzialgleichung 1. Ordnung an …“: **H25 A1 F1.3**, **F22 A1 F1.1**, **F25 A1 F1.3**, **H26 A1 F1.1**. Diese DGL ist der Startpunkt für die zeitdiskreten Koeffizienten ([E02](#E02))."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F22",
+      "F25",
+      "H25",
+      "H26"
      ]
     },
     {
@@ -41839,6 +46260,14 @@
        "t": "p",
        "s": "BSB auf dem Lösungsblatt zeichnen: **H25 A2 F2.2**, **H25 A1 F1.1**, **H24 A1 F1.2**, **H23 A1 F1.1**, **F25 A2 F2.1**, **F22 A2 F2.4**."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F22",
+      "F25",
+      "H23",
+      "H24",
+      "H25"
      ]
     },
     {
@@ -41916,6 +46345,14 @@
        "t": "p",
        "s": "**H25 A2 F2.3**, **H24 A1 F1.3**, **H24 A2 F2.9**, **F25 A2 F2.2**, **H26 A2 F2.4**, **F22 A2 F2.8**."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F22",
+      "F25",
+      "H24",
+      "H25",
+      "H26"
      ]
     },
     {
@@ -42030,6 +46467,13 @@
        "t": "p",
        "s": "In jeder Klausur mehrfach, z. B. **H25 A2 F2.3** (q₃ dazu, n = 3), **H24 A1 F1.3**, **H24 A2 F2.9**, **H26 A2 F2.4/2.8**, **F25 A2 F2.8**. Die Tabelle der Relationskoeffizienten gehört auf den Spickzettel."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F25",
+      "H24",
+      "H25",
+      "H26"
      ]
     },
     {
@@ -42111,6 +46555,14 @@
        "t": "p",
        "s": "„Bestimmen Sie die bleibende Regelabweichung“: **H25 A2 F2.6**, **H24 A2 F2.10**, **H22 A2 F2.3**, **F23 A1 F1.9**, **H26 A2 F2.5**, Stellreserve per Endwertsatz **H24 A2 F2.4**."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F23",
+      "H22",
+      "H24",
+      "H25",
+      "H26"
      ]
     },
     {
@@ -42180,6 +46632,10 @@
        "t": "p",
        "s": "**H25 A1 F1.2** („Berechnen Sie den Zahlenwert der sich maximal einstellenden Stellgröße y_max“), **H25 A1 F1.6/1.7** (zeitdiskret, siehe [E04](#E04))."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "H25"
      ]
     },
     {
@@ -42265,6 +46721,11 @@
        "t": "p",
        "s": "**F24 A1 F1.8** (Stabilität des quasikontinuierlichen Systems), Merkregel q₂ > 0,25 → Überschwingen; zeitdiskret **H25 A1 F1.8**."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F24",
+      "H25"
      ]
     },
     {
@@ -42785,6 +47246,10 @@
        "t": "p",
        "s": "„Zeichnen Sie den Teil der Übertragungsstrecke so um, dass …“: **H25 A2 F2.4**. Grundlage für Störgrößenaufschaltung **H25 A2 F2.10**."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "H25"
      ]
     },
     {
@@ -43629,6 +48094,15 @@
        "t": "p",
        "s": "**H25 A2 F2.6** (Fgz in der Form `Z(p)/(1 + pT + q₂p²T² + q₃p³T³)` und bleibende Abweichung `= K₃·z`), **H24 A2 F2.10**, **F22 A2 F2.9**, **H22 A2 F2.2**, **F23 A1 F1.8**, **H26 A2 F2.9**."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F22",
+      "F23",
+      "H22",
+      "H24",
+      "H25",
+      "H26"
      ]
     },
     {
@@ -44182,6 +48656,10 @@
        "t": "p",
        "s": "**H25 A2 F2.5** („Bestimmen Sie die Funktionen aₘ(p), aₓ(p) und r(p) sowie Cₘ(p) und Cₓ(p)“), dann **F2.6** mit genau der Formel oben."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "H25"
      ]
     },
     {
@@ -44265,6 +48743,13 @@
        "t": "p",
        "s": "**H25 A2 F2.10** (v und v_dyn, „Warum … selten angewendet?“), **F22 A2 F2.12**, **H26 A2 F2.9**, **H22 A2 F2.10** (Einfluss eines Begrenzers auf die Aufschaltung)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F22",
+      "H22",
+      "H25",
+      "H26"
      ]
     },
     {
@@ -44332,6 +48817,12 @@
        "t": "p",
        "s": "**H25 A2 F2.7** („Lässt sich durch die Rückführung von x₃' = x₃ − z … vermeiden? Praktisch realisierbar?“), **H24 A2 F2.12**, Bypass-I-Regler **F23 A1 F1.10/1.11**, **H24 A2 F2.11**."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F23",
+      "H24",
+      "H25"
      ]
     },
     {
@@ -45262,6 +49753,15 @@
        "t": "p",
        "s": "**H25 A2 F2.8/2.9** (Beobachter zeichnen, Tₘ angeben, z_B/z berechnen), **F24 A2 F2.8/2.9**, **F26 A2 F2.8/2.9/2.10**, **F22 A2 F2.11**, **H22 A2 F2.9**, zeitdiskret **H23 A1 F1.11**."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F22",
+      "F24",
+      "F26",
+      "H22",
+      "H23",
+      "H25"
      ]
     },
     {
@@ -45329,6 +49829,12 @@
        "t": "p",
        "s": "**H25 A2 F2.4** („Zeichnen Sie … so um, dass die Parameterschwankungen von V_y und T₂ als Störgrößen z₁ und z₂ … dargestellt werden“), **H23 A1 F1.10** (betriebspunktabhängiger Parameter), **F22 A2 F2.10** (modifizierte Störgröße z')."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F22",
+      "H23",
+      "H25"
      ]
     },
     {
@@ -45404,6 +49910,11 @@
        "t": "p",
        "s": "**H24 A2 F2.11** (Bypass-I-Regelschleife mit Begrenzung), **H22 A2 F2.10** (Einfluss des Begrenzungsglieds), **H22 A2 F2.11/2.12** (zeitliche Verläufe)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "H22",
+      "H24"
      ]
     },
     {
@@ -45808,6 +50319,14 @@
        "t": "p",
        "s": "**F24 A2 F2.3**, **H24 A2 F2.3** und **F2.5**, **F26 A2 F2.2/2.11**, **H26 A2 F2.2**, **F22 A2 F2.3**."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F22",
+      "F24",
+      "F26",
+      "H24",
+      "H26"
      ]
     },
     {
@@ -45885,6 +50404,14 @@
        "t": "p",
        "s": "**H24 A2 F2.3/2.4** (Stellreserve = 4,5), **F26 A2 F2.3**, **H26 A2 F2.2/2.3**, **F24 A2 F2.3/2.4**, asymmetrische Hysterese **H24 A2 F2.6**, unterlagerter ZP-Regler **F22 A2 F2.3**."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F22",
+      "F24",
+      "F26",
+      "H24",
+      "H26"
      ]
     },
     {
@@ -45987,6 +50514,17 @@
        "t": "p",
        "s": "In fast jeder Klausur: **H25 A2 F2.11**, **H24 A2 F2.7**, **F24 A2 F2.12**, **F23 A1 F1.13**, **F22 A2 F2.13**, **H22 A1 F1.10**, **F26 A1 F1.10**, **H26 A1 F1.10** („Bauteilwerte müssen nicht berechnet werden“)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F22",
+      "F23",
+      "F24",
+      "F26",
+      "H22",
+      "H24",
+      "H25",
+      "H26"
      ]
     },
     {
@@ -46050,6 +50588,12 @@
        "t": "p",
        "s": "„Skizzieren Sie eine Operationsverstärkerschaltung, welche das Verhalten der … Regelstrecke signalelektronisch nachbildet und die Regelgröße vorzeichenrichtig ausgibt“: **H25 A2 F2.11**, **H26 A1 F1.10**, **F26 A1 F1.10**."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F26",
+      "H25",
+      "H26"
      ]
     },
     {
@@ -46133,6 +50677,16 @@
        "t": "p",
        "s": "**H24 A1 F1.3** („Die Voraussetzung ist hier nicht erfüllt …“), **F26 A1 F1.8**, **H22 A1 F1.2/1.3** (maximale Abtastzeit), **F22 A1 F1.9**, **H23 A1 F1.3**, **F24 A1 F1.7**, **F25 A1 F1.2**."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F22",
+      "F24",
+      "F25",
+      "F26",
+      "H22",
+      "H23",
+      "H24"
      ]
     },
     {
@@ -46236,6 +50790,17 @@
        "t": "p",
        "s": "In **jeder** Aufgabe 1: **H25 A1 F1.3**, **H24 A1 F1.5**, **F25 A1 F1.4/1.5**, **F24 A1 F1.2/1.3**, **F23 A1 F1.2/1.3**, **H26 A1 F1.2/1.3**, **F26 A1 F1.2/1.3** (fehlende Koeffizienten), **F22 A1 F1.2/1.3**."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F22",
+      "F23",
+      "F24",
+      "F25",
+      "F26",
+      "H24",
+      "H25",
+      "H26"
      ]
     },
     {
@@ -46997,6 +51562,14 @@
        "t": "p",
        "s": "**H24 A1 F1.5–1.7**, **F25 A1 F1.4–1.6**, **F24 A1 F1.3–1.5**, **F22 A1 F1.3/1.4**, **H26 A1 F1.3/1.5**."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F22",
+      "F24",
+      "F25",
+      "H24",
+      "H26"
      ]
     },
     {
@@ -47705,6 +52278,12 @@
        "t": "p",
        "s": "**H25 A1 F1.4–1.7** (Fg,zd, Tabelle, Einfluss von T_A, T_A,min), **F23 A1 F1.6/1.7**, **H23 A1 F1.5/1.6**."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F23",
+      "H23",
+      "H25"
      ]
     },
     {
@@ -47782,6 +52361,14 @@
        "t": "p",
        "s": "Seit 2022 fester Bestandteil: **H24 A1 F1.8–1.10** (Teil 1–3), **F25 A1 F1.7–1.9**, **F24 A1 F1.6**, **F22 A1 F1.6/1.7**, **H26 A1 F1.6/1.7** (BSB mit x_C)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F22",
+      "F24",
+      "F25",
+      "H24",
+      "H26"
      ]
     },
     {
@@ -47878,6 +52465,11 @@
        "t": "p",
        "s": "**H25 A1 F1.8/1.9** (Pole runden, Stabilität, „Umformen einer komplexen Zahl … erleichtert die Transformation“), **F24 A1 F1.8**."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F24",
+      "H25"
      ]
     },
     {
@@ -47942,6 +52534,13 @@
        "t": "p",
        "s": "**H25 A1 F1.8–1.11**, **H24 A1 F1.11/1.12**, **F24 A1 F1.11**, **F22 A1 F1.11/1.12** („Problem durch Rechentotzeit“, „Maßnahme“)."
       }
+     ],
+     "cards": [],
+     "exams": [
+      "F22",
+      "F24",
+      "H24",
+      "H25"
      ]
     }
    ]

@@ -48,3 +48,9 @@ Periode 7 = 2³−1.)
 **F24 A1 F4** (CRC-Werte nach 5 Flanken),
 H19 A2 F4/F5 (FIFO-Inhalt nach jeder Flanke),
 F23 A1 F3, F23 A2 F3/F8.
+
+## Kurzfragen
+<details><summary>Wie lange ist ein Puls aktiv, der in einem getakteten Prozess für einen Durchlauf auf '1' gesetzt wird? (F19 A1 F7d)</summary>
+
+Genau eine Taktperiode.
+</details>

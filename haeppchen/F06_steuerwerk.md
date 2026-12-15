@@ -62,3 +62,9 @@ end process output_p;
 ## Klausur
 **F24 A1 F7–F9** (calc_11bit_crc, 4 Takte: 3 rechnen +
 1 löschen). Siehe auch K02.
+
+## Kurzfragen
+<details><summary>Was macht das Steuerwerk, was das Rechenwerk?</summary>
+
+Das Steuerwerk (Automat) erzeugt Steuersignale wie Enable und Auswahl. Das Rechenwerk enthält Register, Addierer, Multiplexer und meldet Statussignale zurück.
+</details>

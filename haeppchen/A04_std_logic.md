@@ -48,3 +48,24 @@ type std_logic is
 
 ## Klausur
 Frage 2 ist **Herbst 2019, A1 F3** (3 Punkte).
+
+## Kurzfragen
+<details><summary>Welche neun Werte hat std_logic?</summary>
+
+U, X, 0, 1, Z, W, L, H, - (uninitialisiert, unbekannt, 0, 1, hochohmig, schwach unbekannt, schwach 0, schwach 1, don't care).
+</details>
+
+<details><summary>Welchen Vorteil bietet der Wert '-' bei der Modellierung eines Ausgangs? (H19 A1 F3)</summary>
+
+Problemangepasste Beschreibung: Es ist dokumentiert, dass der Fall nicht auftritt bzw. der Wert nicht ausgewertet wird. Das Synthese-Tool hat mehr Freiheit zur Optimierung.
+</details>
+
+<details><summary>Warum ist std_logic ein aufgelöster (resolved) Typ?</summary>
+
+Mehrere Treiber sind erlaubt, eine Auflösungsfunktion bestimmt den resultierenden Wert (z. B. 0 und Z ergibt 0, 0 und 1 ergibt X).
+</details>
+
+<details><summary>Welchen Wert hat ein std_logic-Signal zu Simulationsbeginn ohne Initialwert?</summary>
+
+'U' (uninitialized), den ersten Wert des Typs.
+</details>

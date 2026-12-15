@@ -2,7 +2,10 @@ package de.vhdllernen.app
 
 import de.vhdllernen.app.data.ContentFormatException
 import de.vhdllernen.app.data.ContentParser
+import de.vhdllernen.app.data.CardProgress
 import de.vhdllernen.app.data.Progress
+import de.vhdllernen.app.logic.Review
+import de.vhdllernen.app.logic.Search
 import de.vhdllernen.app.data.Rating
 import de.vhdllernen.app.logic.Compare
 import de.vhdllernen.app.logic.EditHistory
@@ -199,5 +202,105 @@ class LogicTest {
         // moving the cursor alone is no step
         h.record("signal", 2)
         assertEquals("", h.undo()!!.text)
+    }
+
+    private val t0 = java.time.LocalDate.of(2026, 12, 15).atTime(10, 0).atZone(java.time.ZoneId.of("Europe/Berlin")).toInstant().toEpochMilli()
+
+    @Test
+    fun reviewSchedulesLessonsInGrowingSteps() {
+        Review.zone = java.time.ZoneId.of("Europe/Berlin")
+        val day = Review.DAY
+        var p = Review.rate(Progress(updated = t0), Rating.ONE, t0)
+        assertEquals(1, p.box)
+        assertFalse(Review.isDue(p, t0 + day / 2))
+        assertTrue(Review.isDue(p, t0 + day))
+        p = Review.rate(p.copy(updated = t0 + day), Rating.ONE, t0 + day)
+        assertEquals(2, p.box)
+        assertFalse(Review.isDue(p, t0 + 3 * day))
+        assertTrue(Review.isDue(p, t0 + 4 * day))
+        // confirming again before it is due does not climb further
+        assertEquals(2, Review.rate(p, Rating.ONE, t0 + day).box)
+        // unsure: tomorrow, again: now
+        assertTrue(Review.isDue(Review.rate(p, Rating.X, t0), t0 + day))
+        assertTrue(Review.isDue(Review.rate(p, Rating.ZERO, t0), t0))
+        assertFalse(Review.isDue(Review.rate(p, Rating.U, t0), t0 + 100 * day))
+        // ratings from older versions without a due date
+        assertTrue(Review.isDue(Progress(rating = Rating.ZERO, updated = t0), t0))
+        assertFalse(Review.isDue(Progress(rating = Rating.ONE, updated = t0), t0 + day))
+    }
+
+    @Test
+    fun nextLessonPrefersUnworkedThenDue() {
+        val course = content.course("vhdl")!!
+        val first = course.lessons[0]
+        val second = course.lessons[1]
+        val progress = mapOf(course.key(first.id) to Progress(revealed = true, updated = t0))
+        assertEquals(second.id, Review.nextLesson(course, progress, t0)!!.id)
+        val all = course.lessons.associate { course.key(it.id) to Progress(rating = Rating.ONE, due = t0 + Review.DAY, updated = t0) } +
+            (course.key(second.id) to Progress(rating = Rating.ZERO, due = t0, updated = t0))
+        assertEquals(second.id, Review.nextLesson(course, all, t0)!!.id)
+        assertEquals(listOf(second.id), Review.dueLessons(course, all, t0).map { it.id })
+    }
+
+    @Test
+    fun cardDeckPutsWrongAndDueCardsFirst() {
+        val cards = content.courses.flatMap { it.cards }.take(6)
+        assertEquals(6, cards.size)
+        val known = Review.card(CardProgress(), true, t0)
+        val missed = Review.card(CardProgress(), false, t0)
+        val progress = mapOf(cards[0].id to known, cards[3].id to missed)
+        val deck = Review.deck(cards, { progress[it.id] }, t0 + Review.DAY / 2, size = 10)
+        assertEquals(cards[3].id, deck.first().id)
+        assertFalse(deck.any { it.id == cards[0].id }) // not due yet
+        assertTrue(Review.deck(cards, { progress[it.id] }, t0 + Review.DAY / 2, includeAll = true).any { it.id == cards[0].id })
+        assertTrue(Review.deck(cards, { progress[it.id] }, t0 + 2 * Review.DAY).any { it.id == cards[0].id })
+    }
+
+    @Test
+    fun streakCountsDaysInARow() {
+        Review.zone = java.time.ZoneId.of("Europe/Berlin")
+        val days = mapOf("2026-12-13" to 2, "2026-12-14" to 1, "2026-12-15" to 4, "2026-12-11" to 3)
+        assertEquals(3, Review.streak(days, t0))
+        assertEquals(2, Review.streak(days - "2026-12-15", t0)) // nothing today yet: streak up to yesterday
+        assertEquals(0, Review.streak(mapOf("2026-12-10" to 1), t0))
+    }
+
+    @Test
+    fun contentHasCardsAndExamGroups() {
+        content.courses.forEach { c ->
+            c.cards.forEach { card ->
+                assertTrue(card.id, card.q.isNotBlank() && card.a.isNotEmpty())
+                assertTrue(card.id, c.lesson(card.lesson) != null)
+            }
+            c.exams.forEach { (code, lessons) -> assertTrue(code, Regex("^[FH]\\d\\d$").matches(code) && lessons.isNotEmpty()) }
+        }
+        val vhdl = content.course("vhdl")!!
+        assertTrue(vhdl.exams.any { it.first == "F24" })
+        val codes = vhdl.exams.map { it.first }
+        assertTrue(codes.indexOf("F24") < codes.indexOf("F20"))
+        assertTrue(content.courses.sumOf { it.cards.size } > 100)
+    }
+
+    @Test
+    fun cardsAreParsedAndValidated() {
+        val json = """{"schema":1,"version":"t","courses":[{"id":"vhdl","name":"V","exam":"E","lang":"vhdl","blocks":[{"id":"A","name":"a"}],
+            "items":[{"id":"A01","block":"A","title":"T","min":5,"aufgabe":[],"loesung":[],
+            "cards":[{"id":"A01.0a1b2c","q":"Was ist **U**?","a":[{"t":"p","s":"uninitialisiert"}],"src":"F24 A1 F1"},
+                     {"id":"B01.0a1b2c","q":"falsches Häppchen","a":[]},{"id":"A01.zzz","q":"kaputt","a":[]}],
+            "exams":["F24","X99"]}]}]}"""
+        val l = ContentParser.parse(json).course("vhdl")!!.lessons.single()
+        assertEquals(listOf("A01.0a1b2c"), l.cards.map { it.id })
+        assertEquals("F24 A1 F1", l.cards.single().src)
+        assertEquals(listOf("F24"), l.exams)
+    }
+
+    @Test
+    fun searchFindsTitlesAndText() {
+        val vhdl = content.course("vhdl")!!
+        val hits = Search.run(vhdl, "latch")
+        assertTrue(hits.isNotEmpty())
+        assertEquals("C06", hits.first().lesson.id)
+        assertTrue(Search.run(vhdl, "x").isEmpty())
+        assertTrue(Search.snippet("Ein langer Text über Flipflops und Latches im Prozess", "latch").contains("Latches"))
     }
 }

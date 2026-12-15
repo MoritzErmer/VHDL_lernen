@@ -61,3 +61,14 @@ das kommt in Block C.)
 ## Klausur
 Fast jede Klausur beginnt mit „Geben Sie eine Entity … an“
 und „Geben Sie eine Architecture … an“.
+
+## Kurzfragen
+<details><summary>Was ist der wichtigste Unterschied zwischen VHDL und einer Programmiersprache?</summary>
+
+VHDL beschreibt Hardware: Alle nebenläufigen Anweisungen sind gleichzeitig aktive Schaltungsteile, nicht nacheinander ausgeführte Befehle.
+</details>
+
+<details><summary>Wofür steht VHDL?</summary>
+
+VHSIC Hardware Description Language (VHSIC = Very High Speed Integrated Circuit).
+</details>
