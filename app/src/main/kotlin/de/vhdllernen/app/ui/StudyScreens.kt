@@ -225,7 +225,7 @@ fun QuizScreen(state: AppState, courseId: String, scope: String) {
                             if (c.src.isNotEmpty()) Chip(c.src, p.tertiarySoft, p.onTertiarySoft)
                             if (cp?.seen == true && !cp.lastKnown) Chip("letztes Mal falsch", p.bad.copy(alpha = 0.14f), p.bad)
                         }
-                        Text(inlineText(c.q, p) {}, style = Type.body.copy(fontWeight = FontWeight.SemiBold), color = p.ink)
+                        Text(inlineText(c.q, p, course.math) {}, style = Type.body.copy(fontWeight = FontWeight.SemiBold), color = p.ink)
                     }
                     if (!revealed) {
                         Text("Antworte erst im Kopf oder auf Papier.", style = Type.small, color = p.muted)
@@ -236,7 +236,7 @@ fun QuizScreen(state: AppState, courseId: String, scope: String) {
                             verticalArrangement = Arrangement.spacedBy(8.dp),
                         ) {
                             SectionLabel("Antwort")
-                            Nodes(c.a, { state.open(Screen.Lesson(course.id, it)) }, lang = course.lang)
+                            Nodes(c.a, { state.open(Screen.Lesson(course.id, it)) }, lang = course.lang, math = course.math)
                         }
                         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                             SecondaryButton("Nicht gewusst", {

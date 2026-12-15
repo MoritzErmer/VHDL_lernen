@@ -35,6 +35,8 @@ COURSES = [
     # Regelungstechnik II lives in this repository (rt/); text answers only, no code language
     ("rt", "Regelungstechnik II", "Regelungstechnik II", "rt", "rt"),
 ]
+# Courses whose texts contain formulas as $...$ / $$...$$ (rendered by the app, see logic/Math.kt)
+MATH_COURSES = {"rt"}
 EMOJI = re.compile("[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF\u23E9-\u23FA\uFE0F\u200D]")
 ID_RE = re.compile(r"^[A-Z]\d\d$")
 # Exam codes like F24 (Frühjahr 2024) or H19 (Herbst 2019). Question numbers such as "A1 F10" are excluded.
@@ -109,6 +111,19 @@ def to_nodes(md: str) -> list:
         if diagram:
             flush_para(); flush_list()
             nodes.append(diagram_node(diagram.group(2), diagram.group(1)))
+            i += 1
+            continue
+        if stripped.startswith("$$"):               # display formula, may span several lines
+            flush_para(); flush_list()
+            tex = stripped[2:]
+            while not tex.rstrip().endswith("$$") and i + 1 < len(lines):
+                i += 1
+                tex += "\n" + lines[i].strip()
+            tex = tex.rstrip()
+            tex = tex[:-2] if tex.endswith("$$") else tex
+            # each source line is a formula line (like an explicit \\)
+            tex = re.sub(r"\s*(?:\\\\)?\s*\n\s*", r" \\\\ ", tex.strip())
+            nodes.append({"t": "math", "s": tex})
             i += 1
             continue
         fence = re.match(r"^(\s*)```(\w*)\s*$", line)
@@ -234,7 +249,7 @@ def build(ra_path: str, revision: int) -> str:
         blocks = readme_blocks(root)
         items = [parse(f, lang) for _, _, files in blocks for f in files]
         courses.append({
-            "id": cid, "name": name, "exam": exam, "lang": lang,
+            "id": cid, "name": name, "exam": exam, "lang": lang, "math": cid in MATH_COURSES,
             "blocks": [{"id": b, "name": n} for b, n, _ in blocks],
             "items": items,
         })

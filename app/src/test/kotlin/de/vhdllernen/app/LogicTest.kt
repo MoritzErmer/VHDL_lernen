@@ -2,6 +2,7 @@ package de.vhdllernen.app
 
 import de.vhdllernen.app.data.ContentFormatException
 import de.vhdllernen.app.data.ContentParser
+import de.vhdllernen.app.data.Node
 import de.vhdllernen.app.data.CardProgress
 import de.vhdllernen.app.data.Progress
 import de.vhdllernen.app.logic.Review
@@ -16,6 +17,9 @@ import de.vhdllernen.app.logic.ExportScope
 import de.vhdllernen.app.logic.IkrLexer
 import de.vhdllernen.app.logic.Inline
 import de.vhdllernen.app.logic.InlineParser
+import de.vhdllernen.app.logic.MathItem
+import de.vhdllernen.app.logic.MathParser
+import de.vhdllernen.app.ui.tableWidths
 import de.vhdllernen.app.logic.TokenKind
 import de.vhdllernen.app.logic.VhdlLexer
 import de.vhdllernen.app.ui.autoIndent
@@ -117,6 +121,56 @@ class LogicTest {
         val r = autoIndent(old, new)
         assertEquals("  if a = '1' then\n    ", r.text)
         assertEquals(TextRange(22), r.selection)
+    }
+
+    @Test
+    fun inlineMathOnlyWhenTheCourseUsesFormulas() {
+        val text = "Mit \$K_{w}\$ = 1 und Adresse \$3F bis \$40"
+        assertTrue(InlineParser.parse(text).none { it is Inline.Math })
+        val parts = InlineParser.parse(text, math = true)
+        assertEquals(listOf(Inline.Math("K_{w}", bold = false)), parts.filterIsInstance<Inline.Math>())
+        // "\$3F bis \$" is no formula: space before the closing dollar
+        assertTrue(parts.filterIsInstance<Inline.Text>().joinToString("") { it.text }.contains("\$3F bis \$40"))
+    }
+
+    @Test
+    fun mathParserBuildsScriptsAndFractions() {
+        val items = MathParser.parse("\\frac{K·k_{y1}}{z − k_{11}} + e^{−t/T} \\cdot \\alpha")
+        val frac = items[0] as MathItem.Frac
+        assertEquals("K·k", (frac.num[0] as MathItem.Run).text)
+        assertEquals(MathItem.Sub(listOf(MathItem.Run("y1"))), frac.num[1])
+        assertTrue(items.any { it is MathItem.Sup })
+        assertTrue(MathParser.plain(items).endsWith("·α"))
+        val lines = MathParser.lines("a & = b \\\\ c & = \\frac{1}{2}")
+        assertEquals(2, lines.size)
+        assertEquals(2, lines[1].size)
+        assertTrue(lines[1][1].any { it is MathItem.Frac })
+        assertEquals("|z|", MathParser.plain(MathParser.parse("\\vert z\\vert")))
+    }
+
+    @Test
+    fun tableColumnsWrapToFitTheScreen() {
+        // fits: natural widths, last column takes the rest
+        assertEquals(listOf(50, 150), tableWidths(intArrayOf(50, 100), intArrayOf(20, 40), 200).toList())
+        // too wide: longest words kept, rest shared by how much each column can wrap
+        val w = tableWidths(intArrayOf(60, 400), intArrayOf(40, 80), 300)
+        assertEquals(300, w.sum())
+        assertTrue(w[0] >= 40 && w[1] >= 80)
+        // even the longest words do not fit: minimum widths, the table scrolls
+        assertEquals(listOf(200, 200), tableWidths(intArrayOf(300, 300), intArrayOf(200, 200), 300).toList())
+    }
+
+    @Test
+    fun rtLessonsUseFormulasWithBalancedBraces() {
+        val rt = content.course("rt")!!
+        assertTrue(rt.math)
+        val blocks = rt.lessons.flatMap { it.erklaerung + it.loesung }.filterIsInstance<Node.Math>()
+        assertTrue(blocks.size > 20)
+        blocks.forEach { b ->
+            val plain = b.tex.replace(Regex("\\\\[{}]"), "")
+            assertEquals(b.tex, plain.count { it == '{' }, plain.count { it == '}' })
+            assertTrue(b.tex, MathParser.lines(b.tex).isNotEmpty())
+        }
     }
 
     @Test

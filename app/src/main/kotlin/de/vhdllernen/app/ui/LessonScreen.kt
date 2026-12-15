@@ -86,14 +86,14 @@ fun LessonScreen(state: AppState, courseId: String, id: String, progress: Map<St
                 Column(Modifier.fillMaxWidth().background(p.accentSoft, CardShape).padding(16.dp),
                     verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text("Ziel", style = Type.section, color = p.onAccentSoft)
-                    Nodes(lesson.ziel, openLesson, lang = course.lang)
+                    Nodes(lesson.ziel, openLesson, lang = course.lang, math = course.math)
                 }
             }
-            Nodes(lesson.erklaerung, openLesson, lang = course.lang)
+            Nodes(lesson.erklaerung, openLesson, lang = course.lang, math = course.math)
 
             Divider()
             SectionLabel("Aufgabe")
-            Nodes(lesson.aufgabe, openLesson, lang = course.lang)
+            Nodes(lesson.aufgabe, openLesson, lang = course.lang, math = course.math)
 
             AnswerArea(state, course, lesson, key, prog)
 
@@ -103,7 +103,7 @@ fun LessonScreen(state: AppState, courseId: String, id: String, progress: Map<St
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     Text("Klausur", style = Type.section, color = p.onTertiarySoft)
-                    Nodes(lesson.klausur, openLesson, lang = course.lang)
+                    Nodes(lesson.klausur, openLesson, lang = course.lang, math = course.math)
                 }
             }
             if (lesson.cards.isNotEmpty()) LessonCards(state, course, lesson)
@@ -138,7 +138,7 @@ private fun LessonCards(state: AppState, course: Course, lesson: Lesson) {
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Row(verticalAlignment = Alignment.Top) {
-                    Text(inlineText(c.q, p) {}, style = Type.body.copy(fontWeight = FontWeight.Medium), color = p.ink,
+                    Text(inlineText(c.q, p, course.math) {}, style = Type.body.copy(fontWeight = FontWeight.Medium), color = p.ink,
                         modifier = Modifier.weight(1f))
                     if (cp?.seen == true) Text(
                         if (cp.lastKnown) "gewusst" else "nochmal", style = Type.label,
@@ -147,7 +147,7 @@ private fun LessonCards(state: AppState, course: Course, lesson: Lesson) {
                 }
                 if (c.src.isNotEmpty()) Chip(c.src, p.tertiarySoft, p.onTertiarySoft)
                 if (open) {
-                    Nodes(c.a, { state.open(Screen.Lesson(course.id, it)) }, lang = course.lang)
+                    Nodes(c.a, { state.open(Screen.Lesson(course.id, it)) }, lang = course.lang, math = course.math)
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         SecondaryButton("Nicht gewusst", { state.progress.answerCard(key, false); open = false }, Modifier.weight(1f))
                         PrimaryButton("Gewusst", { state.progress.answerCard(key, true); open = false }, Modifier.weight(1f))
@@ -223,7 +223,7 @@ private fun AnswerArea(state: AppState, course: Course, lesson: Lesson, key: Str
                         modifier = Modifier.fillMaxWidth().background(p.sunken, Corner).padding(12.dp))
                     SectionLabel("Musterlösung")
                 }
-                Nodes(lesson.loesung, { state.open(Screen.Lesson(course.id, it)) }, lang = course.lang)
+                Nodes(lesson.loesung, { state.open(Screen.Lesson(course.id, it)) }, lang = course.lang, math = course.math)
             }
             SecondaryButton("Lösung ausblenden", { hide() }, Modifier.fillMaxWidth())
         }

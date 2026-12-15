@@ -10,27 +10,27 @@ Idealer OP, Gegenkopplung auf den **invertierenden** Eingang: Der Minus-Eingang 
 
 | Schaltung | Beschaltung | BSB |
 |---|---|---|
-| invertierender Verstärker | R₁ in, R₂ Rückkopplung | `u_q = −(R₂/R₁)·u_e` |
-| Summierer (invertierend) | R₁…Rₙ in, R_g Rückk. | `u_q = −Σ (R_g/Rᵢ)·u_eᵢ` |
-| Integrator | R in, C Rückk. | `u_q = −u_e/(pRC)` |
-| PI-Glied | R₁ in, R₂ + C in Reihe Rückk. | `u_q = −(R₂/R₁ + 1/(pR₁C))·u_e` |
-| PT₁-Glied | R₁ in, R₂ ∥ C Rückk. | `u_q = −(R₂/R₁)/(1 + pR₂C)·u_e` |
-| gewichteter Differenzverstärker | R₃/R₄ am −, R₁/R₂ am + | `u_q = R₂(R₃+R₄)/(R₃(R₁+R₂))·u_e1 − (R₄/R₃)·u_e2` |
-| Hystereseglied (nicht invertierend) | R_e in an +, R_m Rückk. | Schwellen `u_e↓ = −(R_e/R_m)U₊`, `u_e↑ = (R_e/R_m)U₋` |
+| invertierender Verstärker | $R_{1}$ in, $R_{2}$ Rückkopplung | $u_{q} = −(R_{2}/R_{1})·u_{e}$ |
+| Summierer (invertierend) | $R_{1}$…$R_{n}$ in, $R_{g}$ Rückk. | $u_{q} = −Σ (R_{g}/R_{i})·u_{e}_{i}$ |
+| Integrator | R in, C Rückk. | $u_{q} = −u_{e}/(pRC)$ |
+| PI-Glied | $R_{1}$ in, $R_{2}$ + C in Reihe Rückk. | $u_{q} = −(R_{2}/R_{1} + 1/(pR_{1}C))·u_{e}$ |
+| $PT_{1}$-Glied | $R_{1}$ in, $R_{2}$ ∥ C Rückk. | $u_{q} = −(R_{2}/R_{1})/(1 + pR_{2}C)·u_{e}$ |
+| gewichteter Differenzverstärker | $R_{3}$/$R_{4}$ am −, $R_{1}$/$R_{2}$ am + | $u_{q} = R_{2}(R_{3}+R_{4})/(R_{3}(R_{1}+R_{2}))·u_{e1} − (R_{4}/R_{3})·u_{e2}$ |
+| Hystereseglied (nicht invertierend) | $R_{e}$ in an +, $R_{m}$ Rückk. | Schwellen $u_{e}↓ = −(R_{e}/R_{m})U_{+}$, $u_{e}↑ = (R_{e}/R_{m})U_{−}$ |
 
 Vorzeichen-Strategie für ganze Schaltungen:
 - Jede invertierende Stufe dreht das Vorzeichen. **Gerade** Anzahl → positiv.
 - Ein Minus aus der Schaltung kann eine Minus-Summierstelle ersetzen: Summierer mit einem Eingang, der schon negativ ist.
-- Zur Not am Ende ein **Inverter** (R₂ = R₁).
+- Zur Not am Ende ein **Inverter** ($R_{2}$ = $R_{1}$).
 
 Bauteile: OPs TL081/TL082/TL084, LM358; Komparatoren LM311, LM339 (für Zweipunktregler).
 
 ## Aufgabe
-Welche OP-Schaltung realisiert `x₂ = y/(1 + pT₂)` und welches Vorzeichen hat ihr Ausgang? Wie bekommst du +x₂?
+Welche OP-Schaltung realisiert $x_{2} = y/(1 + pT_{2})$ und welches Vorzeichen hat ihr Ausgang? Wie bekommst du +$x_{2}$?
 
 <details><summary>Lösung</summary>
 
-PT₁-Glied: Eingangswiderstand R₁, Rückkopplung R₂ parallel C mit `R₂/R₁ = 1` und `R₂C = T₂`. Der Ausgang ist `−x₂`. Für +x₂ eine invertierende Stufe mit R₂ = R₁ nachschalten – oder −x₂ direkt in eine folgende invertierende Stufe geben, die das Vorzeichen wieder umdreht.
+$PT_{1}$-Glied: Eingangswiderstand $R_{1}$, Rückkopplung $R_{2}$ parallel C mit $R_{2}/R_{1} = 1$ und $R_{2}C = T_{2}$. Der Ausgang ist $−x_{2}$. Für +$x_{2}$ eine invertierende Stufe mit $R_{2}$ = $R_{1}$ nachschalten – oder −$x_{2}$ direkt in eine folgende invertierende Stufe geben, die das Vorzeichen wieder umdreht.
 </details>
 
 ## Klausur

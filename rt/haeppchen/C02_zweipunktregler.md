@@ -8,34 +8,34 @@ Mit den Kriterien aus der Vorlesung entscheiden, ob ein Zweipunktregelsystem sta
 ## Erklärung
 ![Struktur eines Zweipunktregelsystems](../../diagrams/RT_C02_zweipunkt.svg)
 
-Nur x wird erfasst, das Stellglied kennt nur y₁ und y₂ (verlustarm in der Leistungselektronik). Stabilität nach Ljapunow: P-Regler mit **k → ∞** betrachten. Strecke:
-```
-Fs(p) = b(p)/a(p) = (b₁ + b₂p + … + bₘ₊₁pᵐ) / (a₁ + a₂p + … + aₙ₊₁pⁿ)
-d₀ = bₘ₊₁/aₙ₊₁        d₁ = (bₘ − d₀·aₙ)/aₙ₊₁
-```
-**K.-o.-Kriterien**: `n − m ≥ 3` → nie stabil. Eine Nullstelle von b(p) mit Re > 0 → nie stabil.
+Nur x wird erfasst, das Stellglied kennt nur $y_{1}$ und $y_{2}$ (verlustarm in der Leistungselektronik). Stabilität nach Ljapunow: P-Regler mit **k → ∞** betrachten. Strecke:
+$$
+Fs(p) & = \frac{b(p)}{a(p)} = \frac{b_{1} + b_{2}p + … + b_{m+1}p^{m}}{a_{1} + a_{2}p + … + a_{n+1}p^{n}} \\
+d_{0} & = \frac{b_{m+1}}{a_{n+1}}  d_{1} = \frac{b_{m} − d_{0}·a_{n}}{a_{n+1}}
+$$
+**K.-o.-Kriterien**: $n − m ≥ 3$ → nie stabil. Eine Nullstelle von b(p) mit Re > 0 → nie stabil.
 
 | Kriterium | anwendbar wenn | stabil wenn |
 |---|---|---|
-| 1 | alle Nullstellen von b(p) mit Re < 0, oder b(p) = 1 | n−m = 1: `d₀ > 0`; n−m = 2: `d₀ > 0` und `d₁ < 0` |
+| 1 | alle Nullstellen von b(p) mit Re < 0, oder b(p) = 1 | n−m = 1: $d_{0} > 0$; n−m = 2: $d_{0} > 0$ und $d_{1} < 0$ |
 | 2 | eine Nullstelle mit Re = 0 (rein imaginär) | Ortskurve Fs(jω): für ω > 0 untere, für ω < 0 obere Halbebene |
-| 3 | eine Nullstelle genau bei p = 0 | es gibt ein q (−∞ < q < ∞), sodass `(1 + q·jω)·Fs(jω)` für alle ω keinen negativen Realteil hat |
+| 3 | eine Nullstelle genau bei p = 0 | es gibt ein q (−∞ < q < ∞), sodass $(1 + q·jω)·Fs(jω)$ für alle ω keinen negativen Realteil hat |
 
 Fast immer in der Klausur: **Kriterium 1**.
 
 ## Aufgabe
-1. `Fs(p) = (1 + pT₂) / (1 + Vₓ + p(T₂ + VₓT₃) + p²T₂T₃)`. Stabil?
-2. `Fs(p) = 1 / (1 + Vₓ + p(T₂ + VₓT₃) + p²T₂T₃)`. Stabil?
+1. $Fs(p) = (1 + pT_{2}) / (1 + V_{x} + p(T_{2} + V_{x}T_{3}) + p^{2}T_{2}T_{3})$. Stabil?
+2. $Fs(p) = 1 / (1 + V_{x} + p(T_{2} + V_{x}T_{3}) + p^{2}T_{2}T_{3})$. Stabil?
 
 <details><summary>Lösung</summary>
 
-1. Nullstelle `p = −1/T₂` (Re < 0) → Kriterium 1. m = 1, n = 2, n − m = 1:
-   `d₀ = b₂/a₃ = T₂/(T₂T₃) = 1/T₃ > 0` → **stabil**.
-2. b(p) = 1 → Kriterium 1, m = 0, n − m = 2. Es gibt kein b₀, also bₘ = 0:
-```
-d₀ = b₁/a₃ = 1/(T₂T₃) > 0
-d₁ = (0 − d₀·a₂)/a₃ = −(T₂ + VₓT₃)/(T₂T₃)² < 0
-```
+1. Nullstelle $p = −1/T_{2}$ (Re < 0) → Kriterium 1. m = 1, n = 2, n − m = 1:
+   $d_{0} = b_{2}/a_{3} = T_{2}/(T_{2}T_{3}) = 1/T_{3} > 0$ → **stabil**.
+2. b(p) = 1 → Kriterium 1, m = 0, n − m = 2. Es gibt kein $b_{0}$, also $b_{m}$ = 0:
+$$
+d_{0} & = \frac{b_{1}}{a_{3}} = \frac{1}{T_{2}T_{3}} > 0 \\
+d_{1} & = \frac{0 − d_{0}·a_{2}}{a_{3}} = −\frac{T_{2} + V_{x}T_{3}}{(T_{2}T_{3})^{2}} < 0
+$$
    → **stabil** (beide Bedingungen erfüllt). Aber n − m = 2 → nicht unmittelbar einschwingend ([C03](C03_unmittelbares_einschwingen.md)).
 </details>
 

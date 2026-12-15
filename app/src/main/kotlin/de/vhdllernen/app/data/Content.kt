@@ -9,6 +9,8 @@ sealed interface Node {
     data class Code(val code: String, val lang: String) : Node
     data class ListBlock(val items: List<String>, val ordered: Boolean) : Node
     data class Table(val rows: List<List<String>>) : Node
+    /** A display formula in the syntax of logic.MathParser (lines separated by \\, cells by &). */
+    data class Math(val tex: String) : Node
     /** A diagram as drawing primitives in diagram units (see tools/build_diagrams.py). */
     data class Diagram(val id: String, val alt: String, val width: Float, val height: Float, val prims: List<Prim>) : Node
 }
@@ -64,6 +66,8 @@ data class Course(
     val lang: String,
     val blocks: List<Block>,
     val lessons: List<Lesson>,
+    /** The texts contain formulas as $...$ (see logic.MathParser). */
+    val math: Boolean = false,
 ) {
     private val index = lessons.withIndex().associate { it.value.id to it.index }
     fun lesson(id: String): Lesson? = index[id]?.let { lessons[it] }
@@ -141,6 +145,7 @@ object ContentParser {
             lang = o.str("lang", 10),
             blocks = o.getJSONArray("blocks").objects().map { Block(it.str("id", 2), it.str("name", 200)) },
             lessons = lessons,
+            math = o.optBoolean("math", false),
         )
     }
 
@@ -178,6 +183,7 @@ object ContentParser {
             "ul", "ol" -> Node.ListBlock(n.getJSONArray("items").strings(), ordered = n.optString("t") == "ol")
             "table" -> Node.Table(n.getJSONArray("rows").let { rows -> (0 until rows.length()).map { rows.getJSONArray(it).strings() } })
             "diagram" -> diagram(n)
+            "math" -> Node.Math(n.str("s", 4000))
             else -> null // unknown node types from newer content are skipped, not fatal
         }
     } ?: emptyList()

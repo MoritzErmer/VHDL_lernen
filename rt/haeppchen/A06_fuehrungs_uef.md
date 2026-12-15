@@ -3,45 +3,37 @@
 6 min · zurück: [A05](A05_zustandsregelung_entwerfen.md) · weiter: [A07](A07_koeffizientenvergleich.md)
 
 ## Ziel
-Fg(p) = x/w eines Zustandsregelsystems in der Normalform `K_w / (1 + …)` angeben.
+Fg(p) = x/w eines Zustandsregelsystems in der Normalform $K_{w} / (1 + …)$ angeben.
 
 ## Erklärung
 Schema (aus jeder Musterlösung):
-1. Regelgesetz hinschreiben: `y = K·(w − K₁x₁ − K₂x₂)`.
-2. **Alle** Zustandsgrößen und y durch x = x₁ ausdrücken (von hinten aufrollen, [A03](A03_uef_aus_bsb.md)).
-3. Einsetzen, alles mit x₁ auf eine Seite, nach p sortieren.
+1. Regelgesetz hinschreiben: $y = K·(w − K_{1}x_{1} − K_{2}x_{2})$.
+2. **Alle** Zustandsgrößen und y durch x = $x_{1}$ ausdrücken (von hinten aufrollen, [A03](A03_uef_aus_bsb.md)).
+3. Einsetzen, alles mit $x_{1}$ auf eine Seite, nach p sortieren.
 4. Durch das Absolutglied teilen → Normalform.
 
 Beispiel Strecke aus [A05](A05_zustandsregelung_entwerfen.md):
-```
-x₂ = (1 + pT₁)·x₁,   y = (1 + pT₂)(1 + pT₁)·x₁
+$$x_{2} = (1 + pT_{1})·x_{1},  y = (1 + pT_{2})(1 + pT_{1})·x_{1}$$
 
-K·(w − K₁x₁ − K₂(1 + pT₁)x₁) = (1 + p(T₁+T₂) + p²T₁T₂)·x₁
+$$K·(w − K_{1}x_{1} − K_{2}(1 + pT_{1})x_{1}) = (1 + p(T_{1}+T_{2}) + p^{2}T_{1}T_{2})·x_{1}$$
 
-K·w = (1 + KK₁ + KK₂ + p(T₁ + T₂ + KK₂T₁) + p²T₁T₂)·x₁
-```
-Normalform (N = 1 + KK₁ + KK₂):
-```
-         K/N
-Fg(p) = ─────────────────────────────────
-        1 + p·(T₁+T₂+KK₂T₁)/N + p²·T₁T₂/N
-```
+$$K·w = (1 + KK_{1} + KK_{2} + p(T_{1} + T_{2} + KK_{2}T_{1}) + p^{2}T_{1}T_{2})·x_{1}$$
+Normalform (N = 1 + $KK_{1}$ + $KK_{2}$):
+$$Fg(p) = \frac{K/N}{1 + p·(T_{1}+T_{2}+KK_{2}T_{1})/N + p^{2}·T_{1}T_{2}/N}$$
 Kontrolle: Jede Klammer muss dimensionsrichtig sein (p·Zeit ist dimensionslos).
 
 ## Aufgabe
-Strecke `y → 1/(1 + pT₂) → x₂ → 1/(pT₁) → x₁ = x`, Regelgesetz `y = K(w − K₁x₁ − K₂x₂)`. Stelle Fg(p) in Normalform auf.
+Strecke $y → 1/(1 + pT_{2}) → x_{2} → 1/(pT_{1}) → x_{1} = x$, Regelgesetz $y = K(w − K_{1}x_{1} − K_{2}x_{2})$. Stelle Fg(p) in Normalform auf.
 
 <details><summary>Lösung</summary>
 
-```
-x₂ = pT₁·x₁,   y = (1 + pT₂)·pT₁·x₁
-K·w = (KK₁ + p(T₁ + KK₂T₁) + p²T₁T₂)·x₁
+$$
+x_{2} & = pT_{1}·x_{1},   y = (1 + pT_{2})·pT_{1}·x_{1} \\
+K·w & = (KK_{1} + p(T_{1} + KK_{2}T_{1}) + p^{2}T_{1}T_{2})·x_{1}
+$$
 
-         1/K₁
-Fg(p) = ─────────────────────────────────────
-        1 + p·T₁(1 + KK₂)/(KK₁) + p²·T₁T₂/(KK₁)
-```
-K_w = 1/K₁: wegen des I-Glieds hängt der Endwert nur von K₁ ab.
+$$Fg(p) = \frac{1/K_{1}}{1 + p·\frac{T_{1}(1 + KK_{2})}{KK_{1}} + p^{2}·\frac{T_{1}T_{2}}{KK_{1}}}$$
+$K_{w}$ = 1/$K_{1}$: wegen des I-Glieds hängt der Endwert nur von $K_{1}$ ab.
 </details>
 
 ## Klausur

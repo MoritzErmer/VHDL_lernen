@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "version": "228d8fff0a7d",
+ "version": "323ea5da3c46",
  "revision": 0,
  "courses": [
   {
@@ -8,6 +8,7 @@
    "name": "VHDL",
    "exam": "Entwurf digitaler Systeme",
    "lang": "vhdl",
+   "math": false,
    "blocks": [
     {
      "id": "A",
@@ -34760,6 +34761,7 @@
    "name": "Rechnerarchitektur",
    "exam": "Rechnerarchitektur und Rechnerorganisation",
    "lang": "ikr",
+   "math": false,
    "blocks": [
     {
      "id": "A",
@@ -44297,6 +44299,7 @@
    "name": "Regelungstechnik II",
    "exam": "Regelungstechnik II",
    "lang": "rt",
+   "math": true,
    "blocks": [
     {
      "id": "A",
@@ -44368,7 +44371,7 @@
          "Lastmoment, Laststrom"
         ],
         [
-         "x₁, x₂, …",
+         "$x_{1}$, $x_{2}$, …",
          "Zustandsgrößen der Strecke",
          "Strom, Spannung, Lage"
         ],
@@ -44391,10 +44394,10 @@
       {
        "t": "ul",
        "items": [
-        "**p** ist die Laplace-Variable (statt s). `d/dt → p` gilt, wenn alle Anfangswerte null sind.",
-        "Index **p** = physikalische Größe (`i_p` in A), Index **n** = Bezugsgröße (`i_n`). Normierte Größen heißen wieder schlicht `i`.",
-        "**Einstellparameter**: was du im RRG wählst (K, K₁, K₂, …, T_By).",
-        "**Eigenschaftsparameter**: was das Einschwingverhalten beschreibt (K_w, T, q₂, q₃, …).",
+        "**p** ist die Laplace-Variable (statt s). $d/dt → p$ gilt, wenn alle Anfangswerte null sind.",
+        "Index **p** = physikalische Größe ($i_{p}$ in A), Index **n** = Bezugsgröße ($i_{n}$). Normierte Größen heißen wieder schlicht $i$.",
+        "**Einstellparameter**: was du im RRG wählst (K, $K_{1}$, $K_{2}$, …, $T_{By}$).",
+        "**Eigenschaftsparameter**: was das Einschwingverhalten beschreibt ($K_{w}$, T, $q_{2}$, $q_{3}$, …).",
         "**Fg(p) = x/w**: Führungsübertragungsfunktion („Führungs-FG“), **Fgz(p) = x/z**: Störübertragungsfunktion.",
         "**Fs(p)|OR = x/y**: Übertragungsfunktion der Strecke **o**hne **R**egler."
        ]
@@ -44409,21 +44412,21 @@
        "t": "ol",
        "items": [
         "Was ist damit gemeint?",
-        "Was davon sind Einstellparameter, was Eigenschaftsparameter: K, T, q₂, K₁, K_w, K₂?"
+        "Was davon sind Einstellparameter, was Eigenschaftsparameter: K, T, $q_{2}$, $K_{1}$, $K_{w}$, $K_{2}$?"
        ]
       }
      ],
-     "aufgabeMd": "In einer Klausur steht: „Entwerfen Sie ein Regelsystem nach dem Prinzip der Rückführung eines vollständigen, zeitlich konstant gewichteten Satzes von Zustandsgrößen.“\n1. Was ist damit gemeint?\n2. Was davon sind Einstellparameter, was Eigenschaftsparameter: K, T, q₂, K₁, K_w, K₂?",
+     "aufgabeMd": "In einer Klausur steht: „Entwerfen Sie ein Regelsystem nach dem Prinzip der Rückführung eines vollständigen, zeitlich konstant gewichteten Satzes von Zustandsgrößen.“\n1. Was ist damit gemeint?\n2. Was davon sind Einstellparameter, was Eigenschaftsparameter: K, T, $q_{2}$, $K_{1}$, $K_{w}$, $K_{2}$?",
      "loesung": [
       {
        "t": "ol",
        "items": [
-        "Eine **Zustandsregelung**: **jede** Zustandsgröße der Strecke (x₁, x₂, …) wird mit einem konstanten Faktor (K₁, K₂, …) gewichtet ans RRG zurückgeführt, dazu der Vorwärtsfaktor K. Siehe [A05](#A05).",
-        "Einstellparameter: K, K₁, K₂. Eigenschaftsparameter: K_w, T, q₂."
+        "Eine **Zustandsregelung**: **jede** Zustandsgröße der Strecke ($x_{1}$, $x_{2}$, …) wird mit einem konstanten Faktor ($K_{1}$, $K_{2}$, …) gewichtet ans RRG zurückgeführt, dazu der Vorwärtsfaktor K. Siehe [A05](#A05).",
+        "Einstellparameter: K, $K_{1}$, $K_{2}$. Eigenschaftsparameter: $K_{w}$, T, $q_{2}$."
        ]
       }
      ],
-     "loesungMd": "1. Eine **Zustandsregelung**: **jede** Zustandsgröße der Strecke (x₁, x₂, …) wird mit einem konstanten Faktor (K₁, K₂, …) gewichtet ans RRG zurückgeführt, dazu der Vorwärtsfaktor K. Siehe [A05](#A05).\n2. Einstellparameter: K, K₁, K₂. Eigenschaftsparameter: K_w, T, q₂.",
+     "loesungMd": "1. Eine **Zustandsregelung**: **jede** Zustandsgröße der Strecke ($x_{1}$, $x_{2}$, …) wird mit einem konstanten Faktor ($K_{1}$, $K_{2}$, …) gewichtet ans RRG zurückgeführt, dazu der Vorwärtsfaktor K. Siehe [A05](#A05).\n2. Einstellparameter: K, $K_{1}$, $K_{2}$. Eigenschaftsparameter: $K_{w}$, T, $q_{2}$.",
      "klausur": [
       {
        "t": "p",
@@ -45046,27 +45049,27 @@
         ],
         [
          "P-Glied",
-         "`a = K·e`",
+         "$a = K·e$",
          "sofort, keine Verzögerung"
         ],
         [
-         "PT₁-Glied",
-         "`a = e/(1 + pT)`",
-         "`e = a + T·da/dt`"
+         "$PT_{1}$-Glied",
+         "$a = e/(1 + pT)$",
+         "$e = a + T·da/dt$"
         ],
         [
          "I-Glied",
-         "`a = e/(pT)`",
-         "`T·da/dt = e`"
+         "$a = e/(pT)$",
+         "$T·da/dt = e$"
         ]
        ]
       },
       {
        "t": "ul",
        "items": [
-        "**Summierstelle** (Kreis): Ausgang = Summe der Eingänge mit ihren Vorzeichen. Ohne Zeichen ist `+` gemeint.",
+        "**Summierstelle** (Kreis): Ausgang = Summe der Eingänge mit ihren Vorzeichen. Ohne Zeichen ist $+$ gemeint.",
         "**Verzweigung** (Punkt): das Signal geht unverändert in beide Richtungen.",
-        "Ein Block mit `1/(1 + pT)` ist **eine Zustandsgröße**: sein Ausgang hat Gedächtnis. Zähle die Blöcke mit p, dann kennst du die **Ordnung n**."
+        "Ein Block mit $1/(1 + pT)$ ist **eine Zustandsgröße**: sein Ausgang hat Gedächtnis. Zähle die Blöcke mit p, dann kennst du die **Ordnung n**."
        ]
       },
       {
@@ -45077,27 +45080,27 @@
      "aufgabe": [
       {
        "t": "p",
-       "s": "Eine Strecke: y geht in `1/(1 + pT₂)`, Ausgang x₂. Von x₂ wird z abgezogen, das Ergebnis geht in `1/(pT₁)`, Ausgang x₁ = x."
+       "s": "Eine Strecke: y geht in $1/(1 + pT_{2})$, Ausgang $x_{2}$. Von $x_{2}$ wird z abgezogen, das Ergebnis geht in $1/(pT_{1})$, Ausgang $x_{1}$ = x."
       },
       {
        "t": "ol",
        "items": [
-        "Schreibe die Gleichungen für x₂ und x₁.",
+        "Schreibe die Gleichungen für $x_{2}$ und $x_{1}$.",
         "Welche Ordnung hat die Strecke?"
        ]
       }
      ],
-     "aufgabeMd": "Eine Strecke: y geht in `1/(1 + pT₂)`, Ausgang x₂. Von x₂ wird z abgezogen, das Ergebnis geht in `1/(pT₁)`, Ausgang x₁ = x.\n1. Schreibe die Gleichungen für x₂ und x₁.\n2. Welche Ordnung hat die Strecke?",
+     "aufgabeMd": "Eine Strecke: y geht in $1/(1 + pT_{2})$, Ausgang $x_{2}$. Von $x_{2}$ wird z abgezogen, das Ergebnis geht in $1/(pT_{1})$, Ausgang $x_{1}$ = x.\n1. Schreibe die Gleichungen für $x_{2}$ und $x_{1}$.\n2. Welche Ordnung hat die Strecke?",
      "loesung": [
       {
        "t": "ol",
        "items": [
-        "`x₂ = y/(1 + pT₂)` und `x₁ = (x₂ − z)/(pT₁)` im Zeitbereich: `y = x₂ + T₂·dx₂/dt` und `x₂ − z = T₁·dx₁/dt`.",
-        "Zwei Blöcke mit Zeitverhalten → **n = 2**, zwei Zustandsgrößen x₁, x₂."
+        "$x_{2} = y/(1 + pT_{2})$ und $x_{1} = (x_{2} − z)/(pT_{1})$ im Zeitbereich: $y = x_{2} + T_{2}·dx_{2}/dt$ und $x_{2} − z = T_{1}·dx_{1}/dt$.",
+        "Zwei Blöcke mit Zeitverhalten → **n = 2**, zwei Zustandsgrößen $x_{1}$, $x_{2}$."
        ]
       }
      ],
-     "loesungMd": "1. `x₂ = y/(1 + pT₂)` und `x₁ = (x₂ − z)/(pT₁)`\n   im Zeitbereich: `y = x₂ + T₂·dx₂/dt` und `x₂ − z = T₁·dx₁/dt`.\n2. Zwei Blöcke mit Zeitverhalten → **n = 2**, zwei Zustandsgrößen x₁, x₂.",
+     "loesungMd": "1. $x_{2} = y/(1 + pT_{2})$ und $x_{1} = (x_{2} − z)/(pT_{1})$\n   im Zeitbereich: $y = x_{2} + T_{2}·dx_{2}/dt$ und $x_{2} − z = T_{1}·dx_{1}/dt$.\n2. Zwei Blöcke mit Zeitverhalten → **n = 2**, zwei Zustandsgrößen $x_{1}$, $x_{2}$.",
      "klausur": [
       {
        "t": "p",
@@ -45134,15 +45137,15 @@
         ],
         [
          "Reihe",
-         "`F = F₁ · F₂`"
+         "$F = F_{1} · F_{2}$"
         ],
         [
          "Parallel (Summe)",
-         "`F = F₁ ± F₂`"
+         "$F = F_{1} ± F_{2}$"
         ],
         [
          "Kreis (Gegenkopplung)",
-         "`F = F₁ / (1 + F₁·F₂)`"
+         "$F = F_{1} / (1 + F_{1}·F_{2})$"
         ]
        ]
       },
@@ -45412,22 +45415,20 @@
        "s": "Herleitung des Kreises (immer so rechnen, nicht auswendig):"
       },
       {
-       "t": "code",
-       "lang": "",
-       "s": "v = F₁·e,  e = u − F₂·v\nv = F₁·(u − F₂·v)  →  v·(1 + F₁F₂) = F₁·u"
+       "t": "math",
+       "s": "v & = F_{1}·e,  e = u − F_{2}·v \\\\ v & = F_{1}·(u − F_{2}·v)  →  v·(1 + F_{1}F_{2}) = F_{1}·u"
       },
       {
        "t": "p",
-       "s": "Bei Mitkopplung (`+` statt `−`) steht im Nenner `1 − F₁F₂`."
+       "s": "Bei Mitkopplung ($+$ statt $−$) steht im Nenner $1 − F_{1}F_{2}$."
       },
       {
        "t": "p",
        "s": "**Klausur-Rezept „von hinten aufrollen“**: Starte bei x und drücke jede Zustandsgröße durch x aus, bis du bei y bist:"
       },
       {
-       "t": "code",
-       "lang": "",
-       "s": "x₁ = x₂/(1 + pT₁)        →  x₂ = (1 + pT₁)·x₁\nx₂ = y/(1 + pT₂)         →  y  = (1 + pT₂)(1 + pT₁)·x₁\nFs(p)|OR = x₁/y = 1 / (1 + p(T₁ + T₂) + p²T₁T₂)"
+       "t": "math",
+       "s": "x_{1} & = \\frac{x_{2}}{1 + pT_{1}}  →  x_{2} = (1 + pT_{1})·x_{1} \\\\ x_{2} & = \\frac{y}{1 + pT_{2}}  →  y  = (1 + pT_{2})(1 + pT_{1})·x_{1} \\\\ Fs(p)|OR & = \\frac{x_{1}}{y} = \\frac{1}{1 + p(T_{1} + T_{2}) + p^{2}T_{1}T_{2}}"
       },
       {
        "t": "p",
@@ -45437,22 +45438,25 @@
      "aufgabe": [
       {
        "t": "p",
-       "s": "Strecke: `y → 1/(1 + pT₂) → x₂ → 1/(pT₁) → x₁ = x`. Zusätzlich wird x₁ mit dem Faktor V auf eine Summierstelle vor dem ersten Block zurückgeführt (Gegenkopplung, Minus). Bestimme `Fs(p)|OR = x₁/y` sortiert nach Potenzen von p."
+       "s": "Strecke: $y → 1/(1 + pT_{2}) → x_{2} → 1/(pT_{1}) → x_{1} = x$. Zusätzlich wird $x_{1}$ mit dem Faktor V auf eine Summierstelle vor dem ersten Block zurückgeführt (Gegenkopplung, Minus). Bestimme $Fs(p)|OR = x_{1}/y$ sortiert nach Potenzen von p."
       }
      ],
-     "aufgabeMd": "Strecke: `y → 1/(1 + pT₂) → x₂ → 1/(pT₁) → x₁ = x`. Zusätzlich wird x₁ mit dem Faktor V auf eine Summierstelle vor dem ersten Block zurückgeführt (Gegenkopplung, Minus).\nBestimme `Fs(p)|OR = x₁/y` sortiert nach Potenzen von p.",
+     "aufgabeMd": "Strecke: $y → 1/(1 + pT_{2}) → x_{2} → 1/(pT_{1}) → x_{1} = x$. Zusätzlich wird $x_{1}$ mit dem Faktor V auf eine Summierstelle vor dem ersten Block zurückgeführt (Gegenkopplung, Minus).\nBestimme $Fs(p)|OR = x_{1}/y$ sortiert nach Potenzen von p.",
      "loesung": [
       {
-       "t": "code",
-       "lang": "",
-       "s": "x₂ = p·T₁·x₁\n(y − V·x₁) = (1 + pT₂)·x₂ = (1 + pT₂)·pT₁·x₁\ny = (V + pT₁ + p²T₁T₂)·x₁\n\nFs(p)|OR = 1 / (V + pT₁ + p²T₁T₂)"
+       "t": "math",
+       "s": "x_{2} & = p·T_{1}·x_{1} \\\\ (y − V·x_{1}) & = (1 + pT_{2})·x_{2} = (1 + pT_{2})·pT_{1}·x_{1} \\\\ y & = (V + pT_{1} + p^{2}T_{1}T_{2})·x_{1}"
+      },
+      {
+       "t": "math",
+       "s": "Fs(p)|OR = \\frac{1}{V + pT_{1} + p^{2}T_{1}T_{2}}"
       },
       {
        "t": "p",
-       "s": "Die innere Rückführung macht aus dem I-Glied ein Verhalten mit endlichem Endwert `1/V`."
+       "s": "Die innere Rückführung macht aus dem I-Glied ein Verhalten mit endlichem Endwert $1/V$."
       }
      ],
-     "loesungMd": "```\nx₂ = p·T₁·x₁\n(y − V·x₁) = (1 + pT₂)·x₂ = (1 + pT₂)·pT₁·x₁\ny = (V + pT₁ + p²T₁T₂)·x₁\n\nFs(p)|OR = 1 / (V + pT₁ + p²T₁T₂)\n```\nDie innere Rückführung macht aus dem I-Glied ein Verhalten mit endlichem Endwert `1/V`.",
+     "loesungMd": "$$\nx_{2} & = p·T_{1}·x_{1} \\\\\n(y − V·x_{1}) & = (1 + pT_{2})·x_{2} = (1 + pT_{2})·pT_{1}·x_{1} \\\\\ny & = (V + pT_{1} + p^{2}T_{1}T_{2})·x_{1}\n$$\n\n$$Fs(p)|OR = \\frac{1}{V + pT_{1} + p^{2}T_{1}T_{2}}$$\nDie innere Rückführung macht aus dem I-Glied ein Verhalten mit endlichem Endwert $1/V$.",
      "klausur": [
       {
        "t": "p",
@@ -45485,7 +45489,7 @@
      "erklaerung": [
       {
        "t": "p",
-       "s": "Übersetzung (Anfangswerte null): `p·x ↔ dx/dt`, `p²·x ↔ d²x/dt²`."
+       "s": "Übersetzung (Anfangswerte null): $p·x ↔ dx/dt$, $p^{2}·x ↔ d^{2}x/dt^{2}$."
       },
       {
        "t": "p",
@@ -45495,58 +45499,56 @@
        "t": "ol",
        "items": [
         "Pro Block mit Zeitverhalten die Gleichung „Eingang = Nenner · Ausgang“ aufschreiben.",
-        "Jedes `p` durch `d/dt` ersetzen."
+        "Jedes $p$ durch $d/dt$ ersetzen."
        ]
       },
       {
        "t": "p",
-       "s": "Beispiel: Block `x₂ = y/(1 + pT₂)` mit innerer Rückführung `Vₓ·x₂`:"
+       "s": "Beispiel: Block $x_{2} = y/(1 + pT_{2})$ mit innerer Rückführung $V_{x}·x_{2}$:"
       },
       {
-       "t": "code",
-       "lang": "",
-       "s": "Block:     y − Vₓ·x₂ = (1 + pT₂)·x₂\nLaplace:   y = (1 + Vₓ)·x₂ + pT₂·x₂\nZeit:      y(t) = (1 + Vₓ)·x₂(t) + T₂·dx₂(t)/dt"
+       "t": "math",
+       "s": "Block:  y − V_{x}·x_{2} & = (1 + pT_{2})·x_{2} \\\\ Laplace:  y & = (1 + V_{x})·x_{2} + pT_{2}·x_{2} \\\\ Zeit:  y(t) & = (1 + V_{x})·x_{2}(t) + T_{2}·\\frac{dx_{2}(t)}{dt}"
       },
       {
        "t": "p",
        "s": "Umgekehrt DGL → BSB: nach der **höchsten Ableitung** auflösen, dann ist das ein Integrierer:"
       },
       {
-       "t": "code",
-       "lang": "",
-       "s": "T₁·dx/dt = y − Kₓ·x   →   x = (y − Kₓ·x)/(pT₁)"
+       "t": "math",
+       "s": "T_{1}·\\frac{dx}{dt} = y − K_{x}·x  →  x = \\frac{y − K_{x}·x}{pT_{1}}"
       },
       {
        "t": "p",
-       "s": "Also: Summierstelle (y minus Kₓ·x), dann Block `1/(pT₁)`, Ausgang x, Rückführung über Kₓ."
+       "s": "Also: Summierstelle (y minus $K_{x}$·x), dann Block $1/(pT_{1})$, Ausgang x, Rückführung über $K_{x}$."
       }
      ],
      "aufgabe": [
       {
        "t": "p",
-       "s": "Eine Strecke hat `x/y = 1/(Kₓ + pT₁)` mit Kₓ = 0,5 und T₁ = 5 ms."
+       "s": "Eine Strecke hat $x/y = 1/(K_{x} + pT_{1})$ mit $K_{x}$ = 0,5 und $T_{1}$ = 5 ms."
       },
       {
        "t": "ol",
        "items": [
         "Gib die DGL an.",
         "Zeichne das BSB als Integrierer mit Rückführung (in Worten).",
-        "Welche Zeitkonstante und welche Verstärkung hat das PT₁-Verhalten?"
+        "Welche Zeitkonstante und welche Verstärkung hat das $PT_{1}$-Verhalten?"
        ]
       }
      ],
-     "aufgabeMd": "Eine Strecke hat `x/y = 1/(Kₓ + pT₁)` mit Kₓ = 0,5 und T₁ = 5 ms.\n1. Gib die DGL an.\n2. Zeichne das BSB als Integrierer mit Rückführung (in Worten).\n3. Welche Zeitkonstante und welche Verstärkung hat das PT₁-Verhalten?",
+     "aufgabeMd": "Eine Strecke hat $x/y = 1/(K_{x} + pT_{1})$ mit $K_{x}$ = 0,5 und $T_{1}$ = 5 ms.\n1. Gib die DGL an.\n2. Zeichne das BSB als Integrierer mit Rückführung (in Worten).\n3. Welche Zeitkonstante und welche Verstärkung hat das $PT_{1}$-Verhalten?",
      "loesung": [
       {
        "t": "ol",
        "items": [
-        "`y(t) = Kₓ·x(t) + T₁·dx(t)/dt`",
-        "y → Summierstelle (+), davon `Kₓ·x` abziehen → Block `1/(pT₁)` → x; von x über Block Kₓ zurück zur Summierstelle (−).",
-        "`x/y = (1/Kₓ) / (1 + p·T₁/Kₓ)`: Verstärkung `1/Kₓ = 2`, Zeitkonstante `T₁/Kₓ = 10 ms`."
+        "$y(t) = K_{x}·x(t) + T_{1}·dx(t)/dt$",
+        "y → Summierstelle (+), davon $K_{x}·x$ abziehen → Block $1/(pT_{1})$ → x; von x über Block $K_{x}$ zurück zur Summierstelle (−).",
+        "$x/y = (1/K_{x}) / (1 + p·T_{1}/K_{x})$: Verstärkung $1/K_{x} = 2$, Zeitkonstante $T_{1}/K_{x} = 10 ms$."
        ]
       }
      ],
-     "loesungMd": "1. `y(t) = Kₓ·x(t) + T₁·dx(t)/dt`\n2. y → Summierstelle (+), davon `Kₓ·x` abziehen → Block `1/(pT₁)` → x; von x über Block Kₓ zurück zur Summierstelle (−).\n3. `x/y = (1/Kₓ) / (1 + p·T₁/Kₓ)`: Verstärkung `1/Kₓ = 2`, Zeitkonstante `T₁/Kₓ = 10 ms`.",
+     "loesungMd": "1. $y(t) = K_{x}·x(t) + T_{1}·dx(t)/dt$\n2. y → Summierstelle (+), davon $K_{x}·x$ abziehen → Block $1/(pT_{1})$ → x; von x über Block $K_{x}$ zurück zur Summierstelle (−).\n3. $x/y = (1/K_{x}) / (1 + p·T_{1}/K_{x})$: Verstärkung $1/K_{x} = 2$, Zeitkonstante $T_{1}/K_{x} = 10 ms$.",
      "klausur": [
       {
        "t": "p",
@@ -45583,7 +45585,7 @@
       {
        "t": "diagram",
        "id": "RT_A05_zustandsregelung",
-       "alt": "Zustandsregelung für eine Strecke aus zwei PT₁-Gliedern",
+       "alt": "Zustandsregelung für eine Strecke aus zwei $PT_{1}$-Gliedern",
        "w": 492.2,
        "h": 171,
        "prims": [
@@ -46205,10 +46207,10 @@
       {
        "t": "ol",
        "items": [
-        "**Jede** Zustandsgröße (Ausgang jedes Blocks mit Zeitverhalten) bekommt eine Verzweigung und einen Faktor K₁, K₂, … (Index wie die Zustandsgröße).",
+        "**Jede** Zustandsgröße (Ausgang jedes Blocks mit Zeitverhalten) bekommt eine Verzweigung und einen Faktor $K_{1}$, $K_{2}$, … (Index wie die Zustandsgröße).",
         "Alle Rückführungen gehen **mit Minus** auf die Summierstelle(n) vor K. w kommt mit Plus.",
         "Hinter der Summierstelle steht **K**, sein Ausgang ist **y**.",
-        "RRG gestrichelt umrahmen, Namen aus der Aufgabe verwenden (w, K, K₁ …)."
+        "RRG gestrichelt umrahmen, Namen aus der Aufgabe verwenden (w, K, $K_{1}$ …)."
        ]
       },
       {
@@ -46216,13 +46218,12 @@
        "s": "Damit gilt das **Regelgesetz**:"
       },
       {
-       "t": "code",
-       "lang": "",
-       "s": "y = K·(w − K₁·x₁ − K₂·x₂ − … − Kₙ·xₙ)"
+       "t": "math",
+       "s": "y = K·(w − K_{1}·x_{1} − K_{2}·x_{2} − … − K_{n}·x_{n})"
       },
       {
        "t": "p",
-       "s": "Anzahl Einstellparameter = n + 1 (K und K₁…Kₙ) = Anzahl Eigenschaftsparameter (K_w, T, q₂…qₙ). Deshalb ist das Einschwingverhalten **frei einstellbar** („ausgeglichene Parameterbilanz“)."
+       "s": "Anzahl Einstellparameter = n + 1 (K und $K_{1}$…$K_{n}$) = Anzahl Eigenschaftsparameter ($K_{w}$, T, $q_{2}$…$q_{n}$). Deshalb ist das Einschwingverhalten **frei einstellbar** („ausgeglichene Parameterbilanz“)."
       },
       {
        "t": "p",
@@ -46232,7 +46233,7 @@
      "aufgabe": [
       {
        "t": "p",
-       "s": "Strecke dritter Ordnung: `y → 1/(1 + pT₃) → x₃ → 1/(pT₂) → x₂ → 1/(pT₁) → x₁ = x`."
+       "s": "Strecke dritter Ordnung: $y → 1/(1 + pT_{3}) → x_{3} → 1/(pT_{2}) → x_{2} → 1/(pT_{1}) → x_{1} = x$."
       },
       {
        "t": "ol",
@@ -46243,18 +46244,18 @@
        ]
       }
      ],
-     "aufgabeMd": "Strecke dritter Ordnung: `y → 1/(1 + pT₃) → x₃ → 1/(pT₂) → x₂ → 1/(pT₁) → x₁ = x`.\n1. Wie viele Einstellparameter brauchst du, wie heißen sie?\n2. Schreibe das Regelgesetz.\n3. Wie viele Eigenschaftsparameter sind damit frei wählbar?",
+     "aufgabeMd": "Strecke dritter Ordnung: $y → 1/(1 + pT_{3}) → x_{3} → 1/(pT_{2}) → x_{2} → 1/(pT_{1}) → x_{1} = x$.\n1. Wie viele Einstellparameter brauchst du, wie heißen sie?\n2. Schreibe das Regelgesetz.\n3. Wie viele Eigenschaftsparameter sind damit frei wählbar?",
      "loesung": [
       {
        "t": "ol",
        "items": [
-        "Vier: K, K₁, K₂, K₃.",
-        "`y = K·(w − K₁·x₁ − K₂·x₂ − K₃·x₃)`",
-        "Vier: K_w, T, q₂, q₃ – also Endwert, Zeitmaßstab und Form des Einschwingens."
+        "Vier: K, $K_{1}$, $K_{2}$, $K_{3}$.",
+        "$y = K·(w − K_{1}·x_{1} − K_{2}·x_{2} − K_{3}·x_{3})$",
+        "Vier: $K_{w}$, T, $q_{2}$, $q_{3}$ – also Endwert, Zeitmaßstab und Form des Einschwingens."
        ]
       }
      ],
-     "loesungMd": "1. Vier: K, K₁, K₂, K₃.\n2. `y = K·(w − K₁·x₁ − K₂·x₂ − K₃·x₃)`\n3. Vier: K_w, T, q₂, q₃ – also Endwert, Zeitmaßstab und Form des Einschwingens.",
+     "loesungMd": "1. Vier: K, $K_{1}$, $K_{2}$, $K_{3}$.\n2. $y = K·(w − K_{1}·x_{1} − K_{2}·x_{2} − K_{3}·x_{3})$\n3. Vier: $K_{w}$, T, $q_{2}$, $q_{3}$ – also Endwert, Zeitmaßstab und Form des Einschwingens.",
      "klausur": [
       {
        "t": "p",
@@ -46281,7 +46282,7 @@
      "ziel": [
       {
        "t": "p",
-       "s": "Fg(p) = x/w eines Zustandsregelsystems in der Normalform `K_w / (1 + …)` angeben."
+       "s": "Fg(p) = x/w eines Zustandsregelsystems in der Normalform $K_{w} / (1 + …)$ angeben."
       }
      ],
      "erklaerung": [
@@ -46292,9 +46293,9 @@
       {
        "t": "ol",
        "items": [
-        "Regelgesetz hinschreiben: `y = K·(w − K₁x₁ − K₂x₂)`.",
-        "**Alle** Zustandsgrößen und y durch x = x₁ ausdrücken (von hinten aufrollen, [A03](#A03)).",
-        "Einsetzen, alles mit x₁ auf eine Seite, nach p sortieren.",
+        "Regelgesetz hinschreiben: $y = K·(w − K_{1}x_{1} − K_{2}x_{2})$.",
+        "**Alle** Zustandsgrößen und y durch x = $x_{1}$ ausdrücken (von hinten aufrollen, [A03](#A03)).",
+        "Einsetzen, alles mit $x_{1}$ auf eine Seite, nach p sortieren.",
         "Durch das Absolutglied teilen → Normalform."
        ]
       },
@@ -46303,18 +46304,24 @@
        "s": "Beispiel Strecke aus [A05](#A05):"
       },
       {
-       "t": "code",
-       "lang": "",
-       "s": "x₂ = (1 + pT₁)·x₁,   y = (1 + pT₂)(1 + pT₁)·x₁\n\nK·(w − K₁x₁ − K₂(1 + pT₁)x₁) = (1 + p(T₁+T₂) + p²T₁T₂)·x₁\n\nK·w = (1 + KK₁ + KK₂ + p(T₁ + T₂ + KK₂T₁) + p²T₁T₂)·x₁"
+       "t": "math",
+       "s": "x_{2} = (1 + pT_{1})·x_{1},  y = (1 + pT_{2})(1 + pT_{1})·x_{1}"
+      },
+      {
+       "t": "math",
+       "s": "K·(w − K_{1}x_{1} − K_{2}(1 + pT_{1})x_{1}) = (1 + p(T_{1}+T_{2}) + p^{2}T_{1}T_{2})·x_{1}"
+      },
+      {
+       "t": "math",
+       "s": "K·w = (1 + KK_{1} + KK_{2} + p(T_{1} + T_{2} + KK_{2}T_{1}) + p^{2}T_{1}T_{2})·x_{1}"
       },
       {
        "t": "p",
-       "s": "Normalform (N = 1 + KK₁ + KK₂):"
+       "s": "Normalform (N = 1 + $KK_{1}$ + $KK_{2}$):"
       },
       {
-       "t": "code",
-       "lang": "",
-       "s": "         K/N\nFg(p) = ─────────────────────────────────\n        1 + p·(T₁+T₂+KK₂T₁)/N + p²·T₁T₂/N"
+       "t": "math",
+       "s": "Fg(p) = \\frac{K/N}{1 + p·(T_{1}+T_{2}+KK_{2}T_{1})/N + p^{2}·T_{1}T_{2}/N}"
       },
       {
        "t": "p",
@@ -46324,22 +46331,25 @@
      "aufgabe": [
       {
        "t": "p",
-       "s": "Strecke `y → 1/(1 + pT₂) → x₂ → 1/(pT₁) → x₁ = x`, Regelgesetz `y = K(w − K₁x₁ − K₂x₂)`. Stelle Fg(p) in Normalform auf."
+       "s": "Strecke $y → 1/(1 + pT_{2}) → x_{2} → 1/(pT_{1}) → x_{1} = x$, Regelgesetz $y = K(w − K_{1}x_{1} − K_{2}x_{2})$. Stelle Fg(p) in Normalform auf."
       }
      ],
-     "aufgabeMd": "Strecke `y → 1/(1 + pT₂) → x₂ → 1/(pT₁) → x₁ = x`, Regelgesetz `y = K(w − K₁x₁ − K₂x₂)`. Stelle Fg(p) in Normalform auf.",
+     "aufgabeMd": "Strecke $y → 1/(1 + pT_{2}) → x_{2} → 1/(pT_{1}) → x_{1} = x$, Regelgesetz $y = K(w − K_{1}x_{1} − K_{2}x_{2})$. Stelle Fg(p) in Normalform auf.",
      "loesung": [
       {
-       "t": "code",
-       "lang": "",
-       "s": "x₂ = pT₁·x₁,   y = (1 + pT₂)·pT₁·x₁\nK·w = (KK₁ + p(T₁ + KK₂T₁) + p²T₁T₂)·x₁\n\n         1/K₁\nFg(p) = ─────────────────────────────────────\n        1 + p·T₁(1 + KK₂)/(KK₁) + p²·T₁T₂/(KK₁)"
+       "t": "math",
+       "s": "x_{2} & = pT_{1}·x_{1},   y = (1 + pT_{2})·pT_{1}·x_{1} \\\\ K·w & = (KK_{1} + p(T_{1} + KK_{2}T_{1}) + p^{2}T_{1}T_{2})·x_{1}"
+      },
+      {
+       "t": "math",
+       "s": "Fg(p) = \\frac{1/K_{1}}{1 + p·\\frac{T_{1}(1 + KK_{2})}{KK_{1}} + p^{2}·\\frac{T_{1}T_{2}}{KK_{1}}}"
       },
       {
        "t": "p",
-       "s": "K_w = 1/K₁: wegen des I-Glieds hängt der Endwert nur von K₁ ab."
+       "s": "$K_{w}$ = 1/$K_{1}$: wegen des I-Glieds hängt der Endwert nur von $K_{1}$ ab."
       }
      ],
-     "loesungMd": "```\nx₂ = pT₁·x₁,   y = (1 + pT₂)·pT₁·x₁\nK·w = (KK₁ + p(T₁ + KK₂T₁) + p²T₁T₂)·x₁\n\n         1/K₁\nFg(p) = ─────────────────────────────────────\n        1 + p·T₁(1 + KK₂)/(KK₁) + p²·T₁T₂/(KK₁)\n```\nK_w = 1/K₁: wegen des I-Glieds hängt der Endwert nur von K₁ ab.",
+     "loesungMd": "$$\nx_{2} & = pT_{1}·x_{1},   y = (1 + pT_{2})·pT_{1}·x_{1} \\\\\nK·w & = (KK_{1} + p(T_{1} + KK_{2}T_{1}) + p^{2}T_{1}T_{2})·x_{1}\n$$\n\n$$Fg(p) = \\frac{1/K_{1}}{1 + p·\\frac{T_{1}(1 + KK_{2})}{KK_{1}} + p^{2}·\\frac{T_{1}T_{2}}{KK_{1}}}$$\n$K_{w}$ = 1/$K_{1}$: wegen des I-Glieds hängt der Endwert nur von $K_{1}$ ab.",
      "klausur": [
       {
        "t": "p",
@@ -46366,7 +46376,7 @@
      "ziel": [
       {
        "t": "p",
-       "s": "Die Einstellparameter K, K₁, K₂ aus dem gewünschten Einschwingverhalten berechnen."
+       "s": "Die Einstellparameter K, $K_{1}$, $K_{2}$ aus dem gewünschten Einschwingverhalten berechnen."
       }
      ],
      "erklaerung": [
@@ -46375,15 +46385,14 @@
        "s": "Das gewünschte Verhalten wird als **Sollübertragungsfunktion** vorgegeben (n = Ordnung):"
       },
       {
-       "t": "code",
-       "lang": "",
-       "s": "  x  !           1\n  ─ = K_w · ──────────────────────────────\n  w         1 + pT + p²q₂T² + … + pⁿqₙTⁿ"
+       "t": "math",
+       "s": "\\frac{x}{w} \\overset{!}{=} K_{w} · \\frac{1}{1 + pT + p^{2}q_{2}T^{2} + … + p^{n}q_{n}T^{n}}"
       },
       {
        "t": "ul",
        "items": [
-        "**K_w**: Führungsbeiwert im eingeschwungenen Zustand (meist K_w = 1: „übereinstimmende Führungs- und Regelgröße“)",
-        "**T**: Zeitmaßstab, **q₂ … qₙ**: Form (aus der Tabelle der Relationskoeffizienten)"
+        "**$K_{w}$**: Führungsbeiwert im eingeschwungenen Zustand (meist $K_{w}$ = 1: „übereinstimmende Führungs- und Regelgröße“)",
+        "**T**: Zeitmaßstab, **$q_{2}$ … $q_{n}$**: Form (aus der Tabelle der Relationskoeffizienten)"
        ]
       },
       {
@@ -46391,8 +46400,8 @@
        "rows": [
         [
          "Verhalten",
-         "q₂ (n=2)",
-         "q₂, q₃ (n=3)"
+         "$q_{2}$ (n=2)",
+         "$q_{2}$, $q_{3}$ (n=3)"
         ],
         [
          "kritische Dämpfung (kein Überschwingen)",
@@ -46423,7 +46432,7 @@
       },
       {
        "t": "p",
-       "s": "**Rezept** (Beispiel aus [A06](#A06), N = 1 + KK₁ + KK₂):"
+       "s": "**Rezept** (Beispiel aus [A06](#A06), N = 1 + $KK_{1}$ + $KK_{2}$):"
       },
       {
        "t": "ol",
@@ -46432,40 +46441,38 @@
        ]
       },
       {
-       "t": "code",
-       "lang": "",
-       "s": "p²:  q₂T²  = T₁T₂/N\np¹:  T     = (T₁ + T₂ + KK₂T₁)/N\np⁰:  K_w   = K/N"
+       "t": "math",
+       "s": "p^{2}:  q_{2}T^{2} & = \\frac{T_{1}T_{2}}{N} \\\\ p^{1}:  T & = \\frac{T_{1} + T_{2} + KK_{2}T_{1}}{N} \\\\ p^{0}:  K_{w} & = \\frac{K}{N}"
       },
       {
        "t": "ol",
        "items": [
-        "**Beim höchsten p anfangen**: daraus N, dann K = K_w·N, dann KK₂ aus T, dann KK₁ = N − 1 − KK₂."
+        "**Beim höchsten p anfangen**: daraus N, dann K = $K_{w}$·N, dann $KK_{2}$ aus T, dann $KK_{1}$ = N − 1 − $KK_{2}$."
        ]
       }
      ],
      "aufgabe": [
       {
        "t": "p",
-       "s": "T₁ = 10 ms, T₂ = 2 ms. Gefordert: K_w = 1, T = 2 ms, q₂ = 0,5. Berechne N, K, K₂, K₁."
+       "s": "$T_{1}$ = 10 ms, $T_{2}$ = 2 ms. Gefordert: $K_{w}$ = 1, T = 2 ms, $q_{2}$ = 0,5. Berechne N, K, $K_{2}$, $K_{1}$."
       }
      ],
-     "aufgabeMd": "T₁ = 10 ms, T₂ = 2 ms. Gefordert: K_w = 1, T = 2 ms, q₂ = 0,5. Berechne N, K, K₂, K₁.",
+     "aufgabeMd": "$T_{1}$ = 10 ms, $T_{2}$ = 2 ms. Gefordert: $K_{w}$ = 1, T = 2 ms, $q_{2}$ = 0,5. Berechne N, K, $K_{2}$, $K_{1}$.",
      "loesung": [
       {
-       "t": "code",
-       "lang": "",
-       "s": "N   = T₁T₂/(q₂T²) = 20 ms² / (0,5·4 ms²) = 10\nK   = K_w·N = 10\nKK₂ = (T·N − T₁ − T₂)/T₁ = (20 − 12)/10 = 0,8   →  K₂ = 0,08\nKK₁ = N − 1 − KK₂ = 10 − 1 − 0,8 = 8,2         →  K₁ = 0,82"
+       "t": "math",
+       "s": "N & = \\frac{T_{1}T_{2}}{q_{2}T^{2}} = \\frac{20 ms^{2}}{0,5·4 ms^{2}} = 10 \\\\ K & = K_{w}·N = 10 \\\\ KK_{2} & = \\frac{T·N − T_{1} − T_{2}}{T_{1}} = \\frac{20 − 12}{10} = 0,8  →  K_{2} = 0,08 \\\\ KK_{1} & = N − 1 − KK_{2} = 10 − 1 − 0,8 = 8,2  →  K_{1} = 0,82"
       },
       {
        "t": "p",
        "s": "Probe: K/N = 1 ."
       }
      ],
-     "loesungMd": "```\nN   = T₁T₂/(q₂T²) = 20 ms² / (0,5·4 ms²) = 10\nK   = K_w·N = 10\nKK₂ = (T·N − T₁ − T₂)/T₁ = (20 − 12)/10 = 0,8   →  K₂ = 0,08\nKK₁ = N − 1 − KK₂ = 10 − 1 − 0,8 = 8,2         →  K₁ = 0,82\n```\nProbe: K/N = 1 .",
+     "loesungMd": "$$\nN & = \\frac{T_{1}T_{2}}{q_{2}T^{2}} = \\frac{20 ms^{2}}{0,5·4 ms^{2}} = 10 \\\\\nK & = K_{w}·N = 10 \\\\\nKK_{2} & = \\frac{T·N − T_{1} − T_{2}}{T_{1}} = \\frac{20 − 12}{10} = 0,8  →  K_{2} = 0,08 \\\\\nKK_{1} & = N − 1 − KK_{2} = 10 − 1 − 0,8 = 8,2  →  K_{1} = 0,82\n$$\nProbe: K/N = 1 .",
      "klausur": [
       {
        "t": "p",
-       "s": "In jeder Klausur mehrfach, z. B. **H25 A2 F2.3** (q₃ dazu, n = 3), **H24 A1 F1.3**, **H24 A2 F2.9**, **H26 A2 F2.4/2.8**, **F25 A2 F2.8**. Die Tabelle der Relationskoeffizienten gehört auf den Spickzettel."
+       "s": "In jeder Klausur mehrfach, z. B. **H25 A2 F2.3** ($q_{3}$ dazu, n = 3), **H24 A1 F1.3**, **H24 A2 F2.9**, **H26 A2 F2.4/2.8**, **F25 A2 F2.8**. Die Tabelle der Relationskoeffizienten gehört auf den Spickzettel."
       }
      ],
      "cards": [],
@@ -46496,60 +46503,56 @@
        "s": "Endwertsatz der Laplace-Transformation:"
       },
       {
-       "t": "code",
-       "lang": "",
-       "s": "x(t→∞) = lim  p·x(p)       mit Sprung  w(p) = w/p\n         p→0"
+       "t": "math",
+       "s": "x(t→∞) = \\lim_{p→0} p·x(p)   \\text{mit Sprung}   w(p) = \\frac{w}{p}"
       },
       {
        "t": "p",
        "s": "Für einen Sprung kürzt sich das p, es bleibt: **einfach p = 0 einsetzen**."
       },
       {
-       "t": "code",
-       "lang": "",
-       "s": "x(∞) = Fg(0)·w + Fgz(0)·z      (Überlagerungssatz)"
+       "t": "math",
+       "s": "x(∞) = Fg(0)·w + Fgz(0)·z  (Überlagerungssatz)"
       },
       {
        "t": "ul",
        "items": [
-        "`Fg(0) = K_w`: deshalb heißt K_w „Führungsbeiwert im stationären Zustand“.",
-        "`Fgz(0) ≠ 0` bedeutet **bleibende Regelabweichung** durch die Störung.",
+        "$Fg(0) = K_{w}$: deshalb heißt $K_{w}$ „Führungsbeiwert im stationären Zustand“.",
+        "$Fgz(0) ≠ 0$ bedeutet **bleibende Regelabweichung** durch die Störung.",
         "Voraussetzung: das System ist stabil ([A10](#A10))."
        ]
       },
       {
        "t": "p",
-       "s": "Achtung bei I-Gliedern in der Strecke: Bei p = 0 wird `1/(pT)` unendlich. Immer **erst** Fg(p) vollständig aufstellen und kürzen, **dann** p = 0 setzen."
+       "s": "Achtung bei I-Gliedern in der Strecke: Bei p = 0 wird $1/(pT)$ unendlich. Immer **erst** Fg(p) vollständig aufstellen und kürzen, **dann** p = 0 setzen."
       }
      ],
      "aufgabe": [
       {
        "t": "p",
-       "s": "Aus [A07](#A07): K = 10, K₁ = 0,82, K₂ = 0,08. Zwischen x₂ und dem zweiten Block greift die Störung z (mit Minus) an. Die Störübertragungsfunktion ist"
+       "s": "Aus [A07](#A07): K = 10, $K_{1}$ = 0,82, $K_{2}$ = 0,08. Zwischen $x_{2}$ und dem zweiten Block greift die Störung z (mit Minus) an. Die Störübertragungsfunktion ist"
       },
       {
-       "t": "code",
-       "lang": "",
-       "s": "Fgz(p) = −( K₂ + (1 + pT₂)/K ) · Fg(p)"
+       "t": "math",
+       "s": "Fgz(p) = −( K_{2} + \\frac{1 + pT_{2}}{K} ) · Fg(p)"
       },
       {
        "t": "p",
        "s": "Wie groß ist x(∞) für w = 1 und einen Störsprung z = 0,5?"
       }
      ],
-     "aufgabeMd": "Aus [A07](#A07): K = 10, K₁ = 0,82, K₂ = 0,08. Zwischen x₂ und dem zweiten Block greift die Störung z (mit Minus) an. Die Störübertragungsfunktion ist\n```\nFgz(p) = −( K₂ + (1 + pT₂)/K ) · Fg(p)\n```\nWie groß ist x(∞) für w = 1 und einen Störsprung z = 0,5?",
+     "aufgabeMd": "Aus [A07](#A07): K = 10, $K_{1}$ = 0,82, $K_{2}$ = 0,08. Zwischen $x_{2}$ und dem zweiten Block greift die Störung z (mit Minus) an. Die Störübertragungsfunktion ist\n$$Fgz(p) = −( K_{2} + \\frac{1 + pT_{2}}{K} ) · Fg(p)$$\nWie groß ist x(∞) für w = 1 und einen Störsprung z = 0,5?",
      "loesung": [
       {
-       "t": "code",
-       "lang": "",
-       "s": "Fg(0)  = K_w = 1\nFgz(0) = −(0,08 + 1/10)·1 = −0,18\nx(∞)   = 1·1 − 0,18·0,5 = 0,91"
+       "t": "math",
+       "s": "Fg(0) & = K_{w} = 1 \\\\ Fgz(0) & = −(0,08 + \\frac{1}{10})·1 = −0,18 \\\\ x(∞) & = 1·1 − 0,18·0,5 = 0,91"
       },
       {
        "t": "p",
        "s": "Die Zustandsregelung ohne I-Anteil hat eine bleibende Regelabweichung von 0,09. Abhilfe: [B03](#B03), [B04](#B04)."
       }
      ],
-     "loesungMd": "```\nFg(0)  = K_w = 1\nFgz(0) = −(0,08 + 1/10)·1 = −0,18\nx(∞)   = 1·1 − 0,18·0,5 = 0,91\n```\nDie Zustandsregelung ohne I-Anteil hat eine bleibende Regelabweichung von 0,09. Abhilfe: [B03](#B03), [B04](#B04).",
+     "loesungMd": "$$\nFg(0) & = K_{w} = 1 \\\\\nFgz(0) & = −(0,08 + \\frac{1}{10})·1 = −0,18 \\\\\nx(∞) & = 1·1 − 0,18·0,5 = 0,91\n$$\nDie Zustandsregelung ohne I-Anteil hat eine bleibende Regelabweichung von 0,09. Abhilfe: [B03](#B03), [B04](#B04).",
      "klausur": [
       {
        "t": "p",
@@ -46576,27 +46579,25 @@
      "ziel": [
       {
        "t": "p",
-       "s": "y_max eines Zustandsregelsystems nach einem Sprung von w angeben – ohne Rechnung im Zeitbereich."
+       "s": "$y_{max}$ eines Zustandsregelsystems nach einem Sprung von w angeben – ohne Rechnung im Zeitbereich."
       }
      ],
      "erklaerung": [
       {
        "t": "p",
-       "s": "Direkt nach dem Sprung (t = 0⁺) haben alle Zustandsgrößen noch ihren alten Wert, denn Blöcke mit Zeitverhalten können nicht springen. Nur w springt. Also:"
+       "s": "Direkt nach dem Sprung (t = $0^{+}$) haben alle Zustandsgrößen noch ihren alten Wert, denn Blöcke mit Zeitverhalten können nicht springen. Nur w springt. Also:"
       },
       {
-       "t": "code",
-       "lang": "",
-       "s": "y(0⁺) = K·(w(0⁺) − K₁·x₁(0) − K₂·x₂(0) − …)"
+       "t": "math",
+       "s": "y(0^{+}) = K·(w(0^{+}) − K_{1}·x_{1}(0) − K_{2}·x_{2}(0) − …)"
       },
       {
        "t": "p",
        "s": "Aus dem eingeschwungenen Zustand mit x = 0 bei w: 0 → 1:"
       },
       {
-       "t": "code",
-       "lang": "",
-       "s": "y_max = K·1 = K"
+       "t": "math",
+       "s": "y_{max} = K·1 = K"
       },
       {
        "t": "p",
@@ -46604,33 +46605,33 @@
       },
       {
        "t": "p",
-       "s": "Warum wichtig? Das Stellglied hat eine **begrenzte Stellreserve**. Ist y_max größer als die Grenze, geht das Stellglied in **Begrenzung**, das System ist nicht mehr linear ([C01](#C01)). Ein kleineres T (schneller) heißt größeres K, also größeres y_max."
+       "s": "Warum wichtig? Das Stellglied hat eine **begrenzte Stellreserve**. Ist $y_{max}$ größer als die Grenze, geht das Stellglied in **Begrenzung**, das System ist nicht mehr linear ([C01](#C01)). Ein kleineres T (schneller) heißt größeres K, also größeres $y_{max}$."
       }
      ],
      "aufgabe": [
       {
        "t": "ol",
        "items": [
-        "K = 10 aus [A07](#A07). Wie groß ist y_max für w: 0 → 1?",
-        "Das System war bei w = 0,5 eingeschwungen (K_w = 1, also x₁ = 0,5 und x₂ = x₁ = 0,5, weil das zweite PT₁ die Verstärkung 1 hat). Jetzt springt w auf 1. Wie groß ist y direkt danach?"
+        "K = 10 aus [A07](#A07). Wie groß ist $y_{max}$ für w: 0 → 1?",
+        "Das System war bei w = 0,5 eingeschwungen ($K_{w}$ = 1, also $x_{1}$ = 0,5 und $x_{2}$ = $x_{1}$ = 0,5, weil das zweite $PT_{1}$ die Verstärkung 1 hat). Jetzt springt w auf 1. Wie groß ist y direkt danach?"
        ]
       }
      ],
-     "aufgabeMd": "1. K = 10 aus [A07](#A07). Wie groß ist y_max für w: 0 → 1?\n2. Das System war bei w = 0,5 eingeschwungen (K_w = 1, also x₁ = 0,5 und x₂ = x₁ = 0,5, weil das zweite PT₁ die Verstärkung 1 hat). Jetzt springt w auf 1. Wie groß ist y direkt danach?",
+     "aufgabeMd": "1. K = 10 aus [A07](#A07). Wie groß ist $y_{max}$ für w: 0 → 1?\n2. Das System war bei w = 0,5 eingeschwungen ($K_{w}$ = 1, also $x_{1}$ = 0,5 und $x_{2}$ = $x_{1}$ = 0,5, weil das zweite $PT_{1}$ die Verstärkung 1 hat). Jetzt springt w auf 1. Wie groß ist y direkt danach?",
      "loesung": [
       {
        "t": "ol",
        "items": [
-        "`y_max = K = 10`",
-        "`y(0⁺) = 10·(1 − 0,82·0,5 − 0,08·0,5) = 10·(1 − 0,45) = 5,5`"
+        "$y_{max} = K = 10$",
+        "$y(0^{+}) = 10·(1 − 0,82·0,5 − 0,08·0,5) = 10·(1 − 0,45) = 5,5$"
        ]
       }
      ],
-     "loesungMd": "1. `y_max = K = 10`\n2. `y(0⁺) = 10·(1 − 0,82·0,5 − 0,08·0,5) = 10·(1 − 0,45) = 5,5`",
+     "loesungMd": "1. $y_{max} = K = 10$\n2. $y(0^{+}) = 10·(1 − 0,82·0,5 − 0,08·0,5) = 10·(1 − 0,45) = 5,5$",
      "klausur": [
       {
        "t": "p",
-       "s": "**H25 A1 F1.2** („Berechnen Sie den Zahlenwert der sich maximal einstellenden Stellgröße y_max“), **H25 A1 F1.6/1.7** (zeitdiskret, siehe [E04](#E04))."
+       "s": "**H25 A1 F1.2** („Berechnen Sie den Zahlenwert der sich maximal einstellenden Stellgröße $y_{max}$“), **H25 A1 F1.6/1.7** (zeitdiskret, siehe [E04](#E04))."
       }
      ],
      "cards": [],
@@ -46658,9 +46659,8 @@
        "s": "Pole = Nullstellen des Nennerpolynoms."
       },
       {
-       "t": "code",
-       "lang": "",
-       "s": "Re{p₁, p₂, …, pₙ} < 0   →   stabil"
+       "t": "math",
+       "s": "Re\\{p_{1}, p_{2}, …, p_{n}\\} < 0  →  stabil"
       },
       {
        "t": "table",
@@ -46689,7 +46689,7 @@
       },
       {
        "t": "p",
-       "s": "Schnelltest 2. Ordnung `1 + a·p + b·p²`: stabil genau dann, wenn **a > 0 und b > 0**. Bei 3. Ordnung `1 + a p + b p² + c p³` zusätzlich **a·b > c** (Hurwitz)."
+       "s": "Schnelltest 2. Ordnung $1 + a·p + b·p^{2}$: stabil genau dann, wenn **a > 0 und b > 0**. Bei 3. Ordnung $1 + a p + b p^{2} + c p^{3}$ zusätzlich **a·b > c** (Hurwitz)."
       },
       {
        "t": "p",
@@ -46700,26 +46700,26 @@
       {
        "t": "ol",
        "items": [
-        "`Fg = 1/(1 + p·4 ms + p²·8 ms²)`: stabil? Schwingt es?",
-        "Für welche K ist `1/(1 + p(T₁ − K·T₂) + p²T₁T₂)` stabil?"
+        "$Fg = 1/(1 + p·4 ms + p^{2}·8 ms^{2})$: stabil? Schwingt es?",
+        "Für welche K ist $1/(1 + p(T_{1} − K·T_{2}) + p^{2}T_{1}T_{2})$ stabil?"
        ]
       }
      ],
-     "aufgabeMd": "1. `Fg = 1/(1 + p·4 ms + p²·8 ms²)`: stabil? Schwingt es?\n2. Für welche K ist `1/(1 + p(T₁ − K·T₂) + p²T₁T₂)` stabil?",
+     "aufgabeMd": "1. $Fg = 1/(1 + p·4 ms + p^{2}·8 ms^{2})$: stabil? Schwingt es?\n2. Für welche K ist $1/(1 + p(T_{1} − K·T_{2}) + p^{2}T_{1}T_{2})$ stabil?",
      "loesung": [
       {
        "t": "ol",
        "items": [
-        "a, b > 0 → stabil. Diskriminante: `a² − 4b = 16 − 32 < 0` → komplexe Pole → gedämpfte Schwingung. (q₂ = b/a² = 0,5 > 0,25 → überschwingt.)",
-        "Stabil für `T₁ − K·T₂ > 0`, also `K < T₁/T₂`."
+        "a, b > 0 → stabil. Diskriminante: $a^{2} − 4b = 16 − 32 < 0$ → komplexe Pole → gedämpfte Schwingung. ($q_{2}$ = b/$a^{2}$ = 0,5 > 0,25 → überschwingt.)",
+        "Stabil für $T_{1} − K·T_{2} > 0$, also $K < T_{1}/T_{2}$."
        ]
       }
      ],
-     "loesungMd": "1. a, b > 0 → stabil. Diskriminante: `a² − 4b = 16 − 32 < 0` → komplexe Pole → gedämpfte Schwingung. (q₂ = b/a² = 0,5 > 0,25 → überschwingt.)\n2. Stabil für `T₁ − K·T₂ > 0`, also `K < T₁/T₂`.",
+     "loesungMd": "1. a, b > 0 → stabil. Diskriminante: $a^{2} − 4b = 16 − 32 < 0$ → komplexe Pole → gedämpfte Schwingung. ($q_{2}$ = b/$a^{2}$ = 0,5 > 0,25 → überschwingt.)\n2. Stabil für $T_{1} − K·T_{2} > 0$, also $K < T_{1}/T_{2}$.",
      "klausur": [
       {
        "t": "p",
-       "s": "**F24 A1 F1.8** (Stabilität des quasikontinuierlichen Systems), Merkregel q₂ > 0,25 → Überschwingen; zeitdiskret **H25 A1 F1.8**."
+       "s": "**F24 A1 F1.8** (Stabilität des quasikontinuierlichen Systems), Merkregel $q_{2}$ > 0,25 → Überschwingen; zeitdiskret **H25 A1 F1.8**."
       }
      ],
      "cards": [],
@@ -47217,30 +47217,29 @@
      "aufgabe": [
       {
        "t": "p",
-       "s": "In der Zustandsregelung aus [A05](#A05) greift z (Minus) zwischen x₂ und `1/(1 + pT₁)` an. Verschiebe z schrittweise bis zur Summierstelle vor K. Welches Signal kommt dort an?"
+       "s": "In der Zustandsregelung aus [A05](#A05) greift z (Minus) zwischen $x_{2}$ und $1/(1 + pT_{1})$ an. Verschiebe z schrittweise bis zur Summierstelle vor K. Welches Signal kommt dort an?"
       }
      ],
-     "aufgabeMd": "In der Zustandsregelung aus [A05](#A05) greift z (Minus) zwischen x₂ und `1/(1 + pT₁)` an. Verschiebe z schrittweise bis zur Summierstelle vor K. Welches Signal kommt dort an?",
+     "aufgabeMd": "In der Zustandsregelung aus [A05](#A05) greift z (Minus) zwischen $x_{2}$ und $1/(1 + pT_{1})$ an. Verschiebe z schrittweise bis zur Summierstelle vor K. Welches Signal kommt dort an?",
      "loesung": [
       {
        "t": "ol",
        "items": [
-        "**Über die Verzweigung von x₂ nach vorne** (Regel 3): z wird jetzt vor dem Abzweig abgezogen. Damit K₂ weiter das echte x₂ sieht, kommt in die K₂-Rückführung `+z` dazu.",
-        "**Über den Block `1/(1 + pT₂)`** (Regel 1): Hinter K wird `z·(1 + pT₂)` abgezogen. Die Korrektur in der K₂-Rückführung wird nach K₂ zu `+z·K₂`.",
-        "**Über K** und zusammenfassen (Regel 2): Der Störanteil `z(1 + pT₂)/K` und der Anteil `z·K₂` (der über die Minus-Rückführung wirkt) landen beide mit Minus an der Summierstelle vor K:"
+        "**Über die Verzweigung von $x_{2}$ nach vorne** (Regel 3): z wird jetzt vor dem Abzweig abgezogen. Damit $K_{2}$ weiter das echte $x_{2}$ sieht, kommt in die $K_{2}$-Rückführung $+z$ dazu.",
+        "**Über den Block $1/(1 + pT_{2})$** (Regel 1): Hinter K wird $z·(1 + pT_{2})$ abgezogen. Die Korrektur in der $K_{2}$-Rückführung wird nach $K_{2}$ zu $+z·K_{2}$.",
+        "**Über K** und zusammenfassen (Regel 2): Der Störanteil $z(1 + pT_{2})/K$ und der Anteil $z·K_{2}$ (der über die Minus-Rückführung wirkt) landen beide mit Minus an der Summierstelle vor K:"
        ]
       },
       {
-       "t": "code",
-       "lang": "",
-       "s": "− z·( (1 + pT₂)/K + K₂ )"
+       "t": "math",
+       "s": "− z·( \\frac{1 + pT_{2}}{K} + K_{2} )"
       },
       {
        "t": "p",
-       "s": "Genau diesen Ausdruck findest du in der Störübertragungsfunktion wieder: `Fgz = −((1 + pT₂)/K + K₂)·Fg` ([B01](#B01))."
+       "s": "Genau diesen Ausdruck findest du in der Störübertragungsfunktion wieder: $Fgz = −((1 + pT_{2})/K + K_{2})·Fg$ ([B01](#B01))."
       }
      ],
-     "loesungMd": "1. **Über die Verzweigung von x₂ nach vorne** (Regel 3): z wird jetzt vor dem Abzweig abgezogen. Damit K₂ weiter das echte x₂ sieht, kommt in die K₂-Rückführung `+z` dazu.\n2. **Über den Block `1/(1 + pT₂)`** (Regel 1): Hinter K wird `z·(1 + pT₂)` abgezogen. Die Korrektur in der K₂-Rückführung wird nach K₂ zu `+z·K₂`.\n3. **Über K** und zusammenfassen (Regel 2): Der Störanteil `z(1 + pT₂)/K` und der Anteil `z·K₂` (der über die Minus-Rückführung wirkt) landen beide mit Minus an der Summierstelle vor K:\n```\n− z·( (1 + pT₂)/K + K₂ )\n```\nGenau diesen Ausdruck findest du in der Störübertragungsfunktion wieder: `Fgz = −((1 + pT₂)/K + K₂)·Fg` ([B01](#B01)).",
+     "loesungMd": "1. **Über die Verzweigung von $x_{2}$ nach vorne** (Regel 3): z wird jetzt vor dem Abzweig abgezogen. Damit $K_{2}$ weiter das echte $x_{2}$ sieht, kommt in die $K_{2}$-Rückführung $+z$ dazu.\n2. **Über den Block $1/(1 + pT_{2})$** (Regel 1): Hinter K wird $z·(1 + pT_{2})$ abgezogen. Die Korrektur in der $K_{2}$-Rückführung wird nach $K_{2}$ zu $+z·K_{2}$.\n3. **Über K** und zusammenfassen (Regel 2): Der Störanteil $z(1 + pT_{2})/K$ und der Anteil $z·K_{2}$ (der über die Minus-Rückführung wirkt) landen beide mit Minus an der Summierstelle vor K:\n$$− z·( \\frac{1 + pT_{2}}{K} + K_{2} )$$\nGenau diesen Ausdruck findest du in der Störübertragungsfunktion wieder: $Fgz = −((1 + pT_{2})/K + K_{2})·Fg$ ([B01](#B01)).",
      "klausur": [
       {
        "t": "p",
@@ -48024,18 +48023,16 @@
        ]
       },
       {
-       "t": "code",
-       "lang": "",
-       "s": "w = 0:   y = −K(K₁x₁ + K₂x₂)\nx₂ = (1 + pT₁)·x₁ + z           (Block 2 rückwärts)\ny  = (1 + pT₂)·x₂"
+       "t": "math",
+       "s": "w & = 0:  y = −K(K_{1}x_{1} + K_{2}x_{2}) \\\\ x_{2} & = (1 + pT_{1})·x_{1} + z  (Block 2 rückwärts) \\\\ y & = (1 + pT_{2})·x_{2}"
       },
       {
        "t": "p",
        "s": "Einsetzen und sortieren ergibt"
       },
       {
-       "t": "code",
-       "lang": "",
-       "s": "Fgz(p) = x/z = −( K₂ + (1 + pT₂)/K ) · Fg(p)"
+       "t": "math",
+       "s": "Fgz(p) = \\frac{x}{z} = −( K_{2} + \\frac{1 + pT_{2}}{K} ) · Fg(p)"
       },
       {
        "t": "p",
@@ -48046,19 +48043,18 @@
        "s": "Bleibende Regelabweichung (Störsprung, [A08](#A08)):"
       },
       {
-       "t": "code",
-       "lang": "",
-       "s": "Δx(∞) = Fgz(0)·z = −(K₂ + 1/K)·K_w·z"
+       "t": "math",
+       "s": "Δx(∞) = Fgz(0)·z = −(K_{2} + \\frac{1}{K})·K_{w}·z"
       },
       {
        "t": "p",
-       "s": "Sie verschwindet bei einer reinen Zustandsregelung **nicht** – auch nicht für große K, solange K₂ ≠ 0."
+       "s": "Sie verschwindet bei einer reinen Zustandsregelung **nicht** – auch nicht für große K, solange $K_{2}$ ≠ 0."
       }
      ],
      "aufgabe": [
       {
        "t": "p",
-       "s": "Strecke `y → 1/(pT₃) → x₃`, dann z abziehen, dann `1/(1 + pT₁) → x₁ = x`. Regelgesetz `y = K(w − K₁x₁ − K₃x₃)`."
+       "s": "Strecke $y → 1/(pT_{3}) → x_{3}$, dann z abziehen, dann $1/(1 + pT_{1}) → x_{1} = x$. Regelgesetz $y = K(w − K_{1}x_{1} − K_{3}x_{3})$."
       },
       {
        "t": "ol",
@@ -48068,31 +48064,30 @@
        ]
       }
      ],
-     "aufgabeMd": "Strecke `y → 1/(pT₃) → x₃`, dann z abziehen, dann `1/(1 + pT₁) → x₁ = x`. Regelgesetz `y = K(w − K₁x₁ − K₃x₃)`.\n1. Gib Fgz(p) als Vielfaches von Fg(p) an (Verschiebe-Trick).\n2. Gibt es eine bleibende Regelabweichung?",
+     "aufgabeMd": "Strecke $y → 1/(pT_{3}) → x_{3}$, dann z abziehen, dann $1/(1 + pT_{1}) → x_{1} = x$. Regelgesetz $y = K(w − K_{1}x_{1} − K_{3}x_{3})$.\n1. Gib Fgz(p) als Vielfaches von Fg(p) an (Verschiebe-Trick).\n2. Gibt es eine bleibende Regelabweichung?",
      "loesung": [
       {
        "t": "ol",
        "items": [
-        "z an den Eingang schieben: über die x₃-Verzweigung (`+z·K₃` in der Rückführung), über `1/(pT₃)` (`z·pT₃`), über K (`z·pT₃/K`):"
+        "z an den Eingang schieben: über die $x_{3}$-Verzweigung ($+z·K_{3}$ in der Rückführung), über $1/(pT_{3})$ ($z·pT_{3}$), über K ($z·pT_{3}/K$):"
        ]
       },
       {
-       "t": "code",
-       "lang": "",
-       "s": "Fgz(p) = −( K₃ + pT₃/K ) · Fg(p)"
+       "t": "math",
+       "s": "Fgz(p) = −( K_{3} + \\frac{pT_{3}}{K} ) · Fg(p)"
       },
       {
        "t": "ol",
        "items": [
-        "`Fgz(0) = −K₃·K_w ≠ 0` → ja, `Δx = −K₃·K_w·z`. Der Anteil über den Integrierer verschwindet, der über K₃ nicht. Abhilfe z. B. Rückführung von `x₃' = x₃ − z` ([B04](#B04))."
+        "$Fgz(0) = −K_{3}·K_{w} ≠ 0$ → ja, $Δx = −K_{3}·K_{w}·z$. Der Anteil über den Integrierer verschwindet, der über $K_{3}$ nicht. Abhilfe z. B. Rückführung von $x_{3}' = x_{3} − z$ ([B04](#B04))."
        ]
       }
      ],
-     "loesungMd": "1. z an den Eingang schieben: über die x₃-Verzweigung (`+z·K₃` in der Rückführung), über `1/(pT₃)` (`z·pT₃`), über K (`z·pT₃/K`):\n```\nFgz(p) = −( K₃ + pT₃/K ) · Fg(p)\n```\n2. `Fgz(0) = −K₃·K_w ≠ 0` → ja, `Δx = −K₃·K_w·z`. Der Anteil über den Integrierer verschwindet, der über K₃ nicht. Abhilfe z. B. Rückführung von `x₃' = x₃ − z` ([B04](#B04)).",
+     "loesungMd": "1. z an den Eingang schieben: über die $x_{3}$-Verzweigung ($+z·K_{3}$ in der Rückführung), über $1/(pT_{3})$ ($z·pT_{3}$), über K ($z·pT_{3}/K$):\n$$Fgz(p) = −( K_{3} + \\frac{pT_{3}}{K} ) · Fg(p)$$\n2. $Fgz(0) = −K_{3}·K_{w} ≠ 0$ → ja, $Δx = −K_{3}·K_{w}·z$. Der Anteil über den Integrierer verschwindet, der über $K_{3}$ nicht. Abhilfe z. B. Rückführung von $x_{3}' = x_{3} − z$ ([B04](#B04)).",
      "klausur": [
       {
        "t": "p",
-       "s": "**H25 A2 F2.6** (Fgz in der Form `Z(p)/(1 + pT + q₂p²T² + q₃p³T³)` und bleibende Abweichung `= K₃·z`), **H24 A2 F2.10**, **F22 A2 F2.9**, **H22 A2 F2.2**, **F23 A1 F1.8**, **H26 A2 F2.9**."
+       "s": "**H25 A2 F2.6** (Fgz in der Form $Z(p)/(1 + pT + q_{2}p^{2}T^{2} + q_{3}p^{3}T^{3})$ und bleibende Abweichung $= K_{3}·z$), **H24 A2 F2.10**, **F22 A2 F2.9**, **H22 A2 F2.2**, **F23 A1 F1.8**, **H26 A2 F2.9**."
       }
      ],
      "cards": [],
@@ -48597,23 +48592,23 @@
          "Bedeutung"
         ],
         [
-         "`1/aₘ(p) = m/eₘ`",
+         "$1/a_{m}(p) = m/e_{m}$",
          "Block 1: vom Eingang bis zur letzten Zustandsgröße **m vor** dem Störeingriff"
         ],
         [
-         "`1/aₓ(p) = x/eₓ`",
+         "$1/a_{x}(p) = x/e_{x}$",
          "Block 2: von **hinter** dem Störeingriff bis x"
         ],
         [
-         "`r(p) = r/x`",
+         "$r(p) = r/x$",
          "Rückkopplung innerhalb der Strecke von x auf den Eingang (oft 0 oder konstant)"
         ],
         [
-         "`Cₘ(p)`",
+         "$C_{m}(p)$",
          "alle Rückführungen des RRG, die an **m und seinen Ableitungen** hängen"
         ],
         [
-         "`Cₓ(p)`",
+         "$C_{x}(p)$",
          "alle Rückführungen des RRG, die an **x und seinen Ableitungen** hängen"
         ]
        ]
@@ -48623,38 +48618,40 @@
        "s": "Damit gilt direkt:"
       },
       {
-       "t": "code",
-       "lang": "",
-       "s": "Fgz(p) = x/z = −( Cₘ(p) + aₘ(p)/K ) · Fg(p)"
+       "t": "math",
+       "s": "Fgz(p) = \\frac{x}{z} = −( C_{m}(p) + \\frac{a_{m}(p)}{K} ) · Fg(p)"
       },
       {
        "t": "p",
-       "s": "Vorgehen: Alle Zustandsgrößen durch m bzw. x ausdrücken. Was im RRG als `K₂x₂` steht, wird zu einem Polynom in p mal m oder x."
+       "s": "Vorgehen: Alle Zustandsgrößen durch m bzw. x ausdrücken. Was im RRG als $K_{2}x_{2}$ steht, wird zu einem Polynom in p mal m oder x."
       }
      ],
      "aufgabe": [
       {
        "t": "p",
-       "s": "H25-Strecke (vereinfacht): `y − Vₓ·x₁ → 1/(pT₃) → x₃` (= m), dann `− z`, dann `1/(Vₓ·V_y + p²T₁T₂) → x₁ = x` mit Zwischengröße `x₂ = pT₁·x₁`. Regelgesetz `y = K(w − K₁x₁ − K₂x₂ − K₃x₃)`. Bestimme aₘ, aₓ, r, Cₘ, Cₓ und Fgz(p)."
+       "s": "H25-Strecke (vereinfacht): $y − V_{x}·x_{1} → 1/(pT_{3}) → x_{3}$ (= m), dann $− z$, dann $1/(V_{x}·V_{y} + p^{2}T_{1}T_{2}) → x_{1} = x$ mit Zwischengröße $x_{2} = pT_{1}·x_{1}$. Regelgesetz $y = K(w − K_{1}x_{1} − K_{2}x_{2} − K_{3}x_{3})$. Bestimme $a_{m}$, $a_{x}$, r, $C_{m}$, $C_{x}$ und Fgz(p)."
       }
      ],
-     "aufgabeMd": "H25-Strecke (vereinfacht): `y − Vₓ·x₁ → 1/(pT₃) → x₃` (= m), dann `− z`, dann `1/(Vₓ·V_y + p²T₁T₂) → x₁ = x` mit Zwischengröße `x₂ = pT₁·x₁`. Regelgesetz `y = K(w − K₁x₁ − K₂x₂ − K₃x₃)`.\nBestimme aₘ, aₓ, r, Cₘ, Cₓ und Fgz(p).",
+     "aufgabeMd": "H25-Strecke (vereinfacht): $y − V_{x}·x_{1} → 1/(pT_{3}) → x_{3}$ (= m), dann $− z$, dann $1/(V_{x}·V_{y} + p^{2}T_{1}T_{2}) → x_{1} = x$ mit Zwischengröße $x_{2} = pT_{1}·x_{1}$. Regelgesetz $y = K(w − K_{1}x_{1} − K_{2}x_{2} − K_{3}x_{3})$.\nBestimme $a_{m}$, $a_{x}$, r, $C_{m}$, $C_{x}$ und Fgz(p).",
      "loesung": [
       {
-       "t": "code",
-       "lang": "",
-       "s": "aₘ(p) = pT₃               (Block 1: 1/(pT₃))\naₓ(p) = VₓV_y + p²T₁T₂     (Block 2)\nr(p)  = Vₓ                 (innere Rückkopplung von x)\nCₘ(p) = K₃                 (nur K₃ hängt an m = x₃)\nCₓ(p) = K₁ + pT₁K₂         (K₁x₁ + K₂·pT₁x₁)\n\nFgz(p) = −( K₃ + pT₃/K ) · Fg(p)"
+       "t": "math",
+       "s": "a_{m}(p) & = pT_{3}  (Block 1: \\frac{1}{pT_{3}}) \\\\ a_{x}(p) & = V_{x}V_{y} + p^{2}T_{1}T_{2}  (Block 2) \\\\ r(p) & = V_{x}  (innere Rückkopplung von x) \\\\ C_{m}(p) & = K_{3}  (nur K_{3} hängt an m = x_{3}) \\\\ C_{x}(p) & = K_{1} + pT_{1}K_{2}  (K_{1}x_{1} + K_{2}·pT_{1}x_{1})"
+      },
+      {
+       "t": "math",
+       "s": "Fgz(p) = −( K_{3} + \\frac{pT_{3}}{K} ) · Fg(p)"
       },
       {
        "t": "p",
-       "s": "Bleibend: `Fgz(0) = −K₃·K_w`."
+       "s": "Bleibend: $Fgz(0) = −K_{3}·K_{w}$."
       }
      ],
-     "loesungMd": "```\naₘ(p) = pT₃               (Block 1: 1/(pT₃))\naₓ(p) = VₓV_y + p²T₁T₂     (Block 2)\nr(p)  = Vₓ                 (innere Rückkopplung von x)\nCₘ(p) = K₃                 (nur K₃ hängt an m = x₃)\nCₓ(p) = K₁ + pT₁K₂         (K₁x₁ + K₂·pT₁x₁)\n\nFgz(p) = −( K₃ + pT₃/K ) · Fg(p)\n```\nBleibend: `Fgz(0) = −K₃·K_w`.",
+     "loesungMd": "$$\na_{m}(p) & = pT_{3}  (Block 1: \\frac{1}{pT_{3}}) \\\\\na_{x}(p) & = V_{x}V_{y} + p^{2}T_{1}T_{2}  (Block 2) \\\\\nr(p) & = V_{x}  (innere Rückkopplung von x) \\\\\nC_{m}(p) & = K_{3}  (nur K_{3} hängt an m = x_{3}) \\\\\nC_{x}(p) & = K_{1} + pT_{1}K_{2}  (K_{1}x_{1} + K_{2}·pT_{1}x_{1})\n$$\n\n$$Fgz(p) = −( K_{3} + \\frac{pT_{3}}{K} ) · Fg(p)$$\nBleibend: $Fgz(0) = −K_{3}·K_{w}$.",
      "klausur": [
       {
        "t": "p",
-       "s": "**H25 A2 F2.5** („Bestimmen Sie die Funktionen aₘ(p), aₓ(p) und r(p) sowie Cₘ(p) und Cₓ(p)“), dann **F2.6** mit genau der Formel oben."
+       "s": "**H25 A2 F2.5** („Bestimmen Sie die Funktionen $a_{m}$(p), $a_{x}$(p) und r(p) sowie $C_{m}$(p) und $C_{x}$(p)“), dann **F2.6** mit genau der Formel oben."
       }
      ],
      "cards": [],
@@ -48679,7 +48676,7 @@
      "erklaerung": [
       {
        "t": "p",
-       "s": "Idee: Die Störung wirkt wie `−z·(Cₘ(p) + aₘ(p)/K)` am Eingang ([B02](#B02)). Also schalte die **Nachbildung z\\*** (oder z_B) mit **umgekehrtem Vorzeichen** genau dort auf."
+       "s": "Idee: Die Störung wirkt wie $−z·(C_{m}(p) + a_{m}(p)/K)$ am Eingang ([B02](#B02)). Also schalte die **Nachbildung z\\*** (oder $z_{B}$) mit **umgekehrtem Vorzeichen** genau dort auf."
       },
       {
        "t": "table",
@@ -48691,28 +48688,27 @@
         ],
         [
          "**Maßnahme 1** (stationär)",
-         "`+z*·(Cₘ(0) + aₘ(0)/K)`",
+         "$+z*·(C_{m}(0) + a_{m}(0)/K)$",
          "keine **bleibende** Abweichung"
         ],
         [
          "**Maßnahme 2** (dynamisch)",
-         "`+z*·(Cₘ(p) + aₘ(p)/K)`",
+         "$+z*·(C_{m}(p) + a_{m}(p)/K)$",
          "Störung **vollständig** eliminiert"
         ]
        ]
       },
       {
        "t": "p",
-       "s": "Beispiel (Bild in [B01](#B01)): Maßnahme 1 `z*·(1/K + K₂)`, Maßnahme 2 `z*·((1 + pT₂)/K + K₂)`."
+       "s": "Beispiel (Bild in [B01](#B01)): Maßnahme 1 $z*·(1/K + K_{2})$, Maßnahme 2 $z*·((1 + pT_{2})/K + K_{2})$."
       },
       {
        "t": "p",
        "s": "Aufschaltung **am Ausgang des RRG** (hinter K, Signal v): alles mal K:"
       },
       {
-       "t": "code",
-       "lang": "",
-       "s": "v = z*·( K·Cₘ(0) + aₘ(0) )       stationär\nv_dyn = z*·( K·Cₘ(p) + aₘ(p) )    dynamisch"
+       "t": "math",
+       "s": "v & = z*·( K·C_{m}(0) + a_{m}(0) )  stationär \\\\ v_{dyn} & = z*·( K·C_{m}(p) + a_{m}(p) )  dynamisch"
       },
       {
        "t": "p",
@@ -48722,26 +48718,25 @@
      "aufgabe": [
       {
        "t": "p",
-       "s": "Aus [B02](#B02): `Cₘ = K₃`, `aₘ = pT₃`. Gib die Aufschaltung v am Ausgang des RRG an, die die bleibende Abweichung vermeidet, und v_dyn, die z vollständig eliminiert."
+       "s": "Aus [B02](#B02): $C_{m} = K_{3}$, $a_{m} = pT_{3}$. Gib die Aufschaltung v am Ausgang des RRG an, die die bleibende Abweichung vermeidet, und $v_{dyn}$, die z vollständig eliminiert."
       }
      ],
-     "aufgabeMd": "Aus [B02](#B02): `Cₘ = K₃`, `aₘ = pT₃`. Gib die Aufschaltung v am Ausgang des RRG an, die die bleibende Abweichung vermeidet, und v_dyn, die z vollständig eliminiert.",
+     "aufgabeMd": "Aus [B02](#B02): $C_{m} = K_{3}$, $a_{m} = pT_{3}$. Gib die Aufschaltung v am Ausgang des RRG an, die die bleibende Abweichung vermeidet, und $v_{dyn}$, die z vollständig eliminiert.",
      "loesung": [
       {
-       "t": "code",
-       "lang": "",
-       "s": "v     = z_B·( K·K₃ + 0 ) = K·K₃·z_B\nv_dyn = z_B·( K·K₃ + pT₃ )"
+       "t": "math",
+       "s": "v & = z_{B}·( K·K_{3} + 0 ) = K·K_{3}·z_{B} \\\\ v_{dyn} & = z_{B}·( K·K_{3} + pT_{3} )"
       },
       {
        "t": "p",
-       "s": "v_dyn braucht die Ableitung von z_B – deshalb in der Praxis meist nur v."
+       "s": "$v_{dyn}$ braucht die Ableitung von $z_{B}$ – deshalb in der Praxis meist nur v."
       }
      ],
-     "loesungMd": "```\nv     = z_B·( K·K₃ + 0 ) = K·K₃·z_B\nv_dyn = z_B·( K·K₃ + pT₃ )\n```\nv_dyn braucht die Ableitung von z_B – deshalb in der Praxis meist nur v.",
+     "loesungMd": "$$\nv & = z_{B}·( K·K_{3} + 0 ) = K·K_{3}·z_{B} \\\\\nv_{dyn} & = z_{B}·( K·K_{3} + pT_{3} )\n$$\n$v_{dyn}$ braucht die Ableitung von $z_{B}$ – deshalb in der Praxis meist nur v.",
      "klausur": [
       {
        "t": "p",
-       "s": "**H25 A2 F2.10** (v und v_dyn, „Warum … selten angewendet?“), **F22 A2 F2.12**, **H26 A2 F2.9**, **H22 A2 F2.10** (Einfluss eines Begrenzers auf die Aufschaltung)."
+       "s": "**H25 A2 F2.10** (v und $v_{dyn}$, „Warum … selten angewendet?“), **F22 A2 F2.12**, **H26 A2 F2.9**, **H22 A2 F2.10** (Einfluss eines Begrenzers auf die Aufschaltung)."
       }
      ],
      "cards": [],
@@ -48769,53 +48764,52 @@
      "erklaerung": [
       {
        "t": "p",
-       "s": "**Bypass-Integrierer** (überlagerte I-Regelschleife): Die Regeldifferenz `w − x` wird über `1/(pT_By)` integriert und zusätzlich auf die Summierstelle vor K gegeben. Solange `w ≠ x`, läuft der Integrierer weiter – also ist im stationären Zustand **x = w**, egal welche Störung oder Parameterabweichung."
+       "s": "**Bypass-Integrierer** (überlagerte I-Regelschleife): Die Regeldifferenz $w − x$ wird über $1/(pT_{By})$ integriert und zusätzlich auf die Summierstelle vor K gegeben. Solange $w ≠ x$, läuft der Integrierer weiter – also ist im stationären Zustand **x = w**, egal welche Störung oder Parameterabweichung."
       },
       {
        "t": "ul",
        "items": [
         "Vorteil: robust, braucht keine Nachbildung von z.",
-        "Nachteil: Ordnung steigt um 1; T_By beeinflusst das Einschwingen nur in engem Spielraum; Gefahr von **Wind-up** bei Begrenzung ([C01](#C01))."
+        "Nachteil: Ordnung steigt um 1; $T_{By}$ beeinflusst das Einschwingen nur in engem Spielraum; Gefahr von **Wind-up** bei Begrenzung ([C01](#C01))."
        ]
       },
       {
        "t": "p",
-       "s": "**Rückführung hinter der Störgröße**: Statt der Zustandsgröße m wird `m' = m − z` zurückgeführt (gemessen hinter dem Eingriff). Dann wird in Fgz aus `Cₘ + aₘ/K` nur noch `aₘ/K`:"
+       "s": "**Rückführung hinter der Störgröße**: Statt der Zustandsgröße m wird $m' = m − z$ zurückgeführt (gemessen hinter dem Eingriff). Dann wird in Fgz aus $C_{m} + a_{m}/K$ nur noch $a_{m}/K$:"
       },
       {
-       "t": "code",
-       "lang": "",
-       "s": "Fgz,res(p) = −( aₘ(p)/K ) · Fg(p)"
+       "t": "math",
+       "s": "Fgz,res(p) = −( \\frac{a_{m}(p)}{K} ) · Fg(p)"
       },
       {
        "t": "p",
-       "s": "Die bleibende Abweichung verschwindet genau dann, wenn **aₘ(0) = 0**, also wenn **Block 1 integrierendes Verhalten** hat (`1/(pT)`). Praktisch realisierbar nur, wenn `m − z` **messbar** ist (z. B. Kondensatorstrom statt Drosselstrom beim LC-Filter)."
+       "s": "Die bleibende Abweichung verschwindet genau dann, wenn **$a_{m}$(0) = 0**, also wenn **Block 1 integrierendes Verhalten** hat ($1/(pT)$). Praktisch realisierbar nur, wenn $m − z$ **messbar** ist (z. B. Kondensatorstrom statt Drosselstrom beim LC-Filter)."
       }
      ],
      "aufgabe": [
       {
        "t": "ol",
        "items": [
-        "Block 1 ist `1/(pT₃)`. Hilft die Rückführung von `x₃' = x₃ − z`?",
-        "Block 1 ist `1/(1 + pT₂)`. Hilft die Rückführung von `x₂ − z`?"
+        "Block 1 ist $1/(pT_{3})$. Hilft die Rückführung von $x_{3}' = x_{3} − z$?",
+        "Block 1 ist $1/(1 + pT_{2})$. Hilft die Rückführung von $x_{2} − z$?"
        ]
       }
      ],
-     "aufgabeMd": "1. Block 1 ist `1/(pT₃)`. Hilft die Rückführung von `x₃' = x₃ − z`?\n2. Block 1 ist `1/(1 + pT₂)`. Hilft die Rückführung von `x₂ − z`?",
+     "aufgabeMd": "1. Block 1 ist $1/(pT_{3})$. Hilft die Rückführung von $x_{3}' = x_{3} − z$?\n2. Block 1 ist $1/(1 + pT_{2})$. Hilft die Rückführung von $x_{2} − z$?",
      "loesung": [
       {
        "t": "ol",
        "items": [
-        "Ja: `aₘ = pT₃`, `aₘ(0) = 0` → `Fgz,res(0) = 0`, keine bleibende Abweichung.",
-        "Nein: `aₘ(0) = 1` → `Fgz,res(0) = −K_w/K ≠ 0`. Die Abweichung wird nur kleiner (K₂ fällt weg)."
+        "Ja: $a_{m} = pT_{3}$, $a_{m}(0) = 0$ → $Fgz,res(0) = 0$, keine bleibende Abweichung.",
+        "Nein: $a_{m}(0) = 1$ → $Fgz,res(0) = −K_{w}/K ≠ 0$. Die Abweichung wird nur kleiner ($K_{2}$ fällt weg)."
        ]
       }
      ],
-     "loesungMd": "1. Ja: `aₘ = pT₃`, `aₘ(0) = 0` → `Fgz,res(0) = 0`, keine bleibende Abweichung.\n2. Nein: `aₘ(0) = 1` → `Fgz,res(0) = −K_w/K ≠ 0`. Die Abweichung wird nur kleiner (K₂ fällt weg).",
+     "loesungMd": "1. Ja: $a_{m} = pT_{3}$, $a_{m}(0) = 0$ → $Fgz,res(0) = 0$, keine bleibende Abweichung.\n2. Nein: $a_{m}(0) = 1$ → $Fgz,res(0) = −K_{w}/K ≠ 0$. Die Abweichung wird nur kleiner ($K_{2}$ fällt weg).",
      "klausur": [
       {
        "t": "p",
-       "s": "**H25 A2 F2.7** („Lässt sich durch die Rückführung von x₃' = x₃ − z … vermeiden? Praktisch realisierbar?“), **H24 A2 F2.12**, Bypass-I-Regler **F23 A1 F1.10/1.11**, **H24 A2 F2.11**."
+       "s": "**H25 A2 F2.7** („Lässt sich durch die Rückführung von $x_{3}$' = $x_{3}$ − z … vermeiden? Praktisch realisierbar?“), **H24 A2 F2.12**, Bypass-I-Regler **F23 A1 F1.10/1.11**, **H24 A2 F2.11**."
       }
      ],
      "cards": [],
@@ -48836,7 +48830,7 @@
      "ziel": [
       {
        "t": "p",
-       "s": "Einen Störgrößenbeobachter in allgemeiner Form zeichnen und T_I, g₁, g₂ … per Koeffizientenvergleich bestimmen."
+       "s": "Einen Störgrößenbeobachter in allgemeiner Form zeichnen und $T_{I}$, $g_{1}$, $g_{2}$ … per Koeffizientenvergleich bestimmen."
       }
      ],
      "erklaerung": [
@@ -48846,7 +48840,7 @@
       },
       {
        "t": "p",
-       "s": "Voraussetzung: z greift **am Eingang** der beobachteten Teilstrecke an. Diese hat `x/e = 1/a(p)` mit `a(p) = a₁ + a₂p + … + aₙ₊₁pⁿ`."
+       "s": "Voraussetzung: z greift **am Eingang** der beobachteten Teilstrecke an. Diese hat $x/e = 1/a(p)$ mit $a(p) = a_{1} + a_{2}p + … + a_{n+1}p^{n}$."
       },
       {
        "t": "diagram",
@@ -49697,9 +49691,9 @@
       {
        "t": "ul",
        "items": [
-        "Modell der Teilstrecke aus n Integrierern `1/(pTₘ)` mit Rückführungen `a₁, a₂/Tₘ, …, aₙ/Tₘⁿ⁻¹` – mit **`Tₘ = ⁿ√aₙ₊₁`**.",
-        "Fehler `x_B − x` geht über `g₁, g₂/Tₘ, …, gₙ/Tₘⁿ⁻¹` vor die Integrierer (Minus).",
-        "Und über den **Beobachterintegrierer `1/(pT_I)`** an die Stelle, wo z angreift. Sein Ausgang ist **z_B**."
+        "Modell der Teilstrecke aus n Integrierern $1/(pT_{m})$ mit Rückführungen $a_{1}, a_{2}/T_{m}, …, a_{n}/T_{m}^{n−1}$ – mit **$T_{m} = ^{n}√a_{n+1}$**.",
+        "Fehler $x_{B} − x$ geht über $g_{1}, g_{2}/T_{m}, …, g_{n}/T_{m}^{n−1}$ vor die Integrierer (Minus).",
+        "Und über den **Beobachterintegrierer $1/(pT_{I})$** an die Stelle, wo z angreift. Sein Ausgang ist **$z_{B}$**."
        ]
       },
       {
@@ -49707,34 +49701,33 @@
        "s": "Ergebnis (gilt immer, egal wie a(p) aussieht):"
       },
       {
-       "t": "code",
-       "lang": "",
-       "s": "z_B         1\n───  =  ────────────────────────     g(p) = g₁ + g₂p + … + gₙpⁿ⁻¹\n z      1 + pT_I·( a(p) + g(p) )"
+       "t": "math",
+       "s": "\\frac{z_{B}}{z} = \\frac{1}{1 + pT_{I}·( a(p) + g(p) )}   mit   g(p) = g_{1} + g_{2}p + … + g_{n}p^{n−1}"
       },
       {
        "t": "p",
-       "s": "Gleichsetzen mit `1/(1 + pT_B + q₂B p²T_B² + …)`. Der Beobachter ist ein Rechenmodell, also darf **T_B kleiner** als die Streckenzeitkonstanten sein."
+       "s": "Gleichsetzen mit $1/(1 + pT_{B} + q_{2}B p^{2}T_{B}^{2} + …)$. Der Beobachter ist ein Rechenmodell, also darf **$T_{B}$ kleiner** als die Streckenzeitkonstanten sein."
       }
      ],
      "aufgabe": [
       {
        "t": "p",
-       "s": "Teilstrecke `x/e = 1/(1 + pT₁)`, T₁ = 10 ms. Gefordert: `z_B/z = 1/(1 + pT_B + 0,5·p²T_B²)` mit T_B = 1 ms."
+       "s": "Teilstrecke $x/e = 1/(1 + pT_{1})$, $T_{1}$ = 10 ms. Gefordert: $z_{B}/z = 1/(1 + pT_{B} + 0,5·p^{2}T_{B}^{2})$ mit $T_{B}$ = 1 ms."
       },
       {
        "t": "ol",
        "items": [
-        "Tₘ = ?",
-        "Bestimme T_I und g₁."
+        "$T_{m}$ = ?",
+        "Bestimme $T_{I}$ und $g_{1}$."
        ]
       }
      ],
-     "aufgabeMd": "Teilstrecke `x/e = 1/(1 + pT₁)`, T₁ = 10 ms. Gefordert: `z_B/z = 1/(1 + pT_B + 0,5·p²T_B²)` mit T_B = 1 ms.\n1. Tₘ = ?\n2. Bestimme T_I und g₁.",
+     "aufgabeMd": "Teilstrecke $x/e = 1/(1 + pT_{1})$, $T_{1}$ = 10 ms. Gefordert: $z_{B}/z = 1/(1 + pT_{B} + 0,5·p^{2}T_{B}^{2})$ mit $T_{B}$ = 1 ms.\n1. $T_{m}$ = ?\n2. Bestimme $T_{I}$ und $g_{1}$.",
      "loesung": [
       {
        "t": "ol",
        "items": [
-        "`a(p) = 1 + pT₁`, n = 1, `a₁ = 1`, `a₂ = T₁` → `Tₘ = T₁ = 10 ms`."
+        "$a(p) = 1 + pT_{1}$, n = 1, $a_{1} = 1$, $a_{2} = T_{1}$ → $T_{m} = T_{1} = 10 ms$."
        ]
       },
       {
@@ -49742,16 +49735,19 @@
        "s": "2."
       },
       {
-       "t": "code",
-       "lang": "",
-       "s": "z_B/z = 1 / (1 + pT_I(1 + g₁) + p²T_I T₁)\n\np²:  T_I·T₁ = 0,5·T_B²     →  T_I = 0,5·1 ms²/10 ms = 0,05 ms\np¹:  T_I(1 + g₁) = T_B     →  g₁ = T_B/T_I − 1 = 20 − 1 = 19"
+       "t": "math",
+       "s": "\\frac{z_{B}}{z} = \\frac{1}{1 + pT_{I}(1 + g_{1}) + p^{2}T_{I} T_{1}}"
+      },
+      {
+       "t": "math",
+       "s": "p^{2}:  T_{I}·T_{1} & = 0,5·T_{B}^{2}  →  T_{I} = \\frac{0,5·1 ms^{2}}{10 ms} = 0,05 ms \\\\ p^{1}:  T_{I}(1 + g_{1}) & = T_{B}  →  g_{1} = \\frac{T_{B}}{T_{I}} − 1 = 20 − 1 = 19"
       }
      ],
-     "loesungMd": "1. `a(p) = 1 + pT₁`, n = 1, `a₁ = 1`, `a₂ = T₁` → `Tₘ = T₁ = 10 ms`.\n2.\n```\nz_B/z = 1 / (1 + pT_I(1 + g₁) + p²T_I T₁)\n\np²:  T_I·T₁ = 0,5·T_B²     →  T_I = 0,5·1 ms²/10 ms = 0,05 ms\np¹:  T_I(1 + g₁) = T_B     →  g₁ = T_B/T_I − 1 = 20 − 1 = 19\n```",
+     "loesungMd": "1. $a(p) = 1 + pT_{1}$, n = 1, $a_{1} = 1$, $a_{2} = T_{1}$ → $T_{m} = T_{1} = 10 ms$.\n2.\n$$\\frac{z_{B}}{z} = \\frac{1}{1 + pT_{I}(1 + g_{1}) + p^{2}T_{I} T_{1}}$$\n\n$$\np^{2}:  T_{I}·T_{1} & = 0,5·T_{B}^{2}  →  T_{I} = \\frac{0,5·1 ms^{2}}{10 ms} = 0,05 ms \\\\\np^{1}:  T_{I}(1 + g_{1}) & = T_{B}  →  g_{1} = \\frac{T_{B}}{T_{I}} − 1 = 20 − 1 = 19\n$$",
      "klausur": [
       {
        "t": "p",
-       "s": "**H25 A2 F2.8/2.9** (Beobachter zeichnen, Tₘ angeben, z_B/z berechnen), **F24 A2 F2.8/2.9**, **F26 A2 F2.8/2.9/2.10**, **F22 A2 F2.11**, **H22 A2 F2.9**, zeitdiskret **H23 A1 F1.11**."
+       "s": "**H25 A2 F2.8/2.9** (Beobachter zeichnen, $T_{m}$ angeben, $z_{B}$/z berechnen), **F24 A2 F2.8/2.9**, **F26 A2 F2.8/2.9/2.10**, **F22 A2 F2.11**, **H22 A2 F2.9**, zeitdiskret **H23 A1 F1.11**."
       }
      ],
      "cards": [],
@@ -49781,21 +49777,24 @@
      "erklaerung": [
       {
        "t": "p",
-       "s": "Der Regler wird mit **angenommenen** Werten V_y#, T₂# entworfen, die Strecke hat in Wahrheit V_y, T₂. Trick: Schreibe den echten Block als angenommenen Block **plus Fehlerterm** und fasse den Fehler als Störung auf."
+       "s": "Der Regler wird mit **angenommenen** Werten $V_{y#}$, $T_{2}#$ entworfen, die Strecke hat in Wahrheit $V_{y}$, $T_{2}$. Trick: Schreibe den echten Block als angenommenen Block **plus Fehlerterm** und fasse den Fehler als Störung auf."
       },
       {
        "t": "p",
-       "s": "Beispiel PT₁-Block `x₂ = (y − V_y·x₁)/(pT₂)` (aufgelöst: `pT₂·x₂ = y − V_y·x₁`):"
+       "s": "Beispiel $PT_{1}$-Block $x_{2} = (y − V_{y}·x_{1})/(pT_{2})$ (aufgelöst: $pT_{2}·x_{2} = y − V_{y}·x_{1}$):"
       },
       {
-       "t": "code",
-       "lang": "",
-       "s": "pT₂#·x₂ = y − V_y#·x₁ − [ (V_y − V_y#)·x₁ + p(T₂ − T₂#)·x₂ ]\n                         └────── z₁ ──────┘ └───── z₂ ─────┘"
+       "t": "math",
+       "s": "pT_{2}^{\\#}·x_{2} = y − V_{y}^{\\#}·x_{1} − [ z_{1} + z_{2} ]"
+      },
+      {
+       "t": "math",
+       "s": "z_{1} & = (V_{y} − V_{y}^{\\#})·x_{1} \\\\ z_{2} & = p(T_{2} − T_{2}^{\\#})·x_{2}"
       },
       {
        "t": "ul",
        "items": [
-        "`z₁ = (V_y − V_y#)·x₁`, `z₂ = (T₂ − T₂#)·dx₂/dt`, zusammen `z = z₁ + z₂`.",
+        "$z_{1} = (V_{y} − V_{y#})·x_{1}$, $z_{2} = (T_{2} − T_{2}#)·dx_{2}/dt$, zusammen $z = z_{1} + z_{2}$.",
         "Das System mit den **angenommenen** Parametern ist exakt das entworfene. Alles Fremde steckt in z.",
         "Damit funktionieren die bekannten Werkzeuge: Fgz ([B01](#B01)), Beobachter für z ([B05](#B05)), Aufschaltung ([B03](#B03))."
        ]
@@ -49808,26 +49807,25 @@
      "aufgabe": [
       {
        "t": "p",
-       "s": "Der Block `x = y/(Kₓ + pT₁)` wird mit Kₓ# = 0,5 ausgelegt, tatsächlich ist Kₓ = 0,6. Schreibe die Strecke als angenommene Strecke mit Störung z und gib z an. Wie wirkt z stationär, wenn x = 1?"
+       "s": "Der Block $x = y/(K_{x} + pT_{1})$ wird mit $K_{x}#$ = 0,5 ausgelegt, tatsächlich ist $K_{x}$ = 0,6. Schreibe die Strecke als angenommene Strecke mit Störung z und gib z an. Wie wirkt z stationär, wenn x = 1?"
       }
      ],
-     "aufgabeMd": "Der Block `x = y/(Kₓ + pT₁)` wird mit Kₓ# = 0,5 ausgelegt, tatsächlich ist Kₓ = 0,6. Schreibe die Strecke als angenommene Strecke mit Störung z und gib z an. Wie wirkt z stationär, wenn x = 1?",
+     "aufgabeMd": "Der Block $x = y/(K_{x} + pT_{1})$ wird mit $K_{x}#$ = 0,5 ausgelegt, tatsächlich ist $K_{x}$ = 0,6. Schreibe die Strecke als angenommene Strecke mit Störung z und gib z an. Wie wirkt z stationär, wenn x = 1?",
      "loesung": [
       {
-       "t": "code",
-       "lang": "",
-       "s": "pT₁·x = y − Kₓ·x = y − Kₓ#·x − (Kₓ − Kₓ#)·x\nz = (Kₓ − Kₓ#)·x = 0,1·x"
+       "t": "math",
+       "s": "pT_{1}·x & = y − K_{x}·x = y − K_{x}#·x − (K_{x} − K_{x}#)·x \\\\ z & = (K_{x} − K_{x}#)·x = 0,1·x"
       },
       {
        "t": "p",
        "s": "Bei x = 1 wirkt eine konstante Störung z = 0,1 am Eingang des Blocks – ohne Gegenmaßnahme entsteht eine bleibende Abweichung."
       }
      ],
-     "loesungMd": "```\npT₁·x = y − Kₓ·x = y − Kₓ#·x − (Kₓ − Kₓ#)·x\nz = (Kₓ − Kₓ#)·x = 0,1·x\n```\nBei x = 1 wirkt eine konstante Störung z = 0,1 am Eingang des Blocks – ohne Gegenmaßnahme entsteht eine bleibende Abweichung.",
+     "loesungMd": "$$\npT_{1}·x & = y − K_{x}·x = y − K_{x}#·x − (K_{x} − K_{x}#)·x \\\\\nz & = (K_{x} − K_{x}#)·x = 0,1·x\n$$\nBei x = 1 wirkt eine konstante Störung z = 0,1 am Eingang des Blocks – ohne Gegenmaßnahme entsteht eine bleibende Abweichung.",
      "klausur": [
       {
        "t": "p",
-       "s": "**H25 A2 F2.4** („Zeichnen Sie … so um, dass die Parameterschwankungen von V_y und T₂ als Störgrößen z₁ und z₂ … dargestellt werden“), **H23 A1 F1.10** (betriebspunktabhängiger Parameter), **F22 A2 F2.10** (modifizierte Störgröße z')."
+       "s": "**H25 A2 F2.4** („Zeichnen Sie … so um, dass die Parameterschwankungen von $V_{y}$ und $T_{2}$ als Störgrößen $z_{1}$ und $z_{2}$ … dargestellt werden“), **H23 A1 F1.10** (betriebspunktabhängiger Parameter), **F22 A2 F2.10** (modifizierte Störgröße z')."
       }
      ],
      "cards": [],
@@ -49874,11 +49872,11 @@
       },
       {
        "t": "p",
-       "s": "**Anti-Wind-up**: Den Integrierer anhalten bzw. zurückführen, solange das Stellglied in Begrenzung ist (z. B. Differenz `y_soll − y_begrenzt` auf den Integrierer zurückkoppeln)."
+       "s": "**Anti-Wind-up**: Den Integrierer anhalten bzw. zurückführen, solange das Stellglied in Begrenzung ist (z. B. Differenz $y_{soll} − y_{begrenzt}$ auf den Integrierer zurückkoppeln)."
       },
       {
        "t": "p",
-       "s": "Prüfen, ob linear bleibt: y_max ([A09](#A09)) mit der Stellreserve vergleichen."
+       "s": "Prüfen, ob linear bleibt: $y_{max}$ ([A09](#A09)) mit der Stellreserve vergleichen."
       }
      ],
      "aufgabe": [
@@ -49899,12 +49897,12 @@
       {
        "t": "ol",
        "items": [
-        "Nein: `y(0⁺) = K = 10 > 5` → Begrenzung.",
-        "x steigt langsamer als geplant (nur y = 5 wirkt). Der Bypass-Integrierer integriert in dieser Zeit `w − x > 0` weiter auf. Wenn das Stellglied die Begrenzung verlässt, ist sein Wert zu groß → x schwingt über, bis der Integrierer wieder abgebaut ist. Abhilfe: Anti-Wind-up."
+        "Nein: $y(0^{+}) = K = 10 > 5$ → Begrenzung.",
+        "x steigt langsamer als geplant (nur y = 5 wirkt). Der Bypass-Integrierer integriert in dieser Zeit $w − x > 0$ weiter auf. Wenn das Stellglied die Begrenzung verlässt, ist sein Wert zu groß → x schwingt über, bis der Integrierer wieder abgebaut ist. Abhilfe: Anti-Wind-up."
        ]
       }
      ],
-     "loesungMd": "1. Nein: `y(0⁺) = K = 10 > 5` → Begrenzung.\n2. x steigt langsamer als geplant (nur y = 5 wirkt). Der Bypass-Integrierer integriert in dieser Zeit `w − x > 0` weiter auf. Wenn das Stellglied die Begrenzung verlässt, ist sein Wert zu groß → x schwingt über, bis der Integrierer wieder abgebaut ist. Abhilfe: Anti-Wind-up.",
+     "loesungMd": "1. Nein: $y(0^{+}) = K = 10 > 5$ → Begrenzung.\n2. x steigt langsamer als geplant (nur y = 5 wirkt). Der Bypass-Integrierer integriert in dieser Zeit $w − x > 0$ weiter auf. Wenn das Stellglied die Begrenzung verlässt, ist sein Wert zu groß → x schwingt über, bis der Integrierer wieder abgebaut ist. Abhilfe: Anti-Wind-up.",
      "klausur": [
       {
        "t": "p",
@@ -50244,16 +50242,15 @@
       },
       {
        "t": "p",
-       "s": "Nur x wird erfasst, das Stellglied kennt nur y₁ und y₂ (verlustarm in der Leistungselektronik). Stabilität nach Ljapunow: P-Regler mit **k → ∞** betrachten. Strecke:"
+       "s": "Nur x wird erfasst, das Stellglied kennt nur $y_{1}$ und $y_{2}$ (verlustarm in der Leistungselektronik). Stabilität nach Ljapunow: P-Regler mit **k → ∞** betrachten. Strecke:"
       },
       {
-       "t": "code",
-       "lang": "",
-       "s": "Fs(p) = b(p)/a(p) = (b₁ + b₂p + … + bₘ₊₁pᵐ) / (a₁ + a₂p + … + aₙ₊₁pⁿ)\nd₀ = bₘ₊₁/aₙ₊₁        d₁ = (bₘ − d₀·aₙ)/aₙ₊₁"
+       "t": "math",
+       "s": "Fs(p) & = \\frac{b(p)}{a(p)} = \\frac{b_{1} + b_{2}p + … + b_{m+1}p^{m}}{a_{1} + a_{2}p + … + a_{n+1}p^{n}} \\\\ d_{0} & = \\frac{b_{m+1}}{a_{n+1}}  d_{1} = \\frac{b_{m} − d_{0}·a_{n}}{a_{n+1}}"
       },
       {
        "t": "p",
-       "s": "**K.-o.-Kriterien**: `n − m ≥ 3` → nie stabil. Eine Nullstelle von b(p) mit Re > 0 → nie stabil."
+       "s": "**K.-o.-Kriterien**: $n − m ≥ 3$ → nie stabil. Eine Nullstelle von b(p) mit Re > 0 → nie stabil."
       },
       {
        "t": "table",
@@ -50266,7 +50263,7 @@
         [
          "1",
          "alle Nullstellen von b(p) mit Re < 0, oder b(p) = 1",
-         "n−m = 1: `d₀ > 0`; n−m = 2: `d₀ > 0` und `d₁ < 0`"
+         "n−m = 1: $d_{0} > 0$; n−m = 2: $d_{0} > 0$ und $d_{1} < 0$"
         ],
         [
          "2",
@@ -50276,7 +50273,7 @@
         [
          "3",
          "eine Nullstelle genau bei p = 0",
-         "es gibt ein q (−∞ < q < ∞), sodass `(1 + q·jω)·Fs(jω)` für alle ω keinen negativen Realteil hat"
+         "es gibt ein q (−∞ < q < ∞), sodass $(1 + q·jω)·Fs(jω)$ für alle ω keinen negativen Realteil hat"
         ]
        ]
       },
@@ -50289,31 +50286,30 @@
       {
        "t": "ol",
        "items": [
-        "`Fs(p) = (1 + pT₂) / (1 + Vₓ + p(T₂ + VₓT₃) + p²T₂T₃)`. Stabil?",
-        "`Fs(p) = 1 / (1 + Vₓ + p(T₂ + VₓT₃) + p²T₂T₃)`. Stabil?"
+        "$Fs(p) = (1 + pT_{2}) / (1 + V_{x} + p(T_{2} + V_{x}T_{3}) + p^{2}T_{2}T_{3})$. Stabil?",
+        "$Fs(p) = 1 / (1 + V_{x} + p(T_{2} + V_{x}T_{3}) + p^{2}T_{2}T_{3})$. Stabil?"
        ]
       }
      ],
-     "aufgabeMd": "1. `Fs(p) = (1 + pT₂) / (1 + Vₓ + p(T₂ + VₓT₃) + p²T₂T₃)`. Stabil?\n2. `Fs(p) = 1 / (1 + Vₓ + p(T₂ + VₓT₃) + p²T₂T₃)`. Stabil?",
+     "aufgabeMd": "1. $Fs(p) = (1 + pT_{2}) / (1 + V_{x} + p(T_{2} + V_{x}T_{3}) + p^{2}T_{2}T_{3})$. Stabil?\n2. $Fs(p) = 1 / (1 + V_{x} + p(T_{2} + V_{x}T_{3}) + p^{2}T_{2}T_{3})$. Stabil?",
      "loesung": [
       {
        "t": "ol",
        "items": [
-        "Nullstelle `p = −1/T₂` (Re < 0) → Kriterium 1. m = 1, n = 2, n − m = 1: `d₀ = b₂/a₃ = T₂/(T₂T₃) = 1/T₃ > 0` → **stabil**.",
-        "b(p) = 1 → Kriterium 1, m = 0, n − m = 2. Es gibt kein b₀, also bₘ = 0:"
+        "Nullstelle $p = −1/T_{2}$ (Re < 0) → Kriterium 1. m = 1, n = 2, n − m = 1: $d_{0} = b_{2}/a_{3} = T_{2}/(T_{2}T_{3}) = 1/T_{3} > 0$ → **stabil**.",
+        "b(p) = 1 → Kriterium 1, m = 0, n − m = 2. Es gibt kein $b_{0}$, also $b_{m}$ = 0:"
        ]
       },
       {
-       "t": "code",
-       "lang": "",
-       "s": "d₀ = b₁/a₃ = 1/(T₂T₃) > 0\nd₁ = (0 − d₀·a₂)/a₃ = −(T₂ + VₓT₃)/(T₂T₃)² < 0"
+       "t": "math",
+       "s": "d_{0} & = \\frac{b_{1}}{a_{3}} = \\frac{1}{T_{2}T_{3}} > 0 \\\\ d_{1} & = \\frac{0 − d_{0}·a_{2}}{a_{3}} = −\\frac{T_{2} + V_{x}T_{3}}{(T_{2}T_{3})^{2}} < 0"
       },
       {
        "t": "p",
        "s": "→ **stabil** (beide Bedingungen erfüllt). Aber n − m = 2 → nicht unmittelbar einschwingend ([C03](#C03))."
       }
      ],
-     "loesungMd": "1. Nullstelle `p = −1/T₂` (Re < 0) → Kriterium 1. m = 1, n = 2, n − m = 1:\n   `d₀ = b₂/a₃ = T₂/(T₂T₃) = 1/T₃ > 0` → **stabil**.\n2. b(p) = 1 → Kriterium 1, m = 0, n − m = 2. Es gibt kein b₀, also bₘ = 0:\n```\nd₀ = b₁/a₃ = 1/(T₂T₃) > 0\nd₁ = (0 − d₀·a₂)/a₃ = −(T₂ + VₓT₃)/(T₂T₃)² < 0\n```\n   → **stabil** (beide Bedingungen erfüllt). Aber n − m = 2 → nicht unmittelbar einschwingend ([C03](#C03)).",
+     "loesungMd": "1. Nullstelle $p = −1/T_{2}$ (Re < 0) → Kriterium 1. m = 1, n = 2, n − m = 1:\n   $d_{0} = b_{2}/a_{3} = T_{2}/(T_{2}T_{3}) = 1/T_{3} > 0$ → **stabil**.\n2. b(p) = 1 → Kriterium 1, m = 0, n − m = 2. Es gibt kein $b_{0}$, also $b_{m}$ = 0:\n$$\nd_{0} & = \\frac{b_{1}}{a_{3}} = \\frac{1}{T_{2}T_{3}} > 0 \\\\\nd_{1} & = \\frac{0 − d_{0}·a_{2}}{a_{3}} = −\\frac{T_{2} + V_{x}T_{3}}{(T_{2}T_{3})^{2}} < 0\n$$\n   → **stabil** (beide Bedingungen erfüllt). Aber n − m = 2 → nicht unmittelbar einschwingend ([C03](#C03)).",
      "klausur": [
       {
        "t": "p",
@@ -50349,9 +50345,8 @@
        "s": "**Unmittelbar einschwingend** = der Sollwert wird schnellstmöglich erreicht (Stellglied bleibt in einer Stellung, bis x = w, dann Gleiten). Bedingungen:"
       },
       {
-       "t": "code",
-       "lang": "",
-       "s": "n − m = 1     und     bₘ₊₁/aₙ₊₁ > 0     und     ausreichende Stellreserve"
+       "t": "math",
+       "s": "n − m = 1  und  \\frac{b_{m+1}}{a_{n+1}} > 0  und  ausreichende Stellreserve"
       },
       {
        "t": "p",
@@ -50359,16 +50354,15 @@
       },
       {
        "t": "p",
-       "s": "**Stellreserve**: Damit x den Wert w überhaupt halten kann, muss es eine konstante Stellgröße geben, die x = w ergibt – und sie muss zwischen y₂ und y₁ liegen. Endwertsatz:"
+       "s": "**Stellreserve**: Damit x den Wert w überhaupt halten kann, muss es eine konstante Stellgröße geben, die x = w ergibt – und sie muss zwischen $y_{2}$ und $y_{1}$ liegen. Endwertsatz:"
       },
       {
-       "t": "code",
-       "lang": "",
-       "s": "x_stat = Fs(0)·y_stell   →   y_stell = w / Fs(0)"
+       "t": "math",
+       "s": "x_{stat} = Fs(0)·y_{stell}  →  y_{stell} = \\frac{w}{Fs(0)}"
       },
       {
        "t": "p",
-       "s": "Anwendung: Ein unmittelbar einschwingender **unterlagerter** Zweipunktregler (z. B. für den Kondensatorstrom i_C) ist praktisch sofort eingeschwungen. Für den überlagerten Regler ist er dann einfach ein Block „x_innen = w_innen“, das vereinfacht den Entwurf stark."
+       "s": "Anwendung: Ein unmittelbar einschwingender **unterlagerter** Zweipunktregler (z. B. für den Kondensatorstrom $i_{C}$) ist praktisch sofort eingeschwungen. Für den überlagerten Regler ist er dann einfach ein Block „$x_{innen}$ = $w_{innen}$“, das vereinfacht den Entwurf stark."
       },
       {
        "t": "p",
@@ -50378,7 +50372,7 @@
      "aufgabe": [
       {
        "t": "p",
-       "s": "`Fs3(p) = (1 + pT₂) / (1 + Vₓ + p(T₂ + VₓT₃) + p²T₂T₃)`, Vₓ = 0,5. Sollwert w₃ = 3."
+       "s": "$Fs3(p) = (1 + pT_{2}) / (1 + V_{x} + p(T_{2} + V_{x}T_{3}) + p^{2}T_{2}T_{3})$, $V_{x}$ = 0,5. Sollwert $w_{3}$ = 3."
       },
       {
        "t": "ol",
@@ -50388,17 +50382,17 @@
        ]
       }
      ],
-     "aufgabeMd": "`Fs3(p) = (1 + pT₂) / (1 + Vₓ + p(T₂ + VₓT₃) + p²T₂T₃)`, Vₓ = 0,5. Sollwert w₃ = 3.\n1. Unmittelbar einschwingend?\n2. Welche Stellgröße braucht man mindestens?",
+     "aufgabeMd": "$Fs3(p) = (1 + pT_{2}) / (1 + V_{x} + p(T_{2} + V_{x}T_{3}) + p^{2}T_{2}T_{3})$, $V_{x}$ = 0,5. Sollwert $w_{3}$ = 3.\n1. Unmittelbar einschwingend?\n2. Welche Stellgröße braucht man mindestens?",
      "loesung": [
       {
        "t": "ol",
        "items": [
-        "n − m = 2 − 1 = 1 und `b₂/a₃ = T₂/(T₂T₃) = 1/T₃ > 0` → ja (bei genügend Stellreserve).",
-        "`Fs3(0) = 1/(1 + Vₓ)` → `y_stell = 3·(1 + 0,5) = 4,5`. Das Stellglied muss also mindestens 4,5 liefern können."
+        "n − m = 2 − 1 = 1 und $b_{2}/a_{3} = T_{2}/(T_{2}T_{3}) = 1/T_{3} > 0$ → ja (bei genügend Stellreserve).",
+        "$Fs3(0) = 1/(1 + V_{x})$ → $y_{stell} = 3·(1 + 0,5) = 4,5$. Das Stellglied muss also mindestens 4,5 liefern können."
        ]
       }
      ],
-     "loesungMd": "1. n − m = 2 − 1 = 1 und `b₂/a₃ = T₂/(T₂T₃) = 1/T₃ > 0` → ja (bei genügend Stellreserve).\n2. `Fs3(0) = 1/(1 + Vₓ)` → `y_stell = 3·(1 + 0,5) = 4,5`. Das Stellglied muss also mindestens 4,5 liefern können.",
+     "loesungMd": "1. n − m = 2 − 1 = 1 und $b_{2}/a_{3} = T_{2}/(T_{2}T_{3}) = 1/T_{3} > 0$ → ja (bei genügend Stellreserve).\n2. $Fs3(0) = 1/(1 + V_{x})$ → $y_{stell} = 3·(1 + 0,5) = 4,5$. Das Stellglied muss also mindestens 4,5 liefern können.",
      "klausur": [
       {
        "t": "p",
@@ -50443,38 +50437,38 @@
         ],
         [
          "invertierender Verstärker",
-         "R₁ in, R₂ Rückkopplung",
-         "`u_q = −(R₂/R₁)·u_e`"
+         "$R_{1}$ in, $R_{2}$ Rückkopplung",
+         "$u_{q} = −(R_{2}/R_{1})·u_{e}$"
         ],
         [
          "Summierer (invertierend)",
-         "R₁…Rₙ in, R_g Rückk.",
-         "`u_q = −Σ (R_g/Rᵢ)·u_eᵢ`"
+         "$R_{1}$…$R_{n}$ in, $R_{g}$ Rückk.",
+         "$u_{q} = −Σ (R_{g}/R_{i})·u_{e}_{i}$"
         ],
         [
          "Integrator",
          "R in, C Rückk.",
-         "`u_q = −u_e/(pRC)`"
+         "$u_{q} = −u_{e}/(pRC)$"
         ],
         [
          "PI-Glied",
-         "R₁ in, R₂ + C in Reihe Rückk.",
-         "`u_q = −(R₂/R₁ + 1/(pR₁C))·u_e`"
+         "$R_{1}$ in, $R_{2}$ + C in Reihe Rückk.",
+         "$u_{q} = −(R_{2}/R_{1} + 1/(pR_{1}C))·u_{e}$"
         ],
         [
-         "PT₁-Glied",
-         "R₁ in, R₂ ∥ C Rückk.",
-         "`u_q = −(R₂/R₁)/(1 + pR₂C)·u_e`"
+         "$PT_{1}$-Glied",
+         "$R_{1}$ in, $R_{2}$ ∥ C Rückk.",
+         "$u_{q} = −(R_{2}/R_{1})/(1 + pR_{2}C)·u_{e}$"
         ],
         [
          "gewichteter Differenzverstärker",
-         "R₃/R₄ am −, R₁/R₂ am +",
-         "`u_q = R₂(R₃+R₄)/(R₃(R₁+R₂))·u_e1 − (R₄/R₃)·u_e2`"
+         "$R_{3}$/$R_{4}$ am −, $R_{1}$/$R_{2}$ am +",
+         "$u_{q} = R_{2}(R_{3}+R_{4})/(R_{3}(R_{1}+R_{2}))·u_{e1} − (R_{4}/R_{3})·u_{e2}$"
         ],
         [
          "Hystereseglied (nicht invertierend)",
-         "R_e in an +, R_m Rückk.",
-         "Schwellen `u_e↓ = −(R_e/R_m)U₊`, `u_e↑ = (R_e/R_m)U₋`"
+         "$R_{e}$ in an +, $R_{m}$ Rückk.",
+         "Schwellen $u_{e}↓ = −(R_{e}/R_{m})U_{+}$, $u_{e}↑ = (R_{e}/R_{m})U_{−}$"
         ]
        ]
       },
@@ -50487,7 +50481,7 @@
        "items": [
         "Jede invertierende Stufe dreht das Vorzeichen. **Gerade** Anzahl → positiv.",
         "Ein Minus aus der Schaltung kann eine Minus-Summierstelle ersetzen: Summierer mit einem Eingang, der schon negativ ist.",
-        "Zur Not am Ende ein **Inverter** (R₂ = R₁)."
+        "Zur Not am Ende ein **Inverter** ($R_{2}$ = $R_{1}$)."
        ]
       },
       {
@@ -50498,17 +50492,17 @@
      "aufgabe": [
       {
        "t": "p",
-       "s": "Welche OP-Schaltung realisiert `x₂ = y/(1 + pT₂)` und welches Vorzeichen hat ihr Ausgang? Wie bekommst du +x₂?"
+       "s": "Welche OP-Schaltung realisiert $x_{2} = y/(1 + pT_{2})$ und welches Vorzeichen hat ihr Ausgang? Wie bekommst du +$x_{2}$?"
       }
      ],
-     "aufgabeMd": "Welche OP-Schaltung realisiert `x₂ = y/(1 + pT₂)` und welches Vorzeichen hat ihr Ausgang? Wie bekommst du +x₂?",
+     "aufgabeMd": "Welche OP-Schaltung realisiert $x_{2} = y/(1 + pT_{2})$ und welches Vorzeichen hat ihr Ausgang? Wie bekommst du +$x_{2}$?",
      "loesung": [
       {
        "t": "p",
-       "s": "PT₁-Glied: Eingangswiderstand R₁, Rückkopplung R₂ parallel C mit `R₂/R₁ = 1` und `R₂C = T₂`. Der Ausgang ist `−x₂`. Für +x₂ eine invertierende Stufe mit R₂ = R₁ nachschalten – oder −x₂ direkt in eine folgende invertierende Stufe geben, die das Vorzeichen wieder umdreht."
+       "s": "$PT_{1}$-Glied: Eingangswiderstand $R_{1}$, Rückkopplung $R_{2}$ parallel C mit $R_{2}/R_{1} = 1$ und $R_{2}C = T_{2}$. Der Ausgang ist $−x_{2}$. Für +$x_{2}$ eine invertierende Stufe mit $R_{2}$ = $R_{1}$ nachschalten – oder −$x_{2}$ direkt in eine folgende invertierende Stufe geben, die das Vorzeichen wieder umdreht."
       }
      ],
-     "loesungMd": "PT₁-Glied: Eingangswiderstand R₁, Rückkopplung R₂ parallel C mit `R₂/R₁ = 1` und `R₂C = T₂`. Der Ausgang ist `−x₂`. Für +x₂ eine invertierende Stufe mit R₂ = R₁ nachschalten – oder −x₂ direkt in eine folgende invertierende Stufe geben, die das Vorzeichen wieder umdreht.",
+     "loesungMd": "$PT_{1}$-Glied: Eingangswiderstand $R_{1}$, Rückkopplung $R_{2}$ parallel C mit $R_{2}/R_{1} = 1$ und $R_{2}C = T_{2}$. Der Ausgang ist $−x_{2}$. Für +$x_{2}$ eine invertierende Stufe mit $R_{2}$ = $R_{1}$ nachschalten – oder −$x_{2}$ direkt in eine folgende invertierende Stufe geben, die das Vorzeichen wieder umdreht.",
      "klausur": [
       {
        "t": "p",
@@ -50550,19 +50544,40 @@
        "t": "ol",
        "items": [
         "BSB in **Integrierer + Summierstellen + Faktoren** zerlegen ([A04](#A04)). Jeder Integrierer mit seiner Summierstelle wird **ein** OP: Summier-Integrator (mehrere Eingangswiderstände, C in der Rückkopplung).",
-        "Ein PT₁ mit Rückführung auf sich selbst = Integrator + Widerstand parallel zu C.",
+        "Ein $PT_{1}$ mit Rückführung auf sich selbst = Integrator + Widerstand parallel zu C.",
         "Vorzeichen Stufe für Stufe notieren (−, +, −, …). Wo ein Signal mit dem falschen Vorzeichen gebraucht wird: das Vorzeichen der vorigen Stufe nutzen oder einen Inverter einsetzen.",
-        "Rückführungen (z. B. Vₓ·x) als **zusätzlichen Eingangswiderstand** am Summierknoten einer früheren Stufe; die Größe des Widerstands stellt den Faktor ein."
+        "Rückführungen (z. B. $V_{x}$·x) als **zusätzlichen Eingangswiderstand** am Summierknoten einer früheren Stufe; die Größe des Widerstands stellt den Faktor ein."
        ]
       },
       {
        "t": "p",
-       "s": "Beispiel `x₃ = (y − Vₓ·x₁)/(pT₃)`, `x₁ = x₃/(pT₁)`:"
+       "s": "Beispiel $x_{3} = (y − V_{x}·x_{1})/(pT_{3})$, $x_{1} = x_{3}/(pT_{1})$:"
       },
       {
-       "t": "code",
-       "lang": "",
-       "s": "OP1  Summier-Integrator, Eingänge y (R_a) und −x₁ (R_b), C₁:\n     u₁ = −( y/(pR_aC₁) + (−x₁)/(pR_bC₁) ) = −(y − Vₓx₁)/(pT₃) = −x₃\n     mit R_aC₁ = T₃ und R_bC₁ = T₃/Vₓ\nOP2  Integrator, Eingang u₁ = −x₃, RC₂ = T₁:\n     u₂ = −(−x₃)/(pT₁) = +x₁      ← Regelgröße, vorzeichenrichtig\nOP3  Inverter (R = R):  u₃ = −x₁  → zurück an den Eingang R_b von OP1"
+       "t": "ul",
+       "items": [
+        "**OP1** Summier-Integrator, Eingänge y (über $R_{a}$) und −$x_{1}$ (über $R_{b}$), Kondensator $C_{1}$, mit $R_{a}C_{1} = T_{3}$ und $R_{b}C_{1} = T_{3}/V_{x}$:"
+       ]
+      },
+      {
+       "t": "math",
+       "s": "u_{1} = −\\left( \\frac{y}{pR_{a}C_{1}} + \\frac{−x_{1}}{pR_{b}C_{1}} \\right) = −\\frac{y − V_{x}x_{1}}{pT_{3}} = −x_{3}"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "**OP2** Integrator, Eingang $u_{1} = −x_{3}$, $RC_{2} = T_{1}$:"
+       ]
+      },
+      {
+       "t": "math",
+       "s": "u_{2} = −\\frac{−x_{3}}{pT_{1}} = +x_{1}   \\text{(Regelgröße, vorzeichenrichtig)}"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "**OP3** Inverter (R = R): $u_{3} = −x_{1}$, zurück an den Eingang $R_{b}$ von OP1."
+       ]
       },
       {
        "t": "p",
@@ -50572,17 +50587,17 @@
      "aufgabe": [
       {
        "t": "p",
-       "s": "Bilde `x = y/(1 + pT)` mit genau **einem** OP nach. Welches Vorzeichen hat der Ausgang, und was tust du, wenn +x gefordert ist, aber kein weiterer OP erlaubt ist?"
+       "s": "Bilde $x = y/(1 + pT)$ mit genau **einem** OP nach. Welches Vorzeichen hat der Ausgang, und was tust du, wenn +x gefordert ist, aber kein weiterer OP erlaubt ist?"
       }
      ],
-     "aufgabeMd": "Bilde `x = y/(1 + pT)` mit genau **einem** OP nach. Welches Vorzeichen hat der Ausgang, und was tust du, wenn +x gefordert ist, aber kein weiterer OP erlaubt ist?",
+     "aufgabeMd": "Bilde $x = y/(1 + pT)$ mit genau **einem** OP nach. Welches Vorzeichen hat der Ausgang, und was tust du, wenn +x gefordert ist, aber kein weiterer OP erlaubt ist?",
      "loesung": [
       {
        "t": "p",
-       "s": "Invertierendes PT₁: R₁ in, R₂ ∥ C, `R₂ = R₁`, `R₂C = T`. Ausgang `−x`. Ohne weiteren OP: das Eingangssignal **−y** verwenden (falls verfügbar), denn `−(−y)/(1 + pT) = +x`. Sonst braucht man einen Inverter."
+       "s": "Invertierendes $PT_{1}$: $R_{1}$ in, $R_{2}$ ∥ C, $R_{2} = R_{1}$, $R_{2}C = T$. Ausgang $−x$. Ohne weiteren OP: das Eingangssignal **−y** verwenden (falls verfügbar), denn $−(−y)/(1 + pT) = +x$. Sonst braucht man einen Inverter."
       }
      ],
-     "loesungMd": "Invertierendes PT₁: R₁ in, R₂ ∥ C, `R₂ = R₁`, `R₂C = T`. Ausgang `−x`. Ohne weiteren OP: das Eingangssignal **−y** verwenden (falls verfügbar), denn `−(−y)/(1 + pT) = +x`. Sonst braucht man einen Inverter.",
+     "loesungMd": "Invertierendes $PT_{1}$: $R_{1}$ in, $R_{2}$ ∥ C, $R_{2} = R_{1}$, $R_{2}C = T$. Ausgang $−x$. Ohne weiteren OP: das Eingangssignal **−y** verwenden (falls verfügbar), denn $−(−y)/(1 + pT) = +x$. Sonst braucht man einen Inverter.",
      "klausur": [
       {
        "t": "p",
@@ -50613,7 +50628,7 @@
      "erklaerung": [
       {
        "t": "p",
-       "s": "Ein digitales RRG (µC, FPGA) arbeitet **zeitdiskret**: alle T_A (Abtastzeit) wird x abgetastet (**Abtasteinheit A**), y berechnet und über ein **Sample & Hold (S&H)** als Treppenfunktion ausgegeben. Die Wertdiskretisierung (AD-Wandler) wird vernachlässigt."
+       "s": "Ein digitales RRG (µC, FPGA) arbeitet **zeitdiskret**: alle $T_{A}$ (Abtastzeit) wird x abgetastet (**Abtasteinheit A**), y berechnet und über ein **Sample & Hold (S&H)** als Treppenfunktion ausgegeben. Die Wertdiskretisierung (AD-Wandler) wird vernachlässigt."
       },
       {
        "t": "table",
@@ -50645,9 +50660,8 @@
        "s": "**Quasi-kontinuierlicher Entwurf**: Die Einstellparameter wie im analogen Fall berechnen und einfach übernehmen. Zulässig nur, wenn"
       },
       {
-       "t": "code",
-       "lang": "",
-       "s": "T_A < T_min/10       (T_min = kleinste Zeitkonstante des Regelsystems)"
+       "t": "math",
+       "s": "T_{A} < \\frac{T_{min}}{10}  (T_{min} = kleinste Zeitkonstante des Regelsystems)"
       },
       {
        "t": "p",
@@ -50655,23 +50669,23 @@
       },
       {
        "t": "p",
-       "s": "**z-Transformation**: `z = e^(pT_A)`. Eine Multiplikation mit `z⁻¹` heißt **ein Abtastschritt Verzögerung**. Endwert: p = 0 ↔ **z = 1**."
+       "s": "**z-Transformation**: $z = e^{pT_{A}}$. Eine Multiplikation mit $z^{−1}$ heißt **ein Abtastschritt Verzögerung**. Endwert: p = 0 ↔ **z = 1**."
       }
      ],
      "aufgabe": [
       {
        "t": "p",
-       "s": "Das kontinuierliche Regelsystem hat T = 1 ms, die Strecke hat T₁ = 0,36 ms und T₂ = 1,5 ms. Ist ein quasi-kontinuierlicher Entwurf mit T_A = 250 µs zulässig? Wie groß darf T_A höchstens sein?"
+       "s": "Das kontinuierliche Regelsystem hat T = 1 ms, die Strecke hat $T_{1}$ = 0,36 ms und $T_{2}$ = 1,5 ms. Ist ein quasi-kontinuierlicher Entwurf mit $T_{A}$ = 250 µs zulässig? Wie groß darf $T_{A}$ höchstens sein?"
       }
      ],
-     "aufgabeMd": "Das kontinuierliche Regelsystem hat T = 1 ms, die Strecke hat T₁ = 0,36 ms und T₂ = 1,5 ms. Ist ein quasi-kontinuierlicher Entwurf mit T_A = 250 µs zulässig? Wie groß darf T_A höchstens sein?",
+     "aufgabeMd": "Das kontinuierliche Regelsystem hat T = 1 ms, die Strecke hat $T_{1}$ = 0,36 ms und $T_{2}$ = 1,5 ms. Ist ein quasi-kontinuierlicher Entwurf mit $T_{A}$ = 250 µs zulässig? Wie groß darf $T_{A}$ höchstens sein?",
      "loesung": [
       {
        "t": "p",
-       "s": "Kleinste Zeitkonstante: 0,36 ms → `T_A < 36 µs`. Mit 250 µs ist die Voraussetzung **nicht** erfüllt; man muss zeitdiskret entwerfen ([E04](#E04), [E05](#E05))."
+       "s": "Kleinste Zeitkonstante: 0,36 ms → $T_{A} < 36 µs$. Mit 250 µs ist die Voraussetzung **nicht** erfüllt; man muss zeitdiskret entwerfen ([E04](#E04), [E05](#E05))."
       }
      ],
-     "loesungMd": "Kleinste Zeitkonstante: 0,36 ms → `T_A < 36 µs`. Mit 250 µs ist die Voraussetzung **nicht** erfüllt; man muss zeitdiskret entwerfen ([E04](#E04), [E05](#E05)).",
+     "loesungMd": "Kleinste Zeitkonstante: 0,36 ms → $T_{A} < 36 µs$. Mit 250 µs ist die Voraussetzung **nicht** erfüllt; man muss zeitdiskret entwerfen ([E04](#E04), [E05](#E05)).",
      "klausur": [
       {
        "t": "p",
@@ -50692,7 +50706,7 @@
     {
      "id": "E02",
      "block": "E",
-     "title": "Differenzengleichung und Koeffizienten k_y, k_μν",
+     "title": "Differenzengleichung und Koeffizienten $k_{y}$, $k_μν$",
      "min": 7,
      "mode": "text",
      "starter": "",
@@ -50709,13 +50723,12 @@
        "s": "Das zeitdiskrete Modell = S&H + Strecke + Abtaster. Es trifft die echten Werte **exakt** zu den Abtastzeitpunkten:"
       },
       {
-       "t": "code",
-       "lang": "",
-       "s": "x₁(k) = k_y1·y(k−1) + k₁₁·x₁(k−1) + k₂₁·x₂(k−1) + …\nx₂(k) = k_y2·y(k−1) + k₁₂·x₁(k−1) + k₂₂·x₂(k−1) + …"
+       "t": "math",
+       "s": "x_{1}(k) & = k_{y1}·y(k−1) + k_{11}·x_{1}(k−1) + k_{21}·x_{2}(k−1) + … \\\\ x_{2}(k) & = k_{y2}·y(k−1) + k_{12}·x_{1}(k−1) + k_{22}·x_{2}(k−1) + …"
       },
       {
        "t": "p",
-       "s": "Index: **k_μν** = Wirkung von x_μ (alt) auf x_ν (neu)."
+       "s": "Index: **$k_μν$** = Wirkung von $x_μ$ (alt) auf $x_ν$ (neu)."
       },
       {
        "t": "p",
@@ -50724,8 +50737,8 @@
       {
        "t": "ul",
        "items": [
-        "**k_yν** = x_ν(T_A) bei **Sprung y = 1**, alle Anfangswerte 0.",
-        "**k_μν** = x_ν(T_A) bei **y = 0** und **x_μ(0) = 1**, alle anderen 0."
+        "**$k_{y}ν$** = $x_ν(T_{A})$ bei **Sprung y = 1**, alle Anfangswerte 0.",
+        "**$k_μν$** = $x_ν(T_{A})$ bei **y = 0** und **$x_μ(0)$ = 1**, alle anderen 0."
        ]
       },
       {
@@ -50737,54 +50750,52 @@
        "rows": [
         [
          "Block",
-         "k_y",
+         "$k_{y}$",
          "k (sich selbst)"
         ],
         [
-         "PT₁: `x = V·y/(1 + pT)`",
-         "`V·(1 − e^(−T_A/T))`",
-         "`e^(−T_A/T)`"
+         "$PT_{1}$: $x = V·y/(1 + pT)$",
+         "$V·(1 − e^{−T_{A}/T})$",
+         "$e^{−T_{A}/T}$"
         ],
         [
-         "I: `x = y/(pT)`",
-         "`T_A/T`",
-         "`1`"
+         "I: $x = y/(pT)$",
+         "$T_{A}/T$",
+         "$1$"
         ]
        ]
       },
       {
        "t": "p",
-       "s": "Achtung bei `x/y = 1/(Kₓ + pT₁)`: das ist PT₁ mit `V = 1/Kₓ` und `T = T₁/Kₓ`."
+       "s": "Achtung bei $x/y = 1/(K_{x} + pT_{1})$: das ist $PT_{1}$ mit $V = 1/K_{x}$ und $T = T_{1}/K_{x}$."
       },
       {
        "t": "p",
-       "s": "z-Transformation: `x₁(z) = z⁻¹·(k_y1·y(z) + k₁₁·x₁(z))` →"
+       "s": "z-Transformation: $x_{1}(z) = z^{−1}·(k_{y1}·y(z) + k_{11}·x_{1}(z))$ →"
       },
       {
-       "t": "code",
-       "lang": "",
-       "s": "Fs(z) = x₁/y = k_y1 / (z − k₁₁)"
+       "t": "math",
+       "s": "Fs(z) = \\frac{x_{1}}{y} = \\frac{k_{y1}}{z − k_{11}}"
       }
      ],
      "aufgabe": [
       {
        "t": "p",
-       "s": "`x/y = 1/(Kₓ + pT₁)` mit Kₓ = 0,5, T₁ = 5 ms, T_A = 1 ms. Bestimme k_y1 und k₁₁ (2 Nachkommastellen) und Fs(z)."
+       "s": "$x/y = 1/(K_{x} + pT_{1})$ mit $K_{x}$ = 0,5, $T_{1}$ = 5 ms, $T_{A}$ = 1 ms. Bestimme $k_{y1}$ und $k_{11}$ (2 Nachkommastellen) und Fs(z)."
       }
      ],
-     "aufgabeMd": "`x/y = 1/(Kₓ + pT₁)` mit Kₓ = 0,5, T₁ = 5 ms, T_A = 1 ms. Bestimme k_y1 und k₁₁ (2 Nachkommastellen) und Fs(z).",
+     "aufgabeMd": "$x/y = 1/(K_{x} + pT_{1})$ mit $K_{x}$ = 0,5, $T_{1}$ = 5 ms, $T_{A}$ = 1 ms. Bestimme $k_{y1}$ und $k_{11}$ (2 Nachkommastellen) und Fs(z).",
      "loesung": [
       {
        "t": "p",
-       "s": "PT₁ mit V = 2, T = T₁/Kₓ = 10 ms:"
+       "s": "$PT_{1}$ mit V = 2, T = $T_{1}$/$K_{x}$ = 10 ms:"
       },
       {
-       "t": "code",
-       "lang": "",
-       "s": "k₁₁ = e^(−1/10) = 0,90\nk_y1 = 2·(1 − 0,905) = 0,19\nFs(z) = 0,19/(z − 0,90)"
+       "t": "math",
+       "s": "k_{11} & = e^{−\\frac{1}{10}} = 0,90 \\\\ k_{y1} & = 2·(1 − 0,905) = 0,19 \\\\ Fs(z) & = \\frac{0,19}{z − 0,90}"
       }
      ],
-     "loesungMd": "PT₁ mit V = 2, T = T₁/Kₓ = 10 ms:\n```\nk₁₁ = e^(−1/10) = 0,90\nk_y1 = 2·(1 − 0,905) = 0,19\nFs(z) = 0,19/(z − 0,90)\n```",
+     "loesungMd": "$PT_{1}$ mit V = 2, T = $T_{1}$/$K_{x}$ = 10 ms:\n$$\nk_{11} & = e^{−\\frac{1}{10}} = 0,90 \\\\\nk_{y1} & = 2·(1 − 0,905) = 0,19 \\\\\nFs(z) & = \\frac{0,19}{z − 0,90}\n$$",
      "klausur": [
       {
        "t": "p",
@@ -50814,7 +50825,7 @@
      "ziel": [
       {
        "t": "p",
-       "s": "Für eine Strecke 2. Ordnung alle sechs Koeffizienten, das BSB mit z⁻¹ und Fs(z) angeben."
+       "s": "Für eine Strecke 2. Ordnung alle sechs Koeffizienten, das BSB mit $z^{−1}$ und Fs(z) angeben."
       }
      ],
      "erklaerung": [
@@ -51511,9 +51522,12 @@
        ]
       },
       {
-       "t": "code",
-       "lang": "",
-       "s": "            x₁(z)     k_y1·z + k₂₁·k_y2 − k₂₂·k_y1\nFs(z)|OR = ────── = ──────────────────────────────────────\n            y(z)     z² − (k₁₁ + k₂₂)·z + k₁₁k₂₂ − k₁₂k₂₁\n\nx₂(z)     k_y2·z + k₁₂·k_y1 − k₁₁·k_y2\n───── = ──────────────────────────────\nx₁(z)     k_y1·z + k₂₁·k_y2 − k₂₂·k_y1"
+       "t": "math",
+       "s": "Fs(z)|_{OR} = \\frac{x_{1}(z)}{y(z)} = \\frac{k_{y1}·z + k_{21}·k_{y2} − k_{22}·k_{y1}}{z^{2} − (k_{11} + k_{22})·z + k_{11}k_{22} − k_{12}k_{21}}"
+      },
+      {
+       "t": "math",
+       "s": "\\frac{x_{2}(z)}{x_{1}(z)} = \\frac{k_{y2}·z + k_{12}·k_{y1} − k_{11}·k_{y2}}{k_{y1}·z + k_{21}·k_{y2} − k_{22}·k_{y1}}"
       },
       {
        "t": "p",
@@ -51522,41 +51536,43 @@
       {
        "t": "ul",
        "items": [
-        "Keine Rückwirkung von x₁ auf x₂ → **k₁₂ = 0**.",
-        "x₁ ist Ausgang eines **Integrierers** → **k₁₁ = 1**.",
-        "PT₁-Block → k₂₂, k_y2 aus der Tabelle ([E02](#E02)).",
-        "k₂₁ und k_y1: x₁(T_A) ausrechnen, d. h. **x₂(t) integrieren**."
+        "Keine Rückwirkung von $x_{1}$ auf $x_{2}$ → **$k_{12}$ = 0**.",
+        "$x_{1}$ ist Ausgang eines **Integrierers** → **$k_{11}$ = 1**.",
+        "$PT_{1}$-Block → $k_{22}$, $k_{y2}$ aus der Tabelle ([E02](#E02)).",
+        "$k_{21}$ und $k_{y1}$: $x_{1}$($T_{A}$) ausrechnen, d. h. **$x_{2}$(t) integrieren**."
        ]
       },
       {
        "t": "p",
-       "s": "Beispiel `y → 1/(1 + pT₂) → x₂ → 1/(pT₁) → x₁`, `α = e^(−T_A/T₂)`:"
+       "s": "Beispiel $y → 1/(1 + pT_{2}) → x_{2} → 1/(pT_{1}) → x_{1}$, $α = e^{−T_{A}/T_{2}}$:"
       },
       {
-       "t": "code",
-       "lang": "",
-       "s": "k₂₂ = α,   k_y2 = 1 − α,   k₁₂ = 0,   k₁₁ = 1\nk₂₁ = (1/T₁)·∫₀^T_A e^(−t/T₂) dt = (T₂/T₁)(1 − α)\nk_y1 = (1/T₁)·∫₀^T_A (1 − e^(−t/T₂)) dt = (T_A − T₂(1 − α))/T₁"
+       "t": "math",
+       "s": "k_{22} & = α,  k_{y2} = 1 − α,  k_{12} = 0,  k_{11} = 1 \\\\ k_{21} & = \\frac{1}{T_{1}}·∫_{0}^{T_{A}} e^{−t/T_{2}} dt = \\frac{T_{2}}{T_{1}}(1 − α) \\\\ k_{y1} & = \\frac{1}{T_{1}}·∫_{0}^{T_{A}} (1 − e^{−t/T_{2}}) dt = \\frac{T_{A} − T_{2}(1 − α)}{T_{1}}"
       }
      ],
      "aufgabe": [
       {
        "t": "p",
-       "s": "T₁ = 2 ms, T₂ = 1 ms, T_A = 0,5 ms. Berechne die Koeffizienten und Fs(z)."
+       "s": "$T_{1}$ = 2 ms, $T_{2}$ = 1 ms, $T_{A}$ = 0,5 ms. Berechne die Koeffizienten und Fs(z)."
       }
      ],
-     "aufgabeMd": "T₁ = 2 ms, T₂ = 1 ms, T_A = 0,5 ms. Berechne die Koeffizienten und Fs(z).",
+     "aufgabeMd": "$T_{1}$ = 2 ms, $T_{2}$ = 1 ms, $T_{A}$ = 0,5 ms. Berechne die Koeffizienten und Fs(z).",
      "loesung": [
       {
-       "t": "code",
-       "lang": "",
-       "s": "α = e^(−0,5) = 0,607\nk₂₂ = 0,607   k_y2 = 0,393   k₁₂ = 0   k₁₁ = 1\nk₂₁ = 0,5·0,393 = 0,197\nk_y1 = (0,5 − 0,393)/2 = 0,053\n\nFs(z) = (0,053·z + 0,197·0,393 − 0,607·0,053) / (z² − 1,607·z + 0,607)\n      = (0,053·z + 0,045) / (z² − 1,607·z + 0,607)"
+       "t": "math",
+       "s": "α & = e^{−0,5} = 0,607 \\\\ k_{22} & = 0,607  k_{y2} = 0,393  k_{12} = 0  k_{11} = 1 \\\\ k_{21} & = 0,5·0,393 = 0,197 \\\\ k_{y1} & = \\frac{0,5 − 0,393}{2} = 0,053"
+      },
+      {
+       "t": "math",
+       "s": "Fs(z) & = \\frac{0,053·z + 0,197·0,393 − 0,607·0,053}{z^{2} − 1,607·z + 0,607} \\\\ & = \\frac{0,053·z + 0,045}{z^{2} − 1,607·z + 0,607}"
       },
       {
        "t": "p",
-       "s": "Der Nenner hat die Wurzel z = 1 (Integrierer!): `(z − 1)(z − 0,607)`."
+       "s": "Der Nenner hat die Wurzel z = 1 (Integrierer!): $(z − 1)(z − 0,607)$."
       }
      ],
-     "loesungMd": "```\nα = e^(−0,5) = 0,607\nk₂₂ = 0,607   k_y2 = 0,393   k₁₂ = 0   k₁₁ = 1\nk₂₁ = 0,5·0,393 = 0,197\nk_y1 = (0,5 − 0,393)/2 = 0,053\n\nFs(z) = (0,053·z + 0,197·0,393 − 0,607·0,053) / (z² − 1,607·z + 0,607)\n      = (0,053·z + 0,045) / (z² − 1,607·z + 0,607)\n```\nDer Nenner hat die Wurzel z = 1 (Integrierer!): `(z − 1)(z − 0,607)`.",
+     "loesungMd": "$$\nα & = e^{−0,5} = 0,607 \\\\\nk_{22} & = 0,607  k_{y2} = 0,393  k_{12} = 0  k_{11} = 1 \\\\\nk_{21} & = 0,5·0,393 = 0,197 \\\\\nk_{y1} & = \\frac{0,5 − 0,393}{2} = 0,053\n$$\n\n$$\nFs(z) & = \\frac{0,053·z + 0,197·0,393 − 0,607·0,053}{z^{2} − 1,607·z + 0,607} \\\\\n & = \\frac{0,053·z + 0,045}{z^{2} − 1,607·z + 0,607}\n$$\nDer Nenner hat die Wurzel z = 1 (Integrierer!): $(z − 1)(z − 0,607)$.",
      "klausur": [
       {
        "t": "p",
@@ -51583,7 +51599,7 @@
      "ziel": [
       {
        "t": "p",
-       "s": "Fg(z) aufstellen, K und K₁ für ein vorgegebenes Einschwingen berechnen und die Tabelle x(k), y(k) ausfüllen."
+       "s": "Fg(z) aufstellen, K und $K_{1}$ für ein vorgegebenes Einschwingen berechnen und die Tabelle x(k), y(k) ausfüllen."
       }
      ],
      "erklaerung": [
@@ -52179,56 +52195,61 @@
        ]
       },
       {
-       "t": "code",
-       "lang": "",
-       "s": "y = K(w − K₁x),   x = k_y1/(z − k₁₁) · y\n\n            K·k_y1\nFg(z) = ─────────────────────\n         z − k₁₁ + K·K₁·k_y1"
+       "t": "math",
+       "s": "y = K(w − K_{1}x),   x = \\frac{k_{y1}}{z − k_{11}} · y"
+      },
+      {
+       "t": "math",
+       "s": "Fg(z) = \\frac{K·k_{y1}}{z − k_{11} + K·K_{1}·k_{y1}}"
       },
       {
        "t": "p",
-       "s": "**Sollverhalten** aus dem kontinuierlichen Vorbild: Pol `p₁ = −1/T` ↦ **`z₁ = e^(−T_A/T)`**. Mit K_w = 1 (z = 1 einsetzen!):"
+       "s": "**Sollverhalten** aus dem kontinuierlichen Vorbild: Pol $p_{1} = −1/T$ ↦ **$z_{1} = e^{−T_{A}/T}$**. Mit $K_{w}$ = 1 (z = 1 einsetzen!):"
       },
       {
-       "t": "code",
-       "lang": "",
-       "s": "           1 − z₁\nFg(z) =! ────────\n           z − z₁\n\nK·k_y1 = 1 − z₁              →  K  = (1 − z₁)/k_y1\nk₁₁ − K·K₁·k_y1 = z₁          →  K₁ = (k₁₁ − z₁)/(1 − z₁)"
+       "t": "math",
+       "s": "Fg(z) \\overset{!}{=} \\frac{1 − z_{1}}{z − z_{1}}"
+      },
+      {
+       "t": "math",
+       "s": "K·k_{y1} & = 1 − z_{1}  →  K = \\frac{1 − z_{1}}{k_{y1}} \\\\ k_{11} − K·K_{1}·k_{y1} & = z_{1}  →  K_{1} = \\frac{k_{11} − z_{1}}{1 − z_{1}}"
       },
       {
        "t": "p",
        "s": "**Tabelle** (Sprung w = 1, Start in Ruhe): abwechselnd rechnen"
       },
       {
-       "t": "code",
-       "lang": "",
-       "s": "y(k)   = K·(w − K₁·x(k))\nx(k+1) = k_y1·y(k) + k₁₁·x(k)"
+       "t": "math",
+       "s": "y(k) & = K·(w − K_{1}·x(k)) \\\\ x(k+1) & = k_{y1}·y(k) + k_{11}·x(k)"
       },
       {
        "t": "p",
-       "s": "Kontrolle: `x(k) = 1 − z₁^k`, und y läuft auf den stationären Wert `w/Fs(z=1)`."
+       "s": "Kontrolle: $x(k) = 1 − z_{1}^k$, und y läuft auf den stationären Wert $w/Fs(z=1)$."
       },
       {
        "t": "p",
-       "s": "y_max = y(0) = K. Größeres T_A bei gleichem z₁? Dann wird k_y1 größer → **K und y_max kleiner** (aber erst einen längeren Schritt später wirksam)."
+       "s": "$y_{max}$ = y(0) = K. Größeres $T_{A}$ bei gleichem $z_{1}$? Dann wird $k_{y1}$ größer → **K und $y_{max}$ kleiner** (aber erst einen längeren Schritt später wirksam)."
       }
      ],
      "aufgabe": [
       {
        "t": "p",
-       "s": "Strecke aus [E02](#E02): k_y1 = 0,19, k₁₁ = 0,905, T_A = 1 ms. Einschwingen wie kontinuierlich mit T = 1 ms."
+       "s": "Strecke aus [E02](#E02): $k_{y1}$ = 0,19, $k_{11}$ = 0,905, $T_{A}$ = 1 ms. Einschwingen wie kontinuierlich mit T = 1 ms."
       },
       {
        "t": "ol",
        "items": [
-        "z₁, K, K₁?",
+        "$z_{1}$, K, $K_{1}$?",
         "Fülle die Tabelle für k = 0 … 5."
        ]
       }
      ],
-     "aufgabeMd": "Strecke aus [E02](#E02): k_y1 = 0,19, k₁₁ = 0,905, T_A = 1 ms. Einschwingen wie kontinuierlich mit T = 1 ms.\n1. z₁, K, K₁?\n2. Fülle die Tabelle für k = 0 … 5.",
+     "aufgabeMd": "Strecke aus [E02](#E02): $k_{y1}$ = 0,19, $k_{11}$ = 0,905, $T_{A}$ = 1 ms. Einschwingen wie kontinuierlich mit T = 1 ms.\n1. $z_{1}$, K, $K_{1}$?\n2. Fülle die Tabelle für k = 0 … 5.",
      "loesung": [
       {
        "t": "ol",
        "items": [
-        "`z₁ = e^(−1) = 0,37`, `K = 0,632/0,19 = 3,32`, `K₁ = (0,905 − 0,368)/0,632 = 0,85`"
+        "$z_{1} = e^{−1} = 0,37$, $K = 0,632/0,19 = 3,32$, $K_{1} = (0,905 − 0,368)/0,632 = 0,85$"
        ]
       },
       {
@@ -52269,14 +52290,14 @@
       },
       {
        "t": "p",
-       "s": "y strebt gegen `Kₓ·x = 0,5`."
+       "s": "y strebt gegen $K_{x}·x = 0,5$."
       }
      ],
-     "loesungMd": "1. `z₁ = e^(−1) = 0,37`, `K = 0,632/0,19 = 3,32`, `K₁ = (0,905 − 0,368)/0,632 = 0,85`\n2.\n| k | 0 | 1 | 2 | 3 | 4 | 5 |\n|---|---|---|---|---|---|---|\n| x(k) | 0 | 0,63 | 0,86 | 0,95 | 0,98 | 0,99 |\n| y(k) | 3,32 | 1,54 | 0,88 | 0,64 | 0,55 | 0,52 |\n\ny strebt gegen `Kₓ·x = 0,5`.",
+     "loesungMd": "1. $z_{1} = e^{−1} = 0,37$, $K = 0,632/0,19 = 3,32$, $K_{1} = (0,905 − 0,368)/0,632 = 0,85$\n2.\n| k | 0 | 1 | 2 | 3 | 4 | 5 |\n|---|---|---|---|---|---|---|\n| x(k) | 0 | 0,63 | 0,86 | 0,95 | 0,98 | 0,99 |\n| y(k) | 3,32 | 1,54 | 0,88 | 0,64 | 0,55 | 0,52 |\n\ny strebt gegen $K_{x}·x = 0,5$.",
      "klausur": [
       {
        "t": "p",
-       "s": "**H25 A1 F1.4–1.7** (Fg,zd, Tabelle, Einfluss von T_A, T_A,min), **F23 A1 F1.6/1.7**, **H23 A1 F1.5/1.6**."
+       "s": "**H25 A1 F1.4–1.7** (Fg,zd, Tabelle, Einfluss von $T_{A}$, $T_{A}$,min), **F23 A1 F1.6/1.7**, **H23 A1 F1.5/1.6**."
       }
      ],
      "cards": [],
@@ -52297,7 +52318,7 @@
      "ziel": [
       {
        "t": "p",
-       "s": "Ein zeitdiskretes Zustandsregelsystem höherer Ordnung über die zentrale Zustandsgröße x_C auslegen."
+       "s": "Ein zeitdiskretes Zustandsregelsystem höherer Ordnung über die zentrale Zustandsgröße $x_{C}$ auslegen."
       }
      ],
      "erklaerung": [
@@ -52308,58 +52329,59 @@
       {
        "t": "ol",
        "items": [
-        "**Fs(z) normieren**: Zähler und Nenner durch `B = b₁ + b₂ + … ` teilen, sodass die Zählerkoeffizienten in Summe **1** ergeben: `Fs(z) = (b₁ + b₂z + …)/(a₁ + a₂z + … + aₙ₊₁zⁿ)` mit `Σb = 1`.",
-        "**Zentrale Zustandsgröße**: `x_C/y = 1/(a₁ + a₂z + … + aₙ₊₁zⁿ)`, dann ist `x₁ = (b₁ + b₂z + …)·x_C`.",
-        "Rückführung umschreiben: `K₁x₁ + K₂x₂ + … = C₁x_C + C₂z·x_C + … + Cₙzⁿ⁻¹x_C`, damit"
+        "**Fs(z) normieren**: Zähler und Nenner durch $B = b_{1} + b_{2} + …$ teilen, sodass die Zählerkoeffizienten in Summe **1** ergeben: $Fs(z) = (b_{1} + b_{2}z + …)/(a_{1} + a_{2}z + … + a_{n+1}z^{n})$ mit $Σb = 1$.",
+        "**Zentrale Zustandsgröße**: $x_{C}/y = 1/(a_{1} + a_{2}z + … + a_{n+1}z^{n})$, dann ist $x_{1} = (b_{1} + b_{2}z + …)·x_{C}$.",
+        "Rückführung umschreiben: $K_{1}x_{1} + K_{2}x_{2} + … = C_{1}x_{C} + C_{2}z·x_{C} + … + C_{n}z^{n−1}x_{C}$, damit"
        ]
       },
       {
-       "t": "code",
-       "lang": "",
-       "s": " x_C                       1\n ─── = ───────────────────────────────────────────────────\n  w    (C₁ + a₁/K) + (C₂ + a₂/K)·z + … + (aₙ₊₁/K)·zⁿ"
+       "t": "math",
+       "s": "\\frac{x_{C}}{w} = \\frac{1}{(C_{1} + a_{1}/K) + (C_{2} + a_{2}/K)·z + … + (a_{n+1}/K)·z^{n}}"
       },
       {
        "t": "ol",
        "items": [
-        "**Koeffizientenvergleich** mit dem Sollnenner, z. B. Doppelpol: `(z − z₁)²/(1 − z₁)²` (K_w = 1, denn x₁/x_C ist bei z = 1 gleich 1):"
+        "**Koeffizientenvergleich** mit dem Sollnenner, z. B. Doppelpol: $(z − z_{1})^{2}/(1 − z_{1})^{2}$ ($K_{w}$ = 1, denn $x_{1}$/$x_{C}$ ist bei z = 1 gleich 1):"
        ]
       },
       {
-       "t": "code",
-       "lang": "",
-       "s": "aₙ₊₁/K = 1/(1 − z₁)²  →  K\nC₂ + a₂/K = −2z₁/(1 − z₁)²   →  C₂\nC₁ + a₁/K = z₁²/(1 − z₁)²    →  C₁"
+       "t": "math",
+       "s": "\\frac{a_{n+1}}{K} & = \\frac{1}{(1 − z_{1})^{2}}  →  K \\\\ C_{2} + \\frac{a_{2}}{K} & = −\\frac{2z_{1}}{(1 − z_{1})^{2}}  →  C_{2} \\\\ C_{1} + \\frac{a_{1}}{K} & = \\frac{z_{1}^{2}}{(1 − z_{1})^{2}}  →  C_{1}"
       },
       {
        "t": "ol",
        "items": [
-        "**K₁, K₂ zurückrechnen**: x₁ und x₂ als Polynom in z mal x_C ausdrücken und Koeffizienten von z⁰, z¹ vergleichen.",
-        "Der Zähler von Fg(z) bleibt der Streckenzähler – K und Cᵢ ändern ihn nicht."
+        "**$K_{1}$, $K_{2}$ zurückrechnen**: $x_{1}$ und $x_{2}$ als Polynom in z mal $x_{C}$ ausdrücken und Koeffizienten von $z^{0}$, $z^{1}$ vergleichen.",
+        "Der Zähler von Fg(z) bleibt der Streckenzähler – K und $C_{i}$ ändern ihn nicht."
        ]
       }
      ],
      "aufgabe": [
       {
        "t": "p",
-       "s": "Strecke aus [E03](#E03): `Fs(z) = (0,045 + 0,053z)/(0,607 − 1,607z + z²)`, außerdem `x₂/x_C = 0,393(z − 1)/B`. Doppelpol `z₁ = e^(−T_A/T) = 0,607`. Bestimme K, C₁, C₂, K₁, K₂."
+       "s": "Strecke aus [E03](#E03): $Fs(z) = (0,045 + 0,053z)/(0,607 − 1,607z + z^{2})$, außerdem $x_{2}/x_{C} = 0,393(z − 1)/B$. Doppelpol $z_{1} = e^{−T_{A}/T} = 0,607$. Bestimme K, $C_{1}$, $C_{2}$, $K_{1}$, $K_{2}$."
       }
      ],
-     "aufgabeMd": "Strecke aus [E03](#E03): `Fs(z) = (0,045 + 0,053z)/(0,607 − 1,607z + z²)`, außerdem `x₂/x_C = 0,393(z − 1)/B`. Doppelpol `z₁ = e^(−T_A/T) = 0,607`.\nBestimme K, C₁, C₂, K₁, K₂.",
+     "aufgabeMd": "Strecke aus [E03](#E03): $Fs(z) = (0,045 + 0,053z)/(0,607 − 1,607z + z^{2})$, außerdem $x_{2}/x_{C} = 0,393(z − 1)/B$. Doppelpol $z_{1} = e^{−T_{A}/T} = 0,607$.\nBestimme K, $C_{1}$, $C_{2}$, $K_{1}$, $K_{2}$.",
      "loesung": [
       {
-       "t": "code",
-       "lang": "",
-       "s": "B = 0,0984:  b₁ = 0,459, b₂ = 0,541\na₁ = 6,17, a₂ = −16,33, a₃ = 10,17     (alles durch B)\nK  = a₃·(1 − z₁)² = 10,17·0,155 = 1,57\nC₂ = −2z₁/(1 − z₁)² − a₂/K = −7,86 + 10,40 = 2,54\nC₁ = z₁²/(1 − z₁)² − a₁/K  =  2,38 − 3,92 = −1,54\n\nK₁x₁ + K₂x₂ = K₁(b₁ + b₂z)x_C + K₂·(0,393/B)(z − 1)x_C\nz⁰ + z¹:  K₁(b₁ + b₂) = C₁ + C₂   →  K₁ = 1,00\nz¹:       K₁b₂ + K₂·4,0 = C₂      →  K₂ = (2,54 − 0,54)/4,0 = 0,50"
+       "t": "math",
+       "s": "B & = 0,0984:  b_{1} = 0,459, b_{2} = 0,541 \\\\ a_{1} & = 6,17, a_{2} = −16,33, a_{3} = 10,17  (alles durch B) \\\\ K & = a_{3}·(1 − z_{1})^{2} = 10,17·0,155 = 1,57 \\\\ C_{2} & = −\\frac{2z_{1}}{(1 − z_{1})^{2}} − \\frac{a_{2}}{K} = −7,86 + 10,40 = 2,54 \\\\ C_{1} & = \\frac{z_{1}^{2}}{(1 − z_{1})^{2}} − \\frac{a_{1}}{K}  =  2,38 − 3,92 = −1,54"
+      },
+      {
+       "t": "math",
+       "s": "K_{1}x_{1} + K_{2}x_{2} & = K_{1}(b_{1} + b_{2}z)x_{C} + K_{2}·(\\frac{0,393}{B})(z − 1)x_{C} \\\\ z^{0} + z^{1}:  K_{1}(b_{1} + b_{2}) & = C_{1} + C_{2}  →  K_{1} = 1,00 \\\\ z^{1}:  K_{1}b_{2} + K_{2}·4,0 & = C_{2}  →  K_{2} = \\frac{2,54 − 0,54}{4,0} = 0,50"
       },
       {
        "t": "p",
-       "s": "K₁ = 1 ist kein Zufall: Die Strecke integriert, also muss stationär `w = x₁` gelten."
+       "s": "$K_{1}$ = 1 ist kein Zufall: Die Strecke integriert, also muss stationär $w = x_{1}$ gelten."
       }
      ],
-     "loesungMd": "```\nB = 0,0984:  b₁ = 0,459, b₂ = 0,541\na₁ = 6,17, a₂ = −16,33, a₃ = 10,17     (alles durch B)\nK  = a₃·(1 − z₁)² = 10,17·0,155 = 1,57\nC₂ = −2z₁/(1 − z₁)² − a₂/K = −7,86 + 10,40 = 2,54\nC₁ = z₁²/(1 − z₁)² − a₁/K  =  2,38 − 3,92 = −1,54\n\nK₁x₁ + K₂x₂ = K₁(b₁ + b₂z)x_C + K₂·(0,393/B)(z − 1)x_C\nz⁰ + z¹:  K₁(b₁ + b₂) = C₁ + C₂   →  K₁ = 1,00\nz¹:       K₁b₂ + K₂·4,0 = C₂      →  K₂ = (2,54 − 0,54)/4,0 = 0,50\n```\nK₁ = 1 ist kein Zufall: Die Strecke integriert, also muss stationär `w = x₁` gelten.",
+     "loesungMd": "$$\nB & = 0,0984:  b_{1} = 0,459, b_{2} = 0,541 \\\\\na_{1} & = 6,17, a_{2} = −16,33, a_{3} = 10,17  (alles durch B) \\\\\nK & = a_{3}·(1 − z_{1})^{2} = 10,17·0,155 = 1,57 \\\\\nC_{2} & = −\\frac{2z_{1}}{(1 − z_{1})^{2}} − \\frac{a_{2}}{K} = −7,86 + 10,40 = 2,54 \\\\\nC_{1} & = \\frac{z_{1}^{2}}{(1 − z_{1})^{2}} − \\frac{a_{1}}{K}  =  2,38 − 3,92 = −1,54\n$$\n\n$$\nK_{1}x_{1} + K_{2}x_{2} & = K_{1}(b_{1} + b_{2}z)x_{C} + K_{2}·(\\frac{0,393}{B})(z − 1)x_{C} \\\\\nz^{0} + z^{1}:  K_{1}(b_{1} + b_{2}) & = C_{1} + C_{2}  →  K_{1} = 1,00 \\\\\nz^{1}:  K_{1}b_{2} + K_{2}·4,0 & = C_{2}  →  K_{2} = \\frac{2,54 − 0,54}{4,0} = 0,50\n$$\n$K_{1}$ = 1 ist kein Zufall: Die Strecke integriert, also muss stationär $w = x_{1}$ gelten.",
      "klausur": [
       {
        "t": "p",
-       "s": "Seit 2022 fester Bestandteil: **H24 A1 F1.8–1.10** (Teil 1–3), **F25 A1 F1.7–1.9**, **F24 A1 F1.6**, **F22 A1 F1.6/1.7**, **H26 A1 F1.6/1.7** (BSB mit x_C)."
+       "s": "Seit 2022 fester Bestandteil: **H24 A1 F1.8–1.10** (Teil 1–3), **F25 A1 F1.7–1.9**, **F24 A1 F1.6**, **F22 A1 F1.6/1.7**, **H26 A1 F1.6/1.7** (BSB mit $x_{C}$)."
       }
      ],
      "cards": [],
@@ -52394,37 +52416,30 @@
          "Verhalten"
         ],
         [
-         "alle `",
-         "z",
-         "< 1`",
+         "alle $\\vert z\\vert < 1$",
          "stabil"
         ],
         [
-         "einer `",
-         "z",
-         "= 1`, keiner > 1",
+         "einer $\\vert z\\vert = 1$, keiner > 1",
          "labil (grenzstabil)"
         ],
         [
-         "einer `",
-         "z",
-         "> 1`",
+         "einer $\\vert z\\vert > 1$",
          "instabil"
         ]
        ]
       },
       {
        "t": "p",
-       "s": "Lage und Einschwingen: reell positiv `0 < z < 1` → exponentiell; komplex → abklingende Schwingung; reell negativ → Vorzeichenwechsel von Schritt zu Schritt; z = 0 → nach endlich vielen Schritten fertig."
+       "s": "Lage und Einschwingen: reell positiv $0 < z < 1$ → exponentiell; komplex → abklingende Schwingung; reell negativ → Vorzeichenwechsel von Schritt zu Schritt; z = 0 → nach endlich vielen Schritten fertig."
       },
       {
        "t": "p",
-       "s": "**Zurück nach p** (`z = e^(pT_A)`):"
+       "s": "**Zurück nach p** ($z = e^{pT_{A}}$):"
       },
       {
-       "t": "code",
-       "lang": "",
-       "s": "z = r·e^(jφ),   r = √(a² + b²),   φ = arctan(b/a)\nRe{p} = ln(r)/T_A,     Im{p} = φ/T_A"
+       "t": "math",
+       "s": "z & = r·e^{jφ},  r = √(a^{2} + b^{2}),  φ = arctan(\\frac{b}{a}) \\\\ Re\\{p\\} & = \\frac{ln(r)}{T_{A}},  Im\\{p\\} = \\frac{φ}{T_{A}}"
       },
       {
        "t": "p",
@@ -52434,7 +52449,7 @@
      "aufgabe": [
       {
        "t": "p",
-       "s": "Ohne Gegenmaßnahme ergibt die Rechentotzeit ([E07](#E07)) `Fg(z) = K·k_y1/(z² − k₁₁z + K·K₁·k_y1)` mit `k₁₁ = 0,905`, `K·K₁·k_y1 = 0,536`, T_A = 1 ms."
+       "s": "Ohne Gegenmaßnahme ergibt die Rechentotzeit ([E07](#E07)) $Fg(z) = K·k_{y1}/(z^{2} − k_{11}z + K·K_{1}·k_{y1})$ mit $k_{11} = 0,905$, $K·K_{1}·k_{y1} = 0,536$, $T_{A}$ = 1 ms."
       },
       {
        "t": "ol",
@@ -52444,22 +52459,21 @@
        ]
       }
      ],
-     "aufgabeMd": "Ohne Gegenmaßnahme ergibt die Rechentotzeit ([E07](#E07)) `Fg(z) = K·k_y1/(z² − k₁₁z + K·K₁·k_y1)` mit `k₁₁ = 0,905`, `K·K₁·k_y1 = 0,536`, T_A = 1 ms.\n1. Pole? Stabil?\n2. Zugehörige Pole in p?",
+     "aufgabeMd": "Ohne Gegenmaßnahme ergibt die Rechentotzeit ([E07](#E07)) $Fg(z) = K·k_{y1}/(z^{2} − k_{11}z + K·K_{1}·k_{y1})$ mit $k_{11} = 0,905$, $K·K_{1}·k_{y1} = 0,536$, $T_{A}$ = 1 ms.\n1. Pole? Stabil?\n2. Zugehörige Pole in p?",
      "loesung": [
       {
        "t": "ol",
        "items": [
-        "`z = 0,452 ± j·√(0,536 − 0,452²) = 0,45 ± j0,58`, `|z| = 0,73 < 1` → stabil, gedämpfte Schwingung.",
-        "`φ = arctan(0,58/0,45) = 0,91`:"
+        "$z = 0,452 ± j·√(0,536 − 0,452^{2}) = 0,45 ± j0,58$, $|z| = 0,73 < 1$ → stabil, gedämpfte Schwingung.",
+        "$φ = arctan(0,58/0,45) = 0,91$:"
        ]
       },
       {
-       "t": "code",
-       "lang": "",
-       "s": "Re{p} = ln(0,73)/1 ms = −315 s⁻¹\nIm{p} = ±0,91/1 ms = ±910 s⁻¹"
+       "t": "math",
+       "s": "Re\\{p\\} & = \\frac{ln(0,73)}{1} ms = −315 s^{−1} \\\\ Im\\{p\\} & = ±\\frac{0,91}{1} ms = ±910 s^{−1}"
       }
      ],
-     "loesungMd": "1. `z = 0,452 ± j·√(0,536 − 0,452²) = 0,45 ± j0,58`, `|z| = 0,73 < 1` → stabil, gedämpfte Schwingung.\n2. `φ = arctan(0,58/0,45) = 0,91`:\n```\nRe{p} = ln(0,73)/1 ms = −315 s⁻¹\nIm{p} = ±0,91/1 ms = ±910 s⁻¹\n```",
+     "loesungMd": "1. $z = 0,452 ± j·√(0,536 − 0,452^{2}) = 0,45 ± j0,58$, $|z| = 0,73 < 1$ → stabil, gedämpfte Schwingung.\n2. $φ = arctan(0,58/0,45) = 0,91$:\n$$\nRe\\{p\\} & = \\frac{ln(0,73)}{1} ms = −315 s^{−1} \\\\\nIm\\{p\\} & = ±\\frac{0,91}{1} ms = ±910 s^{−1}\n$$",
      "klausur": [
       {
        "t": "p",
@@ -52489,46 +52503,47 @@
      "erklaerung": [
       {
        "t": "p",
-       "s": "Der Rechner braucht Zeit. **Synchronisierte Ausgabe**: y wird erst zum **nächsten** Abtastzeitpunkt ausgegeben → zusätzliches `z⁻¹` hinter dem RRG. Die Ordnung steigt um 1."
+       "s": "Der Rechner braucht Zeit. **Synchronisierte Ausgabe**: y wird erst zum **nächsten** Abtastzeitpunkt ausgegeben → zusätzliches $z^{−1}$ hinter dem RRG. Die Ordnung steigt um 1."
       },
       {
        "t": "p",
-       "s": "Ohne Maßnahme: 2 Pole, aber nur K und K₁ → das Einschwingen ist **nicht mehr frei einstellbar** (oft Schwingen, [E06](#E06))."
+       "s": "Ohne Maßnahme: 2 Pole, aber nur K und $K_{1}$ → das Einschwingen ist **nicht mehr frei einstellbar** (oft Schwingen, [E06](#E06))."
       },
       {
        "t": "p",
-       "s": "**Maßnahme**: Die ausgegebene Stellgröße y (der Ausgang des Verzögerers) wird **als weitere Zustandsgröße** mit K₂ zurückgeführt. Sie liegt im Rechner schon diskret vor → **keine zusätzliche Abtasteinheit** nötig. Parameterbilanz wieder ausgeglichen."
+       "s": "**Maßnahme**: Die ausgegebene Stellgröße y (der Ausgang des Verzögerers) wird **als weitere Zustandsgröße** mit $K_{2}$ zurückgeführt. Sie liegt im Rechner schon diskret vor → **keine zusätzliche Abtasteinheit** nötig. Parameterbilanz wieder ausgeglichen."
       },
       {
-       "t": "code",
-       "lang": "",
-       "s": "y_c = K(w − K₁x − K₂y),   y = z⁻¹·y_c\n\n                    K·k_y1\nFg(z) = ─────────────────────────────────────────\n        z² + (K·K₂ − k₁₁)·z + K·K₁·k_y1 − K·K₂·k₁₁"
+       "t": "math",
+       "s": "y_{c} = K(w − K_{1}x − K_{2}y),   y = z^{−1}·y_{c}"
+      },
+      {
+       "t": "math",
+       "s": "Fg(z) = \\frac{K·k_{y1}}{z^{2} + (K·K_{2} − k_{11})·z + K·K_{1}·k_{y1} − K·K_{2}·k_{11}}"
       },
       {
        "t": "p",
-       "s": "Doppelpol z₁, K_w = 1:"
+       "s": "Doppelpol $z_{1}$, $K_{w}$ = 1:"
       },
       {
-       "t": "code",
-       "lang": "",
-       "s": "K  = (1 − z₁)²/k_y1\nK₂ = (k₁₁ − 2z₁)/K\nK₁ = (z₁² + K·K₂·k₁₁)/(K·k_y1)"
+       "t": "math",
+       "s": "K & = \\frac{(1 − z_{1})^{2}}{k_{y1}} \\\\ K_{2} & = \\frac{k_{11} − 2z_{1}}{K} \\\\ K_{1} & = \\frac{z_{1}^{2} + K·K_{2}·k_{11}}{K·k_{y1}}"
       }
      ],
      "aufgabe": [
       {
        "t": "p",
-       "s": "k_y1 = 0,19, k₁₁ = 0,905, z₁ = 0,368. Berechne K, K₂, K₁."
+       "s": "$k_{y1}$ = 0,19, $k_{11}$ = 0,905, $z_{1}$ = 0,368. Berechne K, $K_{2}$, $K_{1}$."
       }
      ],
-     "aufgabeMd": "k_y1 = 0,19, k₁₁ = 0,905, z₁ = 0,368. Berechne K, K₂, K₁.",
+     "aufgabeMd": "$k_{y1}$ = 0,19, $k_{11}$ = 0,905, $z_{1}$ = 0,368. Berechne K, $K_{2}$, $K_{1}$.",
      "loesung": [
       {
-       "t": "code",
-       "lang": "",
-       "s": "K  = 0,632²/0,19 = 2,10\nK₂ = (0,905 − 0,736)/2,10 = 0,08\nK₁ = (0,135 + 2,10·0,08·0,905)/(2,10·0,19) = 0,72"
+       "t": "math",
+       "s": "K & = \\frac{0,632^{2}}{0,19} = 2,10 \\\\ K_{2} & = \\frac{0,905 − 0,736}{2,10} = 0,08 \\\\ K_{1} & = \\frac{0,135 + 2,10·0,08·0,905}{2,10·0,19} = 0,72"
       }
      ],
-     "loesungMd": "```\nK  = 0,632²/0,19 = 2,10\nK₂ = (0,905 − 0,736)/2,10 = 0,08\nK₁ = (0,135 + 2,10·0,08·0,905)/(2,10·0,19) = 0,72\n```",
+     "loesungMd": "$$\nK & = \\frac{0,632^{2}}{0,19} = 2,10 \\\\\nK_{2} & = \\frac{0,905 − 0,736}{2,10} = 0,08 \\\\\nK_{1} & = \\frac{0,135 + 2,10·0,08·0,905}{2,10·0,19} = 0,72\n$$",
      "klausur": [
       {
        "t": "p",

@@ -15,10 +15,11 @@ object Search {
             is Node.ListBlock -> n.items.joinToString("\n")
             is Node.Table -> n.rows.joinToString("\n") { it.joinToString(" ") }
             is Node.Diagram -> n.alt
+            is Node.Math -> MathParser.plain(MathParser.parse(n.tex.replace("\\\\", " ").replace("&", " ")))
         }
     }
 
-    private fun plain(s: String) = s.replace(Regex("[*`]"), "").replace(Regex("\\[([^]]+)]\\([^)]*\\)"), "$1")
+    private fun plain(s: String) = s.replace(Regex("[*`$]"), "").replace(Regex("\\[([^]]+)]\\([^)]*\\)"), "$1")
 
     fun run(course: Course, query: String, limit: Int = 60): List<SearchHit> {
         val words = query.trim().lowercase().split(Regex("\\s+")).filter { it.length >= 2 }

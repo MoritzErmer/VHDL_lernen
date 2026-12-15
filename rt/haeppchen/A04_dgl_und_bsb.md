@@ -6,36 +6,34 @@
 Aus einer Übertragungsfunktion oder einem BSB die DGL im Zeitbereich angeben – und umgekehrt.
 
 ## Erklärung
-Übersetzung (Anfangswerte null): `p·x ↔ dx/dt`, `p²·x ↔ d²x/dt²`.
+Übersetzung (Anfangswerte null): $p·x ↔ dx/dt$, $p^{2}·x ↔ d^{2}x/dt^{2}$.
 
 Vorgehen BSB → DGL:
 1. Pro Block mit Zeitverhalten die Gleichung „Eingang = Nenner · Ausgang“ aufschreiben.
-2. Jedes `p` durch `d/dt` ersetzen.
+2. Jedes $p$ durch $d/dt$ ersetzen.
 
-Beispiel: Block `x₂ = y/(1 + pT₂)` mit innerer Rückführung `Vₓ·x₂`:
-```
-Block:     y − Vₓ·x₂ = (1 + pT₂)·x₂
-Laplace:   y = (1 + Vₓ)·x₂ + pT₂·x₂
-Zeit:      y(t) = (1 + Vₓ)·x₂(t) + T₂·dx₂(t)/dt
-```
+Beispiel: Block $x_{2} = y/(1 + pT_{2})$ mit innerer Rückführung $V_{x}·x_{2}$:
+$$
+Block:  y − V_{x}·x_{2} & = (1 + pT_{2})·x_{2} \\
+Laplace:  y & = (1 + V_{x})·x_{2} + pT_{2}·x_{2} \\
+Zeit:  y(t) & = (1 + V_{x})·x_{2}(t) + T_{2}·\frac{dx_{2}(t)}{dt}
+$$
 
 Umgekehrt DGL → BSB: nach der **höchsten Ableitung** auflösen, dann ist das ein Integrierer:
-```
-T₁·dx/dt = y − Kₓ·x   →   x = (y − Kₓ·x)/(pT₁)
-```
-Also: Summierstelle (y minus Kₓ·x), dann Block `1/(pT₁)`, Ausgang x, Rückführung über Kₓ.
+$$T_{1}·\frac{dx}{dt} = y − K_{x}·x  →  x = \frac{y − K_{x}·x}{pT_{1}}$$
+Also: Summierstelle (y minus $K_{x}$·x), dann Block $1/(pT_{1})$, Ausgang x, Rückführung über $K_{x}$.
 
 ## Aufgabe
-Eine Strecke hat `x/y = 1/(Kₓ + pT₁)` mit Kₓ = 0,5 und T₁ = 5 ms.
+Eine Strecke hat $x/y = 1/(K_{x} + pT_{1})$ mit $K_{x}$ = 0,5 und $T_{1}$ = 5 ms.
 1. Gib die DGL an.
 2. Zeichne das BSB als Integrierer mit Rückführung (in Worten).
-3. Welche Zeitkonstante und welche Verstärkung hat das PT₁-Verhalten?
+3. Welche Zeitkonstante und welche Verstärkung hat das $PT_{1}$-Verhalten?
 
 <details><summary>Lösung</summary>
 
-1. `y(t) = Kₓ·x(t) + T₁·dx(t)/dt`
-2. y → Summierstelle (+), davon `Kₓ·x` abziehen → Block `1/(pT₁)` → x; von x über Block Kₓ zurück zur Summierstelle (−).
-3. `x/y = (1/Kₓ) / (1 + p·T₁/Kₓ)`: Verstärkung `1/Kₓ = 2`, Zeitkonstante `T₁/Kₓ = 10 ms`.
+1. $y(t) = K_{x}·x(t) + T_{1}·dx(t)/dt$
+2. y → Summierstelle (+), davon $K_{x}·x$ abziehen → Block $1/(pT_{1})$ → x; von x über Block $K_{x}$ zurück zur Summierstelle (−).
+3. $x/y = (1/K_{x}) / (1 + p·T_{1}/K_{x})$: Verstärkung $1/K_{x} = 2$, Zeitkonstante $T_{1}/K_{x} = 10 ms$.
 </details>
 
 ## Klausur

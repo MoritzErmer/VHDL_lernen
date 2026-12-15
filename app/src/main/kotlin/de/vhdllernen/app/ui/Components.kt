@@ -43,6 +43,8 @@ import de.vhdllernen.app.data.Rating
 import de.vhdllernen.app.logic.Inline
 import de.vhdllernen.app.logic.InlineParser
 import de.vhdllernen.app.logic.Highlighter
+import de.vhdllernen.app.logic.MathParser
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.ui.layout.Layout
 
 val Corner = RoundedCornerShape(12.dp)
@@ -60,12 +62,14 @@ fun highlight(code: String, p: Palette, lang: String = "vhdl"): AnnotatedString 
 }
 
 /** Inline markdown -> AnnotatedString. Links to "#C02" open lessons, https links the browser. */
-fun inlineText(text: String, p: Palette, onLesson: (String) -> Unit): AnnotatedString = buildAnnotatedString {
+fun inlineText(text: String, p: Palette, math: Boolean = false, onLesson: (String) -> Unit): AnnotatedString = buildAnnotatedString {
     val linkStyle = TextLinkStyles(SpanStyle(color = p.accent, textDecoration = TextDecoration.Underline))
-    InlineParser.parse(text).forEach { part ->
+    InlineParser.parse(text, math).forEach { part ->
         when (part) {
             is Inline.Text -> if (part.bold) withStyle(SpanStyle(fontWeight = FontWeight.SemiBold)) { append(part.text) }
             else append(part.text)
+            is Inline.Math -> if (part.bold) withStyle(SpanStyle(fontWeight = FontWeight.SemiBold)) { appendMath(MathParser.parse(part.tex)) }
+            else appendMath(MathParser.parse(part.tex))
             is Inline.Code -> withStyle(SpanStyle(fontFamily = Type.mono, background = p.sunken, fontSize = 14.5.sp)) {
                 append(" " + part.text + " ")
             }
@@ -80,12 +84,12 @@ fun inlineText(text: String, p: Palette, onLesson: (String) -> Unit): AnnotatedS
 }
 
 @Composable
-fun Nodes(nodes: List<Node>, onLesson: (String) -> Unit, modifier: Modifier = Modifier, lang: String = "vhdl") {
+fun Nodes(nodes: List<Node>, onLesson: (String) -> Unit, modifier: Modifier = Modifier, lang: String = "vhdl", math: Boolean = false) {
     val p = LocalPalette.current
     Column(modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
         nodes.forEach { node ->
             when (node) {
-                is Node.Paragraph -> Text(inlineText(node.text, p, onLesson), style = Type.body, color = p.ink)
+                is Node.Paragraph -> Text(inlineText(node.text, p, math, onLesson), style = Type.body, color = p.ink)
                 is Node.Code -> CodeBlock(node.code, lang = if (node.lang == "vhdl" || node.lang == "ikr") node.lang else if (node.lang.isEmpty()) lang else "")
                 is Node.ListBlock -> Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     node.items.forEachIndexed { i, item ->
@@ -94,12 +98,13 @@ fun Nodes(nodes: List<Node>, onLesson: (String) -> Unit, modifier: Modifier = Mo
                                 if (node.ordered) "${i + 1}." else "–",
                                 style = Type.body, color = p.muted, modifier = Modifier.width(26.dp),
                             )
-                            Text(inlineText(item, p, onLesson), style = Type.body, color = p.ink, modifier = Modifier.weight(1f))
+                            Text(inlineText(item, p, math, onLesson), style = Type.body, color = p.ink, modifier = Modifier.weight(1f))
                         }
                     }
                 }
-                is Node.Table -> TableBlock(node.rows, onLesson)
+                is Node.Table -> TableBlock(node.rows, math, onLesson)
                 is Node.Diagram -> DiagramView(node)
+                is Node.Math -> MathBlock(node.tex)
             }
         }
     }
@@ -126,56 +131,78 @@ fun CodeBlock(code: AnnotatedString, modifier: Modifier = Modifier) {
 }
 
 /**
- * Table with aligned rows and columns. Wider than the screen it scrolls sideways; the scroll bar below shows
- * that more columns follow.
+ * Table with aligned rows and columns. Cells wrap so the table fits the screen width; only when even the longest
+ * words do not fit, it scrolls sideways (the scroll bar below shows that more columns follow).
  */
 @Composable
-private fun TableBlock(rows: List<List<String>>, onLesson: (String) -> Unit) {
+private fun TableBlock(rows: List<List<String>>, math: Boolean, onLesson: (String) -> Unit) {
     if (rows.isEmpty()) return
     val p = LocalPalette.current
     val cols = rows.maxOf { it.size }
     val h = rememberScrollState()
-    Box(
-        Modifier.fillMaxWidth().clip(Corner).border(1.dp, p.line, Corner)
-            .scrollbars(h, null, p.line.copy(alpha = 0.5f), p.muted)
-            .horizontalScroll(h).padding(bottom = if (h.maxValue > 0) 8.dp else 0.dp)
-    ) {
-        Layout(content = {
-            rows.forEachIndexed { r, row ->
-                for (c in 0 until cols) {
-                    Box(Modifier.background(if (r == 0) p.accentSoft else p.surface).padding(horizontal = 10.dp, vertical = 8.dp)) {
-                        Text(
-                            inlineText(row.getOrElse(c) { "" }, p, onLesson),
-                            style = Type.small.copy(fontWeight = if (r == 0) FontWeight.SemiBold else FontWeight.Normal),
-                            color = if (r == 0) p.onAccentSoft else p.ink, softWrap = false,
-                        )
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val avail = constraints.maxWidth - 2 // border
+        Box(
+            Modifier.fillMaxWidth().clip(Corner).border(1.dp, p.line, Corner)
+                .scrollbars(h, null, p.line.copy(alpha = 0.5f), p.muted)
+                .horizontalScroll(h).padding(bottom = if (h.maxValue > 0) 8.dp else 0.dp)
+        ) {
+            Layout(content = {
+                rows.forEachIndexed { r, row ->
+                    for (c in 0 until cols) {
+                        Box(Modifier.background(if (r == 0) p.accentSoft else p.surface).padding(horizontal = 10.dp, vertical = 8.dp)) {
+                            Text(
+                                inlineText(row.getOrElse(c) { "" }, p, math, onLesson),
+                                style = Type.small.copy(fontWeight = if (r == 0) FontWeight.SemiBold else FontWeight.Normal),
+                                color = if (r == 0) p.onAccentSoft else p.ink,
+                            )
+                        }
                     }
                 }
-            }
-        }) { measurables, constraints ->
-            // Intrinsic sizes first (a child may only be measured once), then every cell with its final size.
-            val w = measurables.map { it.maxIntrinsicWidth(Int.MAX_VALUE) }
-            val widths = IntArray(cols) { c -> rows.indices.maxOf { r -> w[r * cols + c] } }
-            val heights = IntArray(rows.size) { r -> (0 until cols).maxOf { c -> measurables[r * cols + c].maxIntrinsicHeight(widths[c]) } }
-            // Fill the available width when the table is narrower than the screen.
-            val total = widths.sum()
-            if (constraints.hasBoundedWidth && total < constraints.maxWidth) widths[cols - 1] += constraints.maxWidth - total
-            val placeables = measurables.mapIndexed { i, m ->
-                m.measure(androidx.compose.ui.unit.Constraints.fixed(widths[i % cols], heights[i / cols]))
-            }
-            layout(widths.sum(), heights.sum()) {
-                var y = 0
-                for (r in rows.indices) {
-                    var x = 0
-                    for (c in 0 until cols) {
-                        placeables[r * cols + c].place(x, y)
-                        x += widths[c]
+            }) { measurables, _ ->
+                // Intrinsic sizes first (a child may only be measured once), then every cell with its final size.
+                val maxW = measurables.map { it.maxIntrinsicWidth(Int.MAX_VALUE) }
+                val minW = measurables.map { it.minIntrinsicWidth(Int.MAX_VALUE) }
+                val natural = IntArray(cols) { c -> rows.indices.maxOf { r -> maxW[r * cols + c] } }
+                val least = IntArray(cols) { c -> rows.indices.maxOf { r -> minW[r * cols + c] } }
+                val widths = tableWidths(natural, least, avail)
+                val heights = IntArray(rows.size) { r -> (0 until cols).maxOf { c -> measurables[r * cols + c].maxIntrinsicHeight(widths[c]) } }
+                val placeables = measurables.mapIndexed { i, m ->
+                    m.measure(androidx.compose.ui.unit.Constraints.fixed(widths[i % cols], heights[i / cols]))
+                }
+                layout(widths.sum(), heights.sum()) {
+                    var y = 0
+                    for (r in rows.indices) {
+                        var x = 0
+                        for (c in 0 until cols) {
+                            placeables[r * cols + c].place(x, y)
+                            x += widths[c]
+                        }
+                        y += heights[r]
                     }
-                    y += heights[r]
                 }
             }
         }
     }
+}
+
+/**
+ * Column widths for a table: natural widths when they fit (the last column takes the rest), otherwise every column
+ * keeps its longest word and the remaining space goes to the columns that can wrap most. Only if the longest words
+ * alone are too wide, the table is wider than [avail] and scrolls.
+ */
+internal fun tableWidths(natural: IntArray, least: IntArray, avail: Int): IntArray {
+    val cols = natural.size
+    val total = natural.sum()
+    if (total <= avail) return natural.copyOf().also { it[cols - 1] += avail - total }
+    val minTotal = least.sum()
+    if (minTotal >= avail) return least.copyOf()
+    val slack = IntArray(cols) { natural[it] - least[it] }
+    val slackTotal = slack.sum().coerceAtLeast(1)
+    val extra = avail - minTotal
+    val widths = IntArray(cols) { least[it] + (extra.toLong() * slack[it] / slackTotal).toInt() }
+    widths[cols - 1] += avail - widths.sum()
+    return widths
 }
 
 /** Section label in the accent colour, e.g. "Aufgabe". */

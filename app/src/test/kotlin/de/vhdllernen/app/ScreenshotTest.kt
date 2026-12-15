@@ -82,6 +82,9 @@ class ScreenshotTest {
         shot("11-kurzfragen", ThemeMode.LIGHT, Screen.Courses, Screen.Home("vhdl"), Screen.Quiz("vhdl"))
         shot("12-ra-uebersicht", ThemeMode.DARK, Screen.Courses, Screen.Home("ra"))
         shot("13-ra-kurzfragen", ThemeMode.LIGHT, Screen.Courses, Screen.Home("ra"), Screen.Quiz("ra"))
+        shot("14-rt-tabelle", ThemeMode.LIGHT, Screen.Courses, Screen.Lesson("rt", "A01"))
+        shot("15-rt-formeln", ThemeMode.LIGHT, Screen.Courses, Screen.Lesson("rt", "A07"))
+        shot("16-rt-zeitdiskret-dunkel", ThemeMode.DARK, Screen.Courses, Screen.Lesson("rt", "E04"))
         state.progress.reset()
     }
 }
