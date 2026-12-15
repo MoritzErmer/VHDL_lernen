@@ -303,6 +303,19 @@ fun HomeScreen(state: AppState, courseId: String, progress: Map<String, Progress
             IconAction(Icons.Outlined.IosShare, "Export für den Chat") { state.open(Screen.Export(course.id)) }
             IconAction(Icons.Outlined.Settings, "Einstellungen") { state.open(Screen.Info) }
         }
+        var tab by androidx.compose.runtime.saveable.rememberSaveable(courseId) { androidx.compose.runtime.mutableIntStateOf(0) }
+        var openExam by androidx.compose.runtime.saveable.rememberSaveable(courseId) { androidx.compose.runtime.mutableStateOf("") }
+        if (course.catalog.isNotEmpty()) TabStrip(
+            listOf("Häppchen" to Icons.Outlined.School, "Altklausuren (${course.catalog.size})" to Icons.Outlined.Event), tab,
+        ) { tab = it }
+        if (tab == 1 && course.catalog.isNotEmpty()) {
+            LazyColumn(
+                Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 32.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) { examCatalog(state, course, progress, openExam) { openExam = it } }
+            return@Column
+        }
         LazyColumn(
             Modifier.fillMaxSize(),
             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 32.dp),
@@ -347,8 +360,9 @@ fun HomeScreen(state: AppState, courseId: String, progress: Map<String, Progress
                         },
                         Modifier.weight(1f),
                     ) { state.open(Screen.Quiz(course.id)) }
-                    ActionTile(Icons.Outlined.School, "Altklausuren", "${course.exams.size} Klausuren", Modifier.weight(1f)) {
-                        state.open(Screen.Exams(course.id))
+                    ActionTile(Icons.Outlined.School, "Altklausuren",
+                        "${maxOf(course.catalog.size, course.exams.size)} Klausuren", Modifier.weight(1f)) {
+                        if (course.catalog.isNotEmpty()) tab = 1 else state.open(Screen.Exams(course.id))
                     }
                 }
             }

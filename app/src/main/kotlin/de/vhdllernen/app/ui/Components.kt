@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -350,5 +351,34 @@ fun <T> Segmented(options: List<T>, selected: T, label: (T) -> String, onSelect:
                     color = if (on) p.onSecondarySoft else p.ink, maxLines = 1)
             }
         }
+    }
+}
+
+
+/** Simple top tabs (icon + label) with an accent underline under the selected one. */
+@Composable
+fun TabStrip(tabs: List<Pair<String, androidx.compose.ui.graphics.vector.ImageVector>>, current: Int, onSelect: (Int) -> Unit) {
+    val p = LocalPalette.current
+    Column(Modifier.fillMaxWidth().background(p.bg)) {
+        Row(Modifier.fillMaxWidth()) {
+            tabs.forEachIndexed { i, (label, icon) ->
+                val on = i == current
+                Column(
+                    Modifier.weight(1f).height(52.dp).clickable { onSelect(i) },
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center,
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(icon, null, tint = if (on) p.accent else p.muted, modifier = Modifier.size(18.dp))
+                        Text(label, style = Type.small.copy(fontWeight = if (on) FontWeight.SemiBold else FontWeight.Medium),
+                            color = if (on) p.accent else p.muted, modifier = Modifier.padding(start = 6.dp))
+                    }
+                    Spacer(Modifier.height(6.dp))
+                    Box(Modifier.width(56.dp).height(3.dp).clip(RoundedCornerShape(topStart = 3.dp, topEnd = 3.dp))
+                        .background(if (on) p.accent else Color.Transparent))
+                }
+            }
+        }
+        Box(Modifier.fillMaxWidth().height(1.dp).background(p.line))
     }
 }

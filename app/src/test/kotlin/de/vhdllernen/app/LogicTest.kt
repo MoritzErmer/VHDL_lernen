@@ -416,4 +416,21 @@ class LogicTest {
         assertTrue(t.contains("N = 10"))
         assertFalse(Discuss.prompt(rt, l, "").contains("Mein bisheriger Stand"))
     }
+
+    @Test
+    fun everyCourseListsItsOldExams() {
+        mapOf("vhdl" to 8, "ra" to 10, "rt" to 10).forEach { (id, n) ->
+            val c = content.course(id)!!
+            assertEquals(id, n, c.catalog.size)
+            c.catalog.forEach { e -> assertTrue(e.code, e.tasks.isNotEmpty()) }
+        }
+        val rt = content.course("rt")!!
+        assertEquals("H26", rt.catalog.first().code)
+        val e = rt.catalog.first()
+        val t = e.tasks.first()
+        assertTrue(t.lessons.all { rt.lesson(it) != null })
+        val prompt = Discuss.examPrompt(rt, e, t)
+        assertTrue(prompt.contains("H26"))
+        assertTrue(prompt.contains(t.title))
+    }
 }

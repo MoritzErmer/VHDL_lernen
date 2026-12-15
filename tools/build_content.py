@@ -290,6 +290,54 @@ def parse(path: str, lang: str) -> dict:
     }
 
 
+EXAM_NAME = {"F": "Frühjahr", "H": "Herbst"}
+
+
+def exam_catalog(cid: str, lesson_ids: set) -> list:
+    """klausuren/<course>.md: every old exam with its tasks, in own words (never the exam text itself).
+
+    ## H24                      -> exam (code; the name is derived)
+    ### A1 · Title (30 P)       -> task
+    text / bullets             -> short description of the sub questions
+    → A05, E04                  -> lessons that train the task
+    """
+    path = os.path.join(ROOT, "klausuren", cid + ".md")
+    if not os.path.exists(path):
+        return []
+    exams, exam, task = [], None, None
+    body = []
+
+    def flush():
+        nonlocal body
+        if task is not None:
+            task["body"] = to_nodes("\n".join(body))
+        body = []
+
+    for line in open(path, encoding="utf-8").read().split("\n"):
+        m = re.match(r"^## ([FH]\d\d)\b", line)
+        t = re.match(r"^### (A\d+)\s*[·-]\s*(.+?)\s*$", line)
+        links = re.match(r"^\s*(?:→|->)\s*(.+)$", line)
+        if m:
+            flush(); task = None
+            code = m.group(1)
+            exam = {"code": code, "name": f"{EXAM_NAME[code[0]]} 20{code[1:]}", "tasks": []}
+            exams.append(exam)
+        elif t and exam is not None:
+            flush()
+            task = {"id": t.group(1), "title": t.group(2), "lessons": []}
+            exam["tasks"].append(task)
+        elif links and task is not None:
+            ids = re.findall(r"\b([A-Z]\d\d)\b", links.group(1))
+            bad = [i for i in ids if i not in lesson_ids]
+            if bad:
+                raise SystemExit(f"klausuren/{cid}.md {exam['code']} {task['id']}: unbekannte Häppchen {bad}")
+            task["lessons"] = ids
+        elif task is not None:
+            body.append(line)
+    flush()
+    return exams
+
+
 def build(ra_path: str, revision: int) -> str:
     courses = []
     for cid, name, exam, lang, default in COURSES:
@@ -304,6 +352,7 @@ def build(ra_path: str, revision: int) -> str:
         items = [parse(f, lang) for _, _, files in blocks for f in files]
         courses.append({
             "id": cid, "name": name, "exam": exam, "lang": lang, "math": cid in MATH_COURSES,
+            "klausuren": exam_catalog(cid, {i["id"] for i in items}),
             "blocks": [{"id": b, "name": n} for b, n, _ in blocks],
             "items": items,
         })

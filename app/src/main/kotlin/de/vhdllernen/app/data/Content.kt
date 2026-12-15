@@ -73,6 +73,15 @@ data class Lesson(
     val checks: List<Check> = emptyList(),
 )
 
+/** One task of an old exam, described in own words, with the lessons that train it. */
+data class ExamTask(val exam: String, val id: String, val title: String, val body: List<Node>, val lessons: List<String>) {
+    /** Progress key part, e.g. "K:H24.A1" (stored like a lesson: rating = how well the task sits). */
+    val key: String get() = "K:$exam.$id"
+}
+
+/** An old exam (code F24 / H19) with all its tasks. */
+data class OldExam(val code: String, val name: String, val tasks: List<ExamTask>)
+
 /** Newest app release, added to the downloaded content by the release workflow. */
 data class AppRelease(val versionCode: Long, val versionName: String, val url: String)
 
@@ -87,6 +96,8 @@ data class Course(
     val lessons: List<Lesson>,
     /** The texts contain formulas as $...$ (see logic.MathParser). */
     val math: Boolean = false,
+    /** All old exams with their tasks (catalog in klausuren/<course>.md), newest first. */
+    val catalog: List<OldExam> = emptyList(),
 ) {
     private val index = lessons.withIndex().associate { it.value.id to it.index }
     fun lesson(id: String): Lesson? = index[id]?.let { lessons[it] }
@@ -165,6 +176,18 @@ object ContentParser {
             blocks = o.getJSONArray("blocks").objects().map { Block(it.str("id", 2), it.str("name", 200)) },
             lessons = lessons,
             math = o.optBoolean("math", false),
+            catalog = o.optJSONArray("klausuren")?.objects()?.mapNotNull { e ->
+                val code = e.str("code", 3)
+                if (!EXAM.matches(code)) return@mapNotNull null
+                val ids = lessons.map { it.id }.toSet()
+                OldExam(code, e.str("name", 40), e.optJSONArray("tasks")?.objects()?.mapNotNull { t ->
+                    val tid = t.str("id", 4)
+                    if (!Regex("^A\\d{1,2}$").matches(tid)) null
+                    else ExamTask(code, tid, t.str("title", 200), nodes(t.optJSONArray("body")),
+                        t.optJSONArray("lessons")?.strings()?.filter { it in ids } ?: emptyList())
+                } ?: emptyList())
+            }?.sortedWith(compareByDescending<OldExam> { it.code.drop(1).toIntOrNull() ?: 0 }.thenByDescending { it.code.first() == 'H' })
+                ?: emptyList(),
         )
     }
 

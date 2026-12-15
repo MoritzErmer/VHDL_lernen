@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
@@ -59,11 +60,135 @@ import de.vhdllernen.app.logic.Search
 fun examName(code: String): String =
     (if (code.startsWith("H")) "Herbst 20" else "Frühjahr 20") + code.drop(1)
 
+/** Opens the Claude app (or the share sheet) with a prepared text. */
+fun shareToClaude(context: android.content.Context, text: String) {
+    val send = android.content.Intent(android.content.Intent.ACTION_SEND).apply {
+        type = "text/plain"
+        putExtra(android.content.Intent.EXTRA_TEXT, text)
+    }
+    try {
+        context.startActivity(android.content.Intent(send).setPackage("com.anthropic.claude"))
+    } catch (e: android.content.ActivityNotFoundException) {
+        context.startActivity(android.content.Intent.createChooser(send, "Mit Claude üben"))
+    }
+}
+
+/**
+ * All old exams of a subject with every task (own words), its status (sitzt / unsicher / nochmal), the lessons that
+ * train it and a way to practise it with Claude. Shown as the "Altklausuren" tab of a subject.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+fun androidx.compose.foundation.lazy.LazyListScope.examCatalog(
+    state: AppState, course: Course, progress: Map<String, Progress>, open: String, setOpen: (String) -> Unit,
+) {
+    val tasks = course.catalog.flatMap { it.tasks }
+    item(key = "kat-head") {
+        val p = LocalPalette.current
+        val sits = tasks.count { progress[course.key(it.key)]?.rating == Rating.ONE }
+        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text("${course.catalog.size} Klausuren · ${tasks.size} Aufgaben · $sits sitzen", style = Type.body.copy(fontWeight = FontWeight.SemiBold), color = p.ink)
+            Text("Aufgabe aufklappen, auf Papier lösen oder mit Claude üben, dann einstufen.", style = Type.small, color = p.muted)
+        }
+    }
+    course.catalog.forEach { exam ->
+        val isOpen = open == exam.code
+        item(key = "kat-${exam.code}") {
+            val p = LocalPalette.current
+            val done = exam.tasks.count { progress[course.key(it.key)]?.rating == Rating.ONE }
+            Column(
+                Modifier.fillMaxWidth().layer(1).clickable { setOpen(if (isOpen) "" else exam.code) }.padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Box(Modifier.background(p.accentSoft, Pill).padding(horizontal = 10.dp, vertical = 4.dp)) {
+                        Text(exam.code, style = Type.label.copy(fontWeight = FontWeight.Bold), color = p.accent)
+                    }
+                    Column(Modifier.weight(1f).padding(start = 12.dp)) {
+                        Text(exam.name, style = Type.body.copy(fontWeight = FontWeight.SemiBold), color = p.ink)
+                        Text(exam.tasks.joinToString(" · ") { it.title }, style = Type.small, color = p.muted, maxLines = 1,
+                            overflow = TextOverflow.Ellipsis)
+                    }
+                    Text("$done/${exam.tasks.size}", style = Type.label, color = p.muted, modifier = Modifier.padding(horizontal = 8.dp))
+                    Icon(if (isOpen) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore, null, tint = p.muted)
+                }
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    exam.tasks.forEach { t ->
+                        val r = progress[course.key(t.key)]?.rating ?: Rating.U
+                        Box(Modifier.weight(1f).height(6.dp).clip(Pill).background(if (r == Rating.U) p.container else p.rating(r)))
+                    }
+                }
+            }
+        }
+        if (isOpen) items(exam.tasks, key = { "kat-${exam.code}-${it.id}" }) { t -> ExamTaskCard(state, course, exam, t, progress) }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun ExamTaskCard(state: AppState, course: Course, exam: de.vhdllernen.app.data.OldExam, t: de.vhdllernen.app.data.ExamTask,
+                         progress: Map<String, Progress>) {
+    val p = LocalPalette.current
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val key = course.key(t.key)
+    val rating = progress[key]?.rating ?: Rating.U
+    Column(
+        Modifier.fillMaxWidth().padding(start = 12.dp).layer(2, 16.dp).padding(14.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            RatingCell(rating, size = 20)
+            Text("${t.id.drop(1)}. ${t.title}", style = Type.body.copy(fontWeight = FontWeight.SemiBold), color = p.ink,
+                modifier = Modifier.weight(1f).padding(start = 10.dp))
+        }
+        Nodes(t.body, { state.open(Screen.Lesson(course.id, it)) }, lang = course.lang, math = course.math)
+        if (t.lessons.isNotEmpty()) FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            t.lessons.forEach { id ->
+                val l = course.lesson(id) ?: return@forEach
+                val lr = progress[course.key(id)]?.rating ?: Rating.U
+                Row(
+                    Modifier.clip(Pill).background(p.container).clickable { state.open(Screen.Lesson(course.id, id)) }
+                        .padding(horizontal = 10.dp, vertical = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    RatingCell(lr, size = 14, worked = progress[course.key(id)]?.worked == true)
+                    Text("${l.id} ${l.title}".take(34), style = Type.small, color = p.ink, maxLines = 1, modifier = Modifier.padding(start = 6.dp))
+                }
+            }
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            PrimaryButton("Mit Claude üben", {
+                state.progress.noteWork(key)
+                shareToClaude(context, de.vhdllernen.app.logic.Discuss.examPrompt(course, exam, t))
+            }, Modifier.weight(1f))
+            listOf(Rating.ONE, Rating.X, Rating.ZERO).forEach { r ->
+                val on = rating == r
+                Box(
+                    Modifier.size(44.dp).clip(Pill).background(p.rating(r).copy(alpha = if (on) 0.3f else 0.1f))
+                        .clickable { state.progress.rate(key, if (on) Rating.U else r) },
+                    contentAlignment = Alignment.Center,
+                ) { RatingCell(r, size = 18) }
+            }
+        }
+    }
+}
+
 /** Lessons grouped by the exam they come from: practise one old exam at a time. */
 @Composable
 fun ExamsScreen(state: AppState, courseId: String, progress: Map<String, Progress>) {
     val course = state.content.course(courseId) ?: return
     val p = LocalPalette.current
+    if (course.catalog.isNotEmpty()) {
+        var open by rememberSaveable(courseId) { mutableStateOf("") }
+        Column(Modifier.fillMaxSize()) {
+            TopBar("Altklausuren · ${course.name}", onBack = { state.back() })
+            LazyColumn(
+                Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 32.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) { examCatalog(state, course, progress, open) { open = it } }
+        }
+        return
+    }
     val cards by state.progress.cards.collectAsState()
     val now = remember(progress) { System.currentTimeMillis() }
     var open by rememberSaveable(courseId) { mutableStateOf(course.exams.firstOrNull()?.first ?: "") }

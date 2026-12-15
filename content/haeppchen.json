@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "version": "c7e9eac82004",
+ "version": "45932b17b005",
  "revision": 0,
  "courses": [
   {
@@ -9,6 +9,414 @@
    "exam": "Entwurf digitaler Systeme",
    "lang": "vhdl",
    "math": false,
+   "klausuren": [
+    {
+     "code": "F24",
+     "name": "Frühjahr 2024",
+     "tasks": [
+      {
+       "id": "A1",
+       "title": "CRC-Prüfsumme",
+       "lessons": [
+        "K01",
+        "K02",
+        "K06",
+        "F01",
+        "F06",
+        "G04",
+        "J02",
+        "E05"
+       ],
+       "body": [
+        {
+         "t": "ul",
+         "items": [
+          "Entity und Architecture für ein XOR-Netzwerk (ein CRC-Schritt)",
+          "Passendes Automatenmodell, getaktete CRC-Berechnung, Ausgang nach Taktflanken",
+          "Generischer Mehrschritt-Baustein, warum mehrere Takte nötig",
+          "Steuerwerk + Rechenwerk verbinden, kritischer Pfad",
+          "CRC per ROM: Kapazität, Architecture"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "A2",
+       "title": "Automat zur Zeichenkettenerkennung",
+       "lessons": [
+        "F07",
+        "F09",
+        "E04",
+        "I06",
+        "P17",
+        "P18",
+        "I03"
+       ],
+       "body": [
+        {
+         "t": "ul",
+         "items": [
+          "Zustandstabelle als 2D-Array lesen, Entity ergänzen",
+          "Warum nicht synthetisierbar? Rolle von 'transaction",
+          "Zustandsdiagramm zeichnen, Ausgangsfolge bestimmen",
+          "Stack-Komponente mit asserts, Kellerautomat"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "code": "F23",
+     "name": "Frühjahr 2023",
+     "tasks": [
+      {
+       "id": "A1",
+       "title": "Ersetzungsstrategie Pseudo-LRU",
+       "lessons": [
+        "G03",
+        "G05",
+        "G06",
+        "D06",
+        "I01"
+       ],
+       "body": [
+        {
+         "t": "ul",
+         "items": [
+          "Zustand nach Reset, Testbench-Entity und -Ablauf",
+          "Testsequenz von Hand simulieren, zwei Architectures vergleichen",
+          "Generische Array-Länge, strukturelle und rekursive Architectures"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "A2",
+       "title": "Musik-Synthesizer",
+       "lessons": [
+        "P15",
+        "P16",
+        "F01",
+        "D04",
+        "D06",
+        "E05"
+       ],
+       "body": [
+        {
+         "t": "ul",
+         "items": [
+          "Automatentyp eines gegebenen Codes, Anzahl Flipflops",
+          "Variablenwerte je Taktintervall",
+          "Periodenwert für 50 MHz, Perioden-ROM",
+          "Tastatur-Schnittstelle, Oszillator-Zuteilung für allgemeine M"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "code": "F22",
+     "name": "Frühjahr 2022",
+     "tasks": [
+      {
+       "id": "A1",
+       "title": "Dividierwerke",
+       "lessons": [
+        "P13",
+        "P14",
+        "H02",
+        "H01",
+        "C08",
+        "M01"
+       ],
+       "body": [
+        {
+         "t": "ul",
+         "items": [
+          "Benötigte Packages, Prozedur divstep an Beispielen",
+          "Als kombinatorisches Netzwerk darstellen, Entity div_comb",
+          "Variablenwerte je Schleifeniteration, Lookup-Tables",
+          "N-schrittiges und K-schrittiges Dividierwerk, Funktion clz"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "A2",
+       "title": "Komplexe Zahlen",
+       "lessons": [
+        "H04",
+        "H05",
+        "E06",
+        "D04",
+        "J02",
+        "F06"
+       ],
+       "body": [
+        {
+         "t": "ul",
+         "items": [
+          "Typen im Package, Package Header ergänzen",
+          "Überladene Operatoren \"*\", \"+\", \"–\"",
+          "Folgenberechnung: Abbruchbedingung, Flipflops, kritischer Pfad",
+          "Komponente starten, Ausgabeprozess ergänzen"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "code": "F21",
+     "name": "Frühjahr 2021",
+     "tasks": [
+      {
+       "id": "A1",
+       "title": "FPGA Logic Element",
+       "lessons": [
+        "L08",
+        "G04",
+        "G05",
+        "E04",
+        "B02"
+       ],
+       "body": [
+        {
+         "t": "ul",
+         "items": [
+          "LUT für UND/XOR konfigurieren",
+          "Architecture mit mehreren Prozessen, generische Konfigurations-Entity",
+          "Interconnect-Multiplexer zählen, Logic Array Block modellieren"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "A2",
+       "title": "Grafikprozessor (Linien zeichnen)",
+       "lessons": [
+        "G03",
+        "I01",
+        "F06",
+        "J03",
+        "D06"
+       ],
+       "body": [
+        {
+         "t": "ul",
+         "items": [
+          "Generische Entity, Tester mit clk und res_n",
+          "busy-Signal in Hardware, berechnete Koordinaten",
+          "Bresenham: Division vermeiden, Genauigkeit"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "code": "H20",
+     "name": "Herbst 2020",
+     "tasks": [
+      {
+       "id": "A1",
+       "title": "LRU-Einheit",
+       "lessons": [
+        "K07",
+        "K08",
+        "G03",
+        "I02",
+        "C07"
+       ],
+       "body": [
+        {
+         "t": "ul",
+         "items": [
+          "Variablenwert nach Reset, Testbench mit DUT",
+          "Testerprozess schreiben",
+          "Generische Entity, nicht synthetisierbare Schleife ersetzen",
+          "LRU mit Matrix: Invarianten, ältestes Element"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "A2",
+       "title": "UPN-Rechner",
+       "lessons": [
+        "G01",
+        "L04",
+        "M08",
+        "F02",
+        "F06"
+       ],
+       "body": [
+        {
+         "t": "ul",
+         "items": [
+          "Multiplexer aus Strukturbeschreibung",
+          "Rechenwerk als Verhaltensbeschreibung",
+          "Stapel synthetisierbar modellieren",
+          "Moore-Graph der Steuerung"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "code": "F20",
+     "name": "Frühjahr 2020",
+     "tasks": [
+      {
+       "id": "A1",
+       "title": "Kombinatorischer Multiplizierer",
+       "lessons": [
+        "K04",
+        "K05",
+        "G03",
+        "C04",
+        "I02",
+        "I06",
+        "G05"
+       ],
+       "body": [
+        {
+         "t": "ul",
+         "items": [
+          "Testbench-Entity und -Architecture",
+          "Simulationszeit eines wait, Delta-Zyklen",
+          "Volladdierer, Signalwerte, Schaltplan aus Struktur",
+          "Generische Implementierung für N"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "A2",
+       "title": "Tastatur-Controller",
+       "lessons": [
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "D05",
+        "B02"
+       ],
+       "body": [
+        {
+         "t": "ul",
+         "items": [
+          "3-zu-8-Decoder, Decoder, Multiplexer als Komponente (generisch)",
+          "Generischer Binärzähler",
+          "Gedrückte Tasten erkennen, Zustand speichern",
+          "Asynchrone Eingänge synchronisieren"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "code": "H19",
+     "name": "Herbst 2019",
+     "tasks": [
+      {
+       "id": "A1",
+       "title": "Prioritätsencoder",
+       "lessons": [
+        "K03",
+        "A04",
+        "C05",
+        "G01",
+        "G06"
+       ],
+       "body": [
+        {
+         "t": "ul",
+         "items": [
+          "Entity, Wahrheitstabelle mit '-'",
+          "Architecture mit if, 8-Bit-Variante aus zwei 4-Bit-Encodern",
+          "Rekursive synthetisierbare Architecture"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "A2",
+       "title": "Synchroner FIFO",
+       "lessons": [
+        "M07",
+        "J04",
+        "E04",
+        "D06",
+        "M08"
+       ],
+       "body": [
+        {
+         "t": "ul",
+         "items": [
+          "Funktionale vs. Timing-Simulation",
+          "Entity, Verlauf über 13 Taktflanken",
+          "Speicher als Array-Typ, Schreib-/Leseprozesse, Zeiger und full/empty"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "code": "F19",
+     "name": "Frühjahr 2019",
+     "tasks": [
+      {
+       "id": "A1",
+       "title": "Asynchrone serielle Schnittstelle",
+       "lessons": [
+        "P11",
+        "P12",
+        "H02",
+        "I04",
+        "W08",
+        "E01"
+       ],
+       "body": [
+        {
+         "t": "ul",
+         "items": [
+          "Testbench-Entity, Prozedur send_byte",
+          "Konstanten aus Baudrate berechnen, Zeitverlauf",
+          "Prüfsummen-Generator, Parität senden und prüfen"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "A2",
+       "title": "Speicher- und Peripherieanbindung",
+       "lessons": [
+        "E05",
+        "M08",
+        "G04",
+        "G05",
+        "L08"
+       ],
+       "body": [
+        {
+         "t": "ul",
+         "items": [
+          "Prozeduren read/write im Prozessor",
+          "ROM und RAM modellieren: Kapazität, Generics",
+          "Adressdecoder (verteilt), Lese-Multiplexer"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
    "blocks": [
     {
      "id": "A",
@@ -34910,6 +35318,508 @@
    "exam": "Rechnerarchitektur und Rechnerorganisation",
    "lang": "ikr",
    "math": false,
+   "klausuren": [
+    {
+     "code": "F26",
+     "name": "Frühjahr 2026",
+     "tasks": [
+      {
+       "id": "A1",
+       "title": "Branchless Programming und SIMD",
+       "lessons": [
+        "C03",
+        "B04",
+        "F02",
+        "F03",
+        "C04",
+        "I05",
+        "I09"
+       ],
+       "body": [
+        {
+         "t": "ul",
+         "items": [
+          "Parameter-Register, Registerwerte je Iteration tracen",
+          "Sprungarten bestimmen, BPB-Zustandsfolge eines bge",
+          "Predication: Sprünge in einem Abschnitt durch bedingte Befehle ersetzen",
+          "SIMD-Befehlssatzerweiterung: Umsetzung in der 5-Stufen-Pipeline, Registerwerte",
+          "Unterprogramm count mit SIMD-Befehlen selbst schreiben"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "A2",
+       "title": "Fibonacci, Cache und Store-Buffer",
+       "lessons": [
+        "E03",
+        "G02",
+        "G03",
+        "I01",
+        "I07",
+        "I08"
+       ],
+       "body": [
+        {
+         "t": "ul",
+         "items": [
+          "Programmgröße, Straftakte der Sprünge bei Fehlvorhersage",
+          "Tag/Index/Offset-Bits, warum Loads nie einen Miss erzeugen",
+          "Datenabhängigkeitsgraph über zwei Iterationen",
+          "Fehlspekulation: was löschen, Altersvergleich von Befehlen",
+          "Store-Buffer: Forwarding an Loads, falsche Werte bei WAR/WAW über Speicher"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "code": "F25",
+     "name": "Frühjahr 2025",
+     "tasks": [
+      {
+       "id": "A1",
+       "title": "Daten-Cache und Value Prediction",
+       "lessons": [
+        "B02",
+        "E04",
+        "G03",
+        "G05",
+        "G08",
+        "I06",
+        "I07",
+        "I10"
+       ],
+       "body": [
+        {
+         "t": "ul",
+         "items": [
+          "Programmgröße, Zeiger-Register, Takte pro Iteration",
+          "Cache: Nutzkapazität, Schreibstrategie",
+          "Folge der Datenzugriffe, Cache-Inhalt nach Iterationen, Hit/Miss",
+          "In-order oder out-of-order? Nutzen von Renaming und Spekulation",
+          "Value Prediction Cache: wo lesen, welche Werte vorhersagbar, Tabelle fortsetzen"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "A2",
+       "title": "Dynamisches Scheduling mit Reorder Buffer",
+       "lessons": [
+        "B03",
+        "E02",
+        "E05",
+        "I06",
+        "I07"
+       ],
+       "body": [
+        {
+         "t": "ul",
+         "items": [
+          "Abbruchbedingung der inneren Schleife",
+          "Read-after-Load-Wartetakte, Latenz durch Umsortieren verbergen",
+          "Dynamischer Schedule, Einfluss von Einschränkungen",
+          "Dekodierte Befehle je Takt, ROB mit begrenzten Einträgen fortsetzen"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "code": "F24",
+     "name": "Frühjahr 2024",
+     "tasks": [
+      {
+       "id": "A1",
+       "title": "Verschlüsselung: Cache und Store-Buffer",
+       "lessons": [
+        "C03",
+        "G02",
+        "G08",
+        "I01",
+        "I06",
+        "I08",
+        "K05"
+       ],
+       "body": [
+        {
+         "t": "ul",
+         "items": [
+          "Parameter-Register, Schleifendurchläufe, Verhalten bei kleinem L",
+          "Befehls- und Daten-Cache: Zeilen, Tag/Index/Offset, belegte Zeilen",
+          "RAW/WAR/WAW in out-of-order-Prozessoren, Unterschied Register vs. Speicher",
+          "Store-Buffer-Einträge, optimaler dynamischer Schedule",
+          "Verletzte Abhängigkeiten über Speicher, Code mit weniger Speicherzugriffen"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "A2",
+       "title": "Statisches Scheduling und Renaming",
+       "lessons": [
+        "B05",
+        "E04",
+        "I01",
+        "I02",
+        "I04",
+        "I05",
+        "I06"
+       ],
+       "body": [
+        {
+         "t": "ul",
+         "items": [
+          "Programmgröße, Schleifenart, Registerwert als Ausdruck",
+          "Takte pro Iteration, Pflichtmechanismus einer ISA für statisches Scheduling",
+          "Datenabhängigkeitsgraph, statisches Register Renaming",
+          "Sprung durch bedingte Befehle ersetzen (und warum nicht überall)",
+          "Dynamisches Register Renaming über zwei Iterationen"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "code": "F23",
+     "name": "Frühjahr 2023",
+     "tasks": [
+      {
+       "id": "A1",
+       "title": "Sprungvorhersage",
+       "lessons": [
+        "E04",
+        "F01",
+        "F02",
+        "F03",
+        "F04",
+        "K02"
+       ],
+       "body": [
+        {
+         "t": "ul",
+         "items": [
+          "Register initialisieren, Takte pro Iteration",
+          "Welche Sprünge statisch gut vorhersagbar?",
+          "1-Bit- und 2-Bit-BPB-Inhalt je Iteration",
+          "Korrelierende Sprünge, Correlating Branch Predictor"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "A2",
+       "title": "Pseudo-LRU: Scheduling und Predication",
+       "lessons": [
+        "C02",
+        "E07",
+        "E04",
+        "I01",
+        "I06",
+        "I05"
+       ],
+       "body": [
+        {
+         "t": "ul",
+         "items": [
+          "Programmgröße, keine Registersicherung, Ersatz für sll",
+          "Control Flow Graph, Takte pro Iteration",
+          "Datenabhängigkeitsgraph inkl. Antiabhängigkeiten",
+          "Dynamisches Register Renaming über zwei Iterationen",
+          "Bedingte Befehle, neuer CFG, Problem auf ISA-Ebene"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "code": "F22",
+     "name": "Frühjahr 2022",
+     "tasks": [
+      {
+       "id": "A1",
+       "title": "Scheduling (Ganzzahl-Wurzel)",
+       "lessons": [
+        "B05",
+        "C03",
+        "I01",
+        "I02",
+        "I06"
+       ],
+       "body": [
+        {
+         "t": "ul",
+         "items": [
+          "Schleifenart, Programmablauf für einen Beispielwert",
+          "Datenabhängigkeitsgraph",
+          "Statischer Schedule",
+          "Register Renaming nach Tomasulo über zwei Iterationen"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "A2",
+       "title": "Garbage Collection",
+       "lessons": [
+        "J02",
+        "J03",
+        "J04",
+        "J05",
+        "K07"
+       ],
+       "body": [
+        {
+         "t": "ul",
+         "items": [
+          "Begriffe (tote/unerreichbare Objekte), benötigte Infos",
+          "Mark-Phase von Hand, Tri-Color-Zustände",
+          "Read/Write Barrier",
+          "Referenzzähler bestimmen, Löschen, Code für Zähleranpassung"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "code": "F21",
+     "name": "Frühjahr 2021",
+     "tasks": [
+      {
+       "id": "A1",
+       "title": "Pipelining und statisches Scheduling",
+       "lessons": [
+        "D05",
+        "E01",
+        "I02",
+        "I09",
+        "I05"
+       ],
+       "body": [
+        {
+         "t": "ul",
+         "items": [
+          "Programmgröße, Forwarding in der 5-Stufen-Pipeline",
+          "Parallele Befehlsgruppen (VLIW-artig)",
+          "Bedingte Befehle: Nutzen im Beispiel"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "A2",
+       "title": "Branch Prediction und dynamisches Scheduling",
+       "lessons": [
+        "E02",
+        "F03",
+        "F05",
+        "I01",
+        "I06",
+        "I10"
+       ],
+       "body": [
+        {
+         "t": "ul",
+         "items": [
+          "Parameter, Wartetakte, Mindest-N für Sprungvorhersage",
+          "Datenabhängigkeitsgraph, Ausführungsreihenfolge",
+          "Anzahl Load/Store-Einheiten",
+          "Branch Target Cache: Anordnung, Ausgangssignale je Takt",
+          "Trace Cache: Identifikation eines Traces"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "code": "H20",
+     "name": "Herbst 2020",
+     "tasks": [
+      {
+       "id": "A1",
+       "title": "Least Recently Used",
+       "lessons": [
+        "U09",
+        "U10",
+        "U11",
+        "E04",
+        "E07",
+        "I02",
+        "I07"
+       ],
+       "body": [
+        {
+         "t": "ul",
+         "items": [
+          "Unterprogramm init für die Liste schreiben",
+          "Zweck der Schleife, Invariante der Liste",
+          "Listenzustand nach Zugriffen",
+          "Takte pro Iteration, Control Flow Graph, statischer Schedule",
+          "Code für statisches Scheduling umschreiben, Sinn eines ROB"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "A2",
+       "title": "Ausdrücke, Grammatik und Syntaxbaum",
+       "lessons": [
+        "J01"
+       ],
+       "body": [
+        {
+         "t": "ul",
+         "items": [
+          "Infix → Postfix, gültige Sätze, Rechtsableitung",
+          "Linksrekursion beseitigen, Linksableitung",
+          "Parse-Baum in Syntaxbaum überführen, Codegenerierung per Visitor",
+          "(Thema nicht mehr im aktuellen Skript)"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "code": "F20",
+     "name": "Frühjahr 2020",
+     "tasks": [
+      {
+       "id": "A1",
+       "title": "Pipeline, Forwarding, Superskalar",
+       "lessons": [
+        "C02",
+        "E01",
+        "E04",
+        "I06",
+        "I07"
+       ],
+       "body": [
+        {
+         "t": "ul",
+         "items": [
+          "Warum ohne Sichern veränderte Register, Array-Inhalt danach",
+          "Forwarding, Takte pro Iteration",
+          "Register Renaming",
+          "Superskalare Ausführung mit Common Data Bus: completed/committed je Takt"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "A2",
+       "title": "Grammatik und Compiler-Frontend",
+       "lessons": [
+        "J01"
+       ],
+       "body": [
+        {
+         "t": "ul",
+         "items": [
+          "Gültige Sätze, Produktionen in EBNF",
+          "Code aus dem Frontend von Hand ausführen",
+          "Codeerzeugung für if (Pseudo-Code)",
+          "(Thema nicht mehr im aktuellen Skript)"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "code": "F19",
+     "name": "Frühjahr 2019",
+     "tasks": [
+      {
+       "id": "A1",
+       "title": "Suchen in einer Liste",
+       "lessons": [
+        "K01",
+        "E04",
+        "E02",
+        "I01",
+        "I02",
+        "I06",
+        "I07"
+       ],
+       "body": [
+        {
+         "t": "ul",
+         "items": [
+          "Parameter-Register, Größe eines keys",
+          "Takte pro Iteration, Datenabhängigkeitsgraph",
+          "Load-Latenzen durch statisches Scheduling verbergen",
+          "Register Renaming über drei Iterationen, Commit je Takt"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "A2",
+       "title": "Fließkommaliterale (reguläre Ausdrücke)",
+       "lessons": [],
+       "body": [
+        {
+         "t": "ul",
+         "items": [
+          "Gültige Literale, Ausdruck ohne +, NEA und Zustandsfolge",
+          "Grenzen regulärer Ausdrücke, Produktionsregeln",
+          "(Thema nicht mehr im aktuellen Skript)"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "code": "H18",
+     "name": "Herbst 2018",
+     "tasks": [
+      {
+       "id": "A1",
+       "title": "Quadratwurzel",
+       "lessons": [
+        "A03",
+        "C03",
+        "I01",
+        "I06"
+       ],
+       "body": [
+        {
+         "t": "ul",
+         "items": [
+          "Programmgröße, Ablauftabelle",
+          "Datenabhängigkeitsgraph (auch vollständig)",
+          "Register Renaming"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "A2",
+       "title": "Ausdrücke mit Arrays und Feldern (Grammatik)",
+       "lessons": [],
+       "body": [
+        {
+         "t": "ul",
+         "items": [
+          "Syntaxdiagramme, gültige Ausdrücke, FIRST-Mengen",
+          "Code erzeugen, Recursive-Descent-Parser",
+          "(Thema nicht mehr im aktuellen Skript)"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
    "blocks": [
     {
      "id": "A",
@@ -44549,6 +45459,556 @@
    "exam": "Regelungstechnik II",
    "lang": "rt",
    "math": true,
+   "klausuren": [
+    {
+     "code": "H26",
+     "name": "Herbst 2026",
+     "tasks": [
+      {
+       "id": "A1",
+       "title": "Zeitdiskretes Regelsystem 3. Ordnung",
+       "lessons": [
+        "A04",
+        "E02",
+        "E03",
+        "E05",
+        "E06",
+        "D02"
+       ],
+       "body": [
+        {
+         "t": "ul",
+         "items": [
+          "Drei DGLs 1. Ordnung der Strecke, daraus drei Differenzengleichungen",
+          "Koeffizienten berechnen, BSB mit Zahlenwerten neu zeichnen",
+          "Zentrale Zustandsgröße $x_{C}$, Einstellparameter für vorgegebene $F_{g}(z)$",
+          "Sprungantwort zwischen den Abtastzeitpunkten beurteilen",
+          "OP-Schaltung zur Nachbildung des Regelsystems ergänzen"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "A2",
+       "title": "Störgrößen und Zweipunktregelung",
+       "lessons": [
+        "C02",
+        "C03",
+        "C01",
+        "A06",
+        "B03",
+        "B04"
+       ],
+       "body": [
+        {
+         "t": "ul",
+         "items": [
+          "ÜF für das unterlagerte Zweipunkt-Regelsystem, Stabilität + unmittelbares Einschwingen",
+          "Zeitverlauf $x_{2}(t)$ bis zum ersten Erreichen des Sollwerts",
+          "Überlagerte Regelung, Führungs-ÜF, Sprungantwort mit Begrenzungseffekt",
+          "Effekt benennen, Gegenmaßnahme; Aufschaltung $v$ aus Störgröße $z$",
+          "Regelgröße $x(t)$ nach Stellgrenze berechnen"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "code": "F26",
+     "name": "Frühjahr 2026",
+     "tasks": [
+      {
+       "id": "A1",
+       "title": "Zeitdiskretes Regelsystem 2. Ordnung",
+       "lessons": [
+        "E02",
+        "E03",
+        "E04",
+        "E05",
+        "E01",
+        "A07",
+        "D02"
+       ],
+       "body": [
+        {
+         "t": "ul",
+         "items": [
+          "Entwurf nach Rückführung eines vollständigen Satzes von Zustandsgrößen",
+          "Zwei Differenzengleichungen allgemein, fehlende Koeffizienten aus Verläufen",
+          "$F_{S}(z)$ der Strecke, tatsächliche $F_{g}(z)$ abhängig von Einstellparametern",
+          "Minimale Abtastzeit; quasi-kontinuierliche Auslegung, $q_{2}$ und $T$",
+          "OP-Schaltungen: welche bildet die Strecke nicht nach?"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "A2",
+       "title": "Störgrößen, Zweipunkt- und Beobachterentwurf",
+       "lessons": [
+        "C02",
+        "C03",
+        "A05",
+        "A06",
+        "B05",
+        "B03",
+        "B04"
+       ],
+       "body": [
+        {
+         "t": "ul",
+         "items": [
+          "Teil-ÜFs der Strecke, Zweipunktregelsystem für $x_{3}$ entwerfen",
+          "Prüfung auf unmittelbares Einschwingen, Ersatz durch P-Glied (Voraussetzung)",
+          "Überlagerte Zustandsregelung, Führungs-ÜF",
+          "Störgrößenbeobachter 1. Ordnung, $z_{B}(p)/z(p)$, Aufschaltung ergänzen",
+          "Alternative zum Beobachter gegen bleibende Regelabweichung; $x_{2a}$ als Regelgröße?"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "code": "H25",
+     "name": "Herbst 2025",
+     "tasks": [
+      {
+       "id": "A1",
+       "title": "Zeitdiskret arbeitendes Regelsystem",
+       "lessons": [
+        "A05",
+        "A09",
+        "E02",
+        "E03",
+        "E04",
+        "E06",
+        "E07"
+       ],
+       "body": [
+        {
+         "t": "ul",
+         "items": [
+          "Kontinuierlicher Entwurf, maximale Stellgröße $y_{max}$ beim Sprung",
+          "DGL 1. Ordnung, Differenzengleichung, z-Transformation",
+          "Zeitdiskreter Entwurf, Werte $x_{1}(k)$ als Tabelle und Verlauf",
+          "Minimale Abtastzeit, Polstellen, frei einstellbares Einschwingverhalten",
+          "Synchronisierte Stellgrößenausgabe: Führungs-ÜF"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "A2",
+       "title": "Störgrößen und Parameterschwankungen",
+       "lessons": [
+        "A06",
+        "B01",
+        "B02",
+        "B06",
+        "B05",
+        "B03",
+        "A11"
+       ],
+       "body": [
+        {
+         "t": "ul",
+         "items": [
+          "Teil-ÜFs, Störgrößen zusammenfassen, Regelsystem entwerfen",
+          "Führungs- und Stör-ÜF",
+          "BSB so umformen, dass Schwankungen von $V_{y}$, $T_{2}$ als Störgrößen erscheinen",
+          "Funktionen $a_{m}(p)$, $a_{x}(p)$, $r(p)$, $C_{m}$, $C_{x}$ (Maßnahmen gegen Schwankungen)",
+          "Störgrößenbeobachter entwerfen, Aufschaltung $v$, $z_{B}(p)/z(p)$"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "code": "F25",
+     "name": "Frühjahr 2025",
+     "tasks": [
+      {
+       "id": "A1",
+       "title": "Zeitdiskretes Regelsystem mit zentraler Zustandsgröße",
+       "lessons": [
+        "E01",
+        "A04",
+        "E02",
+        "E03",
+        "E05"
+       ],
+       "body": [
+        {
+         "t": "ul",
+         "items": [
+          "BSB des Regelsystems zeichnen, maximale Abtastzeit für quasi-kontinuierlichen Entwurf",
+          "Zwei DGLs, zwei Differenzengleichungen, Koeffizienten des Modells",
+          "$F_{S}(z)$, Faktor $F$, zentrale Zustandsgröße $x_{C}$",
+          "Einstellparameter $C_{1}$, $C_{2}$ aus $K_{1}$, $K_{2}$",
+          "Abgetastete Werte $x_{1}(k)$ für $k = 0, 1, 2$"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "A2",
+       "title": "Störgrößen und Zweipunktregelung",
+       "lessons": [
+        "A06",
+        "B01",
+        "B03",
+        "B05",
+        "C02",
+        "A05",
+        "D01"
+       ],
+       "body": [
+        {
+         "t": "ul",
+         "items": [
+          "Führungs- und Stör-ÜF eines Zustandsregelsystems",
+          "Geeignete Methode zur Nachbildung der Störgröße, Begründung",
+          "Unterlagerter Zweipunktregler: Bedingung an $V_{1}$, überlagerte Regelung",
+          "OP-Schaltung skizzieren; Ursachen für Begrenzung der Schaltfrequenz",
+          "Kompensation der Vorwärtskopplung über nachgebildete Störgröße"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "code": "H24",
+     "name": "Herbst 2024",
+     "tasks": [
+      {
+       "id": "A1",
+       "title": "Zeitdiskret arbeitendes Regelsystem",
+       "lessons": [
+        "E01",
+        "A05",
+        "A07",
+        "A06",
+        "E02",
+        "E03",
+        "E05",
+        "E07"
+       ],
+       "body": [
+        {
+         "t": "ul",
+         "items": [
+          "Teil-ÜFs, quasi-kontinuierliche Zustandsregelung mit SÜF, Voraussetzung prüfen",
+          "Führungs-ÜF abhängig von Einstellparametern",
+          "Differenzengleichungen allgemein, z-Transformation, BSB im Bildbereich",
+          "Zentrale Zustandsgröße $x_{C}$, zeitdiskrete ÜFs",
+          "Synchronisierte Stellgrößenausgabe: wozu, Folgen für Auslegung"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "A2",
+       "title": "Behandlung von Störgrößen",
+       "lessons": [
+        "C02",
+        "C03",
+        "D01",
+        "A05",
+        "B04",
+        "B01",
+        "A06"
+       ],
+       "body": [
+        {
+         "t": "ul",
+         "items": [
+          "Zweipunktregelsystem für $x_{3}$: Stabilität, Stellreserve, $x_{2a}$ als Alternative",
+          "Nachteil asymmetrisches Hystereseglied, Abhilfe",
+          "OP-Schaltung für das Regelsystem",
+          "Überlagerte Regelung, Bypass-I-Regelschleife, Führungs- und Stör-ÜF",
+          "Wann hilft Rückführung hinter dem Störangriffspunkt?"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "code": "F24",
+     "name": "Frühjahr 2024",
+     "tasks": [
+      {
+       "id": "A1",
+       "title": "Zeitdiskret arbeitendes Regelsystem",
+       "lessons": [
+        "A04",
+        "E02",
+        "E03",
+        "E01",
+        "E05",
+        "E06"
+       ],
+       "body": [
+        {
+         "t": "ul",
+         "items": [
+          "Teil-ÜFs, zwei DGLs, Koeffizienten der Differenzengleichungen",
+          "BSB des zeitdiskreten Regelsystems",
+          "Kontinuierliche Auslegung: Name, Stabilitätsgrenze, Polstellen",
+          "Formale Entwurfsmethode: $K$, $K_{1}$, $K_{2}$",
+          "Sprungantwort zwischen Abtastzeitpunkten; nicht berücksichtigte Rechentotzeit"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "A2",
+       "title": "Behandlung von Störgrößen",
+       "lessons": [
+        "C02",
+        "C03",
+        "A06",
+        "B01",
+        "A08",
+        "B05",
+        "B03",
+        "B04"
+       ],
+       "body": [
+        {
+         "t": "ul",
+         "items": [
+          "Zweipunktregelsystem für $x_{3}$, Prüfung auf Stabilität/unmittelbares Einschwingen",
+          "Warum unterlagerte Zweipunktregelung sinnvoll?",
+          "Führungs- und Stör-ÜF, bleibende Regelabweichung?",
+          "Störgrößenbeobachter, $z_{B}(p)/z(p)$, neue Stör-ÜF mit Aufschaltung",
+          "Zwei weitere Maßnahmen gegen bleibende Regelabweichung"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "code": "H23",
+     "name": "Herbst 2023",
+     "tasks": [
+      {
+       "id": "A1",
+       "title": "Zeitdiskretes Regelsystem, Parameterschwankung",
+       "lessons": [
+        "A02",
+        "E01",
+        "E02",
+        "E03",
+        "B06",
+        "B04",
+        "B05"
+       ],
+       "body": [
+        {
+         "t": "ul",
+         "items": [
+          "BSB des Regelsystems, Führungs-ÜF",
+          "Voraussetzung für quasi-kontinuierlichen Entwurf, DGL, Differenzengleichungen",
+          "Zeitdiskrete Führungs-ÜF aus dem BSB",
+          "Variation von $K_{R}$: Kompensation nötig?",
+          "Maßnahme bewerten (Bypass-I, Beobachter)"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "A2",
+       "title": "Parameterempfindlichkeit verringern",
+       "lessons": [
+        "C02",
+        "C03",
+        "B06",
+        "A06",
+        "C01",
+        "D02"
+       ],
+       "body": [
+        {
+         "t": "ul",
+         "items": [
+          "ÜF $x_{3}/y$, Zweipunktregelsystem entwerfen, Stabilität",
+          "Begrenzung der Schaltfrequenz in der Praxis",
+          "Regelsystem bei schwankenden $V_{2}$, $V_{3}$: Führungs-ÜF, tatsächliche ÜF",
+          "Simulationsergebnisse beurteilen, Stellglied modifizieren",
+          "Eingeschränkter Stellbereich; OP-Schaltung für die Strecke"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "code": "F23",
+     "name": "Frühjahr 2023",
+     "tasks": [
+      {
+       "id": "A1",
+       "title": "Zeitdiskret arbeitendes Regelsystem",
+       "lessons": [
+        "E02",
+        "E03",
+        "E05",
+        "B01",
+        "B04",
+        "B03",
+        "D02"
+       ],
+       "body": [
+        {
+         "t": "ul",
+         "items": [
+          "Zeitkontinuierliche ÜFs, Differenzengleichungen, Koeffizienten",
+          "BSB des zeitdiskreten Regelsystems",
+          "Einstellparameter für vorgegebene $F_{g}(z)$, Name des Einschwingverhaltens",
+          "Stör-ÜF, zeitdiskrete ÜFs mit Zahlenwerten",
+          "Bypass-I-Regler ergänzen, Alternative zur Störunterdrückung, OP-Nachbildung"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "A2",
+       "title": "Zweipunktregelsystem",
+       "lessons": [
+        "C02",
+        "C03",
+        "A09"
+       ],
+       "body": [
+        {
+         "t": "ul",
+         "items": [
+          "Zweipunktregelsystem entwerfen, offene Regelschleife",
+          "Stabilität und unmittelbares Einschwingen prüfen",
+          "Verlauf $x(t)$ bis zum Erreichen des Sollwerts, Sättigungszeitpunkt",
+          "Reales Zweipunktglied (Hysterese), Umschaltpunkte vs. Schaltfrequenz",
+          "Verlauf im eingeschwungenen Zustand skizzieren"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "code": "H22",
+     "name": "Herbst 2022",
+     "tasks": [
+      {
+       "id": "A1",
+       "title": "Zeitdiskret arbeitendes Regelsystem",
+       "lessons": [
+        "E01",
+        "A05",
+        "A04",
+        "E03",
+        "E05",
+        "D02"
+       ],
+       "body": [
+        {
+         "t": "ul",
+         "items": [
+          "Mindest-Abtastzeit, Teil-ÜFs",
+          "Quasi-kontinuierliche Einstellparameter",
+          "Drei DGLs, Entkopplung von $x_{3}$",
+          "Einstellparameter für $F_{g}(z) = 1/z$, Führungs-ÜF",
+          "Sprungantwort zwischen Abtastzeitpunkten; OP-Nachbildung"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "A2",
+       "title": "Behandlung von Störgrößen",
+       "lessons": [
+        "B01",
+        "B04",
+        "C01",
+        "B05",
+        "B03",
+        "A06"
+       ],
+       "body": [
+        {
+         "t": "ul",
+         "items": [
+          "Stör-ÜF abhängig von $T$",
+          "Bypass-I-Regelschleife, Führungs-ÜF",
+          "Sprungantwort bei Begrenzung, Windup-Effekt",
+          "Störgrößenbeobachter, Wertebereich der Aufschaltung $z_{B}$",
+          "Verlauf $x(t)$ zeichnen"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "code": "F22",
+     "name": "Frühjahr 2022",
+     "tasks": [
+      {
+       "id": "A1",
+       "title": "Zeitdiskret arbeitendes Regelsystem",
+       "lessons": [
+        "A04",
+        "E02",
+        "E03",
+        "E05",
+        "E06",
+        "E07"
+       ],
+       "body": [
+        {
+         "t": "ul",
+         "items": [
+          "Zwei DGLs, zwei Differenzengleichungen, Koeffizienten",
+          "$F_{S}(z)$, BSB des Regelsystems",
+          "Einstellparameter mit bekannten $K$, Führungs-ÜF",
+          "Stabilität der Strecke (stabil/labil/instabil)",
+          "Rechentotzeit nicht vernachlässigbar: Problem und Maßnahme"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "A2",
+       "title": "Behandlung von Störgrößen",
+       "lessons": [
+        "C02",
+        "C03",
+        "A05",
+        "A06",
+        "B01",
+        "B05",
+        "B03"
+       ],
+       "body": [
+        {
+         "t": "ul",
+         "items": [
+          "ÜF der Strecke, Wahl der Regelgröße für den Zweipunktregler",
+          "Unterlagertes Zweipunkt-Regelsystem, Verlauf beim Störgrößensprung",
+          "Überlagerte Regelung, Führungs- und Stör-ÜF",
+          "Modifizierte Störgröße $z'$, Störgrößenbeobachter, Aufschaltung"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
    "blocks": [
     {
      "id": "A",

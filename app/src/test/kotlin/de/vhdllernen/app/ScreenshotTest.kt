@@ -130,6 +130,13 @@ class ScreenshotTest {
         capture("21-variante-fokus")
         show(ThemeMode.DARK, Screen.Courses, Screen.Lesson("rt", "A02"), layout = LessonLayout.PAGE)
         capture("22-variante-eine-seite-dunkel")
+        // Old exams catalog per course.
+        show(ThemeMode.LIGHT, Screen.Courses, Screen.Home("rt"))
+        compose.onNodeWithText("Altklausuren (", substring = true).performClick()
+        compose.onNodeWithText("Herbst 2026").performClick()
+        capture("23-rt-altklausuren")
+        show(ThemeMode.DARK, Screen.Courses, Screen.Home("ra"), Screen.Exams("ra"))
+        capture("24-ra-altklausuren-dunkel")
         show(ThemeMode.LIGHT, Screen.Courses)
         state.progress.reset()
     }
