@@ -61,3 +61,9 @@ Sensitivitätsliste: **alle** gelesenen Signale
 Wichtig für Fragen wie „Zu welcher Zeit …“ und
 „Welche Werte haben die Signale …“
 (z.B. F20 A1 F3/F4).
+
+## Kurzfragen
+<details><summary>Was ist eine nebenläufige Signalzuweisung aus Sicht der Simulation?</summary>
+
+Ein Prozess, der auf alle Signale auf der rechten Seite sensitiv ist.
+</details>

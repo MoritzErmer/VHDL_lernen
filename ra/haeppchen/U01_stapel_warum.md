@@ -1,6 +1,6 @@
 # U01 · Warum Unterprogramme einen Stapel brauchen
 
-5 min · zurück: [C04](C04_branchless.md) · weiter: [U02](U02_caller_callee.md)
+5 min · zurück: [I04](I04_reference_counting.md) · weiter: [U02](U02_caller_callee.md)
 
 ## Ziel
 Begründen, warum Parameter, Rücksprungadresse und lokale Variablen auf einen Stapel gehören, und ihn Schritt für Schritt zeichnen.

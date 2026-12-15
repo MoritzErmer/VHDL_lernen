@@ -60,3 +60,9 @@ Zustand `s101` ist.
 ## Klausur
 Skript Kap. 3.4.3, **F24 A1 F2**, F21 A2 F3
 (busy-Ausgang als Medwedew mit 2 Zuständen).
+
+## Kurzfragen
+<details><summary>Welchen Vorteil haben registrierte Ausgänge?</summary>
+
+Sie sind glitchfrei und starten am Taktanfang, der kombinatorische Pfad zum nächsten Baustein wird kurz.
+</details>

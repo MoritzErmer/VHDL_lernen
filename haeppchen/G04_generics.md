@@ -62,3 +62,9 @@ end entity m_step;
 ## Klausur
 **F24 A1 F6a**, F21 A1 F4 (Generics statt
 Eingänge – was ändert sich?), F21 A2 F1, F23 A1 F6a.
+
+## Kurzfragen
+<details><summary>Wozu dienen Generics?</summary>
+
+Parameter wie Breiten oder Teilerwerte, die bei der Instanziierung festgelegt werden. So wird ein Baustein wiederverwendbar.
+</details>

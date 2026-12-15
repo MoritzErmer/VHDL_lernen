@@ -57,3 +57,14 @@ memory(windex) <= din;
 **H19 A2 F6** (memory_type für FIFO),
 **F24 A2 F1a** (Dimensionen von
 `transition_table_type`), F23 A1 F5.
+
+## Kurzfragen
+<details><summary>Wie viele Dimensionen hat `array (state_type, input_type) of state_type`? (F24 A2 F1a)</summary>
+
+2.
+</details>
+
+<details><summary>Welche Kapazität hat ein Speicher mit ADDR_WIDTH Adressbits und DATA_WIDTH Datenbits? (F19 A2 F5a)</summary>
+
+2^ADDR_WIDTH · DATA_WIDTH Bit.
+</details>

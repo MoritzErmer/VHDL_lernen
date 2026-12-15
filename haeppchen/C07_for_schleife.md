@@ -58,3 +58,19 @@ end process encoder;
 
 ## Klausur
 **Herbst 2019, A1 F5, F7, F8** (17 Punkte zusammen!).
+
+## Kurzfragen
+<details><summary>Wann ist eine for-Schleife synthetisierbar?</summary>
+
+Wenn die Grenzen konstant sind. Die Schleife wird dann ausgerollt, jede Iteration wird eigene Hardware.
+</details>
+
+<details><summary>Warum ist eine Schleife mit variabler linker Grenze nicht synthetisierbar? (H20 A1 F7a)</summary>
+
+Die Anzahl der Iterationen ist nicht konstant, das Synthese-Tool kann sie nicht in feste Hardware ausrollen.
+</details>
+
+<details><summary>Warum lässt sich eine Beschreibung mit Schleife leichter auf 8 Bit erweitern als eine mit if-elsif? (H19 A1 F7)</summary>
+
+Nur der Wertebereich der Schleifenvariable wird angepasst. Bei if-elsif braucht jedes weitere Element einen elsif-Zweig.
+</details>

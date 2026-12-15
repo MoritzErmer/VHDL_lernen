@@ -59,3 +59,14 @@ Aufruf im Testprozess: `pulse;`
 **F19 A1 F3b/c, F9** (`send_byte`,
 `send_byte_with_parity`), **F22 A1** (`divstep`),
 F19 A2 F2 (`init`).
+
+## Kurzfragen
+<details><summary>Wo deklariert man eine Prozedur, die nur in einem Prozess gebraucht wird? (F19 A2 F1b)</summary>
+
+Im Deklarationsteil dieses Prozesses.
+</details>
+
+<details><summary>Welchen Wert hat ein inout-Parameter am Ende einer Prozedur?</summary>
+
+Den Wert, der ihm in der Prozedur zuletzt zugewiesen wurde, er wird an den Aufrufer zurückgegeben.
+</details>

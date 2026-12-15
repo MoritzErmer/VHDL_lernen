@@ -47,3 +47,14 @@ constant transition_table : table_type := (
 
 ## Klausur
 **F24 A2 F1b und F1e** – fast wörtlich.
+
+## Kurzfragen
+<details><summary>Warum kann man aus einem Array-Literal mit positional association den Aufzählungstyp nicht rekonstruieren? (F24 A2 F1e)</summary>
+
+Die Werte des Typs werden nirgends genannt, nur die Reihenfolge der Elemente.
+</details>
+
+<details><summary>Was ist named association?</summary>
+
+Zuordnung über den Namen, z. B. `(0 => '1', others => '0')` oder `port map (a => x)`. Die Reihenfolge ist dann egal.
+</details>

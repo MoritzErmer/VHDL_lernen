@@ -69,3 +69,14 @@ end process;
 **F20 A1 F5** (`mult_tester` für allgemeine N).
 
 Am Rechner: `am_rechner/L01/tb_volladdierer.vhd`
+
+## Kurzfragen
+<details><summary>Was stellen assert-Anweisungen in einer Suchschleife sicher? (H20 A1 F1c)</summary>
+
+Dass das gesuchte Element genau einmal in der Liste vorkommt.
+</details>
+
+<details><summary>Was passiert bei `assert bedingung report "…" severity error;`, wenn die Bedingung falsch ist?</summary>
+
+Die Meldung wird ausgegeben. Ab severity failure bricht der Simulator ab.
+</details>

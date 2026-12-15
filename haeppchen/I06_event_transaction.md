@@ -51,3 +51,14 @@ pro Takt ein Zeichen verarbeiten (F07).
 
 ## Klausur
 **F24 A2 F4 und F8a** – wörtlich.
+
+## Kurzfragen
+<details><summary>Warum ist eine Beschreibung mit dem Attribut transaction nicht synthetisierbar? (F24 A2 F4)</summary>
+
+Schaltungen können keine Transaktionen erkennen, sie reagieren nur auf Events (Wertänderungen).
+</details>
+
+<details><summary>Was ist der Unterschied zwischen Event und Transaction?</summary>
+
+Transaction: Ein Signal bekommt einen Wert zugewiesen. Event: Der Wert ändert sich dabei tatsächlich.
+</details>

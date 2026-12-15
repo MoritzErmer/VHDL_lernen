@@ -77,3 +77,14 @@ Architecture (z.B. F24 A1 F1b, F20 A1 F6
 `ac := ac(ac'left-1 downto 0) & '0';`).
 
 Am Rechner: `am_rechner/L02/vektor_spiele.vhd`
+
+## Kurzfragen
+<details><summary>Welcher Typ hat ein Ausgang a, der einen Index 0 bis 7 binär ausgibt? (H19 A1 F6)</summary>
+
+`std_logic_vector(2 downto 0)`.
+</details>
+
+<details><summary>Was bedeutet `downto` bei `std_logic_vector(7 downto 0)`?</summary>
+
+Das linke Element hat den höchsten Index (7), das ist das MSB.
+</details>

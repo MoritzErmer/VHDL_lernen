@@ -53,3 +53,14 @@ Synthetisierbar? Ja/Nein + Grund.
 ## Klausur
 **F24 A2 F4**, **F19 A1 F3c** (`wait for`),
 F24 A2 F9 („synthetisierbar angeben“).
+
+## Kurzfragen
+<details><summary>Nenne drei nicht synthetisierbare Konstrukte.</summary>
+
+`wait for`, Initialwerte bei Signalen (meist), Schleifen mit variabler Iterationszahl, das Attribut transaction, Dateizugriffe, `after`.
+</details>
+
+<details><summary>Warum ist eine Division durch 2 bei der Synthese unproblematisch? (F21 A2 F7)</summary>
+
+Sie ist ein einfaches Rechtsschieben um eine Stelle, keine Logik nötig.
+</details>

@@ -63,3 +63,9 @@ Schleifendurchlauf weiter.
 ## Klausur
 **Frühjahr 2024, A1 F6b**. Ähnlich: F20 A1 F6
 (Multiplizierer mit Variable `ac`).
+
+## Kurzfragen
+<details><summary>Warum verwendet man in einer Schleife zum Aufsummieren eine Variable statt eines Signals?</summary>
+
+Die Variable nimmt in jeder Iteration sofort den neuen Wert an. Ein Signal hätte erst nach dem Prozess den letzten zugewiesenen Wert.
+</details>

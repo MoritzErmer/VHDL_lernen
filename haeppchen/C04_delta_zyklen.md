@@ -53,3 +53,14 @@ in der Kette.
 
 ## Klausur
 **Frühjahr 2020, A1 F4b** – genau diese Frage.
+
+## Kurzfragen
+<details><summary>Was macht `wait for 0 ns;`? (F20 A1 F4a)</summary>
+
+Der Prozess wird genau für einen Delta-Zyklus suspendiert. In dieser Pause werden die Signalzuweisungen ausgeführt.
+</details>
+
+<details><summary>Was ist ein Delta-Zyklus?</summary>
+
+Ein Simulationszyklus ohne Fortschritt der Simulationszeit: Signale werden aktualisiert, dann laufen die dadurch aktivierten Prozesse.
+</details>

@@ -62,3 +62,9 @@ sofort.
 ## Klausur
 **F22 A1 F11** (`clz`), F24 A1 F12 (`init_rom`),
 F22 A2 F3–F6.
+
+## Kurzfragen
+<details><summary>Was unterscheidet Funktionen von Prozeduren?</summary>
+
+Funktionen geben genau einen Wert zurück, haben nur in-Parameter und kein wait. Prozeduren haben in, out und inout und können Signale zuweisen.
+</details>

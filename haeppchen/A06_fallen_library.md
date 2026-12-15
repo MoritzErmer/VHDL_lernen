@@ -59,3 +59,14 @@ im Skript-Stil schreibt man aber `end entity zaehler;`.
 ## Klausur
 „Geben Sie … vollständig an“ heißt: inklusive
 `library`/`use`. Fehlt das, gibt es Abzug.
+
+## Kurzfragen
+<details><summary>Welche Library- und use-Zeilen braucht man für std_logic und unsigned?</summary>
+
+`library ieee;` `use ieee.std_logic_1164.all;` `use ieee.numeric_std.all;`
+</details>
+
+<details><summary>Welche Packages der Library ieee braucht eine Prozedur mit std_logic_vector und unsigned? (F22 A1 F1a)</summary>
+
+std_logic_1164 und numeric_std.
+</details>

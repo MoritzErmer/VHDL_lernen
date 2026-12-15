@@ -28,9 +28,9 @@ object Review {
     fun rate(p: Progress, r: Rating, now: Long): Progress = when (r) {
         Rating.U -> p.copy(rating = Rating.U, due = 0)
         Rating.ONE -> {
-            // Confirming "sits" again on the same day does not climb more than one box.
-            val sameDay = p.rating == Rating.ONE && p.due > 0 && day(p.updated) == day(now)
-            val box = if (sameDay) p.box.coerceAtLeast(1) else (p.box + 1).coerceIn(1, intervals.lastIndex)
+            // Confirming "sits" again before the lesson is due does not climb to the next box.
+            val early = p.rating == Rating.ONE && p.due > now
+            val box = if (early) p.box.coerceAtLeast(1) else (p.box + 1).coerceIn(1, intervals.lastIndex)
             p.copy(rating = r, box = box, due = startOfDay(now) + interval(box) * DAY, reviews = p.reviews + 1)
         }
         Rating.X -> p.copy(rating = r, box = 1, due = startOfDay(now) + DAY, reviews = p.reviews + 1)

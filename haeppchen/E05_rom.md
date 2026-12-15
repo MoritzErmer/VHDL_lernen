@@ -59,3 +59,14 @@ end architecture behav;
 **F24 A1 F11** (Kapazität), **F19 A2 F3/F4**
 (ROM synthetisierbar angeben), F23 A2 F5
 (`period_rom`).
+
+## Kurzfragen
+<details><summary>Welche Kapazität hat ein ROM mit 512 Adressen und 8 Bit breiten Daten? (F19 A2 F3a)</summary>
+
+512 Byte.
+</details>
+
+<details><summary>Warum ist ein ROM als konstantes Array synthetisierbar?</summary>
+
+Der Inhalt steht zur Übersetzungszeit fest, das Tool erzeugt eine Tabelle (Kombinatorik oder Block-ROM).
+</details>

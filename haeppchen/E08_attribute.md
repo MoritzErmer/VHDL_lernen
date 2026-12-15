@@ -50,3 +50,14 @@ Ersetze die Attribute durch Ausdrücke mit `N`, wenn
 **F22 A1 F2a** (alle Attribute durch M, N
 ersetzen), H19 A1 F11 (`e'length / 2`, `a'left`),
 F24 A2 F10 (`sp_type'low`).
+
+## Kurzfragen
+<details><summary>Was liefert `s'event`?</summary>
+
+true, wenn sich s im aktuellen Simulationszyklus geändert hat (Event).
+</details>
+
+<details><summary>Was liefern `v'length` und `v'range`?</summary>
+
+Die Anzahl der Elemente bzw. den Indexbereich des Vektors.
+</details>

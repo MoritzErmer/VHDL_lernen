@@ -218,8 +218,8 @@ class LogicTest {
         assertEquals(2, p.box)
         assertFalse(Review.isDue(p, t0 + 3 * day))
         assertTrue(Review.isDue(p, t0 + 4 * day))
-        // confirming again on the same day does not climb further
-        assertEquals(2, Review.rate(p.copy(updated = t0 + day), Rating.ONE, t0 + day).box)
+        // confirming again before it is due does not climb further
+        assertEquals(2, Review.rate(p, Rating.ONE, t0 + day).box)
         // unsure: tomorrow, again: now
         assertTrue(Review.isDue(Review.rate(p, Rating.X, t0), t0 + day))
         assertTrue(Review.isDue(Review.rate(p, Rating.ZERO, t0), t0))

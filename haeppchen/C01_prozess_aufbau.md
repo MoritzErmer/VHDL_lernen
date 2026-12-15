@@ -56,3 +56,24 @@ Testbench ihr erstes Zeichen anlegt. Damit wird ein
 
 ## Klausur
 **Frühjahr 2024, A2 F8b** – fast wörtlich.
+
+## Kurzfragen
+<details><summary>Was gehört in die Sensitivitätsliste eines kombinatorischen Prozesses?</summary>
+
+Alle Signale, die im Prozess gelesen werden.
+</details>
+
+<details><summary>Was gehört in die Sensitivitätsliste eines getakteten Prozesses mit asynchronem Reset?</summary>
+
+Nur clk und res_n.
+</details>
+
+<details><summary>Darf ein Prozess eine Sensitivitätsliste und wait-Anweisungen haben?</summary>
+
+Nein, entweder oder.
+</details>
+
+<details><summary>Warum rät die Vorlesung von einem einzigen Prozess für Register und Kombinatorik ab? (F21 A1 F3d)</summary>
+
+Er modelliert sowohl rein kombinatorische Pfade als auch Pfade über Register und ist nicht mehr eindeutig als kombinatorisches Netz oder Netz mit registrierten Ausgängen erkennbar. Das verschlechtert die Modularisierung.
+</details>

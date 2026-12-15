@@ -62,3 +62,19 @@ ser_in_d  := ser_in;
 **Frühjahr 2019, A1 F5a** (Variablen `ser_in_d`,
 `ser_in_dd`), F20 A2 F9 (Tastatur-Eingänge).
 Designrichtlinien: Skript Kap. 6.1.
+
+## Kurzfragen
+<details><summary>Warum braucht ein asynchrones Eingangssignal zwei Flipflops hintereinander? (F19 A1 F5b)</summary>
+
+Das Signal ist asynchron zum Takt, das erste Flipflop kann metastabil werden. Das zweite gibt ihm eine Taktperiode Zeit, sich zu stabilisieren.
+</details>
+
+<details><summary>Warum sind Tastatur-Eingänge asynchron, obwohl die Spalten mit dem Takt umgeschaltet werden? (F20 A2 F9a)</summary>
+
+Durch Drücken einer Taste ändern sie sich unabhängig vom Systemtakt.
+</details>
+
+<details><summary>Welches Problem entsteht durch einen Synchronisierer in einer Tastaturmatrix? (F20 A2 F9c)</summary>
+
+Die synchronisierten Zeilen zeigen das Umschalten der Spalte verzögert. Die Auswertung sieht noch die Werte der vorigen Spalte.
+</details>

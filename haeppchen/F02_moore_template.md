@@ -88,3 +88,9 @@ Grundgerüst für jede Automaten-Frage, z.B. **F24
 A1 F8**, Skript Kap. 3.4.2.
 
 Am Rechner: `am_rechner/L07/detektor.vhd`
+
+## Kurzfragen
+<details><summary>Welche drei Prozesse hat das Automaten-Template?</summary>
+
+Zustandsregister (getaktet), Folgezustandslogik (kombinatorisch), Ausgangslogik (kombinatorisch).
+</details>

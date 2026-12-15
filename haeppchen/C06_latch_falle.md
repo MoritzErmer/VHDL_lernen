@@ -64,3 +64,14 @@ end process;
 ## Klausur
 „Synthetisierbar / was erzeugt das Synthese-Tool?“ –
 Latch vs. Flipflop vs. kombinatorisch muss sitzen.
+
+## Kurzfragen
+<details><summary>Wann entsteht in einem kombinatorischen Prozess ein Latch?</summary>
+
+Wenn ein Signal nicht in jedem Zweig einen Wert bekommt, muss es seinen alten Wert halten.
+</details>
+
+<details><summary>Wie verhindert man Latches sicher?</summary>
+
+Am Anfang des Prozesses allen Ausgängen Default-Werte zuweisen, oder in jedem if- und case-Zweig zuweisen.
+</details>

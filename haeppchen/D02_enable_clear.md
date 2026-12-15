@@ -63,3 +63,9 @@ end process reg;
 
 ## Klausur
 **Frühjahr 2024, A1 F9** (Teil der Gesamtschaltung).
+
+## Kurzfragen
+<details><summary>Wie beschreibt man ein Register mit Enable?</summary>
+
+Innerhalb der Flankenabfrage `if ena = '1' then q <= d; end if;` Ohne Enable behält q seinen Wert.
+</details>

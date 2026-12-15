@@ -176,6 +176,8 @@ Erklärung** – Wiederholung ist der eigentliche Lerneffekt.
 | K04 | [Klausur F20: Multiplizierer mit Schleife](haeppchen/K04_multiplizierer.md) | 9 min |
 | K05 | [Klausur F20: Volladdierer mit „+“](haeppchen/K05_volladdierer_unsigned.md) | 5 min |
 | K06 | [Klausur F24: CRC per ROM](haeppchen/K06_crc_rom.md) | 10 min |
+| K07 | [Klausur H20: LRU-Einheit mit Liste](haeppchen/K07_lru_liste.md) | 12 min |
+| K08 | [Klausur H20: LRU mit Matrix](haeppchen/K08_lru_matrix.md) | 12 min |
 
 ## Block P – Projekte im Klausurstil
 Komplett selbst programmieren: Automaten, Steuer- und Rechenwerke, nach Altklausuren (F19, F20, F22, F23, F24) aufgebaut.

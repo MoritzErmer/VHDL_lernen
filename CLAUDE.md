@@ -6,7 +6,7 @@ nach dem Muster von DesignLanguages.
 
 - `haeppchen/`: die Lerneinheiten (Markdown, Format siehe vorhandene Dateien; Reihenfolge/Blöcke aus `README.md`).
 - `am_rechner/`: VHDL-Beispiele mit Testbenches, alle mit GHDL geprüft (`./am_rechner/alle_testen.sh`).
-- `ra/`: zusätzliche Häppchen fürs Fach Rechnerarchitektur (Blöcke U, W; die App hängt sie hinter die Blöcke aus dem RA-Repo).
+- `ra/`: zusätzliche Häppchen fürs Fach Rechnerarchitektur (Blöcke D–I Klausurtraining, U Übungen, W Werkstatt; die App hängt sie hinter die Blöcke aus dem RA-Repo).
   Programme in `ra/am_rechner/*.s` mit `; @test`-Zeilen, geprüft mit `node ra/am_rechner/alle_testen.js` (Simulator aus dem RA-Repo).
 - `content/haeppchen.json`: von `tools/build_content.py` erzeugt (beide Fächer), wird in die APK gepackt.
 - `app/`: Android-App (Kotlin/Compose). Inhalte werden nativ gerendert, nie als HTML/WebView.
@@ -23,6 +23,12 @@ python3 tools/build_content.py --ra ../moritzermer/rechnerarchtektur_lernen   # 
 ```
 Nach sichtbaren Änderungen Screenshots neu erzeugen und ansehen (kein Emulator nötig).
 Bei HTTP 429 von Maven Central: warten und wiederholen.
+
+## Klausurbezug und Kurzfragen
+- Jedes Häppchen nennt unter `## Klausur` die Altklausuren (Kürzel F24 = Frühjahr 2024, H20 = Herbst 2020); `build_content.py` liest die Kürzel für die Altklausuren-Übersicht der App aus.
+- `## Kurzfragen` enthält Karteikarten als `<details><summary>Frage (F24 A1 F2)</summary>Antwort</details>`; die Quelle in Klammern am Ende ist optional.
+  Die Karten-ID hängt am Fragetext: Frage umformulieren = neue Karte (Lernstand der alten geht verloren).
+- Prüfungsfragen nur sinngemäß und in eigenen Worten übernehmen, nie die Prüfungs-PDFs oder Musterlösungen ins Repo.
 
 ## Sicherheit (öffentliches Repo)
 - Niemals Signaturschlüssel, Passwörter oder Tokens committen. Der Release-Schlüssel liegt nur in den

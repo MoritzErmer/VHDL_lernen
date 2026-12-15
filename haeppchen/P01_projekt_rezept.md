@@ -1,6 +1,6 @@
 # P01 · Vom Aufgabentext zum fertigen Automaten
 
-6 min · zurück: [K06](K06_crc_rom.md) · weiter: [P02](P02_getraenk_entwurf.md)
+6 min · zurück: [K08](K08_lru_matrix.md) · weiter: [P02](P02_getraenk_entwurf.md)
 
 ## Ziel
 Ein festes Vorgehen kennen, mit dem du jede Automaten-Aufgabe von leerem Blatt bis zum fertigen Code löst.

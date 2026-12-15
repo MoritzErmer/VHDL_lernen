@@ -56,3 +56,19 @@ Genau diese Testbench zum Ausprobieren:
 ## Klausur
 Werte von Variablen/Signalen in Tabellen eintragen
 kommt sehr oft: F19 A1 F7, F23 A2 F3, F22 A1 F7.
+
+## Kurzfragen
+<details><summary>Wann übernimmt eine Variable den neuen Wert?</summary>
+
+Sofort bei der Zuweisung mit `:=`.
+</details>
+
+<details><summary>Warum werden Zähler oder Flags in einem Prozess als Variablen statt als Signale realisiert? (F19 A1 F4b)</summary>
+
+Sie modellieren Zustand, der nur innerhalb des Prozesses gebraucht wird.
+</details>
+
+<details><summary>Wird eine Variable in einem getakteten Prozess zu einem Flipflop?</summary>
+
+Ja, wenn sie gelesen wird, bevor sie im selben Durchlauf geschrieben wurde (sie muss ihren Wert bis zur nächsten Flanke halten). Sonst wird sie zu Kombinatorik.
+</details>

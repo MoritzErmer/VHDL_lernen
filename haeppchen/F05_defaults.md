@@ -62,3 +62,9 @@ Und was passiert in `S2` mit `clr`?
 Musterlösung **F24 A1 F8** benutzt genau diese
 Defaults (`next_state <= current_state;`,
 `sel_k4 <= '-';`).
+
+## Kurzfragen
+<details><summary>Warum setzt man im Folgezustandsprozess am Anfang `next_state <= state;`?</summary>
+
+Damit in Zweigen ohne Zuweisung kein Latch entsteht und der Automat im Zustand bleibt.
+</details>
