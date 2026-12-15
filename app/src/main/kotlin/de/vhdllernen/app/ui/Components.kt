@@ -70,8 +70,11 @@ fun inlineText(text: String, p: Palette, math: Boolean = false, onLesson: (Strin
             else append(part.text)
             is Inline.Math -> if (part.bold) withStyle(SpanStyle(fontWeight = FontWeight.SemiBold)) { appendMath(MathParser.parse(part.tex)) }
             else appendMath(MathParser.parse(part.tex))
-            is Inline.Code -> withStyle(SpanStyle(fontFamily = Type.mono, background = p.sunken, fontSize = 14.5.sp, color = p.accent)) {
-                append("\u2009" + part.text + "\u2009")
+            // Thin padding in the text font: in the monospace font a thin space is as wide as a letter.
+            is Inline.Code -> withStyle(SpanStyle(background = p.sunken, color = p.accent)) {
+                append("\u2009")
+                withStyle(SpanStyle(fontFamily = Type.mono, fontSize = 14.5.sp)) { append(part.text) }
+                append("\u2009")
             }
             is Inline.Link -> when {
                 part.target.startsWith("#") && part.target.length > 1 ->
