@@ -62,6 +62,10 @@ android {
             it.systemProperty("screenshotDir", rootProject.file("docs/screenshots").path)
             it.systemProperty("screenshots", project.hasProperty("screenshots").toString())
             it.systemProperty("contentFile", rootProject.file("content/haeppchen.json").path)
+            // Robolectric fetches its Android runtime from Maven Central, which often answers HTTP 429 on CI;
+            // Google's mirror of Maven Central serves the same files.
+            it.systemProperty("robolectric.dependency.repo.url", "https://maven-central.storage-download.googleapis.com/maven2")
+            it.systemProperty("robolectric.dependency.repo.id", "google-maven-central")
         }
     }
 }
