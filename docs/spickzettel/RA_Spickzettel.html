@@ -126,7 +126,7 @@ up:   addi r30 := r30,#-2
 
 <section class="key"><h2>4 · Pipeline &amp; Takte-Rezept</h2>
 <p>5 Stufen <b>IF – DC – EX – ME – WB</b>. Registerfile: schreiben 1. Takthälfte WB, lesen 2. Hälfte DC. n Befehle in k-Stufen-Pipeline: <b>k + n − 1</b> Takte; Speedup n·k/(k+n−1) → k.</p>
-<div class="eq"><span class="box"><b>Takte = ausgeführte Befehle + RaL-Bubbles + Straftakte</b></span> (+ k−1 = 4 Takte Auslauf fürs ganze Programm)</div>
+<div class="eq"><span class="box"><b>Takte = ausgeführte Befehle + RaL-Bubbles + Straftakte</b></span> (Klausur-Konvention: <b>ohne</b> Pipeline-Füllen/-Auslauf)</div>
 <table><tr><th>Sprung</th><th>Ziel fest in</th><th>Straftakte wenn verzweigt</th></tr>
 <tr><td><code>bra bsr</code></td><td>DC</td><td><b>1</b></td></tr>
 <tr><td><code>beq … bge</code></td><td>EX</td><td><b>2</b> (nicht verzweigt: 0)</td></tr>
@@ -201,7 +201,7 @@ Hex-Trick: Adresse binär, rechts Offset abschneiden, dann Index, Rest = Tag.</p
 <tr><td><b>WAR</b> (Anti)</td><td>liest r</td><td>schreibt r</td><td>j ≥ i (gleicher Takt ok)</td></tr>
 <tr><td><b>WAW</b> (Ausgabe)</td><td>schreibt r</td><td>schreibt r</td><td>j ≥ i + 1</td></tr></table>
 <p>WAR/WAW = <b>Namensabhängigkeiten</b> → verschwinden durch Renaming. Graph: Knoten = Zeilennr., nur <b>direkte</b> Abhängigkeiten (zum letzten Schreiber), Kanten beschriften (RAW/WAR/WAW). Sprünge: Kontrollabhängigkeit.</p>
-<p><b>Schedule</b>: pro Zeile ein Takt, Zeilennummern nebeneinander. Begrenzte Einheiten → zuerst den <b>kritischen Pfad</b>. Store/Load-Reihenfolge beachten, wenn verlangt.</p>
+<p><b>Schedule</b>: pro Zeile ein Takt, Zeilennummern nebeneinander. Begrenzte Einheiten → zuerst den <b>kritischen Pfad</b>. In Klausur-Schedules hat ein <b>Load meist Latenz 2</b> (Angabe prüfen). Store/Load-Reihenfolge beachten, wenn verlangt.</p>
 <p><b>Statisches Renaming</b>: jedes Ziel neues freies Register, alle folgenden Leser umstellen, Live-out-Werte am Ende im erwarteten Register.<br>
 <b>Loop Unrolling</b>: weniger Overhead, größere Basic Blocks; braucht teilbare Iterationszahl, mehr Register, längerer Code.<br>
 <b>ISA für statisches Scheduling</b>: zwingend muss <b>aus der Codierung ersichtlich sein, welche Befehle parallel ausführbar sind</b>. Beispiele: statische Sprungvorhersage, Predication, statische Spekulation (spekulative Loads).<br>
