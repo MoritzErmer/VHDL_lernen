@@ -107,7 +107,7 @@ private fun CheckCard(course: Course, key: String, number: Int, c: Check, onLess
     var hint by rememberSaveable(key) { mutableStateOf("") }
     val border = when (result) { true -> p.ok; false -> p.bad; null -> p.line }
     Column(
-        Modifier.fillMaxWidth().clip(CardShape).background(p.surface).border(1.dp, border, CardShape).padding(14.dp),
+        Modifier.fillMaxWidth().layer(1).then(if (result != null) Modifier.border(2.dp, border, CardShape) else Modifier).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Row(verticalAlignment = Alignment.Top) {

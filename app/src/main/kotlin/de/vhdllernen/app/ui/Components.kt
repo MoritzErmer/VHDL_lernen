@@ -46,12 +46,49 @@ import de.vhdllernen.app.logic.Highlighter
 import de.vhdllernen.app.logic.MathParser
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.ui.layout.Layout
+import android.graphics.BlurMaskFilter
+import androidx.compose.ui.composed
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.graphics.Paint
+import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
+import androidx.compose.ui.graphics.nativeCanvas
+import androidx.compose.ui.unit.Dp
 
 val Corner = RoundedCornerShape(12.dp)
 
 /** Material 3 shapes: cards are rounder than small elements, buttons and chips are pills. */
 val CardShape = RoundedCornerShape(20.dp)
 val Pill = RoundedCornerShape(percent = 50)
+
+/**
+ * A soft drop shadow drawn with a blur filter (also in software rendering, so screenshots show it).
+ * [dy] moves it down, a negative value lifts it above (for bars at the bottom).
+ */
+fun Modifier.softShadow(blur: Dp, dy: Dp, alpha: Float, corner: Dp) = drawBehind {
+    drawIntoCanvas { c ->
+        val paint = Paint().asFrameworkPaint().apply {
+            isAntiAlias = true
+            color = android.graphics.Color.argb((alpha * 255).toInt().coerceIn(0, 255), 12, 16, 28)
+            if (blur.toPx() > 0f) maskFilter = BlurMaskFilter(blur.toPx(), BlurMaskFilter.Blur.NORMAL)
+        }
+        val r = corner.toPx()
+        c.nativeCanvas.drawRoundRect(0f, dy.toPx(), size.width, size.height + dy.toPx(), r, r, paint)
+    }
+}
+
+/**
+ * Visual levels of the design: 1 = card on the page, 2 = raised card (current step, main action).
+ * Neutral surface, rounded, with a soft two-part shadow; in dark mode a faint outline replaces most of the shadow.
+ */
+fun Modifier.layer(level: Int = 1, corner: Dp = 20.dp): Modifier = composed {
+    val p = LocalPalette.current
+    val shape = RoundedCornerShape(corner)
+    val k = if (p.dark) 2.2f else 1f
+    val shadow = if (level >= 2) this.softShadow(2.dp, 1.dp, 0.07f * k, corner).softShadow(18.dp, 8.dp, 0.10f * k, corner)
+    else this.softShadow(1.5.dp, 0.5.dp, 0.06f * k, corner).softShadow(8.dp, 3.dp, 0.05f * k, corner)
+    shadow.clip(shape).background(if (level >= 2) p.raised else p.surface)
+        .then(if (p.dark) Modifier.border(1.dp, Color.White.copy(alpha = if (level >= 2) 0.07f else 0.05f), shape) else Modifier)
+}
 
 /** Source code (VHDL or IKR assembler) as coloured text. */
 fun highlight(code: String, p: Palette, lang: String = "vhdl"): AnnotatedString = buildAnnotatedString {
@@ -155,11 +192,11 @@ private fun TableBlock(rows: List<List<String>>, math: Boolean, onLesson: (Strin
             Layout(content = {
                 rows.forEachIndexed { r, row ->
                     for (c in 0 until cols) {
-                        Box(Modifier.background(if (r == 0) p.accentSoft else p.surface).padding(horizontal = 10.dp, vertical = 8.dp)) {
+                        Box(Modifier.background(if (r == 0) p.container else p.surface).padding(horizontal = 10.dp, vertical = 8.dp)) {
                             Text(
                                 inlineText(row.getOrElse(c) { "" }, p, math, onLesson),
                                 style = Type.small.copy(fontWeight = if (r == 0) FontWeight.SemiBold else FontWeight.Normal),
-                                color = if (r == 0) p.onAccentSoft else p.ink,
+                                color = p.ink,
                             )
                         }
                     }

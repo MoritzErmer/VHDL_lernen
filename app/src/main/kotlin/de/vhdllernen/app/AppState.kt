@@ -43,6 +43,7 @@ sealed interface UpdateStatus {
 
 /** App-wide state. Lives as long as the process (see [VhdlApplication]). */
 class AppState(context: Context) {
+    private val app = context.applicationContext
     private val repo = ContentRepository(context)
     private val settingsStore = SettingsStore(context)
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
@@ -80,6 +81,29 @@ class AppState(context: Context) {
     fun changeSettings(change: (AppSettings) -> AppSettings) {
         settings = change(settings)
         settingsStore.save(settings)
+    }
+
+    /**
+     * Writes the learning progress of all subjects (answers, ratings, questions) as Markdown into the document the
+     * learner chose (e.g. in Google Drive), so Claude can read it later. Returns false if that failed.
+     */
+    fun writeResults(): Boolean {
+        val uri = settings.resultsUri.takeIf { it.isNotEmpty() }?.let { android.net.Uri.parse(it) } ?: return true
+        val date = java.text.SimpleDateFormat("dd.MM.yyyy HH:mm", java.util.Locale.GERMANY).format(java.util.Date())
+        val text = buildString {
+            appendLine("# Lern-Häppchen: Lernstand (automatisch aktualisiert, $date)")
+            appendLine()
+            appendLine("Diese Datei schreibt die Lern-App beim Schließen neu. Sie enthält je Fach meine Antworten, Bewertungen und Fragen.")
+            content.courses.forEach { c ->
+                appendLine()
+                append(de.vhdllernen.app.logic.Export.build(
+                    c, progress.state.value, de.vhdllernen.app.logic.ExportOptions(), date, progress.cards.value,
+                ).replace(Regex("(?m)^# "), "## "))
+            }
+        }
+        return runCatching {
+            app.contentResolver.openOutputStream(uri, "wt")!!.use { it.write(text.toByteArray()) }
+        }.isSuccess
     }
 
     /** Called at start: checks for new lessons if enabled and the phone is on Wi-Fi. */

@@ -57,7 +57,7 @@ fun DiagramView(d: Node.Diagram, modifier: Modifier = Modifier) {
     val measurer = rememberTextMeasurer()
     val fontScale = LocalDensity.current.fontScale
     BoxWithConstraints(
-        modifier.fillMaxWidth().background(p.surface, CardShape)
+        modifier.fillMaxWidth().background(p.sunken, CardShape)
             .semantics { contentDescription = d.alt }
     ) {
         val inner = maxWidth - 16.dp

@@ -90,7 +90,7 @@ fun ExamsScreen(state: AppState, courseId: String, progress: Map<String, Progres
                 val isOpen = open == code
                 item(key = "e$code") {
                     Column(
-                        Modifier.fillMaxWidth().clip(CardShape).background(if (isOpen) p.accentSoft else p.container)
+                        Modifier.fillMaxWidth().layer(1)
                             .clickable { open = if (isOpen) "" else code }.padding(16.dp),
                         verticalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
@@ -107,7 +107,7 @@ fun ExamsScreen(state: AppState, courseId: String, progress: Map<String, Progres
                                 (if (examCards.isNotEmpty()) " · Kurzfragen $known/${examCards.size}" else ""),
                             style = Type.small, color = p.muted,
                         )
-                        Box(Modifier.fillMaxWidth().height(6.dp).clip(Pill).background(p.surface)) {
+                        Box(Modifier.fillMaxWidth().height(6.dp).clip(Pill).background(p.container)) {
                             if (lessons.isNotEmpty() && worked > 0) Box(
                                 Modifier.fillMaxWidth(worked.toFloat() / lessons.size).height(6.dp).clip(Pill).background(p.accent)
                             )
@@ -191,14 +191,14 @@ fun QuizScreen(state: AppState, courseId: String, scope: String) {
                 index >= deck.size -> {
                     val total = right + wrong
                     Column(
-                        Modifier.fillMaxWidth().background(p.accentSoft, CardShape).padding(20.dp),
+                        Modifier.fillMaxWidth().layer(1).padding(20.dp),
                         verticalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
-                        Text(if (total == 0) "Nichts fällig" else "Runde geschafft", style = Type.title, color = p.onAccentSoft)
+                        Text(if (total == 0) "Nichts fällig" else "Runde geschafft", style = Type.title, color = p.ink)
                         Text(
                             if (total == 0) "Alle Kurzfragen hier sitzen gerade. Sie kommen wieder, wenn sie fällig sind."
                             else "$right gewusst, $wrong nicht gewusst. Was du nicht wusstest, kommt in der nächsten Runde zuerst.",
-                            style = Type.body, color = p.onAccentSoft,
+                            style = Type.body, color = p.muted,
                         )
                     }
                     PrimaryButton("Neue Runde", { round++ }, Modifier.fillMaxWidth())
@@ -217,7 +217,7 @@ fun QuizScreen(state: AppState, courseId: String, scope: String) {
                         Box(Modifier.fillMaxWidth(index.toFloat() / deck.size).height(4.dp).clip(Pill).background(p.accent))
                     }
                     Column(
-                        Modifier.fillMaxWidth().background(p.container, CardShape).padding(18.dp),
+                        Modifier.fillMaxWidth().layer(2).padding(18.dp),
                         verticalArrangement = Arrangement.spacedBy(10.dp),
                     ) {
                         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -232,7 +232,7 @@ fun QuizScreen(state: AppState, courseId: String, scope: String) {
                         PrimaryButton("Antwort zeigen", { revealed = true }, Modifier.fillMaxWidth())
                     } else {
                         Column(
-                            Modifier.fillMaxWidth().background(p.surface, CardShape).padding(18.dp),
+                            Modifier.fillMaxWidth().layer(1).padding(18.dp),
                             verticalArrangement = Arrangement.spacedBy(8.dp),
                         ) {
                             SectionLabel("Antwort")

@@ -40,6 +40,7 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import de.vhdllernen.app.AppState
 import de.vhdllernen.app.Screen
 import de.vhdllernen.app.UpdateStatus
@@ -116,12 +117,12 @@ fun UpdateBanner(state: AppState) {
     }
     if (state.appUpdateAvailable) {
         Row(
-            Modifier.fillMaxWidth().background(p.tertiarySoft, CardShape)
+            Modifier.fillMaxWidth().layer(1)
                 .clickable { uri.openUri(state.content.app?.url ?: ContentRepository.RELEASES_URL) }.padding(14.dp),
         ) {
             Text(
                 "Neue App-Version ${state.content.app?.versionName ?: ""} verfügbar · auf GitHub laden",
-                style = Type.small.copy(fontWeight = FontWeight.Medium), color = p.onTertiarySoft,
+                style = Type.small.copy(fontWeight = FontWeight.Medium), color = p.ink,
             )
         }
     }
@@ -176,14 +177,14 @@ fun CoursesScreen(state: AppState, progress: Map<String, Progress>) {
             }
             if (streak > 0 || today > 0) item {
                 Row(
-                    Modifier.fillMaxWidth().background(p.tertiarySoft, CardShape).padding(horizontal = 16.dp, vertical = 12.dp),
+                    Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 2.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Icon(Icons.Outlined.LocalFireDepartment, null, tint = p.onTertiarySoft, modifier = Modifier.size(22.dp))
+                    Icon(Icons.Outlined.LocalFireDepartment, null, tint = p.accent, modifier = Modifier.size(22.dp))
                     Text(
                         (if (streak > 0) "$streak ${if (streak == 1) "Lerntag" else "Lerntage"} in Folge" else "Heute gestartet") +
                             (if (today > 0) " · heute $today ${if (today == 1) "Schritt" else "Schritte"}" else " · heute noch nichts"),
-                        style = Type.small.copy(fontWeight = FontWeight.Medium), color = p.onTertiarySoft,
+                        style = Type.small.copy(fontWeight = FontWeight.Medium), color = p.ink,
                         modifier = Modifier.padding(start = 10.dp),
                     )
                 }
@@ -214,7 +215,7 @@ fun ProgressBar(course: Course, progress: Map<String, Progress>, modifier: Modif
         p.bad to prs.count { it?.rating == Rating.ZERO },
         p.accent to prs.count { it != null && it.worked && it.rating == Rating.U },
     )
-    Row(modifier.fillMaxWidth().height(8.dp).clip(Pill).background(p.surface)) {
+    Row(modifier.fillMaxWidth().height(8.dp).clip(Pill).background(p.container)) {
         parts.forEach { (c, k) -> if (k > 0) Box(Modifier.weight(k.toFloat() / n).height(8.dp).background(c)) }
         val rest = n - parts.sumOf { it.second }
         if (rest > 0) Spacer(Modifier.weight(rest.toFloat() / n))
@@ -229,28 +230,28 @@ private fun CourseCard(state: AppState, course: Course, progress: Map<String, Pr
     val next = Review.nextLesson(course, progress, now)
     val countdown = examCountdown(state.settings, course, progress, Review.date(now))
     Column(
-        Modifier.fillMaxWidth().clip(CardShape).background(p.accentSoft)
+        Modifier.fillMaxWidth().layer(1)
             .clickable { state.open(Screen.Home(course.id)) }.padding(18.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.size(48.dp).clip(RoundedCornerShape(16.dp)).background(p.accent), contentAlignment = Alignment.Center) {
-                Icon(courseIcon(course.id), null, tint = p.onAccent, modifier = Modifier.size(26.dp))
+            Box(Modifier.size(48.dp).clip(RoundedCornerShape(14.dp)).background(p.accentSoft), contentAlignment = Alignment.Center) {
+                Icon(courseIcon(course.id), null, tint = p.accent, modifier = Modifier.size(26.dp))
             }
             Column(Modifier.weight(1f).padding(start = 14.dp)) {
-                Text(course.name, style = Type.topBar.copy(fontWeight = FontWeight.Medium), color = p.onAccentSoft,
+                Text(course.name, style = Type.topBar.copy(fontWeight = FontWeight.Medium), color = p.ink,
                     maxLines = 1, overflow = TextOverflow.Ellipsis)
-                Text(course.exam, style = Type.small, color = p.onAccentSoft.copy(alpha = 0.75f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(course.exam, style = Type.small, color = p.muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             ProgressBar(course, progress)
             Row {
-                Text("$worked von ${course.lessons.size} bearbeitet", style = Type.small, color = p.onAccentSoft, modifier = Modifier.weight(1f))
-                if (due > 0) Text("$due fällig", style = Type.small.copy(fontWeight = FontWeight.SemiBold), color = p.onAccentSoft)
+                Text("$worked von ${course.lessons.size} bearbeitet", style = Type.small, color = p.ink, modifier = Modifier.weight(1f))
+                if (due > 0) Text("$due fällig", style = Type.small.copy(fontWeight = FontWeight.SemiBold), color = p.ink)
             }
         }
-        if (countdown != null) Text(countdown, style = Type.small.copy(fontWeight = FontWeight.SemiBold), color = p.onAccentSoft)
+        if (countdown != null) Text(countdown, style = Type.small.copy(fontWeight = FontWeight.SemiBold), color = p.ink)
         if (next != null) {
             Row(
                 Modifier.fillMaxWidth().clip(Pill).background(p.accent)
@@ -310,28 +311,28 @@ fun HomeScreen(state: AppState, courseId: String, progress: Map<String, Progress
             item { UpdateBanner(state) }
             if (countdown != null) item {
                 Row(
-                    Modifier.fillMaxWidth().background(p.tertiarySoft, CardShape).clickable { state.open(Screen.Info) }
+                    Modifier.fillMaxWidth().layer(1).clickable { state.open(Screen.Info) }
                         .padding(horizontal = 16.dp, vertical = 12.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Icon(Icons.Outlined.Event, null, tint = p.onTertiarySoft, modifier = Modifier.size(20.dp))
-                    Text(countdown, style = Type.small.copy(fontWeight = FontWeight.Medium), color = p.onTertiarySoft,
+                    Icon(Icons.Outlined.Event, null, tint = p.accent, modifier = Modifier.size(20.dp))
+                    Text(countdown, style = Type.small.copy(fontWeight = FontWeight.Medium), color = p.ink,
                         modifier = Modifier.padding(start = 10.dp))
                 }
             }
             if (next != null) item {
                 val worked = pr(next)?.worked == true
                 Column(
-                    Modifier.fillMaxWidth().clip(CardShape).background(p.accent)
+                    Modifier.fillMaxWidth().layer(2)
                         .clickable { state.open(Screen.Lesson(course.id, next.id)) }.padding(20.dp),
                     verticalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
                     Text(
                         if (!worked) "Weiter mit" else "Wiederholen",
-                        style = Type.section, color = p.onAccent.copy(alpha = 0.8f),
+                        style = Type.section, color = p.accent,
                     )
-                    Text("${next.id} · ${next.title}", style = Type.body.copy(fontWeight = FontWeight.SemiBold), color = p.onAccent)
-                    Text("${next.minutes} min · ${course.blockName(next.block)}", style = Type.small, color = p.onAccent.copy(alpha = 0.8f))
+                    Text("${next.id} · ${next.title}", style = Type.body.copy(fontWeight = FontWeight.SemiBold, fontSize = 18.sp), color = p.ink)
+                    Text("${next.minutes} min · ${course.blockName(next.block)}", style = Type.small, color = p.muted)
                 }
             }
             item {
@@ -396,10 +397,10 @@ fun HomeScreen(state: AppState, courseId: String, progress: Map<String, Progress
 private fun ActionTile(icon: ImageVector, title: String, sub: String, modifier: Modifier, onClick: () -> Unit) {
     val p = LocalPalette.current
     Row(
-        modifier.clip(CardShape).background(p.secondarySoft).clickable(onClick = onClick).padding(14.dp),
+        modifier.layer(1).clickable(onClick = onClick).padding(14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(icon, null, tint = p.onSecondarySoft, modifier = Modifier.size(24.dp))
+        Icon(icon, null, tint = p.accent, modifier = Modifier.size(24.dp))
         Column(Modifier.padding(start = 10.dp)) {
             Text(title, style = Type.body.copy(fontWeight = FontWeight.SemiBold), color = p.onSecondarySoft, maxLines = 1)
             Text(sub, style = Type.small, color = p.onSecondarySoft.copy(alpha = 0.8f), maxLines = 1)
@@ -414,7 +415,7 @@ private fun Summary(course: Course, progress: Map<String, Progress>) {
     val counts = Rating.entries.associateWith { r -> course.lessons.count { (progress[course.key(it.id)]?.rating ?: Rating.U) == r } }
     val started = course.lessons.count { progress[course.key(it.id)]?.let { it.worked && it.rating == Rating.U } == true }
     Column(
-        Modifier.fillMaxWidth().background(p.container, CardShape).padding(16.dp),
+        Modifier.fillMaxWidth().layer(1).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         ProgressVector(course, progress)
@@ -441,7 +442,7 @@ private fun Summary(course: Course, progress: Map<String, Progress>) {
 private fun BlockHeader(id: String, name: String, done: Int, total: Int, open: Boolean, onClick: () -> Unit) {
     val p = LocalPalette.current
     Row(
-        Modifier.fillMaxWidth().clip(CardShape).background(if (open) p.accentSoft else p.container).clickable(onClick = onClick)
+        Modifier.fillMaxWidth().layer(1).clickable(onClick = onClick)
             .padding(horizontal = 12.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {

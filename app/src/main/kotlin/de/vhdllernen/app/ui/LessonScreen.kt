@@ -77,6 +77,9 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.launch
+import de.vhdllernen.app.logic.Discuss
+import androidx.compose.material.icons.outlined.RecordVoiceOver
+import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.foundation.layout.ColumnScope
 
 private enum class SolutionTab(val label: String) { COMPARE("Abgleich"), SOLUTION("Musterlösung") }
@@ -109,13 +112,13 @@ fun LessonScreen(state: AppState, courseId: String, id: String, progress: Map<St
         // Once the solution is open the task folds to one line, so task and solution need less scrolling.
         var taskOpen by rememberSaveable(key, prog.revealed) { mutableStateOf(!prog.revealed) }
         Column(
-            Modifier.fillMaxWidth().clip(CardShape).background(p.surface).border(1.dp, p.line, CardShape)
+            Modifier.fillMaxWidth().layer(1)
                 .clickable { taskOpen = !taskOpen }.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 SectionHeader(Icons.Outlined.EditNote, if (paper) "Papieraufgabe" else "Aufgabe", Modifier.weight(1f))
-                if (paper) Chip("Klausurstil", p.tertiarySoft, p.onTertiarySoft)
+                if (paper) Chip("Klausurstil", p.container, p.muted)
                 Icon(if (taskOpen) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore, if (taskOpen) "Einklappen" else "Aufklappen",
                     tint = p.muted, modifier = Modifier.padding(start = 6.dp).size(22.dp))
             }
@@ -126,18 +129,19 @@ fun LessonScreen(state: AppState, courseId: String, id: String, progress: Map<St
             )
         }
         AnswerArea(state, course, lesson, key, prog, answer) { answer = it }
+        DiscussButton(course, lesson, answer.text)
     }
     val checks: @Composable () -> Unit = { ChecksSection(course, lesson, openLesson) }
     val finish: @Composable () -> Unit = {
         RatingArea(state, lesson, key, prog, reset)
         if (lesson.klausur.isNotEmpty()) {
             Column(
-                Modifier.fillMaxWidth().background(p.tertiarySoft, CardShape).padding(16.dp),
+                Modifier.fillMaxWidth().layer(1).padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(Icons.Outlined.School, null, tint = p.onTertiarySoft, modifier = Modifier.size(20.dp))
-                    Text("Klausur", style = Type.section, color = p.onTertiarySoft, modifier = Modifier.padding(start = 8.dp))
+                    Icon(Icons.Outlined.School, null, tint = p.accent, modifier = Modifier.size(20.dp))
+                    Text("Klausur", style = Type.section, color = p.accent, modifier = Modifier.padding(start = 8.dp))
                 }
                 Nodes(lesson.klausur, openLesson, lang = course.lang, math = course.math)
             }
@@ -218,7 +222,7 @@ private fun ColumnScope.LessonPager(pages: List<LessonPage>, focus: Boolean, nex
         verticalAlignment = Alignment.Top,
     ) { i -> PageColumn(rememberScrollState(), bottomGap = false) { pages[i].content() } }
     Row(
-        Modifier.fillMaxWidth().background(p.bg)
+        Modifier.fillMaxWidth().softShadow(14.dp, (-4).dp, if (p.dark) 0.3f else 0.06f, 0.dp).background(p.surface)
             .padding(horizontal = 16.dp, vertical = 10.dp).navigationBarsPadding(),
         horizontalArrangement = Arrangement.spacedBy(10.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -281,19 +285,19 @@ private fun PageColumn(scroll: androidx.compose.foundation.ScrollState, bottomGa
 private fun LessonHero(course: Course, lesson: Lesson, prog: Progress, openLesson: (String) -> Unit, withTitle: Boolean = true) {
     val p = LocalPalette.current
     Column(
-        Modifier.fillMaxWidth().clip(CardShape).background(p.accentSoft).padding(if (withTitle) 20.dp else 14.dp),
+        Modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Chip(course.name, p.accent, p.onAccent)
-            Chip("${lesson.minutes} min", p.surface, p.ink)
-            lesson.exams.forEach { Chip(it, p.tertiarySoft, p.onTertiarySoft) }
+            Chip(course.name, p.accentSoft, p.accent)
+            Chip("${lesson.minutes} min", p.container, p.muted)
+            lesson.exams.forEach { Chip(it, p.container, p.muted) }
         }
-        if (withTitle) Text(lesson.title, style = Type.title.copy(fontWeight = FontWeight.Medium), color = p.onAccentSoft)
+        if (withTitle) Text(lesson.title, style = Type.title.copy(fontWeight = FontWeight.Medium), color = p.ink)
         val now = remember(prog) { System.currentTimeMillis() }
-        lessonStatus(prog, now)?.let { Text(it, style = Type.small, color = p.onAccentSoft.copy(alpha = 0.75f)) }
+        lessonStatus(prog, now)?.let { Text(it, style = Type.small, color = p.muted) }
         if (lesson.ziel.isNotEmpty()) Row(
-            Modifier.fillMaxWidth().clip(Corner).background(p.surface.copy(alpha = 0.7f)).padding(12.dp),
+            Modifier.fillMaxWidth().layer(1, 16.dp).padding(14.dp),
             verticalAlignment = Alignment.Top,
         ) {
             Icon(Icons.Outlined.Flag, "Ziel", tint = p.accent, modifier = Modifier.size(20.dp).padding(top = 2.dp))
@@ -332,7 +336,7 @@ private fun LessonCards(state: AppState, course: Course, lesson: Lesson) {
             val cp = cards[key]
             var open by rememberSaveable(key) { mutableStateOf(false) }
             Column(
-                Modifier.fillMaxWidth().clip(CardShape).background(p.container).clickable { open = !open }.padding(14.dp),
+                Modifier.fillMaxWidth().layer(1).clickable { open = !open }.padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Row(verticalAlignment = Alignment.Top) {
@@ -465,7 +469,7 @@ private fun AnswerArea(
         val hide = { state.progress.update(key) { it.copy(revealed = false) } }
         val grouped = remember(lesson.loesung) { headingSteps(lesson.loesung) }
         Column(
-            Modifier.fillMaxWidth().clip(CardShape).background(p.container).padding(16.dp),
+            Modifier.fillMaxWidth().layer(1).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -574,7 +578,7 @@ private fun StepCard(course: Course, i: Int, step: Pair<String, List<Node>>, mar
     val p = LocalPalette.current
     val tone = when (mark) { 'y' -> p.ok; 'n' -> p.bad; else -> p.accent }
     Column(
-        Modifier.fillMaxWidth().clip(Corner).background(p.surface).padding(14.dp),
+        Modifier.fillMaxWidth().layer(2, 16.dp).padding(14.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -597,6 +601,40 @@ private fun SelfCheckButton(text: String, tone: Color, on: Boolean, modifier: Mo
             .then(if (on) Modifier.border(2.dp, tone, Pill) else Modifier).clickable(onClick = onClick),
         contentAlignment = Alignment.Center,
     ) { Text(text, style = Type.body.copy(fontWeight = FontWeight.SemiBold), color = tone) }
+}
+
+/**
+ * Opens the Claude app (or the share sheet) with task, model solution and the own answer, so the approach can be
+ * explained by voice and checked step by step.
+ */
+@Composable
+private fun DiscussButton(course: Course, lesson: Lesson, answer: String) {
+    val p = LocalPalette.current
+    val context = androidx.compose.ui.platform.LocalContext.current
+    Row(
+        Modifier.fillMaxWidth().layer(1).clickable {
+            val text = Discuss.prompt(course, lesson, answer)
+            val send = android.content.Intent(android.content.Intent.ACTION_SEND).apply {
+                type = "text/plain"
+                putExtra(android.content.Intent.EXTRA_TEXT, text)
+            }
+            try {
+                context.startActivity(android.content.Intent(send).setPackage("com.anthropic.claude"))
+            } catch (e: android.content.ActivityNotFoundException) {
+                context.startActivity(android.content.Intent.createChooser(send, "Mit Claude besprechen"))
+            }
+        }.padding(horizontal = 16.dp, vertical = 14.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(Modifier.size(40.dp).clip(Pill).background(p.accentSoft), contentAlignment = Alignment.Center) {
+            Icon(Icons.Outlined.RecordVoiceOver, null, tint = p.accent, modifier = Modifier.size(22.dp))
+        }
+        Column(Modifier.weight(1f).padding(start = 12.dp)) {
+            Text("Mit Claude besprechen", style = Type.body.copy(fontWeight = FontWeight.SemiBold), color = p.ink)
+            Text("Ansatz einsprechen, Feedback Schritt für Schritt", style = Type.small, color = p.muted)
+        }
+        Icon(Icons.AutoMirrored.Filled.ArrowForward, null, tint = p.muted, modifier = Modifier.size(20.dp))
+    }
 }
 
 @Composable
@@ -738,7 +776,7 @@ private fun PrevNext(course: Course, lesson: Lesson, open: (String) -> Unit) {
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         listOf(course.previous(lesson.id) to "Zurück", course.next(lesson.id) to "Weiter").forEach { (l, label) ->
             Column(
-                Modifier.weight(1f).clip(CardShape).background(if (label == "Weiter" && l != null) p.accentSoft else p.container)
+                Modifier.weight(1f).layer(1)
                     .then(if (l != null) Modifier.clickable { open(l.id) } else Modifier).padding(14.dp),
                 verticalArrangement = Arrangement.spacedBy(2.dp),
             ) {

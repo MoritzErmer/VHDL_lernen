@@ -14,6 +14,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -31,6 +32,8 @@ import de.vhdllernen.app.logic.TokenKind
 data class Palette(
     val bg: Color,
     val surface: Color,
+    /** Raised cards (second level), e.g. the current solution step. */
+    val raised: Color,
     val container: Color,
     val sunken: Color,
     val ink: Color,
@@ -91,7 +94,7 @@ private val darkSyntax = mapOf(
 
 /** Fallback scheme (Android below 12 or wallpaper colours switched off): indigo, with teal as tertiary. */
 val LightScheme = lightColorScheme(
-    primary = Color(0xFF4355B9), onPrimary = Color(0xFFFFFFFF),
+    primary = Color(0xFF3F51D8), onPrimary = Color(0xFFFFFFFF),
     primaryContainer = Color(0xFFDEE0FF), onPrimaryContainer = Color(0xFF00105C),
     secondary = Color(0xFF5B5D72), onSecondary = Color(0xFFFFFFFF),
     secondaryContainer = Color(0xFFE0E1F9), onSecondaryContainer = Color(0xFF181A2C),
@@ -108,7 +111,7 @@ val LightScheme = lightColorScheme(
 )
 
 val DarkScheme = darkColorScheme(
-    primary = Color(0xFFBAC3FF), onPrimary = Color(0xFF08218A),
+    primary = Color(0xFF9AA8FF), onPrimary = Color(0xFF0E1014),
     primaryContainer = Color(0xFF293CA0), onPrimaryContainer = Color(0xFFDEE0FF),
     secondary = Color(0xFFC3C5DD), onSecondary = Color(0xFF2D2F42),
     secondaryContainer = Color(0xFF434659), onSecondaryContainer = Color(0xFFE0E1F9),
@@ -124,32 +127,65 @@ val DarkScheme = darkColorScheme(
     error = Color(0xFFFFB4AB),
 )
 
-fun paletteFrom(c: ColorScheme, dark: Boolean) = Palette(
-    bg = c.surface,
-    surface = c.surfaceContainerLow,
-    container = c.surfaceContainer,
-    sunken = c.surfaceContainerHighest,
-    ink = c.onSurface,
-    muted = c.onSurfaceVariant,
-    line = c.outlineVariant,
-    outline = c.outline,
+/**
+ * Calm, layered design: neutral surfaces in three levels (page, card, raised card) separated by soft shadows, and a
+ * single accent colour (from the colour scheme, so Material You can still tint it). "Soft" container roles are
+ * neutral too, so the screens are not covered with coloured boxes.
+ */
+fun paletteFrom(c: ColorScheme, dark: Boolean) = if (!dark) Palette(
+    bg = Color(0xFFF2F3F6),
+    surface = Color(0xFFFFFFFF),
+    raised = Color(0xFFFFFFFF),
+    container = Color(0xFFEDEEF2),
+    sunken = Color(0xFFF4F5F8),
+    ink = Color(0xFF16181D),
+    muted = Color(0xFF5F6573),
+    line = Color(0xFFE2E4EA),
+    outline = Color(0xFFC4C8D0),
     accent = c.primary,
     onAccent = c.onPrimary,
-    accentSoft = c.primaryContainer,
-    onAccentSoft = c.onPrimaryContainer,
-    secondary = c.secondary,
-    onSecondary = c.onSecondary,
-    secondarySoft = c.secondaryContainer,
-    onSecondarySoft = c.onSecondaryContainer,
-    tertiary = c.tertiary,
-    onTertiary = c.onTertiary,
-    tertiarySoft = c.tertiaryContainer,
-    onTertiarySoft = c.onTertiaryContainer,
-    ok = if (dark) Color(0xFF6DD58C) else Color(0xFF1E7D47),
-    warn = if (dark) Color(0xFFF2B84B) else Color(0xFF9A5B00),
-    bad = if (dark) Color(0xFFFFB4AB) else Color(0xFFBA1A1A),
-    syntax = if (dark) darkSyntax else lightSyntax,
-    dark = dark,
+    accentSoft = c.primary.copy(alpha = 0.10f).compositeOver(Color.White),
+    onAccentSoft = c.primary,
+    secondary = c.primary,
+    onSecondary = c.onPrimary,
+    secondarySoft = Color(0xFFEDEEF2),
+    onSecondarySoft = Color(0xFF16181D),
+    tertiary = c.primary,
+    onTertiary = c.onPrimary,
+    tertiarySoft = Color(0xFFEDEEF2),
+    onTertiarySoft = Color(0xFF3B404C),
+    ok = Color(0xFF1E7D47),
+    warn = Color(0xFF9A5B00),
+    bad = Color(0xFFBA1A1A),
+    syntax = lightSyntax,
+    dark = false,
+) else Palette(
+    bg = Color(0xFF0E1014),
+    surface = Color(0xFF181B21),
+    raised = Color(0xFF20242C),
+    container = Color(0xFF232731),
+    sunken = Color(0xFF13161B),
+    ink = Color(0xFFE8EAEF),
+    muted = Color(0xFF9AA1AE),
+    line = Color(0xFF2A2F39),
+    outline = Color(0xFF444A56),
+    accent = c.primary,
+    onAccent = c.onPrimary,
+    accentSoft = c.primary.copy(alpha = 0.16f).compositeOver(Color(0xFF181B21)),
+    onAccentSoft = c.primary,
+    secondary = c.primary,
+    onSecondary = c.onPrimary,
+    secondarySoft = Color(0xFF232731),
+    onSecondarySoft = Color(0xFFE8EAEF),
+    tertiary = c.primary,
+    onTertiary = c.onPrimary,
+    tertiarySoft = Color(0xFF232731),
+    onTertiarySoft = Color(0xFFC9CED8),
+    ok = Color(0xFF6DD58C),
+    warn = Color(0xFFF2B84B),
+    bad = Color(0xFFFFB4AB),
+    syntax = darkSyntax,
+    dark = true,
 )
 
 val LightPalette = paletteFrom(LightScheme, dark = false)
@@ -157,22 +193,11 @@ val DarkPalette = paletteFrom(DarkScheme, dark = true)
 
 val LocalPalette = staticCompositionLocalOf { LightPalette }
 
-/** Each subject gets its own colour role: VHDL primary, Rechnerarchitektur tertiary, Regelungstechnik secondary. */
+/** All subjects share the one accent colour; the subject shows in its icon and name. */
 @Composable
 fun CourseTheme(course: String, content: @Composable () -> Unit) {
-    val base = LocalPalette.current
-    val p = when (course) {
-        "ra" -> base.copy(
-            accent = base.tertiary, onAccent = base.onTertiary,
-            accentSoft = base.tertiarySoft, onAccentSoft = base.onTertiarySoft,
-        )
-        "rt" -> base.copy(
-            accent = base.secondary, onAccent = base.onSecondary,
-            accentSoft = base.secondarySoft, onAccentSoft = base.onSecondarySoft,
-        )
-        else -> base
-    }
-    CompositionLocalProvider(LocalPalette provides p, content = content)
+    check(course.isNotEmpty())
+    content()
 }
 
 object Type {

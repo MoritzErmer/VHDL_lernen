@@ -24,6 +24,7 @@ import de.vhdllernen.app.ui.firstSteps
 import de.vhdllernen.app.ui.headingSteps
 import de.vhdllernen.app.ui.solutionSteps
 import de.vhdllernen.app.logic.Checks
+import de.vhdllernen.app.logic.Discuss
 import de.vhdllernen.app.data.Check
 import de.vhdllernen.app.logic.TokenKind
 import de.vhdllernen.app.logic.VhdlLexer
@@ -402,5 +403,17 @@ class LogicTest {
         val checks = rt.lessons.flatMap { it.checks }
         assertTrue(checks.size >= 4)
         checks.forEach { c -> assertTrue(c.q, c.numeric || (c.options.size >= 2 && c.correct.isNotEmpty())) }
+    }
+
+    @Test
+    fun discussPromptCarriesTaskSolutionAndAnswer() {
+        val rt = content.course("rt")!!
+        val l = rt.lesson("A07")!!
+        val t = Discuss.prompt(rt, l, "N = 10")
+        assertTrue(t.contains("A07"))
+        assertTrue(t.contains("## Aufgabe"))
+        assertTrue(t.contains("## Musterlösung"))
+        assertTrue(t.contains("N = 10"))
+        assertFalse(Discuss.prompt(rt, l, "").contains("Mein bisheriger Stand"))
     }
 }

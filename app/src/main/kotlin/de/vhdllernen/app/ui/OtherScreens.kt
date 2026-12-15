@@ -88,7 +88,7 @@ fun ExportScreen(state: AppState, courseId: String, progress: Map<String, Progre
                 style = Type.body, color = p.muted,
             )
             SectionLabel("Was soll rein?")
-            Column(Modifier.clip(CardShape).background(p.container)) {
+            Column(Modifier.layer(1)) {
                 ExportScope.entries.forEach { s ->
                     Row(
                         Modifier.fillMaxWidth().background(if (options.scope == s) p.accentSoft else p.container)
@@ -157,7 +157,7 @@ private fun ExamDates(state: AppState) {
     val p = LocalPalette.current
     var picking by remember { mutableStateOf<String?>(null) }
     Column(
-        Modifier.fillMaxWidth().background(p.container, CardShape).padding(16.dp),
+        Modifier.fillMaxWidth().layer(1).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         state.content.courses.forEach { c ->
@@ -223,8 +223,8 @@ fun InfoScreen(state: AppState) {
             Segmented(ThemeMode.entries, state.settings.theme, { it.label }, { m -> state.changeSettings { it.copy(theme = m) } },
                 Modifier.fillMaxWidth())
             if (dynamicColorAvailable) {
-                Column(Modifier.fillMaxWidth().background(p.container, CardShape).padding(16.dp)) {
-                    ToggleRow("Farben vom Hintergrundbild (Material You)", state.settings.dynamicColor) { on ->
+                Column(Modifier.fillMaxWidth().layer(1).padding(16.dp)) {
+                    ToggleRow("Akzentfarbe vom Hintergrundbild (Material You)", state.settings.dynamicColor) { on ->
                         state.changeSettings { it.copy(dynamicColor = on) }
                     }
                 }
@@ -241,12 +241,15 @@ fun InfoScreen(state: AppState) {
                 }, style = Type.small, color = p.muted,
             )
 
+            SectionLabel("Lernstand für Claude", Modifier.padding(top = 10.dp))
+            ResultsFile(state)
+
             SectionLabel("Klausurtermine", Modifier.padding(top = 10.dp))
             ExamDates(state)
 
             SectionLabel("Inhalte", Modifier.padding(top = 10.dp))
             Column(
-                Modifier.fillMaxWidth().background(p.container, CardShape).padding(16.dp),
+                Modifier.fillMaxWidth().layer(1).padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 val c = state.content
@@ -279,7 +282,7 @@ fun InfoScreen(state: AppState) {
 
             SectionLabel("App", Modifier.padding(top = 10.dp))
             Column(
-                Modifier.fillMaxWidth().background(p.container, CardShape).padding(16.dp),
+                Modifier.fillMaxWidth().layer(1).padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Text("Version ${BuildConfig.VERSION_NAME}", style = Type.body, color = p.ink)
@@ -320,5 +323,48 @@ fun InfoScreen(state: AppState) {
             }
             Spacer(Modifier.navigationBarsPadding())
         }
+    }
+}
+
+/**
+ * A Markdown file (best in Google Drive) that the app rewrites whenever it is closed. Claude can read it with the
+ * Drive connector, so results stay available across chats without copying anything.
+ */
+@Composable
+private fun ResultsFile(state: AppState) {
+    val p = LocalPalette.current
+    val context = androidx.compose.ui.platform.LocalContext.current
+    var status by remember { mutableStateOf("") }
+    val create = androidx.activity.compose.rememberLauncherForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.CreateDocument("text/markdown")
+    ) { uri ->
+        if (uri != null) {
+            runCatching {
+                context.contentResolver.takePersistableUriPermission(
+                    uri, Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION,
+                )
+            }
+            state.changeSettings { it.copy(resultsUri = uri.toString()) }
+            status = if (state.writeResults()) "Datei angelegt und gefüllt." else "Datei konnte nicht geschrieben werden."
+        }
+    }
+    Column(Modifier.fillMaxWidth().layer(1).padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Text(
+            "Die App schreibt Antworten, Bewertungen und Fragen beim Schließen in eine Datei. " +
+                "Liegt sie in Google Drive, kann Claude sie jederzeit lesen, auch in neuen Chats.",
+            style = Type.small, color = p.muted,
+        )
+        if (state.settings.resultsUri.isEmpty()) {
+            PrimaryButton("Datei anlegen (z. B. in Drive)", { create.launch("Lernstand-Lern-Haeppchen.md") }, Modifier.fillMaxWidth())
+        } else {
+            Text("Verbunden · wird beim Schließen aktualisiert", style = Type.body.copy(fontWeight = FontWeight.Medium), color = p.ok)
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                SecondaryButton("Jetzt schreiben", {
+                    status = if (state.writeResults()) "Aktualisiert." else "Schreiben fehlgeschlagen. Datei neu anlegen?"
+                }, Modifier.weight(1f))
+                SecondaryButton("Trennen", { state.changeSettings { it.copy(resultsUri = "") }; status = "" }, Modifier.weight(1f))
+            }
+        }
+        if (status.isNotEmpty()) Text(status, style = Type.small, color = p.muted)
     }
 }
