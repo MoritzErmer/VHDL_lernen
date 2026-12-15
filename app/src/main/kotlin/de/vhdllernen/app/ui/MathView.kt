@@ -67,8 +67,8 @@ private fun MathRow(items: List<MathItem>, style: TextStyle, level: Int = 0) {
     val parts = remember(items) {
         val out = ArrayList<Any>()
         val run = ArrayList<MathItem>()
-        items.forEach { if (it is MathItem.Frac) { if (run.isNotEmpty()) { out += run.toList(); run.clear() }; out += it } else run += it }
-        if (run.isNotEmpty()) out += run.toList()
+        items.forEach { if (it is MathItem.Frac) { if (run.isNotEmpty()) { out.add(run.toList()); run.clear() }; out.add(it) } else run += it }
+        if (run.isNotEmpty()) out.add(run.toList())
         out
     }
     Row(verticalAlignment = Alignment.CenterVertically) {
