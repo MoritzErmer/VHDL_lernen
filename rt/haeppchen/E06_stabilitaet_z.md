@@ -36,5 +36,19 @@ Im\{p\} & = ±\frac{0,91}{1} ms = ±910 s^{−1}
 $$
 </details>
 
+## Check
+? Pol bei z = 0,5 ± 0,5j. Betrag r?
+= 0,707 ±1 %
+> $r = √(0,25 + 0,25)$ < 1 → stabil
+
+? Gleicher Pol, $T_{A}$ = 1 ms. Realteil von p in 1/s?
+= -347 ±2 %
+> $Re\{p\} = ln(r)/T_{A} = ln(0,707)/0,001$
+
+? Pol bei z = −0,4. Wie sieht die Sprungantwort aus?
+- [ ] exponentiell ohne Überschwingen
+- [x] Vorzeichenwechsel von Schritt zu Schritt (abklingend)
+- [ ] instabil
+
 ## Klausur
 **H25 A1 F1.8/1.9** (Pole runden, Stabilität, „Umformen einer komplexen Zahl … erleichtert die Transformation“), **F24 A1 F1.8**.

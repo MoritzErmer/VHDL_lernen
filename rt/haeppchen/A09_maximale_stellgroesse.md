@@ -24,5 +24,20 @@ Warum wichtig? Das Stellglied hat eine **begrenzte Stellreserve**. Ist $y_{max}$
 2. $y(0^{+}) = 10·(1 − 0,82·0,5 − 0,08·0,5) = 10·(1 − 0,45) = 5,5$
 </details>
 
+## Check
+? Zustandsregelung mit K = 25, Start in Ruhe, Sprung w: 0 → 0,4. Wie groß ist $y_{max}$?
+= 10 ±1 %
+> $y(0^{+}) = K·w = 25·0,4$, Zustandsgrößen springen nicht.
+
+? K = 10, $K_{1}$ = 0,82, $K_{2}$ = 0,08, eingeschwungen bei w = 0,2 ($x_{1}$ = $x_{2}$ = 0,2). Sprung auf w = 1. y direkt danach?
+= 8,2 ±1 %
+> $10·(1 − 0,82·0,2 − 0,08·0,2) = 10·0,82$
+
+? Kleineres T (schnelleres Sollverhalten) bewirkt …
+- [x] größeres K und größeres $y_{max}$
+- [ ] kleineres $y_{max}$
+- [ ] keine Änderung von $y_{max}$
+> Schneller heißt mehr Stellaufwand, Gefahr der Begrenzung.
+
 ## Klausur
 **H25 A1 F1.2** („Berechnen Sie den Zahlenwert der sich maximal einstellenden Stellgröße $y_{max}$“), **H25 A1 F1.6/1.7** (zeitdiskret, siehe [E04](E04_zd_regelung_erster_ordnung.md)).

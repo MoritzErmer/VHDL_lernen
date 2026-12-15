@@ -101,6 +101,10 @@ def checks(hid: str, md: str) -> list:
         if options:
             if not correct or item:
                 raise SystemExit(f"{hid}: Check ohne richtige Antwort oder gemischt: {q}")
+            # Rotate deterministically so the right answer is not always on top.
+            shift = int(hashlib.sha1(q.encode()).hexdigest(), 16) % len(options)
+            options = options[shift:] + options[:shift]
+            correct = sorted((c - shift) % len(options) for c in correct)
             item = {"options": options, "correct": correct}
         if not item:
             raise SystemExit(f"{hid}: Check ohne Antwort: {q}")

@@ -28,21 +28,48 @@ Bestimme K, $C_{1}$, $C_{2}$, $K_{1}$, $K_{2}$.
 
 <details><summary>Lösung</summary>
 
-$$
-B & = 0,0984:  b_{1} = 0,459, b_{2} = 0,541 \\
-a_{1} & = 6,17, a_{2} = −16,33, a_{3} = 10,17  (alles durch B) \\
-K & = a_{3}·(1 − z_{1})^{2} = 10,17·0,155 = 1,57 \\
-C_{2} & = −\frac{2z_{1}}{(1 − z_{1})^{2}} − \frac{a_{2}}{K} = −7,86 + 10,40 = 2,54 \\
-C_{1} & = \frac{z_{1}^{2}}{(1 − z_{1})^{2}} − \frac{a_{1}}{K}  =  2,38 − 3,92 = −1,54
-$$
+### Fs(z) normieren
+- Zählersumme $B = 0,045 + 0,053 = 0,0984$ (genauer Wert)
+- Zähler: $b_{1} = 0,459$, $b_{2} = 0,541$ (Summe 1)
+- Nenner durch B: $a_{1} = 6,17$, $a_{2} = −16,33$, $a_{3} = 10,17$
 
-$$
-K_{1}x_{1} + K_{2}x_{2} & = K_{1}(b_{1} + b_{2}z)x_{C} + K_{2}·(\frac{0,393}{B})(z − 1)x_{C} \\
-z^{0} + z^{1}:  K_{1}(b_{1} + b_{2}) & = C_{1} + C_{2}  →  K_{1} = 1,00 \\
-z^{1}:  K_{1}b_{2} + K_{2}·4,0 & = C_{2}  →  K_{2} = \frac{2,54 − 0,54}{4,0} = 0,50
-$$
-$K_{1}$ = 1 ist kein Zufall: Die Strecke integriert, also muss stationär $w = x_{1}$ gelten.
+### Zentrale Zustandsgröße
+$$\frac{x_{C}}{y} = \frac{1}{a_{1} + a_{2}z + a_{3}z^{2}},  x_{1} = (b_{1} + b_{2}z)·x_{C}$$
+
+### $z^{2}$: K bestimmen
+$$\frac{a_{3}}{K} = \frac{1}{(1 − z_{1})^{2}}  →  K = 10,17·0,155 = 1,57$$
+
+### $z^{1}$: $C_{2}$ bestimmen
+$$C_{2} = −\frac{2z_{1}}{(1 − z_{1})^{2}} − \frac{a_{2}}{K} = −7,86 + 10,40 = 2,54$$
+
+### $z^{0}$: $C_{1}$ bestimmen
+$$C_{1} = \frac{z_{1}^{2}}{(1 − z_{1})^{2}} − \frac{a_{1}}{K} = 2,38 − 3,92 = −1,54$$
+
+### $K_{1}$, $K_{2}$ zurückrechnen
+$$K_{1}x_{1} + K_{2}x_{2} = K_{1}(b_{1} + b_{2}z)x_{C} + K_{2}·\frac{0,393}{B}(z − 1)x_{C}$$
+- $z^{0}$ und $z^{1}$ summiert: $K_{1}(b_{1} + b_{2}) = C_{1} + C_{2}$ → $K_{1} = 1,00$
+- $z^{1}$: $K_{1}b_{2} + 4,0·K_{2} = C_{2}$ → $K_{2} = (2,54 − 0,54)/4,0 = 0,50$
+
+### Plausibilität
+- $K_{1}$ = 1: Strecke integriert, stationär muss $x_{1} = w$ gelten ✓
+- Zähler von Fg(z) = Streckenzähler (unverändert)
 </details>
+
+## Check
+? Warum braucht man im z-Bereich die formale Entwurfsmethode?
+- [x] Fs(z) hat einen Zähler, der Koeffizientenvergleich wird sonst unübersichtlich
+- [ ] weil z komplex ist
+- [ ] weil der Endwertsatz nicht gilt
+> Zentrale Zustandsgröße $x_{C}$ trennt Zähler und Nenner.
+
+? Doppelpol $z_{1}$ = 0,5, höchster Nennerkoeffizient $a_{3}$ = 2. Wie groß ist K?
+= 0,5 ±1 %
+> $a_{3}/K = 1/(1 − z_{1})^{2}$ → $K = 2·0,25$
+
+? Wodurch wird der Zähler von Fg(z) festgelegt?
+- [x] durch den Streckenzähler (K und $C_{i}$ ändern ihn nicht)
+- [ ] durch die Wahl der Sollpole
+- [ ] durch K
 
 ## Klausur
 Seit 2022 fester Bestandteil: **H24 A1 F1.8–1.10** (Teil 1–3), **F25 A1 F1.7–1.9**, **F24 A1 F1.6**, **F22 A1 F1.6/1.7**, **H26 A1 F1.6/1.7** (BSB mit $x_{C}$).

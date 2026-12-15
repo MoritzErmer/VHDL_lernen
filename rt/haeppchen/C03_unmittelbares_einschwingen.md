@@ -27,5 +27,21 @@ $Fs3(p) = (1 + pT_{2}) / (1 + V_{x} + p(T_{2} + V_{x}T_{3}) + p^{2}T_{2}T_{3})$,
 2. $Fs3(0) = 1/(1 + V_{x})$ → $y_{stell} = 3·(1 + 0,5) = 4,5$. Das Stellglied muss also mindestens 4,5 liefern können.
 </details>
 
+## Check
+? $Fs(0)$ = 0,25, Sollwert w = 2. Welche Stellgröße $y_{stell}$ braucht man mindestens?
+= 8 ±1 %
+> $y_{stell} = w/Fs(0) = 2/0,25$
+
+? Unmittelbar einschwingend verlangt …
+- [x] n − m = 1, gleiche Vorzeichen der höchsten Koeffizienten, genug Stellreserve
+- [ ] n − m = 2 und $d_{1}$ < 0
+- [ ] nur ausreichende Stellreserve
+> Bei n − m = 2 höchstens stabil, nicht unmittelbar.
+
+? Warum vereinfacht ein unmittelbar einschwingender unterlagerter Zweipunktregler den Entwurf?
+- [x] Er wirkt für den äußeren Kreis wie „$x_{innen} = w_{innen}$“
+- [ ] Er macht die Strecke 1. Ordnung schneller
+- [ ] Er beseitigt alle Störgrößen
+
 ## Klausur
 **H24 A2 F2.3/2.4** (Stellreserve = 4,5), **F26 A2 F2.3**, **H26 A2 F2.2/2.3**, **F24 A2 F2.3/2.4**, asymmetrische Hysterese **H24 A2 F2.6**, unterlagerter ZP-Regler **F22 A2 F2.3**.

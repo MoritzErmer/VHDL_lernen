@@ -39,5 +39,21 @@ $$
    → **stabil** (beide Bedingungen erfüllt). Aber n − m = 2 → nicht unmittelbar einschwingend ([C03](C03_unmittelbares_einschwingen.md)).
 </details>
 
+## Check
+? Strecke mit n − m = 3. Zweipunktregelung stabil?
+- [ ] ja, wenn $d_{0}$ > 0
+- [x] nie stabil
+- [ ] nur mit Hysterese
+> K.-o.-Kriterium: Polüberschuss ≥ 3.
+
+? $Fs(p) = 2/(1 + 3p + 2p^{2})$. Wie groß ist $d_{1}$?
+= -1,5 ±1 %
+> $d_{0} = b_{1}/a_{3} = 2/2 = 1$, $d_{1} = (0 − 1·3)/2 = −1,5$ → stabil ($d_{0} > 0$, $d_{1} < 0$)
+
+? Welches Kriterium nimmst du, wenn alle Nullstellen von b(p) negativen Realteil haben?
+- [x] Kriterium 1 ($d_{0}$, $d_{1}$)
+- [ ] Kriterium 2 (Ortskurve)
+- [ ] Kriterium 3 (q-Kriterium)
+
 ## Klausur
 **F24 A2 F2.3**, **H24 A2 F2.3** und **F2.5**, **F26 A2 F2.2/2.11**, **H26 A2 F2.2**, **F22 A2 F2.3**.

@@ -41,5 +41,18 @@ Fs(z) & = \frac{0,19}{z − 0,90}
 $$
 </details>
 
+## Check
+? $PT_{1}$ mit V = 1, T = 1 ms, $T_{A}$ = 0,25 ms. Wie groß ist $k_{y}$?
+= 0,221 ±2 %
+> $k_{y} = V(1 − e^{−T_{A}/T}) = 1 − e^{−0,25}$
+
+? Gleicher Block. Wie groß ist k (Wirkung auf sich selbst)?
+= 0,779 ±1 %
+> $k = e^{−0,25}$
+
+? I-Glied $x = y/(pT)$ mit T = 2 ms, $T_{A}$ = 0,5 ms. Wie groß ist $k_{y}$?
+= 0,25 ±1 %
+> $k_{y} = T_{A}/T$, k = 1
+
 ## Klausur
 In **jeder** Aufgabe 1: **H25 A1 F1.3**, **H24 A1 F1.5**, **F25 A1 F1.4/1.5**, **F24 A1 F1.2/1.3**, **F23 A1 F1.2/1.3**, **H26 A1 F1.2/1.3**, **F26 A1 F1.2/1.3** (fehlende Koeffizienten), **F22 A1 F1.2/1.3**.

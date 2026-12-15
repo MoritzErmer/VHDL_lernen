@@ -28,14 +28,20 @@ Teilstrecke $x/e = 1/(1 + pT_{1})$, $T_{1}$ = 10 ms. Gefordert: $z_{B}/z = 1/(1 
 
 <details><summary>Lösung</summary>
 
-1. $a(p) = 1 + pT_{1}$, n = 1, $a_{1} = 1$, $a_{2} = T_{1}$ → $T_{m} = T_{1} = 10 ms$.
-2.
-$$\frac{z_{B}}{z} = \frac{1}{1 + pT_{I}(1 + g_{1}) + p^{2}T_{I} T_{1}}$$
+### $T_{m}$ ablesen
+- $a(p) = 1 + pT_{1}$, n = 1 → $T_{m} = a_{2} = T_{1} = 10$ ms
 
-$$
-p^{2}:  T_{I}·T_{1} & = 0,5·T_{B}^{2}  →  T_{I} = \frac{0,5·1 ms^{2}}{10 ms} = 0,05 ms \\
-p^{1}:  T_{I}(1 + g_{1}) & = T_{B}  →  g_{1} = \frac{T_{B}}{T_{I}} − 1 = 20 − 1 = 19
-$$
+### Beobachter-ÜF aufstellen
+$$\frac{z_{B}}{z} = \frac{1}{1 + pT_{I}(1 + g_{1}) + p^{2}T_{I}T_{1}}$$
+
+### $p^{2}$: $T_{I}$
+$$T_{I}T_{1} = 0,5·T_{B}^{2}  →  T_{I} = \frac{0,5·1 ms^{2}}{10 ms} = 0,05 ms$$
+
+### $p^{1}$: $g_{1}$
+$$T_{I}(1 + g_{1}) = T_{B}  →  g_{1} = \frac{T_{B}}{T_{I}} − 1 = 19$$
+
+### Probe
+- $p^{0}$: 1 → $z_{B} = z$ stationär ✓
 </details>
 
 ## Klausur

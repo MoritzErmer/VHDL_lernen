@@ -28,5 +28,15 @@ Das kontinuierliche Regelsystem hat T = 1 ms, die Strecke hat $T_{1}$ = 0,36 ms 
 Kleinste Zeitkonstante: 0,36 ms → $T_{A} < 36 µs$. Mit 250 µs ist die Voraussetzung **nicht** erfüllt; man muss zeitdiskret entwerfen ([E04](E04_zd_regelung_erster_ordnung.md), [E05](E05_formale_entwurfsmethode.md)).
 </details>
 
+## Check
+? Kleinste Zeitkonstante im Regelsystem $T_{min}$ = 2 ms. Bis zu welcher Abtastzeit ist der quasi-kontinuierliche Entwurf zulässig?
+= 0,2 ms ±1 %
+> Faustregel $T_{A} < T_{min}/10$
+
+? Was bedeutet $z^{−1}$ im Blockschaltbild?
+- [x] Verzögerung um einen Abtastschritt
+- [ ] Integration über $T_{A}$
+- [ ] Abtastung mit Halteglied
+
 ## Klausur
 **H24 A1 F1.3** („Die Voraussetzung ist hier nicht erfüllt …“), **F26 A1 F1.8**, **H22 A1 F1.2/1.3** (maximale Abtastzeit), **F22 A1 F1.9**, **H23 A1 F1.3**, **F24 A1 F1.7**, **F25 A1 F1.2**.

@@ -43,5 +43,19 @@ $$
 Der Nenner hat die Wurzel z = 1 (Integrierer!): $(z − 1)(z − 0,607)$.
 </details>
 
+## Check
+? $y → 1/(1 + pT_{2}) → x_{2} → 1/(pT_{1}) → x_{1}$ mit $T_{1}$ = 4 ms, $T_{2}$ = 1 ms, $T_{A}$ = 1 ms. Wie groß ist $k_{21}$?
+= 0,158 ±2 %
+> $k_{21} = (T_{2}/T_{1})(1 − α)$, $α = e^{−1} = 0,368$
+
+? Gleiche Strecke. Wie groß ist $k_{y1}$?
+= 0,092 ±3 %
+> $k_{y1} = (T_{A} − T_{2}(1 − α))/T_{1} = (1 − 0,632)/4$
+
+? Warum ist hier $k_{12}$ = 0?
+- [x] $x_{1}$ wirkt nicht auf $x_{2}$ zurück
+- [ ] $x_{1}$ ist Ausgang eines Integrierers
+- [ ] wegen der Abtastung
+
 ## Klausur
 **H24 A1 F1.5–1.7**, **F25 A1 F1.4–1.6**, **F24 A1 F1.3–1.5**, **F22 A1 F1.3/1.4**, **H26 A1 F1.3/1.5**.
