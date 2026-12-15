@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "version": "323ea5da3c46",
+ "version": "7361835cf282",
  "revision": 0,
  "courses": [
   {
@@ -182,6 +182,7 @@
        "src": ""
       }
      ],
+     "checks": [],
      "exams": []
     },
     {
@@ -280,6 +281,7 @@
        "src": ""
       }
      ],
+     "checks": [],
      "exams": [
       "F24"
      ]
@@ -747,6 +749,7 @@
        "src": ""
       }
      ],
+     "checks": [],
      "exams": []
     },
     {
@@ -883,6 +886,7 @@
        "src": ""
       }
      ],
+     "checks": [],
      "exams": [
       "H19"
      ]
@@ -1094,6 +1098,7 @@
        "src": ""
       }
      ],
+     "checks": [],
      "exams": [
       "F20",
       "F24",
@@ -1198,6 +1203,7 @@
        "src": "F22 A1 F1a"
       }
      ],
+     "checks": [],
      "exams": [
       "F22"
      ]
@@ -1304,6 +1310,7 @@
        "src": ""
       }
      ],
+     "checks": [],
      "exams": []
     },
     {
@@ -1398,6 +1405,7 @@
        "src": ""
       }
      ],
+     "checks": [],
      "exams": [
       "F20"
      ]
@@ -1487,6 +1495,7 @@
        "src": ""
       }
      ],
+     "checks": [],
      "exams": [
       "F20"
      ]
@@ -1585,6 +1594,7 @@
        "src": ""
       }
      ],
+     "checks": [],
      "exams": []
     },
     {
@@ -1695,6 +1705,7 @@
        "src": "F21 A1 F3d"
       }
      ],
+     "checks": [],
      "exams": [
       "F21"
      ]
@@ -1807,6 +1818,7 @@
        "src": ""
       }
      ],
+     "checks": [],
      "exams": []
     },
     {
@@ -1940,6 +1952,7 @@
        "src": ""
       }
      ],
+     "checks": [],
      "exams": [
       "F19",
       "F22",
@@ -2309,6 +2322,7 @@
        "src": ""
       }
      ],
+     "checks": [],
      "exams": [
       "F20"
      ]
@@ -2402,6 +2416,7 @@
        "src": ""
       }
      ],
+     "checks": [],
      "exams": [
       "H19"
      ]
@@ -2500,6 +2515,7 @@
        "src": ""
       }
      ],
+     "checks": [],
      "exams": []
     },
     {
@@ -2605,6 +2621,7 @@
        "src": "H19 A1 F7"
       }
      ],
+     "checks": [],
      "exams": [
       "H19",
       "H20"
@@ -2686,6 +2703,7 @@
        "src": ""
       }
      ],
+     "checks": [],
      "exams": [
       "F20"
      ]
@@ -2775,6 +2793,7 @@
        "src": ""
       }
      ],
+     "checks": [],
      "exams": []
     },
     {
@@ -2861,6 +2880,7 @@
        "src": ""
       }
      ],
+     "checks": [],
      "exams": []
     },
     {
@@ -2932,6 +2952,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F20",
       "F23"
@@ -3059,6 +3080,7 @@
        "src": "F21 A2 F4"
       }
      ],
+     "checks": [],
      "exams": [
       "F19",
       "F21",
@@ -3456,6 +3478,7 @@
        "src": "F20 A2 F9c"
       }
      ],
+     "checks": [],
      "exams": [
       "F19",
       "F20"
@@ -3891,6 +3914,7 @@
        "src": "F19 A1 F7d"
       }
      ],
+     "checks": [],
      "exams": [
       "F19",
       "F23",
@@ -4355,6 +4379,7 @@
        "src": ""
       }
      ],
+     "checks": [],
      "exams": [
       "F21",
       "F23",
@@ -4462,6 +4487,7 @@
        "src": ""
       }
      ],
+     "checks": [],
      "exams": [
       "F19",
       "F20",
@@ -4939,6 +4965,7 @@
        "src": ""
       }
      ],
+     "checks": [],
      "exams": [
       "F20",
       "F24",
@@ -5037,6 +5064,7 @@
        "src": "F24 A2 F1d"
       }
      ],
+     "checks": [],
      "exams": [
       "F24"
      ]
@@ -5157,6 +5185,7 @@
        "src": "F19 A2 F5a"
       }
      ],
+     "checks": [],
      "exams": [
       "F19",
       "F23",
@@ -5263,6 +5292,7 @@
        "src": ""
       }
      ],
+     "checks": [],
      "exams": [
       "F19",
       "F23",
@@ -5340,6 +5370,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F24"
      ]
@@ -5442,6 +5473,7 @@
        "src": ""
       }
      ],
+     "checks": [],
      "exams": [
       "F24"
      ]
@@ -5584,6 +5616,7 @@
        "src": ""
       }
      ],
+     "checks": [],
      "exams": [
       "F22",
       "F24",
@@ -6576,6 +6609,7 @@
        "src": "F21 A2 F3a"
       }
      ],
+     "checks": [],
      "exams": [
       "F21",
       "F23",
@@ -7126,6 +7160,7 @@
        "src": ""
       }
      ],
+     "checks": [],
      "exams": [
       "F24"
      ]
@@ -7566,6 +7601,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F24"
      ]
@@ -7645,6 +7681,7 @@
        "src": ""
       }
      ],
+     "checks": [],
      "exams": [
       "F21",
       "F24"
@@ -7729,6 +7766,7 @@
        "src": ""
       }
      ],
+     "checks": [],
      "exams": [
       "F24"
      ]
@@ -8330,6 +8368,7 @@
        "src": ""
       }
      ],
+     "checks": [],
      "exams": [
       "F24"
      ]
@@ -8394,6 +8433,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F24"
      ]
@@ -8998,6 +9038,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F20",
       "F23"
@@ -9121,6 +9162,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F24"
      ]
@@ -9211,6 +9253,7 @@
        "src": ""
       }
      ],
+     "checks": [],
      "exams": [
       "F19",
       "F20",
@@ -9295,6 +9338,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": []
     },
     {
@@ -9369,6 +9413,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F19",
       "F20",
@@ -9459,6 +9504,7 @@
        "src": ""
       }
      ],
+     "checks": [],
      "exams": [
       "F21",
       "F23",
@@ -9872,6 +9918,7 @@
        "src": ""
       }
      ],
+     "checks": [],
      "exams": [
       "F20",
       "F21",
@@ -9945,6 +9992,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F23",
       "H19"
@@ -10610,6 +10658,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F20",
       "F24"
@@ -10996,6 +11045,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F19",
       "F20",
@@ -11567,6 +11617,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F24",
       "H19"
@@ -12129,6 +12180,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F20",
       "F24"
@@ -12478,6 +12530,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F24"
      ]
@@ -13095,6 +13148,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F20",
       "H19"
@@ -13656,6 +13710,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F20",
       "F23"
@@ -14783,6 +14838,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F19",
       "F20",
@@ -15525,6 +15581,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F21"
      ]
@@ -16203,6 +16260,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F21",
       "F23",
@@ -16276,6 +16334,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F19",
       "F20",
@@ -16773,6 +16832,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F23",
       "F24"
@@ -16841,6 +16901,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F23",
       "F24",
@@ -17687,6 +17748,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F19",
       "F24"
@@ -17747,6 +17809,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F20",
       "F23"
@@ -18156,6 +18219,7 @@
        "src": "F19 A1 F4a"
       }
      ],
+     "checks": [],
      "exams": [
       "F19",
       "F23"
@@ -18224,6 +18288,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F20"
      ]
@@ -18284,6 +18349,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F21",
       "F23"
@@ -18352,6 +18418,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": []
     },
     {
@@ -18438,6 +18505,7 @@
        "src": "F19 A2 F5b"
       }
      ],
+     "checks": [],
      "exams": [
       "F19",
       "F24"
@@ -19008,6 +19076,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F21",
       "F23",
@@ -19342,6 +19411,7 @@
        "src": "F19 A1 F7b/c"
       }
      ],
+     "checks": [],
      "exams": [
       "F19"
      ]
@@ -19416,6 +19486,7 @@
        "src": ""
       }
      ],
+     "checks": [],
      "exams": [
       "F22",
       "F24"
@@ -19532,6 +19603,7 @@
        "src": ""
       }
      ],
+     "checks": [],
      "exams": [
       "F19",
       "F22"
@@ -19642,6 +19714,7 @@
        "src": ""
       }
      ],
+     "checks": [],
      "exams": [
       "F19"
      ]
@@ -19709,6 +19782,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F22",
       "F24"
@@ -19791,6 +19865,7 @@
        "src": "F22 A2 F3"
       }
      ],
+     "checks": [],
      "exams": [
       "F22"
      ]
@@ -19846,6 +19921,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F24"
      ]
@@ -20272,6 +20348,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F19",
       "F23"
@@ -20380,6 +20457,7 @@
        "src": ""
       }
      ],
+     "checks": [],
      "exams": [
       "F19",
       "F20"
@@ -20477,6 +20555,7 @@
        "src": ""
       }
      ],
+     "checks": [],
      "exams": [
       "F20",
       "H20"
@@ -20543,6 +20622,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F20"
      ]
@@ -20618,6 +20698,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": []
     },
     {
@@ -20718,6 +20799,7 @@
        "src": ""
       }
      ],
+     "checks": [],
      "exams": [
       "F24"
      ]
@@ -20827,6 +20909,7 @@
        "src": "F21 A2 F7"
       }
      ],
+     "checks": [],
      "exams": [
       "F19",
       "F21",
@@ -20958,6 +21041,7 @@
        "src": ""
       }
      ],
+     "checks": [],
      "exams": [
       "F21",
       "F22",
@@ -21084,6 +21168,7 @@
        "src": "F22 A2 F4a"
       }
      ],
+     "checks": [],
      "exams": [
       "F21",
       "F22"
@@ -21195,6 +21280,7 @@
        "src": "H19 A2 F1c"
       }
      ],
+     "checks": [],
      "exams": [
       "H19"
      ]
@@ -21246,6 +21332,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F20"
      ]
@@ -21597,6 +21684,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F24"
      ]
@@ -21658,6 +21746,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F24"
      ]
@@ -21721,6 +21810,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "H19"
      ]
@@ -21812,6 +21902,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F20"
      ]
@@ -21880,6 +21971,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F20"
      ]
@@ -21942,6 +22034,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F24"
      ]
@@ -22115,6 +22208,7 @@
        "src": "H20 A1 F6b"
       }
      ],
+     "checks": [],
      "exams": [
       "H20"
      ]
@@ -22256,6 +22350,7 @@
        "src": ""
       }
      ],
+     "checks": [],
      "exams": [
       "H20"
      ]
@@ -22341,6 +22436,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F19",
       "F24"
@@ -23187,6 +23283,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": []
     },
     {
@@ -23980,6 +24077,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F24"
      ]
@@ -24061,6 +24159,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F19"
      ]
@@ -24148,6 +24247,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F19",
       "F24"
@@ -24208,6 +24308,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F24"
      ]
@@ -24804,6 +24905,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F20"
      ]
@@ -24869,6 +24971,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F20"
      ]
@@ -24943,6 +25046,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F20"
      ]
@@ -25547,6 +25651,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F20"
      ]
@@ -25859,6 +25964,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F19"
      ]
@@ -26176,6 +26282,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F19"
      ]
@@ -26273,6 +26380,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F22"
      ]
@@ -26357,6 +26465,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F22"
      ]
@@ -26432,6 +26541,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F23"
      ]
@@ -26531,6 +26641,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F23"
      ]
@@ -26604,6 +26715,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F24"
      ]
@@ -26694,6 +26806,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F24"
      ]
@@ -27500,6 +27613,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F20",
       "F23",
@@ -27577,6 +27691,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F23"
      ]
@@ -27648,6 +27763,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": []
     },
     {
@@ -27916,6 +28032,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": []
     },
     {
@@ -27981,6 +28098,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": []
     },
     {
@@ -28574,6 +28692,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": []
     },
     {
@@ -28634,6 +28753,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": []
     },
     {
@@ -28710,6 +28830,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F20"
      ]
@@ -29410,6 +29531,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F24"
      ]
@@ -29481,6 +29603,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": []
     },
     {
@@ -29544,6 +29667,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": []
     },
     {
@@ -29621,6 +29745,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": []
     },
     {
@@ -29687,6 +29812,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": []
     },
     {
@@ -29755,6 +29881,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": []
     },
     {
@@ -29824,6 +29951,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": []
     },
     {
@@ -29892,6 +30020,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": []
     },
     {
@@ -29964,6 +30093,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": []
     },
     {
@@ -31413,6 +31543,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": []
     },
     {
@@ -32857,6 +32988,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": []
     },
     {
@@ -33662,6 +33794,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": []
     },
     {
@@ -33732,6 +33865,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F24"
      ]
@@ -33799,6 +33933,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": []
     },
     {
@@ -33872,6 +34007,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": []
     },
     {
@@ -33940,6 +34076,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": []
     },
     {
@@ -34010,6 +34147,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": []
     },
     {
@@ -34072,6 +34210,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": []
     },
     {
@@ -34146,6 +34285,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": []
     },
     {
@@ -34218,6 +34358,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F19"
      ]
@@ -34293,6 +34434,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": []
     },
     {
@@ -34361,6 +34503,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": []
     },
     {
@@ -34433,6 +34576,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F20"
      ]
@@ -34499,6 +34643,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": []
     },
     {
@@ -34563,6 +34708,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": []
     },
     {
@@ -34683,6 +34829,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": []
     },
     {
@@ -34752,6 +34899,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": []
     }
    ]
@@ -34895,6 +35043,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F26"
      ]
@@ -34999,6 +35148,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": []
     },
     {
@@ -35084,6 +35234,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F21",
       "F24",
@@ -35185,6 +35336,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F26"
      ]
@@ -35285,6 +35437,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": []
     },
     {
@@ -35371,6 +35524,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F26"
      ]
@@ -35464,6 +35618,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F26"
      ]
@@ -35539,6 +35694,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F21",
       "F23",
@@ -35652,6 +35808,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F26"
      ]
@@ -35767,6 +35924,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F26"
      ]
@@ -35838,6 +35996,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F22",
       "F23",
@@ -35919,6 +36078,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F26"
      ]
@@ -36015,6 +36175,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F26"
      ]
@@ -36100,6 +36261,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F19",
       "F26"
@@ -36202,6 +36364,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F26"
      ]
@@ -36289,6 +36452,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F26"
      ]
@@ -36359,6 +36523,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": []
     },
     {
@@ -36505,6 +36670,7 @@
        "src": ""
       }
      ],
+     "checks": [],
      "exams": []
     },
     {
@@ -36566,6 +36732,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": []
     },
     {
@@ -36624,6 +36791,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": []
     },
     {
@@ -36786,6 +36954,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F20"
      ]
@@ -36922,6 +37091,7 @@
        "src": "F21 A1 F4"
       }
      ],
+     "checks": [],
      "exams": [
       "F20",
       "F21",
@@ -37046,6 +37216,7 @@
        "src": ""
       }
      ],
+     "checks": [],
      "exams": [
       "F20",
       "F21",
@@ -37130,6 +37301,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F26"
      ]
@@ -37255,6 +37427,7 @@
        "src": ""
       }
      ],
+     "checks": [],
      "exams": [
       "F19",
       "F20",
@@ -37329,6 +37502,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F19",
       "F25",
@@ -37403,6 +37577,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F22",
       "F23",
@@ -37514,6 +37689,7 @@
        "src": ""
       }
      ],
+     "checks": [],
      "exams": [
       "F19",
       "F20",
@@ -37644,6 +37820,7 @@
        "src": ""
       }
      ],
+     "checks": [],
      "exams": [
       "F20",
       "F21",
@@ -37756,6 +37933,7 @@
        "src": "F23 A2 F11"
       }
      ],
+     "checks": [],
      "exams": [
       "F23"
      ]
@@ -37875,6 +38053,7 @@
        "src": ""
       }
      ],
+     "checks": [],
      "exams": [
       "F21",
       "F23"
@@ -38028,6 +38207,7 @@
        "src": ""
       }
      ],
+     "checks": [],
      "exams": [
       "F23",
       "F26"
@@ -38140,6 +38320,7 @@
        "src": ""
       }
      ],
+     "checks": [],
      "exams": [
       "F23"
      ]
@@ -38263,6 +38444,7 @@
        "src": ""
       }
      ],
+     "checks": [],
      "exams": [
       "F21",
       "F23"
@@ -38368,6 +38550,7 @@
        "src": ""
       }
      ],
+     "checks": [],
      "exams": [
       "F26"
      ]
@@ -38496,6 +38679,7 @@
        "src": ""
       }
      ],
+     "checks": [],
      "exams": [
       "F24",
       "F25"
@@ -38647,6 +38831,7 @@
        "src": ""
       }
      ],
+     "checks": [],
      "exams": [
       "F24",
       "F25",
@@ -38721,6 +38906,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F24",
       "F25",
@@ -38846,6 +39032,7 @@
        "src": ""
       }
      ],
+     "checks": [],
      "exams": [
       "F23"
      ]
@@ -38977,6 +39164,7 @@
        "src": ""
       }
      ],
+     "checks": [],
      "exams": [
       "F25",
       "F26"
@@ -39043,6 +39231,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F25",
       "F26"
@@ -39107,6 +39296,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F24",
       "F26"
@@ -39377,6 +39567,7 @@
        "src": "F26 A2 F8"
       }
      ],
+     "checks": [],
      "exams": [
       "F24",
       "F25",
@@ -39449,6 +39640,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": []
     },
     {
@@ -39506,6 +39698,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": []
     },
     {
@@ -39567,6 +39760,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": []
     },
     {
@@ -39632,6 +39826,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": []
     },
     {
@@ -39771,6 +39966,7 @@
        "src": ""
       }
      ],
+     "checks": [],
      "exams": [
       "F19",
       "F21",
@@ -39929,6 +40125,7 @@
        "src": ""
       }
      ],
+     "checks": [],
      "exams": [
       "F21",
       "F22",
@@ -40051,6 +40248,7 @@
        "src": ""
       }
      ],
+     "checks": [],
      "exams": [
       "F21"
      ]
@@ -40140,6 +40338,7 @@
        "src": "F21 A1 F9"
       }
      ],
+     "checks": [],
      "exams": [
       "F19",
       "F21",
@@ -40284,6 +40483,7 @@
        "src": ""
       }
      ],
+     "checks": [],
      "exams": [
       "F15",
       "F21",
@@ -40422,6 +40622,7 @@
        "src": "F25 A1 F14a"
       }
      ],
+     "checks": [],
      "exams": [
       "F19",
       "F20",
@@ -40557,6 +40758,7 @@
        "src": "F26 A2 F11b"
       }
      ],
+     "checks": [],
      "exams": [
       "F19",
       "F20",
@@ -40700,6 +40902,7 @@
        "src": "F26 A2 F11c"
       }
      ],
+     "checks": [],
      "exams": [
       "F17",
       "F18",
@@ -40758,6 +40961,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F15",
       "F21",
@@ -40892,6 +41096,7 @@
        "src": "F21 A2 F9a"
       }
      ],
+     "checks": [],
      "exams": [
       "F17",
       "F21",
@@ -41033,6 +41238,7 @@
        "src": ""
       }
      ],
+     "checks": [],
      "exams": [
       "F20"
      ]
@@ -41104,6 +41310,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F22"
      ]
@@ -41244,6 +41451,7 @@
        "src": ""
       }
      ],
+     "checks": [],
      "exams": [
       "F22"
      ]
@@ -41378,6 +41586,7 @@
        "src": "F22 A2 F7"
       }
      ],
+     "checks": [],
      "exams": [
       "F22"
      ]
@@ -41504,6 +41713,7 @@
        "src": ""
       }
      ],
+     "checks": [],
      "exams": [
       "F22"
      ]
@@ -41574,6 +41784,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F19",
       "F20",
@@ -41641,6 +41852,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F23"
      ]
@@ -41752,6 +41964,7 @@
        "src": ""
       }
      ],
+     "checks": [],
      "exams": [
       "F24",
       "F26"
@@ -41869,6 +42082,7 @@
        "src": "F21 A2 F8"
       }
      ],
+     "checks": [],
      "exams": [
       "F19",
       "F21",
@@ -41938,6 +42152,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F18",
       "F24",
@@ -41998,6 +42213,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F21",
       "F26"
@@ -42076,6 +42292,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F22"
      ]
@@ -42152,6 +42369,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": []
     },
     {
@@ -42218,6 +42436,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": []
     },
     {
@@ -42292,6 +42511,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": []
     },
     {
@@ -42362,6 +42582,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": []
     },
     {
@@ -42468,6 +42689,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": []
     },
     {
@@ -42533,6 +42755,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": []
     },
     {
@@ -42667,6 +42890,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": []
     },
     {
@@ -42738,6 +42962,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": []
     },
     {
@@ -42815,6 +43040,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": []
     },
     {
@@ -42892,6 +43118,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": []
     },
     {
@@ -42956,6 +43183,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": []
     },
     {
@@ -43029,6 +43257,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": []
     },
     {
@@ -43099,6 +43328,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": []
     },
     {
@@ -43175,6 +43405,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": []
     },
     {
@@ -43244,6 +43475,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": []
     },
     {
@@ -43314,6 +43546,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": []
     },
     {
@@ -43380,6 +43613,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": []
     },
     {
@@ -43437,6 +43671,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": []
     },
     {
@@ -43494,6 +43729,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": []
     },
     {
@@ -43551,6 +43787,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": []
     },
     {
@@ -43608,6 +43845,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": []
     },
     {
@@ -43664,6 +43902,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": []
     },
     {
@@ -43720,6 +43959,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F22"
      ]
@@ -43770,6 +44010,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": []
     },
     {
@@ -43835,6 +44076,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": []
     },
     {
@@ -43899,6 +44141,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": []
     },
     {
@@ -43972,6 +44215,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": []
     },
     {
@@ -44045,6 +44289,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": []
     },
     {
@@ -44097,6 +44342,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": []
     },
     {
@@ -44162,6 +44408,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": []
     },
     {
@@ -44221,6 +44468,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": []
     },
     {
@@ -44290,6 +44538,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": []
     }
    ]
@@ -44434,6 +44683,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F22",
       "H25",
@@ -44451,13 +44701,13 @@
      "ziel": [
       {
        "t": "p",
-       "s": "Die Bausteine eines regelungstechnischen Blockschaltbilds (BSB) erkennen und als Gleichung hinschreiben."
+       "s": "Bausteine eines Blockschaltbilds (BSB) erkennen und als Gleichung schreiben."
       }
      ],
      "erklaerung": [
       {
        "t": "p",
-       "s": "Ein Block bedeutet: **Ausgang = Übertragungsfunktion · Eingang**."
+       "s": "Grundregel: **Ausgang = Übertragungsfunktion · Eingang**"
       },
       {
        "t": "diagram",
@@ -45048,59 +45298,57 @@
          "Zeitbereich"
         ],
         [
-         "P-Glied",
+         "P",
          "$a = K·e$",
-         "sofort, keine Verzögerung"
+         "sofort"
         ],
         [
-         "$PT_{1}$-Glied",
-         "$a = e/(1 + pT)$",
-         "$e = a + T·da/dt$"
+         "$PT_{1}$",
+         "$a = \\frac{e}{1 + pT}$",
+         "$e = a + T·\\dot{a}$"
         ],
         [
-         "I-Glied",
-         "$a = e/(pT)$",
-         "$T·da/dt = e$"
+         "I",
+         "$a = \\frac{e}{pT}$",
+         "$T·\\dot{a} = e$"
         ]
        ]
       },
       {
        "t": "ul",
        "items": [
-        "**Summierstelle** (Kreis): Ausgang = Summe der Eingänge mit ihren Vorzeichen. Ohne Zeichen ist $+$ gemeint.",
-        "**Verzweigung** (Punkt): das Signal geht unverändert in beide Richtungen.",
-        "Ein Block mit $1/(1 + pT)$ ist **eine Zustandsgröße**: sein Ausgang hat Gedächtnis. Zähle die Blöcke mit p, dann kennst du die **Ordnung n**."
+        "**Summierstelle** (Kreis): Summe der Eingänge mit Vorzeichen, ohne Zeichen +",
+        "**Verzweigung** (Punkt): Signal unverändert in beide Richtungen",
+        "**Block mit p**: eine Zustandsgröße (Gedächtnis); Anzahl solcher Blöcke = **Ordnung n**",
+        "**Vorgehen**: eine Gleichung pro Block, eine pro Summierstelle, dann einsetzen"
        ]
-      },
-      {
-       "t": "p",
-       "s": "Trick für alles Weitere: Schreibe **pro Block eine Gleichung** und **pro Summierstelle eine Gleichung**. Dann nur noch einsetzen."
       }
      ],
      "aufgabe": [
       {
        "t": "p",
-       "s": "Eine Strecke: y geht in $1/(1 + pT_{2})$, Ausgang $x_{2}$. Von $x_{2}$ wird z abgezogen, das Ergebnis geht in $1/(pT_{1})$, Ausgang $x_{1}$ = x."
+       "s": "Strecke: y → $\\frac{1}{1 + pT_{2}}$ → $x_{2}$; $x_{2}$ − z → $\\frac{1}{pT_{1}}$ → $x_{1}$ = x."
       },
       {
        "t": "ol",
        "items": [
-        "Schreibe die Gleichungen für $x_{2}$ und $x_{1}$.",
-        "Welche Ordnung hat die Strecke?"
+        "Gleichungen für $x_{2}$ und $x_{1}$?",
+        "Ordnung der Strecke?"
        ]
       }
      ],
-     "aufgabeMd": "Eine Strecke: y geht in $1/(1 + pT_{2})$, Ausgang $x_{2}$. Von $x_{2}$ wird z abgezogen, das Ergebnis geht in $1/(pT_{1})$, Ausgang $x_{1}$ = x.\n1. Schreibe die Gleichungen für $x_{2}$ und $x_{1}$.\n2. Welche Ordnung hat die Strecke?",
+     "aufgabeMd": "Strecke: y → $\\frac{1}{1 + pT_{2}}$ → $x_{2}$; $x_{2}$ − z → $\\frac{1}{pT_{1}}$ → $x_{1}$ = x.\n1. Gleichungen für $x_{2}$ und $x_{1}$?\n2. Ordnung der Strecke?",
      "loesung": [
       {
        "t": "ol",
        "items": [
-        "$x_{2} = y/(1 + pT_{2})$ und $x_{1} = (x_{2} − z)/(pT_{1})$ im Zeitbereich: $y = x_{2} + T_{2}·dx_{2}/dt$ und $x_{2} − z = T_{1}·dx_{1}/dt$.",
-        "Zwei Blöcke mit Zeitverhalten → **n = 2**, zwei Zustandsgrößen $x_{1}$, $x_{2}$."
+        "$x_{2} = \\frac{y}{1 + pT_{2}}$, im Zeitbereich $y = x_{2} + T_{2}·\\dot{x}_{2}$",
+        "$x_{1} = \\frac{x_{2} − z}{pT_{1}}$, im Zeitbereich $x_{2} − z = T_{1}·\\dot{x}_{1}$",
+        "Zwei Blöcke mit p → **n = 2**, Zustandsgrößen $x_{1}$, $x_{2}$"
        ]
       }
      ],
-     "loesungMd": "1. $x_{2} = y/(1 + pT_{2})$ und $x_{1} = (x_{2} − z)/(pT_{1})$\n   im Zeitbereich: $y = x_{2} + T_{2}·dx_{2}/dt$ und $x_{2} − z = T_{1}·dx_{1}/dt$.\n2. Zwei Blöcke mit Zeitverhalten → **n = 2**, zwei Zustandsgrößen $x_{1}$, $x_{2}$.",
+     "loesungMd": "1. $x_{2} = \\frac{y}{1 + pT_{2}}$, im Zeitbereich $y = x_{2} + T_{2}·\\dot{x}_{2}$\n2. $x_{1} = \\frac{x_{2} − z}{pT_{1}}$, im Zeitbereich $x_{2} − z = T_{1}·\\dot{x}_{1}$\n3. Zwei Blöcke mit p → **n = 2**, Zustandsgrößen $x_{1}$, $x_{2}$",
      "klausur": [
       {
        "t": "p",
@@ -45108,6 +45356,37 @@
       }
      ],
      "cards": [],
+     "checks": [
+      {
+       "num": 3.0,
+       "tol": 0.0,
+       "unit": "",
+       "q": "Ein BSB enthält zwei $PT_{1}$-Glieder, ein I-Glied und zwei P-Glieder. Ordnung n?",
+       "why": [
+        {
+         "t": "p",
+         "s": "Nur Blöcke mit p zählen: 2 + 1 = 3."
+        }
+       ]
+      },
+      {
+       "options": [
+        "$a = e + T·\\dot{e}$",
+        "$e = a + T·\\dot{a}$",
+        "$T·\\dot{a} = e$"
+       ],
+       "correct": [
+        1
+       ],
+       "q": "Welche Zeitbereichsgleichung gehört zu $a = \\frac{e}{1 + pT}$?",
+       "why": [
+        {
+         "t": "p",
+         "s": "Mit Nenner multiplizieren: $a(1 + pT) = e$, und p entspricht d/dt."
+        }
+       ]
+      }
+     ],
      "exams": [
       "H24",
       "H26"
@@ -45464,6 +45743,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F24",
       "F26",
@@ -45556,6 +45836,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F22",
       "F25",
@@ -46263,6 +46544,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F22",
       "F25",
@@ -46357,6 +46639,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F22",
       "F25",
@@ -46376,13 +46659,13 @@
      "ziel": [
       {
        "t": "p",
-       "s": "Die Einstellparameter K, $K_{1}$, $K_{2}$ aus dem gewünschten Einschwingverhalten berechnen."
+       "s": "Berechnung von K, $K_{1}$, $K_{2}$ aus dem gewünschten Einschwingverhalten."
       }
      ],
      "erklaerung": [
       {
        "t": "p",
-       "s": "Das gewünschte Verhalten wird als **Sollübertragungsfunktion** vorgegeben (n = Ordnung):"
+       "s": "**Sollübertragungsfunktion** (n = Ordnung):"
       },
       {
        "t": "math",
@@ -46391,8 +46674,9 @@
       {
        "t": "ul",
        "items": [
-        "**$K_{w}$**: Führungsbeiwert im eingeschwungenen Zustand (meist $K_{w}$ = 1: „übereinstimmende Führungs- und Regelgröße“)",
-        "**T**: Zeitmaßstab, **$q_{2}$ … $q_{n}$**: Form (aus der Tabelle der Relationskoeffizienten)"
+        "**$K_{w}$**: Führungsbeiwert, meist 1 (übereinstimmende Führungs- und Regelgröße)",
+        "**T**: Zeitmaßstab",
+        "**$q_{2}$ … $q_{n}$**: Form, aus der Tabelle der Relationskoeffizienten"
        ]
       },
       {
@@ -46404,22 +46688,17 @@
          "$q_{2}$, $q_{3}$ (n=3)"
         ],
         [
-         "kritische Dämpfung (kein Überschwingen)",
+         "kritische Dämpfung",
          "0,25",
          "0,3333 · 0,0370"
         ],
         [
-         "Bessel (kaum Überschwingen)",
+         "Bessel",
          "0,3333",
          "0,4000 · 0,0667"
         ],
         [
-         "Butterworth",
-         "0,5",
-         "0,5 · 0,125"
-        ],
-        [
-         "SÜF (Standard-ÜF)",
+         "Butterworth / SÜF",
          "0,5",
          "0,5 · 0,125"
         ],
@@ -46432,12 +46711,12 @@
       },
       {
        "t": "p",
-       "s": "**Rezept** (Beispiel aus [A06](#A06), N = 1 + $KK_{1}$ + $KK_{2}$):"
+       "s": "**Rezept** (Beispiel [A06](#A06), N = 1 + $KK_{1}$ + $KK_{2}$):"
       },
       {
        "t": "ol",
        "items": [
-        "Gleichsetzen, Koeffizient für Koeffizient:"
+        "Koeffizientenvergleich pro Potenz von p:"
        ]
       },
       {
@@ -46447,35 +46726,90 @@
       {
        "t": "ol",
        "items": [
-        "**Beim höchsten p anfangen**: daraus N, dann K = $K_{w}$·N, dann $KK_{2}$ aus T, dann $KK_{1}$ = N − 1 − $KK_{2}$."
+        "Start beim höchsten p: erst N, dann K = $K_{w}$·N, dann $KK_{2}$, zuletzt $KK_{1}$ = N − 1 − $KK_{2}$."
        ]
       }
      ],
      "aufgabe": [
       {
        "t": "p",
-       "s": "$T_{1}$ = 10 ms, $T_{2}$ = 2 ms. Gefordert: $K_{w}$ = 1, T = 2 ms, $q_{2}$ = 0,5. Berechne N, K, $K_{2}$, $K_{1}$."
+       "s": "$T_{1}$ = 10 ms, $T_{2}$ = 2 ms. Gefordert: $K_{w}$ = 1, T = 2 ms, $q_{2}$ = 0,5. Gesucht: N, K, $K_{2}$, $K_{1}$."
       }
      ],
-     "aufgabeMd": "$T_{1}$ = 10 ms, $T_{2}$ = 2 ms. Gefordert: $K_{w}$ = 1, T = 2 ms, $q_{2}$ = 0,5. Berechne N, K, $K_{2}$, $K_{1}$.",
+     "aufgabeMd": "$T_{1}$ = 10 ms, $T_{2}$ = 2 ms. Gefordert: $K_{w}$ = 1, T = 2 ms, $q_{2}$ = 0,5. Gesucht: N, K, $K_{2}$, $K_{1}$.",
      "loesung": [
       {
        "t": "math",
-       "s": "N & = \\frac{T_{1}T_{2}}{q_{2}T^{2}} = \\frac{20 ms^{2}}{0,5·4 ms^{2}} = 10 \\\\ K & = K_{w}·N = 10 \\\\ KK_{2} & = \\frac{T·N − T_{1} − T_{2}}{T_{1}} = \\frac{20 − 12}{10} = 0,8  →  K_{2} = 0,08 \\\\ KK_{1} & = N − 1 − KK_{2} = 10 − 1 − 0,8 = 8,2  →  K_{1} = 0,82"
+       "s": "N = \\frac{T_{1}T_{2}}{q_{2}T^{2}} = \\frac{20 ms^{2}}{0,5·4 ms^{2}} = 10"
+      },
+      {
+       "t": "math",
+       "s": "K = K_{w}·N = 10"
+      },
+      {
+       "t": "math",
+       "s": "KK_{2} = \\frac{T·N − T_{1} − T_{2}}{T_{1}} = \\frac{20 − 12}{10} = 0,8  →  K_{2} = 0,08"
+      },
+      {
+       "t": "math",
+       "s": "KK_{1} = N − 1 − KK_{2} = 8,2  →  K_{1} = 0,82"
       },
       {
        "t": "p",
-       "s": "Probe: K/N = 1 ."
+       "s": "Probe: K/N = 1"
       }
      ],
-     "loesungMd": "$$\nN & = \\frac{T_{1}T_{2}}{q_{2}T^{2}} = \\frac{20 ms^{2}}{0,5·4 ms^{2}} = 10 \\\\\nK & = K_{w}·N = 10 \\\\\nKK_{2} & = \\frac{T·N − T_{1} − T_{2}}{T_{1}} = \\frac{20 − 12}{10} = 0,8  →  K_{2} = 0,08 \\\\\nKK_{1} & = N − 1 − KK_{2} = 10 − 1 − 0,8 = 8,2  →  K_{1} = 0,82\n$$\nProbe: K/N = 1 .",
+     "loesungMd": "$$N = \\frac{T_{1}T_{2}}{q_{2}T^{2}} = \\frac{20 ms^{2}}{0,5·4 ms^{2}} = 10$$\n\n$$K = K_{w}·N = 10$$\n\n$$KK_{2} = \\frac{T·N − T_{1} − T_{2}}{T_{1}} = \\frac{20 − 12}{10} = 0,8  →  K_{2} = 0,08$$\n\n$$KK_{1} = N − 1 − KK_{2} = 8,2  →  K_{1} = 0,82$$\n\nProbe: K/N = 1",
      "klausur": [
       {
        "t": "p",
-       "s": "In jeder Klausur mehrfach, z. B. **H25 A2 F2.3** ($q_{3}$ dazu, n = 3), **H24 A1 F1.3**, **H24 A2 F2.9**, **H26 A2 F2.4/2.8**, **F25 A2 F2.8**. Die Tabelle der Relationskoeffizienten gehört auf den Spickzettel."
+       "s": "In jeder Klausur mehrfach, z. B. **H25 A2 F2.3** ($q_{3}$ dazu, n = 3), **H24 A1 F1.3**, **H24 A2 F2.9**, **H26 A2 F2.4/2.8**, **F25 A2 F2.8**. Relationskoeffizienten: auf den Spickzettel."
       }
      ],
      "cards": [],
+     "checks": [
+      {
+       "options": [
+        "der von $p^{0}$",
+        "der von $p^{1}$",
+        "der von $p^{2}$ (höchste Potenz)"
+       ],
+       "correct": [
+        2
+       ],
+       "q": "Welcher Koeffizient liefert im Rezept als Erstes N?",
+       "why": [
+        {
+         "t": "p",
+         "s": "Höchste Potenz: nur N unbekannt, alle Streckenwerte bekannt."
+        }
+       ]
+      },
+      {
+       "num": 16.0,
+       "tol": 0.16,
+       "unit": "",
+       "q": "$T_{1}$ = 20 ms, $T_{2}$ = 5 ms, T = 5 ms, $q_{2}$ = 0,25. Wie groß ist N?",
+       "why": [
+        {
+         "t": "p",
+         "s": "$N = T_{1}T_{2}/(q_{2}T^{2}) = 100/(0,25·25) = 16$"
+        }
+       ]
+      },
+      {
+       "num": 0.172,
+       "tol": 0.00344,
+       "unit": "",
+       "q": "Gleiche Werte, $K_{w}$ = 1. Wie groß ist $K_{2}$ (mit K = N)?",
+       "why": [
+        {
+         "t": "p",
+         "s": "$KK_{2} = (T·N − T_{1} − T_{2})/T_{1} = (80 − 25)/20 = 2,75$, also $K_{2} = 2,75/16 ≈ 0,172$"
+        }
+       ]
+      }
+     ],
      "exams": [
       "F25",
       "H24",
@@ -46560,6 +46894,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F23",
       "H22",
@@ -46635,6 +46970,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "H25"
      ]
@@ -46723,6 +47059,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F24",
       "H25"
@@ -47247,6 +47584,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "H25"
      ]
@@ -48091,6 +48429,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F22",
       "F23",
@@ -48655,6 +48994,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "H25"
      ]
@@ -48740,6 +49080,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F22",
       "H22",
@@ -48813,6 +49154,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F23",
       "H24",
@@ -49751,6 +50093,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F22",
       "F24",
@@ -49829,6 +50172,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F22",
       "H23",
@@ -49910,6 +50254,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "H22",
       "H24"
@@ -50317,6 +50662,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F22",
       "F24",
@@ -50400,6 +50746,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F22",
       "F24",
@@ -50510,6 +50857,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F22",
       "F23",
@@ -50605,6 +50953,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F26",
       "H25",
@@ -50693,6 +51042,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F22",
       "F24",
@@ -50803,6 +51153,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F22",
       "F23",
@@ -51580,6 +51931,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F22",
       "F24",
@@ -52301,6 +52653,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F23",
       "H23",
@@ -52385,6 +52738,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F22",
       "F24",
@@ -52481,6 +52835,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F24",
       "H25"
@@ -52551,6 +52906,7 @@
       }
      ],
      "cards": [],
+     "checks": [],
      "exams": [
       "F22",
       "F24",

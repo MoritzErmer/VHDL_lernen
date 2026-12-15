@@ -34,6 +34,22 @@ data class Block(val id: String, val name: String)
 /** A flash card for a quick exam question ("Kurzfrage"); src names the exam, e.g. "F24 A1 F2". */
 data class Card(val id: String, val lesson: String, val q: String, val a: List<Node>, val src: String)
 
+/**
+ * A quick self-test without typing formulas: either a number ([value] with absolute tolerance [tol]) or a choice
+ * between [options] (indices in [correct] are right; more than one means "select all that apply").
+ */
+data class Check(
+    val q: String,
+    val options: List<String> = emptyList(),
+    val correct: Set<Int> = emptySet(),
+    val value: Double? = null,
+    val tol: Double = 0.0,
+    val unit: String = "",
+    val why: List<Node> = emptyList(),
+) {
+    val numeric: Boolean get() = value != null
+}
+
 data class Lesson(
     val id: String,
     val block: String,
@@ -52,6 +68,7 @@ data class Lesson(
     val cards: List<Card> = emptyList(),
     /** Exam codes (F24, H19, ...) this lesson prepares for. */
     val exams: List<String> = emptyList(),
+    val checks: List<Check> = emptyList(),
 )
 
 /** Newest app release, added to the downloaded content by the release workflow. */
@@ -173,7 +190,25 @@ object ContentParser {
                 else Card(cid, id, c.str("q", 1000), nodes(c.optJSONArray("a")), c.str("src", 60))
             }?.distinctBy { it.id } ?: emptyList(),
             exams = o.optJSONArray("exams")?.strings()?.filter { EXAM.matches(it) }?.distinct() ?: emptyList(),
+            checks = o.optJSONArray("checks")?.objects()?.mapNotNull(::check)?.take(20) ?: emptyList(),
         )
+    }
+
+    /** Invalid checks are dropped instead of failing the whole content. */
+    private fun check(c: JSONObject): Check? {
+        val q = c.str("q", 1000)
+        if (q.isBlank()) return null
+        val why = nodes(c.optJSONArray("why"))
+        if (c.has("num")) {
+            val v = c.optDouble("num")
+            val tol = c.optDouble("tol", 0.0)
+            if (v.isNaN() || v.isInfinite() || tol.isNaN() || tol < 0) return null
+            return Check(q, value = v, tol = tol, unit = c.str("unit", 30), why = why)
+        }
+        val options = c.optJSONArray("options")?.strings()?.map { it.take(500) } ?: return null
+        val correct = c.optJSONArray("correct")?.let { a -> (0 until a.length()).map { a.optInt(it, -1) } }?.toSet() ?: return null
+        if (options.size !in 2..8 || correct.isEmpty() || correct.any { it !in options.indices }) return null
+        return Check(q, options = options, correct = correct, why = why)
     }
 
     private fun nodes(arr: JSONArray?): List<Node> = arr?.objects()?.mapNotNull { n ->

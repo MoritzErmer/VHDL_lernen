@@ -159,3 +159,11 @@ private fun MathGrid(lines: List<List<List<MathItem>>>, cols: Int, style: TextSt
         }
     }
 }
+
+/** A formula inside running layout (e.g. a choice option): fractions stacked, no background, scrolls if too wide. */
+@Composable
+fun MathInline(tex: String, modifier: Modifier = Modifier, style: TextStyle = Type.body) {
+    val items = remember(tex) { MathParser.parse(tex) }
+    val h = rememberScrollState()
+    Box(modifier.horizontalScroll(h)) { MathRow(items, style) }
+}

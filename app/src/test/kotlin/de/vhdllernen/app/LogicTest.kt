@@ -20,6 +20,10 @@ import de.vhdllernen.app.logic.InlineParser
 import de.vhdllernen.app.logic.MathItem
 import de.vhdllernen.app.logic.MathParser
 import de.vhdllernen.app.ui.tableWidths
+import de.vhdllernen.app.ui.firstSteps
+import de.vhdllernen.app.ui.solutionSteps
+import de.vhdllernen.app.logic.Checks
+import de.vhdllernen.app.data.Check
 import de.vhdllernen.app.logic.TokenKind
 import de.vhdllernen.app.logic.VhdlLexer
 import de.vhdllernen.app.ui.autoIndent
@@ -356,5 +360,41 @@ class LogicTest {
         assertEquals("C06", hits.first().lesson.id)
         assertTrue(Search.run(vhdl, "x").isEmpty())
         assertTrue(Search.snippet("Ein langer Text über Flipflops und Latches im Prozess", "latch").contains("Latches"))
+    }
+
+    @Test
+    fun numbersAreReadAsTypedOnAPhone() {
+        assertEquals(0.08, Checks.number("0,08")!!, 1e-12)
+        assertEquals(-1.5, Checks.number("−1,5")!!, 1e-12)
+        assertEquals(0.002, Checks.number("2·10^-3")!!, 1e-12)
+        assertEquals(0.001, Checks.number("10^-3")!!, 1e-12)
+        assertEquals(0.002, Checks.number("2e-3")!!, 1e-12)
+        assertEquals(0.125, Checks.number("1/8")!!, 1e-12)
+        assertEquals(0.5, Checks.number("0,5 s")!!, 1e-12)
+        assertEquals(null, Checks.number("abc"))
+        val c = Check("q", value = 16.0, tol = 0.16)
+        assertEquals(true, Checks.numberRight(c, "16,1"))
+        assertEquals(false, Checks.numberRight(c, "15"))
+        assertEquals(null, Checks.numberRight(c, ""))
+        assertEquals("0,08", Checks.format(0.08))
+        assertEquals("2·10^−5", Checks.format(2e-5))
+    }
+
+    @Test
+    fun solutionsAreRevealedStepByStep() {
+        val nodes = listOf(Node.Paragraph("a"), Node.ListBlock(listOf("1", "2", "3"), ordered = true), Node.Math("x"))
+        assertEquals(5, solutionSteps(nodes))
+        val two = firstSteps(nodes, 2)
+        assertEquals(2, two.size)
+        assertEquals(listOf("1"), (two[1] as Node.ListBlock).items)
+        assertEquals(nodes, firstSteps(nodes, 5))
+    }
+
+    @Test
+    fun rtLessonsHaveQuickChecks() {
+        val rt = content.course("rt")!!
+        val checks = rt.lessons.flatMap { it.checks }
+        assertTrue(checks.size >= 4)
+        checks.forEach { c -> assertTrue(c.q, c.numeric || (c.options.size >= 2 && c.correct.isNotEmpty())) }
     }
 }

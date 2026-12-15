@@ -41,6 +41,8 @@ data class Palette(
     val onAccent: Color,
     val accentSoft: Color,
     val onAccentSoft: Color,
+    val secondary: Color,
+    val onSecondary: Color,
     val secondarySoft: Color,
     val onSecondarySoft: Color,
     val tertiary: Color,
@@ -135,6 +137,8 @@ fun paletteFrom(c: ColorScheme, dark: Boolean) = Palette(
     onAccent = c.onPrimary,
     accentSoft = c.primaryContainer,
     onAccentSoft = c.onPrimaryContainer,
+    secondary = c.secondary,
+    onSecondary = c.onSecondary,
     secondarySoft = c.secondaryContainer,
     onSecondarySoft = c.onSecondaryContainer,
     tertiary = c.tertiary,
@@ -153,14 +157,21 @@ val DarkPalette = paletteFrom(DarkScheme, dark = true)
 
 val LocalPalette = staticCompositionLocalOf { LightPalette }
 
-/** Each subject gets its own colour role: VHDL uses primary, Rechnerarchitektur tertiary. */
+/** Each subject gets its own colour role: VHDL primary, Rechnerarchitektur tertiary, Regelungstechnik secondary. */
 @Composable
 fun CourseTheme(course: String, content: @Composable () -> Unit) {
     val base = LocalPalette.current
-    val p = if (course == "ra") base.copy(
-        accent = base.tertiary, onAccent = base.onTertiary,
-        accentSoft = base.tertiarySoft, onAccentSoft = base.onTertiarySoft,
-    ) else base
+    val p = when (course) {
+        "ra" -> base.copy(
+            accent = base.tertiary, onAccent = base.onTertiary,
+            accentSoft = base.tertiarySoft, onAccentSoft = base.onTertiarySoft,
+        )
+        "rt" -> base.copy(
+            accent = base.secondary, onAccent = base.onSecondary,
+            accentSoft = base.secondarySoft, onAccentSoft = base.onSecondarySoft,
+        )
+        else -> base
+    }
     CompositionLocalProvider(LocalPalette provides p, content = content)
 }
 

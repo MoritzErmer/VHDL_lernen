@@ -14,6 +14,10 @@ Optional section "## Kurzfragen": flash cards for quick exam questions, each wri
 parentheses becomes the card's source. Each lesson also gets "exams": the exam codes (F24, H19, ...) named in its
 Klausur section and in its cards, so the app can group lessons by exam.
 
+Optional section "## Check": quick self-tests that need no typing of formulas. Each item starts with "? question";
+"= 0,08 s ±5 %" makes it a number question (tolerance absolute or in %, default 2 %), "- [x] right" / "- [ ] wrong"
+lines make it a choice question; "> text" explains the answer.
+
 Usage (repo root):  python3 tools/build_content.py [--ra PATH] [--revision N]
                     python3 tools/build_content.py --check   -> exit 1 if the file is outdated
 """
@@ -60,6 +64,49 @@ def cards(hid: str, md: str) -> list:
             raise SystemExit(f"{hid}: Kurzfrage doppelt oder ohne Antwort: {question}")
         seen.add(cid)
         out.append({"id": cid, "q": question, "a": to_nodes(a), "src": src.group(1) if src else ""})
+    return out
+
+
+NUM_RE = re.compile(r"^=\s*([-−+]?[0-9.,]+(?:\s*[·*x×]\s*10\^\{?[-−+]?\d+\}?|e[-−+]?\d+)?)\s*([^±]*?)\s*(?:±\s*([0-9.,]+)\s*(%)?)?\s*$")
+
+
+def number(s: str) -> float:
+    s = s.replace("−", "-").replace(",", ".").replace(" ", "").replace("{", "").replace("}", "")
+    s = re.sub(r"[·*x×]10\^", "e", s)
+    return float(s)
+
+
+def checks(hid: str, md: str) -> list:
+    out = []
+    for chunk in re.split(r"(?m)^\?\s+", md)[1:]:
+        lines = [l.strip() for l in chunk.strip().split("\n")]
+        q, item, why = lines[0], {}, []
+        options, correct = [], []
+        for line in lines[1:]:
+            opt = re.match(r"^- \[([ xX])\]\s+(.*)$", line)
+            num = NUM_RE.match(line)
+            if opt:
+                if opt.group(1) != " ":
+                    correct.append(len(options))
+                options.append(opt.group(2))
+            elif num:
+                value = number(num.group(1))
+                tol = num.group(3)
+                tol = (abs(value) * number(tol) / 100 if num.group(4) else number(tol)) if tol else abs(value) * 0.02
+                item = {"num": value, "tol": tol, "unit": num.group(2)}
+            elif line.startswith(">"):
+                why.append(line[1:].strip())
+            elif line:
+                q += " " + line
+        if options:
+            if not correct or item:
+                raise SystemExit(f"{hid}: Check ohne richtige Antwort oder gemischt: {q}")
+            item = {"options": options, "correct": correct}
+        if not item:
+            raise SystemExit(f"{hid}: Check ohne Antwort: {q}")
+        item["q"] = q
+        item["why"] = to_nodes("\n".join(why))
+        out.append(item)
     return out
 
 
@@ -202,7 +249,7 @@ def parse(path: str, lang: str) -> dict:
     for line in lines[3:]:
         if line.startswith("## "):
             head = line[3:]
-            current = next((k for k in ("Ziel", "Erklärung", "Aufgabe", "Klausur", "Kurzfragen") if k in head), head)
+            current = next((k for k in ("Ziel", "Erklärung", "Aufgabe", "Klausur", "Kurzfragen", "Check") if k in head), head)
             sections[current] = []
         elif current:
             sections[current].append(line)
@@ -232,6 +279,7 @@ def parse(path: str, lang: str) -> dict:
         "loesungMd": clean(loesung),
         "klausur": to_nodes(sec.get("Klausur", "")),
         "cards": (deck := cards(hid, sec.get("Kurzfragen", ""))),
+        "checks": checks(hid, sec.get("Check", "")),
         "exams": exam_codes(sec.get("Klausur", "") + " " + " ".join(c["src"] for c in deck)),
     }
 

@@ -2,7 +2,13 @@ package de.vhdllernen.app
 
 import android.graphics.Bitmap
 import androidx.activity.ComponentActivity
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextInput
 import de.vhdllernen.app.data.Progress
 import de.vhdllernen.app.data.Rating
 import de.vhdllernen.app.data.ThemeMode
@@ -56,17 +62,26 @@ class ScreenshotTest {
         }
         compose.setContent { VhdlApp(state) }
 
-        fun shot(name: String, theme: ThemeMode, vararg screens: Screen) {
+        fun show(theme: ThemeMode, vararg screens: Screen) {
             compose.runOnUiThread {
                 state.changeSettings { it.copy(theme = theme, openBlocks = setOf("vhdl:A")) }
                 state.stack.clear()
                 state.stack.addAll(screens)
             }
             compose.waitForIdle()
+        }
+
+        fun capture(name: String) {
+            compose.waitForIdle()
             val content = compose.activity.window.decorView.findViewById<android.view.ViewGroup>(android.R.id.content)
             val bitmap = Bitmap.createBitmap(content.width, content.height, Bitmap.Config.ARGB_8888)
             content.draw(android.graphics.Canvas(bitmap))
             File(dir, "$name.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        }
+
+        fun shot(name: String, theme: ThemeMode, vararg screens: Screen) {
+            show(theme, *screens)
+            capture(name)
         }
 
         shot("1-faecher", ThemeMode.LIGHT, Screen.Courses)
@@ -85,6 +100,25 @@ class ScreenshotTest {
         shot("14-rt-tabelle", ThemeMode.LIGHT, Screen.Courses, Screen.Lesson("rt", "A01"))
         shot("15-rt-formeln", ThemeMode.LIGHT, Screen.Courses, Screen.Lesson("rt", "A07"))
         shot("16-rt-zeitdiskret-dunkel", ThemeMode.DARK, Screen.Courses, Screen.Lesson("rt", "E04"))
+        shot("17-rt-kompakt", ThemeMode.LIGHT, Screen.Courses, Screen.Lesson("rt", "A02"))
+
+        // Step-by-step solution and the quick checks, operated like a user would.
+        compose.runOnUiThread { state.progress.update("rt:A07") { it.copy(revealed = true) } }
+        show(ThemeMode.LIGHT, Screen.Courses, Screen.Lesson("rt", "A07"))
+        compose.onNodeWithText("Nächster Schritt").performScrollTo().performClick()
+        compose.onNodeWithText("Nächster Schritt").performScrollTo().performClick()
+        compose.onNodeWithText("Nächster Schritt").performScrollTo()
+        capture("18-rt-schritte")
+        compose.onNodeWithText("höchste Potenz", substring = true).performScrollTo().performClick()
+        compose.onAllNodesWithText("Prüfen")[0].performScrollTo().performClick()
+        val fields = compose.onAllNodes(hasSetTextAction())
+        fields[0].performScrollTo().performTextInput("15")
+        compose.onAllNodesWithText("Prüfen")[1].performScrollTo().performClick()
+        fields[1].performScrollTo().performTextInput("0,172")
+        compose.onAllNodesWithText("Prüfen")[2].performScrollTo().performClick()
+        compose.onNodeWithText("Kurz prüfen", substring = true).performScrollTo()
+        capture("19-rt-pruefen")
+        shot("20-rt-uebersicht", ThemeMode.LIGHT, Screen.Courses, Screen.Home("rt"))
         state.progress.reset()
     }
 }

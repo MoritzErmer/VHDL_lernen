@@ -61,6 +61,10 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.outlined.Code
+import androidx.compose.material.icons.outlined.Memory
+import androidx.compose.material.icons.outlined.Tune
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
 
@@ -168,11 +172,7 @@ fun CoursesScreen(state: AppState, progress: Map<String, Progress>) {
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             item {
-                Text(
-                    "Lernen in 5-Minuten-Einheiten: Erklärung lesen, Aufgabe lösen, mit der Musterlösung abgleichen. " +
-                        "Kurzfragen aus den Altklausuren trainieren, Fälliges wiederholen.",
-                    style = Type.body, color = p.muted,
-                )
+                Text("5-Minuten-Häppchen · Kurzfragen · Altklausuren", style = Type.body, color = p.muted)
             }
             if (streak > 0 || today > 0) item {
                 Row(
@@ -196,6 +196,31 @@ fun CoursesScreen(state: AppState, progress: Map<String, Progress>) {
     }
 }
 
+private fun courseIcon(id: String): ImageVector = when (id) {
+    "ra" -> Icons.Outlined.Memory
+    "rt" -> Icons.Outlined.Tune
+    else -> Icons.Outlined.Code
+}
+
+/** Progress of a course as one bar: sitzt, unsicher, nochmal, bearbeitet, offen. */
+@Composable
+fun ProgressBar(course: Course, progress: Map<String, Progress>, modifier: Modifier = Modifier) {
+    val p = LocalPalette.current
+    val n = course.lessons.size.coerceAtLeast(1)
+    val prs = course.lessons.map { progress[course.key(it.id)] }
+    val parts = listOf(
+        p.ok to prs.count { it?.rating == Rating.ONE },
+        p.warn to prs.count { it?.rating == Rating.X },
+        p.bad to prs.count { it?.rating == Rating.ZERO },
+        p.accent to prs.count { it != null && it.worked && it.rating == Rating.U },
+    )
+    Row(modifier.fillMaxWidth().height(8.dp).clip(Pill).background(p.surface)) {
+        parts.forEach { (c, k) -> if (k > 0) Box(Modifier.weight(k.toFloat() / n).height(8.dp).background(c)) }
+        val rest = n - parts.sumOf { it.second }
+        if (rest > 0) Spacer(Modifier.weight(rest.toFloat() / n))
+    }
+}
+
 @Composable
 private fun CourseCard(state: AppState, course: Course, progress: Map<String, Progress>, now: Long) {
     val p = LocalPalette.current
@@ -205,33 +230,38 @@ private fun CourseCard(state: AppState, course: Course, progress: Map<String, Pr
     val countdown = examCountdown(state.settings, course, progress, Review.date(now))
     Column(
         Modifier.fillMaxWidth().clip(CardShape).background(p.accentSoft)
-            .clickable { state.open(Screen.Home(course.id)) }.padding(20.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+            .clickable { state.open(Screen.Home(course.id)) }.padding(18.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(course.name, style = Type.title, color = p.onAccentSoft, modifier = Modifier.weight(1f))
-            Box(Modifier.clip(Pill).background(p.accent).padding(horizontal = 10.dp, vertical = 4.dp)) {
-                Text("$worked/${course.lessons.size}", style = Type.label, color = p.onAccent)
+            Box(Modifier.size(48.dp).clip(RoundedCornerShape(16.dp)).background(p.accent), contentAlignment = Alignment.Center) {
+                Icon(courseIcon(course.id), null, tint = p.onAccent, modifier = Modifier.size(26.dp))
+            }
+            Column(Modifier.weight(1f).padding(start = 14.dp)) {
+                Text(course.name, style = Type.topBar.copy(fontWeight = FontWeight.Medium), color = p.onAccentSoft,
+                    maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(course.exam, style = Type.small, color = p.onAccentSoft.copy(alpha = 0.75f), maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
-        Text(
-            course.exam + " · $worked bearbeitet" + (if (due > 0) " · $due fällig" else ""),
-            style = Type.small, color = p.onAccentSoft.copy(alpha = 0.8f),
-        )
-        if (countdown != null) Text(countdown, style = Type.small.copy(fontWeight = FontWeight.SemiBold), color = p.onAccentSoft)
-        Box(Modifier.fillMaxWidth().clip(Corner).background(p.surface).padding(10.dp)) {
-            ProgressVector(course, progress, cell = 11)
+        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            ProgressBar(course, progress)
+            Row {
+                Text("$worked von ${course.lessons.size} bearbeitet", style = Type.small, color = p.onAccentSoft, modifier = Modifier.weight(1f))
+                if (due > 0) Text("$due fällig", style = Type.small.copy(fontWeight = FontWeight.SemiBold), color = p.onAccentSoft)
+            }
         }
+        if (countdown != null) Text(countdown, style = Type.small.copy(fontWeight = FontWeight.SemiBold), color = p.onAccentSoft)
         if (next != null) {
             Row(
-                Modifier.clip(Pill).background(p.accent).clickable { state.open(Screen.Home(course.id)); state.open(Screen.Lesson(course.id, next.id)) }
-                    .padding(horizontal = 16.dp, vertical = 10.dp),
+                Modifier.fillMaxWidth().clip(Pill).background(p.accent)
+                    .clickable { state.open(Screen.Home(course.id)); state.open(Screen.Lesson(course.id, next.id)) }
+                    .padding(horizontal = 16.dp, vertical = 12.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Icon(Icons.Filled.PlayArrow, null, tint = p.onAccent, modifier = Modifier.size(18.dp))
                 Text(
-                    "Weiter mit ${next.id} · ${next.title}", style = Type.small.copy(fontWeight = FontWeight.SemiBold),
-                    color = p.onAccent, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(start = 6.dp),
+                    "${next.id} · ${next.title}", style = Type.small.copy(fontWeight = FontWeight.SemiBold),
+                    color = p.onAccent, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(start = 8.dp),
                 )
             }
         }

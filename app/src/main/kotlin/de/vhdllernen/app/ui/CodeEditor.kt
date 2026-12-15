@@ -68,6 +68,13 @@ private val ikrKeys = listOf("⇥" to "  ", ":=" to " := ", "," to ",", "#" to "
 private val vhdlKeys = listOf("⇥" to "  ", "<=" to " <= ", ":=" to " := ", "=>" to " => ", "'" to "'", "\"" to "\"",
     "(" to "(", ")" to ")", ";" to ";", "_" to "_", "&" to " & ", "--" to "-- ")
 
+/** Formula characters for text answers in Regelungstechnik (hard to find on a phone keyboard). */
+private val rtKeys = listOf("·", "/", "(", ")", "²", "⁻¹", "₁", "₂", "−", "=", "→", "≈", "√", "∞", "Δ", "ω", "τ", "∫", "≤", "≥")
+    .map { it to it }
+
+/** Languages whose text answers get a key bar. */
+private fun textKeys(lang: String) = lang == "rt"
+
 private val indentAfter = Regex("(\\bthen|\\bis|\\bbegin|\\bloop|\\belse|\\bgenerate|=>|\\()\\s*$", RegexOption.IGNORE_CASE)
 
 /** Keeps the indentation when a new line is started (and indents after then/is/begin/...). */
@@ -113,7 +120,7 @@ private fun KeyBar(value: TextFieldValue, onChange: (TextFieldValue) -> Unit, la
         modifier.scrollbars(h, null, p.line.copy(alpha = 0.5f), p.muted).horizontalScroll(h).padding(bottom = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        (if (lang == "ikr") ikrKeys else vhdlKeys).forEach { (label, insert) ->
+        (when (lang) { "ikr" -> ikrKeys; "rt" -> rtKeys; else -> vhdlKeys }).forEach { (label, insert) ->
             Box(
                 Modifier.clip(Pill).background(p.secondarySoft)
                     .clickable { onChange(insertAt(value, insert)) }
@@ -223,7 +230,7 @@ fun AnswerEditor(
     }
     Column(modifier.bleed(10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Row(verticalAlignment = Alignment.Top) {
-            if (code) KeyBar(value, edit, lang, Modifier.weight(1f)) else Spacer(Modifier.weight(1f))
+            if (code || textKeys(lang)) KeyBar(value, edit, lang, Modifier.weight(1f)) else Spacer(Modifier.weight(1f))
             UndoRedo(history, version, apply)
             EditorButton(Icons.Filled.OpenInFull, "Im Vollbild bearbeiten", true) { fullscreen = true }
         }
@@ -249,7 +256,7 @@ fun AnswerEditor(
                         modifier = Modifier.clickable { fullscreen = false }.padding(12.dp),
                     )
                 }
-                if (code) KeyBar(value, edit, lang)
+                if (code || textKeys(lang)) KeyBar(value, edit, lang)
                 EditorField(value, edit, code, placeholder, lang, Modifier.fillMaxWidth().weight(1f).padding(bottom = 8.dp))
             }
         }
