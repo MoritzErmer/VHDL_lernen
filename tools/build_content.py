@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Converts the lessons of both courses into content/haeppchen.json for the Android app.
+"""Converts the lessons of all courses into content/haeppchen.json for the Android app.
 
-Courses: VHDL (this repository) and Rechnerarchitektur (MoritzErmer/Rechnerarchtektur_Lernen, cloned next to
+Courses: VHDL (this repository), Regelungstechnik II (rt/ in this repository) and Rechnerarchitektur (MoritzErmer/Rechnerarchtektur_Lernen, cloned next to
 it or passed with --ra PATH / RA_REPO). Block names and lesson order come from the tables in each README.md
 (same convention as the website build in the Rechnerarchitektur repository).
 
@@ -32,6 +32,8 @@ COURSES = [
     ("vhdl", "VHDL", "Entwurf digitaler Systeme", "vhdl", "."),
     ("ra", "Rechnerarchitektur", "Rechnerarchitektur und Rechnerorganisation", "ikr",
      "../moritzermer/rechnerarchtektur_lernen"),
+    # Regelungstechnik II lives in this repository (rt/); text answers only, no code language
+    ("rt", "Regelungstechnik II", "Regelungstechnik II", "rt", "rt"),
 ]
 EMOJI = re.compile("[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF\u23E9-\u23FA\uFE0F\u200D]")
 ID_RE = re.compile(r"^[A-Z]\d\d$")
@@ -103,7 +105,7 @@ def to_nodes(md: str) -> list:
     while i < len(lines):
         line = lines[i]
         stripped = line.strip()
-        diagram = re.match(r"^!\[([^\]]*)\]\(\.\./diagrams/(\w+)\.svg\)\s*$", stripped)
+        diagram = re.match(r"^!\[([^\]]*)\]\((?:\.\./)+diagrams/(\w+)\.svg\)\s*$", stripped)
         if diagram:
             flush_para(); flush_list()
             nodes.append(diagram_node(diagram.group(2), diagram.group(1)))
@@ -222,7 +224,10 @@ def parse(path: str, lang: str) -> dict:
 def build(ra_path: str, revision: int) -> str:
     courses = []
     for cid, name, exam, lang, default in COURSES:
-        root = ROOT if default == "." else (ra_path or os.path.normpath(os.path.join(ROOT, default)))
+        if default == "." or not default.startswith(".."):      # folder inside this repository
+            root = os.path.normpath(os.path.join(ROOT, default))
+        else:
+            root = ra_path or os.path.normpath(os.path.join(ROOT, default))
         if not os.path.exists(os.path.join(root, "README.md")):
             print(f"Hinweis: Fach '{name}' übersprungen, Repo nicht gefunden unter {root}", file=sys.stderr)
             continue

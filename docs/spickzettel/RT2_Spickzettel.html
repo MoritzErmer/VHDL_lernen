@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>Spickzettel Regelungstechnik II</title>
+<style>/* Shared print style for the cheat sheets (A4 portrait, dense, three columns) */
+@page { size: A4; margin: 7mm 7mm 8mm 7mm; }
+* { box-sizing: border-box; }
+body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 7.6pt; line-height: 1.28; color: #111; margin: 0; }
+header { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid var(--c); padding-bottom: 2px; margin-bottom: 4px; }
+header h1 { font-size: 13pt; margin: 0; color: var(--c); }
+header span { font-size: 7pt; color: #555; }
+.cols { column-count: 3; column-gap: 4mm; column-rule: 0.4pt solid #ddd; }
+.wide { column-span: all; }
+section { break-inside: avoid; margin: 0 0 4px 0; padding: 3px 4px 3px 4px; border: 0.6pt solid #ccd; border-radius: 3px; background: #fff; }
+section.key { border-color: var(--c); background: var(--soft); }
+h2 { font-size: 8.6pt; margin: 0 0 2px 0; color: #fff; background: var(--c); padding: 1px 4px; border-radius: 2px; }
+h3 { font-size: 7.8pt; margin: 3px 0 1px 0; color: var(--c); }
+p { margin: 1px 0 2px 0; }
+ul, ol { margin: 1px 0 2px 0; padding-left: 11px; }
+li { margin: 0; }
+table { border-collapse: collapse; width: 100%; margin: 1px 0 2px 0; font-size: 7.2pt; }
+th, td { border: 0.4pt solid #bbb; padding: 0.5px 2px; vertical-align: top; text-align: left; }
+th { background: #eef; }
+code, .m { font-family: Menlo, Consolas, "DejaVu Sans Mono", monospace; font-size: 7pt; }
+pre { font-family: Menlo, Consolas, "DejaVu Sans Mono", monospace; font-size: 6.3pt; line-height: 1.18; margin: 1px 0 2px 0; padding: 2px 3px; background: #f5f6fa; border-radius: 2px; white-space: pre-wrap; }
+.f { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 1px; }
+.f > span:first-child { border-bottom: 0.6pt solid #111; padding: 0 2px; }
+.f > span { line-height: 1.15; }
+.eq { margin: 2px 0; text-align: center; }
+.box { border: 0.8pt solid var(--c); border-radius: 2px; padding: 1px 3px; display: inline-block; }
+.warn { color: #b00020; font-weight: 600; }
+.note { color: #555; font-size: 6.8pt; }
+svg { max-width: 100%; height: auto; display: block; margin: 2px auto; }
+.pb { break-before: column; }
+table.tight { font-size: 5.9pt; letter-spacing: -0.1pt; table-layout: fixed; } table.tight td, table.tight th { padding: 0.5px 1px; overflow-wrap: anywhere; }
+
+:root { --c: #0b5d57; --soft: #eef8f6; }
+</style></head><body>
+<header><h1>Spickzettel Regelungstechnik II</h1><span>Notation wie Skript (ILEA): p = Laplace, RRG = Regel-Rechen-Gerät · Hilfsmittel: Papier + Taschenrechner</span></header>
+<div class="cols">
+
+<section class="key"><h2>0 · Klausur-Fahrplan</h2>
+<ul>
+<li><b>Aufgabe 1</b> fast immer <b>zeitdiskret</b>: DGL → Differenzengl. → k-Koeffizienten → Fs(z) → Regler (1. Ordnung direkt oder <b>formale Entwurfsmethode</b>) → Tabelle/Pole → Rechentotzeit → OP-Schaltung.</li>
+<li><b>Aufgabe 2</b>: Fs(p) → Zustandsregelung (BSB) → Fg + Koeffizientenvergleich → Störung: Fgz, aₘ/aₓ/r/Cₘ/Cₓ, bleibende Abweichung → Beobachter → Aufschaltung → Zweipunkt/OP/Wind-up.</li>
+<li>Zahlen auf <b>2 Nachkommastellen</b>, Einheiten (ms, s⁻¹) mitschreiben, Ergebnis immer „in Abhängigkeit der Strecken- und Eigenschaftsparameter“ <i>vor</i> dem Einsetzen.</li>
+<li>Vorzeichen an <b>jeder</b> Summierstelle eintragen; Namen exakt wie in der Aufgabe (w, K, K₁, z_B, T_I …).</li>
+</ul></section>
+
+<section><h2>1 · Bezeichnungen</h2>
+<table><tr><td>w</td><td>Führungsgröße</td><td>y</td><td>Stellgröße</td></tr>
+<tr><td>x</td><td>Regelgröße</td><td>z</td><td>Störgröße</td></tr>
+<tr><td>x₁…xₙ</td><td>Zustandsgrößen</td><td>z*, z_B</td><td>nachgebildete / beobachtete Störgröße</td></tr>
+<tr><td>Fs(p)|OR</td><td>x/y Strecke ohne Regler</td><td>Fg(p)</td><td>x/w Führungs-FG</td></tr>
+<tr><td>Fgz(p)</td><td>x/z Stör-FG</td><td>ÜS</td><td>Übertragungsstrecke</td></tr></table>
+<p><b>Einstellparameter</b> K, K₁…Kₙ, T_By (wählt man) · <b>Eigenschaftsparameter</b> K_w, T, q₂…qₙ (beschreiben das Einschwingen). Index p = physikalisch, n = Bezugsgröße.</p>
+<p><code>d/dt ↔ p</code> (Anfangswerte 0) · <code>p·x ↔ ẋ</code> · <code>p²x ↔ ẍ</code></p>
+</section>
+
+<section><h2>2 · Glieder &amp; Blockschaltbild</h2>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 408 211" role="img" aria-label="RT_A02_glieder">
+<style>.s-ink{stroke:#151A22}.f-ink{fill:#151A22}.s-line{stroke:#5A6474}.f-line{fill:#5A6474}.s-accent{stroke:#1F45C4}.f-accent{fill:#1F45C4}.s-soft{stroke:#E3E9FB}.f-soft{fill:#E3E9FB}.s-surface{stroke:#FFFFFF}.f-surface{fill:#FFFFFF}.s-grid{stroke:#D9DEE7}.f-grid{fill:#D9DEE7}text{font-family:Helvetica,Arial,sans-serif}.m{font-family:Menlo,Consolas,monospace}</style>
+
+<polygon points="40,26 72,26 72,54 40,54" stroke-width="1.5" class="s-ink f-surface"/>
+<text x="56.0" y="44.5" font-size="13" text-anchor="middle" class="f-ink">K</text>
+<polygon points="160,19 220.4,19 220.4,61 160,61" stroke-width="1.5" class="s-ink f-surface"/>
+<polyline points="166.0,40.0 214.4,40.0" stroke-width="1.1" class="s-ink" fill="none"/>
+<text x="190.2" y="35.0" font-size="13" text-anchor="middle" class="f-ink">1</text>
+<text x="190.2" y="55.0" font-size="13" text-anchor="middle" class="f-ink">1 + pT</text>
+<polygon points="320,19 352,19 352,61 320,61" stroke-width="1.5" class="s-ink f-surface"/>
+<polyline points="326.6,40.0 345.4,40.0" stroke-width="1.1" class="s-ink" fill="none"/>
+<text x="336.0" y="35.0" font-size="13" text-anchor="middle" class="f-ink">1</text>
+<text x="336.0" y="55.0" font-size="13" text-anchor="middle" class="f-ink">pT</text>
+<ellipse cx="70" cy="130" rx="6" ry="6" stroke-width="1.4" class="s-ink f-surface"/>
+<polyline points="8,40 36.0,40.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="40,40.0 31.0,43.6 31.0,36.4" stroke-width="0.8" class="s-line f-line"/>
+<text x="16" y="34" font-size="13" text-anchor="middle" class="f-ink">e</text>
+<polyline points="72,40.0 106.0,40.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="110,40 101.0,43.6 101.0,36.4" stroke-width="0.8" class="s-line f-line"/>
+<text x="100" y="34" font-size="13" text-anchor="middle" class="f-ink">a</text>
+<polyline points="125,40 156.0,40.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="160,40.0 151.0,43.6 151.0,36.4" stroke-width="0.8" class="s-line f-line"/>
+<text x="133" y="34" font-size="13" text-anchor="middle" class="f-ink">e</text>
+<polyline points="220.4,40.0 258.0,40.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="262,40 253.0,43.6 253.0,36.4" stroke-width="0.8" class="s-line f-line"/>
+<text x="252" y="34" font-size="13" text-anchor="middle" class="f-ink">a</text>
+<polyline points="285,40 316.0,40.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="320,40.0 311.0,43.6 311.0,36.4" stroke-width="0.8" class="s-line f-line"/>
+<text x="293" y="34" font-size="13" text-anchor="middle" class="f-ink">e</text>
+<polyline points="352,40.0 396.0,40.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="400,40 391.0,43.6 391.0,36.4" stroke-width="0.8" class="s-line f-line"/>
+<text x="390" y="34" font-size="13" text-anchor="middle" class="f-ink">a</text>
+<polyline points="20,130 60.0,130.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="64,130 55.0,133.6 55.0,126.4" stroke-width="0.8" class="s-line f-line"/>
+<text x="54.0" y="124" font-size="13" text-anchor="middle" class="f-ink">+</text>
+<text x="26" y="124" font-size="13" text-anchor="middle" class="f-ink">u</text>
+<polyline points="70,172 70.0,140.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="70,136 73.6,145.0 66.4,145.0" stroke-width="0.8" class="s-line f-line"/>
+<text x="60" y="152" font-size="14" text-anchor="middle" class="f-ink">–</text>
+<text x="80" y="172" font-size="13" text-anchor="middle" class="f-ink">v</text>
+<polyline points="76,130 121.0,130.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="125,130 116.0,133.6 116.0,126.4" stroke-width="0.8" class="s-line f-line"/>
+<text x="104" y="124" font-size="13" text-anchor="middle" class="f-ink">u − v</text>
+<polyline points="240,130 341.0,130.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="345,130 336.0,133.6 336.0,126.4" stroke-width="0.8" class="s-line f-line"/>
+<text x="252" y="124" font-size="13" text-anchor="middle" class="f-ink">s</text>
+<polyline points="300,130 300.0,168.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="300,172 296.4,163.0 303.6,163.0" stroke-width="0.8" class="s-line f-line"/>
+<text x="310" y="172" font-size="13" text-anchor="middle" class="f-ink">s</text>
+<ellipse cx="300" cy="130" rx="2.6" ry="2.6" stroke-width="1.4" class="s-ink f-ink"/>
+<text x="57" y="90" font-size="11" text-anchor="middle" class="f-line">P-Glied</text>
+<text x="195" y="90" font-size="11" text-anchor="middle" class="f-line">PT₁-Glied</text>
+<text x="340" y="90" font-size="11" text-anchor="middle" class="f-line">I-Glied</text>
+<text x="70" y="200" font-size="11" text-anchor="middle" class="f-line">Summierstelle</text>
+<text x="300" y="200" font-size="11" text-anchor="middle" class="f-line">Verzweigung</text>
+</svg>
+
+<table><tr><th>Glied</th><th>F(p)</th><th>Zeitbereich</th></tr>
+<tr><td>P</td><td>K</td><td>a = K·e</td></tr>
+<tr><td>PT₁</td><td>V/(1+pT)</td><td>V·e = a + T·ȧ</td></tr>
+<tr><td>I</td><td>1/(pT)</td><td>T·ȧ = e</td></tr>
+<tr><td>PI</td><td>K_PI + 1/(pT_PI)</td><td></td></tr>
+<tr><td>1/(K+pT)</td><td>PT₁: V = 1/K, T' = T/K</td><td>e = K·a + T·ȧ</td></tr></table>
+<p><b>Reihe</b> F₁·F₂ · <b>Parallel</b> F₁±F₂ · <b>Kreis</b> (Gegenkopplung F₂):</p>
+<div class="eq">F = <span class="f"><span>F₁</span><span>1 + F₁F₂</span></span> &nbsp; (Mitkopplung: 1 − F₁F₂)</div>
+<p><b>Strecke aufrollen:</b> von x rückwärts jede Größe durch x ausdrücken, bis y; dann nach p-Potenzen sortieren.</p>
+</section>
+
+<section><h2>3 · Umformregeln</h2>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 188 172" role="img" aria-label="RT_A11_vorverlegen">
+<style>.s-ink{stroke:#151A22}.f-ink{fill:#151A22}.s-line{stroke:#5A6474}.f-line{fill:#5A6474}.s-accent{stroke:#1F45C4}.f-accent{fill:#1F45C4}.s-soft{stroke:#E3E9FB}.f-soft{fill:#E3E9FB}.s-surface{stroke:#FFFFFF}.f-surface{fill:#FFFFFF}.s-grid{stroke:#D9DEE7}.f-grid{fill:#D9DEE7}text{font-family:Helvetica,Arial,sans-serif}.m{font-family:Menlo,Consolas,monospace}</style>
+
+<polygon points="40,26 85.6,26 85.6,54 40,54" stroke-width="1.5" class="s-ink f-surface"/>
+<text x="62.8" y="44.5" font-size="13" text-anchor="middle" class="f-ink">F(p)</text>
+<polygon points="80,136 125.6,136 125.6,164 80,164" stroke-width="1.5" class="s-ink f-surface"/>
+<text x="102.8" y="154.5" font-size="13" text-anchor="middle" class="f-ink">F(p)</text>
+<polygon points="60,80 105.6,80 105.6,122 60,122" stroke-width="1.5" class="s-ink f-surface"/>
+<polyline points="66.0,101.0 99.6,101.0" stroke-width="1.1" class="s-ink" fill="none"/>
+<text x="82.8" y="96.0" font-size="13" text-anchor="middle" class="f-ink">1</text>
+<text x="82.8" y="116.0" font-size="13" text-anchor="middle" class="f-ink">F(p)</text>
+<ellipse cx="130" cy="40" rx="6" ry="6" stroke-width="1.4" class="s-ink f-surface"/>
+<ellipse cx="40" cy="150" rx="6" ry="6" stroke-width="1.4" class="s-ink f-surface"/>
+<polyline points="6,40 36.0,40.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="40,40.0 31.0,43.6 31.0,36.4" stroke-width="0.8" class="s-line f-line"/>
+<text x="14" y="34" font-size="13" text-anchor="middle" class="f-ink">y</text>
+<polyline points="85.6,40.0 120.0,40.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="124,40 115.0,43.6 115.0,36.4" stroke-width="0.8" class="s-line f-line"/>
+<text x="114.0" y="34" font-size="13" text-anchor="middle" class="f-ink">+</text>
+<polyline points="130,6 130.0,30.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="130,34 126.4,25.0 133.6,25.0" stroke-width="0.8" class="s-line f-line"/>
+<text x="140" y="31" font-size="14" text-anchor="middle" class="f-ink">–</text>
+<text x="140" y="14" font-size="13" text-anchor="middle" class="f-ink">z</text>
+<polyline points="136,40 176.0,40.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="180,40 171.0,43.6 171.0,36.4" stroke-width="0.8" class="s-line f-line"/>
+<text x="170" y="34" font-size="13" text-anchor="middle" class="f-ink">x</text>
+<polyline points="6,150 30.0,150.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="34,150 25.0,153.6 25.0,146.4" stroke-width="0.8" class="s-line f-line"/>
+<text x="24.0" y="144" font-size="13" text-anchor="middle" class="f-ink">+</text>
+<text x="14" y="144" font-size="13" text-anchor="middle" class="f-ink">y</text>
+<polyline points="150,101 109.6,101.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="105.6,101.0 114.6,97.4 114.6,104.6" stroke-width="0.8" class="s-line f-line"/>
+<text x="140" y="95" font-size="13" text-anchor="middle" class="f-ink">z</text>
+<polyline points="60,101.0 40,101 40.0,140.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="40,144 36.4,135.0 43.6,135.0" stroke-width="0.8" class="s-line f-line"/>
+<text x="50" y="141" font-size="14" text-anchor="middle" class="f-ink">–</text>
+<polyline points="46,150 76.0,150.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="80,150.0 71.0,153.6 71.0,146.4" stroke-width="0.8" class="s-line f-line"/>
+<polyline points="125.6,150.0 176.0,150.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="180,150 171.0,153.6 171.0,146.4" stroke-width="0.8" class="s-line f-line"/>
+<text x="170" y="144" font-size="13" text-anchor="middle" class="f-ink">x</text>
+<text x="10" y="75" font-size="18" text-anchor="start" class="f-ink">≙</text>
+</svg>
+
+<ol><li><b>Summierstelle vorverlegen</b> (über Block F nach vorn): Signal · 1/F. Nach hinten: Signal · F.</li>
+<li><b>Summierstellen zusammenfassen</b>: Vorzeichen bleiben.</li>
+<li><b>Über Verzweigung</b> verschieben: auf dem Abzweig das Signal mit umgekehrtem Vorzeichen wieder addieren.</li>
+<li>Verzweigung über Block nach vorn: Abzweig · F; nach hinten: Abzweig · 1/F.</li></ol>
+<p class="note">Kontrolle: beide BSB müssen dieselben Gleichungen liefern.</p>
+</section>
+
+<section class="key"><h2>4 · Zustandsregelung (Rezept)</h2>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 492.2 171" role="img" aria-label="RT_A05_zustandsregelung">
+<style>.s-ink{stroke:#151A22}.f-ink{fill:#151A22}.s-line{stroke:#5A6474}.f-line{fill:#5A6474}.s-accent{stroke:#1F45C4}.f-accent{fill:#1F45C4}.s-soft{stroke:#E3E9FB}.f-soft{fill:#E3E9FB}.s-surface{stroke:#FFFFFF}.f-surface{fill:#FFFFFF}.s-grid{stroke:#D9DEE7}.f-grid{fill:#D9DEE7}text{font-family:Helvetica,Arial,sans-serif}.m{font-family:Menlo,Consolas,monospace}</style>
+
+<path d="M28,18 C28,18 208,18 208,18" stroke-width="1.4" class="s-line" fill="none" stroke-dasharray="5,4"/>
+<path d="M208,18 C208,18 208,163 208,163" stroke-width="1.4" class="s-line" fill="none" stroke-dasharray="5,4"/>
+<path d="M208,163 C208,163 28,163 28,163" stroke-width="1.4" class="s-line" fill="none" stroke-dasharray="5,4"/>
+<path d="M28,163 C28,163 28,18 28,18" stroke-width="1.4" class="s-line" fill="none" stroke-dasharray="5,4"/>
+<polygon points="28,-2 65.53,-2 65.53,18 28,18" stroke-width="1.2" class="s-ink f-surface"/>
+<text x="33" y="13" font-size="13" text-anchor="start" class="f-ink">RRG</text>
+<polygon points="100,26 132,26 132,54 100,54" stroke-width="1.5" class="s-ink f-surface"/>
+<text x="116.0" y="44.5" font-size="13" text-anchor="middle" class="f-ink">K</text>
+<polygon points="225,19 292.8,19 292.8,61 225,61" stroke-width="1.5" class="s-ink f-surface"/>
+<polyline points="231.0,40.0 286.8,40.0" stroke-width="1.1" class="s-ink" fill="none"/>
+<text x="258.9" y="35.0" font-size="13" text-anchor="middle" class="f-ink">1</text>
+<text x="258.9" y="55.0" font-size="13" text-anchor="middle" class="f-ink">1 + pT₂</text>
+<polygon points="345,19 412.8,19 412.8,61 345,61" stroke-width="1.5" class="s-ink f-surface"/>
+<polyline points="351.0,40.0 406.8,40.0" stroke-width="1.1" class="s-ink" fill="none"/>
+<text x="378.9" y="35.0" font-size="13" text-anchor="middle" class="f-ink">1</text>
+<text x="378.9" y="55.0" font-size="13" text-anchor="middle" class="f-ink">1 + pT₁</text>
+<polygon points="150,82 182,82 182,110 150,110" stroke-width="1.5" class="s-ink f-surface"/>
+<text x="166.0" y="100.5" font-size="13" text-anchor="middle" class="f-ink">K₂</text>
+<polygon points="150,127 182,127 182,155 150,155" stroke-width="1.5" class="s-ink f-surface"/>
+<text x="166.0" y="145.5" font-size="13" text-anchor="middle" class="f-ink">K₁</text>
+<ellipse cx="48" cy="40" rx="6" ry="6" stroke-width="1.4" class="s-ink f-surface"/>
+<ellipse cx="78" cy="40" rx="6" ry="6" stroke-width="1.4" class="s-ink f-surface"/>
+<polyline points="6,40 38.0,40.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="42,40 33.0,43.6 33.0,36.4" stroke-width="0.8" class="s-line f-line"/>
+<text x="32.0" y="34" font-size="13" text-anchor="middle" class="f-ink">+</text>
+<text x="14" y="34" font-size="13" text-anchor="middle" class="f-ink">w</text>
+<polyline points="54,40 68.0,40.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="72,40 63.0,43.6 63.0,36.4" stroke-width="0.8" class="s-line f-line"/>
+<polyline points="84,40 96.0,40.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="100,40.0 91.0,43.6 91.0,36.4" stroke-width="0.8" class="s-line f-line"/>
+<polyline points="132,40.0 221.0,40.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="225,40.0 216.0,43.6 216.0,36.4" stroke-width="0.8" class="s-line f-line"/>
+<text x="214" y="34" font-size="13" text-anchor="middle" class="f-ink">y</text>
+<polyline points="292.8,40.0 341.0,40.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="345,40.0 336.0,43.6 336.0,36.4" stroke-width="0.8" class="s-line f-line"/>
+<text x="330" y="34" font-size="13" text-anchor="middle" class="f-ink">x₂</text>
+<polyline points="412.8,40.0 478.0,40.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="482,40 473.0,43.6 473.0,36.4" stroke-width="0.8" class="s-line f-line"/>
+<text x="462" y="34" font-size="13" text-anchor="middle" class="f-ink">x₁ = x</text>
+<polyline points="318,40 318,96 186.0,96.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="182,96.0 191.0,92.4 191.0,99.6" stroke-width="0.8" class="s-line f-line"/>
+<polyline points="150,96.0 78,96 78.0,50.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="78,46 81.6,55.0 74.4,55.0" stroke-width="0.8" class="s-line f-line"/>
+<text x="68" y="62" font-size="14" text-anchor="middle" class="f-ink">–</text>
+<polyline points="440,40 440,141 186.0,141.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="182,141.0 191.0,137.4 191.0,144.6" stroke-width="0.8" class="s-line f-line"/>
+<polyline points="150,141.0 48,141 48.0,50.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="48,46 51.6,55.0 44.4,55.0" stroke-width="0.8" class="s-line f-line"/>
+<text x="38" y="62" font-size="14" text-anchor="middle" class="f-ink">–</text>
+<ellipse cx="318" cy="40" rx="2.6" ry="2.6" stroke-width="1.4" class="s-ink f-ink"/>
+<ellipse cx="440" cy="40" rx="2.6" ry="2.6" stroke-width="1.4" class="s-ink f-ink"/>
+</svg>
+
+<p>„vollständiger, zeitlich konstant gewichteter Satz von Zustandsgrößen“ = <b>jede</b> Zustandsgröße mit Kᵢ zurück (Minus), K davor:</p>
+<div class="eq"><span class="box">y = K·(w − K₁x₁ − K₂x₂ − … − Kₙxₙ)</span></div>
+<ol><li>Regelgesetz hinschreiben.</li>
+<li>Alle xᵢ und y durch x = x₁ ausdrücken (aufrollen).</li>
+<li>Einsetzen, nach p sortieren: <code>K·w = (N + c₁p + c₂p² …)·x</code></li>
+<li>Durch N teilen: Fg = (K/N)/(1 + (c₁/N)p + …).</li>
+<li>Gleichsetzen mit Sollverhalten, <b>beim höchsten p beginnen</b>.</li></ol>
+<p>n+1 Einstellparameter = n+1 Eigenschaftsparameter → <b>frei einstellbar</b> (ausgeglichene Parameterbilanz).</p>
+<h3>Beispiel 2×PT₁ (T₁, T₂)</h3>
+<pre>Fg = K / (1+KK₁+KK₂ + p(T₁+T₂+KK₂T₁) + p²T₁T₂)
+N = 1+KK₁+KK₂ = T₁T₂/(q₂T²),  K = K_w·N
+KK₂ = (T·N − T₁ − T₂)/T₁,     KK₁ = N − 1 − KK₂</pre>
+<h3>Mit I-Glied am Ausgang (x₁ = x₂/(pT₁))</h3>
+<p>K_w = 1/K₁ (Endwert nur über K₁) → K_w = 1 ⇒ <b>K₁ = 1</b>.</p>
+</section>
+
+<section class="key"><h2>5 · Sollverhalten &amp; Relationskoeffizienten</h2>
+<div class="eq">Fg(p) =! K_w · <span class="f"><span>1</span><span>1 + pT + p²q₂T² + p³q₃T³ + … + pⁿqₙTⁿ</span></span></div>
+<table class="tight"><colgroup><col style="width:17%"><col style="width:4%"><col span="5" style="width:15.8%"></colgroup><tr><th>Typ</th><th>n</th><th>q₂</th><th>q₃</th><th>q₄</th><th>q₅</th><th>q₆</th></tr>
+<tr><td rowspan="5">krit. Dämpfung<br><span class="note">kein Überschw.</span></td><td>2</td><td>0,2500</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>3</td><td>0,3333</td><td>0,0370</td><td></td><td></td><td></td></tr>
+<tr><td>4</td><td>0,3750</td><td>0,0625</td><td>0,0039</td><td></td><td></td></tr>
+<tr><td>5</td><td>0,4000</td><td>0,0800</td><td>0,0080</td><td>0,00032</td><td></td></tr>
+<tr><td>6</td><td>0,4167</td><td>0,0926</td><td>0,0116</td><td>0,00077</td><td>0,00002</td></tr>
+<tr><td rowspan="5">Bessel<br><span class="note">kaum Überschw.</span></td><td>2</td><td>0,3333</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>3</td><td>0,4000</td><td>0,0667</td><td></td><td></td><td></td></tr>
+<tr><td>4</td><td>0,4286</td><td>0,0952</td><td>0,0095</td><td></td><td></td></tr>
+<tr><td>5</td><td>0,4444</td><td>0,1111</td><td>0,0159</td><td>0,0011</td><td></td></tr>
+<tr><td>6</td><td>0,4545</td><td>0,1212</td><td>0,0202</td><td>0,0020</td><td>0,0001</td></tr>
+<tr><td rowspan="5">Butter&shy;worth</td><td>2</td><td>0,5000</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>3</td><td>0,5000</td><td>0,1250</td><td></td><td></td><td></td></tr>
+<tr><td>4</td><td>0,5000</td><td>0,1464</td><td>0,0214</td><td></td><td></td></tr>
+<tr><td>5</td><td>0,5000</td><td>0,1545</td><td>0,0295</td><td>0,0028</td><td></td></tr>
+<tr><td>6</td><td>0,5000</td><td>0,1585</td><td>0,0335</td><td>0,0045</td><td>0,0003</td></tr>
+<tr><td rowspan="5">SÜF<br><span class="note">Standard-ÜF</span></td><td>2</td><td>0,5000</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>3</td><td>0,5000</td><td>0,1250</td><td></td><td></td><td></td></tr>
+<tr><td>4</td><td>0,5000</td><td>0,1250</td><td>0,0156</td><td></td><td></td></tr>
+<tr><td>5</td><td>0,5000</td><td>0,1250</td><td>0,0156</td><td>0,0010</td><td></td></tr>
+<tr><td>6</td><td>0,5000</td><td>0,1250</td><td>0,0156</td><td>0,0010</td><td>0,00003</td></tr>
+<tr><td rowspan="5">ITAE</td><td>2</td><td>0,5000</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>3</td><td>0,3786</td><td>0,1006</td><td></td><td></td><td></td></tr>
+<tr><td>4</td><td>0,4664</td><td>0,1067</td><td>0,0188</td><td></td><td></td></tr>
+<tr><td>5</td><td>0,4758</td><td>0,1272</td><td>0,0210</td><td>0,0022</td><td></td></tr>
+<tr><td>6</td><td>0,4775</td><td>0,1395</td><td>0,0271</td><td>0,0034</td><td>0,0003</td></tr></table>
+<p class="note">n = 2: q₂ = 0,25 aperiodisch grenzfall · q₂ &gt; 0,25 → konj. kompl. Pole (Überschwingen) · q₂ = 0,5 ↔ D = 1/√2.
+Doppelpol bei −1/T': (1+pT')² ⇒ T = 2T', q₂ = 0,25.</p>
+</section>
+
+<section><h2>6 · Endwert, y_max, Stabilität</h2>
+<div class="eq">x(∞) = lim<sub>p→0</sub> p·x(p) &nbsp;⇒&nbsp; Sprung: <b>x(∞) = Fg(0)·w + Fgz(0)·z</b></div>
+<p>Fg(0) = K_w. <b>Erst kürzen, dann p = 0</b> (I-Glieder!). Bleibende Abweichung = Fgz(0)·z.</p>
+<p><b>Stellreserve</b> (Endwert): y_stat = x_soll / Fs(0).</p>
+<p><b>y_max</b> beim Sprung von w: Zustände springen nicht ⇒ <code>y(0⁺) = K(w(0⁺) − ΣKᵢxᵢ(0))</code>; aus Ruhe, w: 0→1: <b>y_max = K</b>.</p>
+<p><b>Stabil</b> ⇔ Re{pᵢ} &lt; 0. 2. Ordnung 1+ap+bp²: a, b &gt; 0. 3. Ordnung 1+ap+bp²+cp³: a, b, c &gt; 0 und <b>ab &gt; c</b>.</p>
+<p>Pole 2. Ordnung: <code>p₁,₂ = (−a ± √(a²−4b))/(2b)</code>.</p>
+</section>
+
+<section><h2>7 · Bypass-I &amp; PI</h2>
+<p><b>Bypass-Integrierer:</b> (w − x)·1/(pT_By) zusätzlich auf die Summierstelle vor K ⇒ stationär x = w trotz Störung/Parameterfehler. Ordnung +1, T_By nur wenig Spielraum, <span class="warn">Wind-up</span> bei Begrenzung.</p>
+<p><b>PI-Regler</b> („herkömmlich“): nur x zurück, y = (K_PI + 1/(pT_PI))(w − x). Weniger Messaufwand, Einschwingen <b>nicht</b> frei einstellbar.</p>
+</section>
+
+<section class="key"><h2>8 · Störung im Innern: allgemeine Form</h2>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 413 171" role="img" aria-label="RT_B02_allgemein">
+<style>.s-ink{stroke:#151A22}.f-ink{fill:#151A22}.s-line{stroke:#5A6474}.f-line{fill:#5A6474}.s-accent{stroke:#1F45C4}.f-accent{fill:#1F45C4}.s-soft{stroke:#E3E9FB}.f-soft{fill:#E3E9FB}.s-surface{stroke:#FFFFFF}.f-surface{fill:#FFFFFF}.s-grid{stroke:#D9DEE7}.f-grid{fill:#D9DEE7}text{font-family:Helvetica,Arial,sans-serif}.m{font-family:Menlo,Consolas,monospace}</style>
+
+<polygon points="85,29 138.0,29 138.0,71 85,71" stroke-width="1.5" class="s-ink f-surface"/>
+<polyline points="91.0,50.0 132.0,50.0" stroke-width="1.1" class="s-ink" fill="none"/>
+<text x="111.5" y="45.0" font-size="13" text-anchor="middle" class="f-ink">1</text>
+<text x="111.5" y="65.0" font-size="13" text-anchor="middle" class="f-ink">aₘ(p)</text>
+<polygon points="255,29 308.0,29 308.0,71 255,71" stroke-width="1.5" class="s-ink f-surface"/>
+<polyline points="261.0,50.0 302.0,50.0" stroke-width="1.1" class="s-ink" fill="none"/>
+<text x="281.5" y="45.0" font-size="13" text-anchor="middle" class="f-ink">1</text>
+<text x="281.5" y="65.0" font-size="13" text-anchor="middle" class="f-ink">aₓ(p)</text>
+<polygon points="185,100 230.6,100 230.6,128 185,128" stroke-width="1.5" class="s-ink f-surface"/>
+<text x="207.8" y="118.5" font-size="13" text-anchor="middle" class="f-ink">r(p)</text>
+<ellipse cx="45" cy="50" rx="6" ry="6" stroke-width="1.4" class="s-ink f-surface"/>
+<ellipse cx="215" cy="50" rx="6" ry="6" stroke-width="1.4" class="s-ink f-surface"/>
+<polyline points="6,50 35.0,50.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="39,50 30.0,53.6 30.0,46.4" stroke-width="0.8" class="s-line f-line"/>
+<text x="29.0" y="44" font-size="13" text-anchor="middle" class="f-ink">+</text>
+<text x="14" y="44" font-size="13" text-anchor="middle" class="f-ink">y</text>
+<polyline points="51,50 81.0,50.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="85,50.0 76.0,53.6 76.0,46.4" stroke-width="0.8" class="s-line f-line"/>
+<text x="68" y="44" font-size="13" text-anchor="middle" class="f-ink">eₘ</text>
+<polyline points="138.0,50.0 205.0,50.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="209,50 200.0,53.6 200.0,46.4" stroke-width="0.8" class="s-line f-line"/>
+<text x="199.0" y="44" font-size="13" text-anchor="middle" class="f-ink">+</text>
+<text x="180" y="44" font-size="13" text-anchor="middle" class="f-ink">m</text>
+<polyline points="215,10 215.0,40.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="215,44 211.4,35.0 218.6,35.0" stroke-width="0.8" class="s-line f-line"/>
+<text x="225" y="41" font-size="14" text-anchor="middle" class="f-ink">–</text>
+<text x="226" y="16" font-size="13" text-anchor="middle" class="f-ink">z</text>
+<polyline points="221,50 251.0,50.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="255,50.0 246.0,53.6 246.0,46.4" stroke-width="0.8" class="s-line f-line"/>
+<text x="238" y="44" font-size="13" text-anchor="middle" class="f-ink">eₓ</text>
+<polyline points="308.0,50.0 401.0,50.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="405,50 396.0,53.6 396.0,46.4" stroke-width="0.8" class="s-line f-line"/>
+<text x="395" y="44" font-size="13" text-anchor="middle" class="f-ink">x</text>
+<polyline points="370,50 370,114 234.6,114.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="230.6,114.0 239.6,110.4 239.6,117.6" stroke-width="0.8" class="s-line f-line"/>
+<polyline points="185,114.0 45,114 45.0,60.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="45,56 48.6,65.0 41.4,65.0" stroke-width="0.8" class="s-line f-line"/>
+<text x="35" y="72" font-size="14" text-anchor="middle" class="f-ink">–</text>
+<text x="60" y="108" font-size="13" text-anchor="middle" class="f-ink">r</text>
+<ellipse cx="370" cy="50" rx="2.6" ry="2.6" stroke-width="1.4" class="s-ink f-ink"/>
+<text x="6" y="160" font-size="10.5" text-anchor="start" class="f-line">aₘ(p), aₓ(p): Nennerpolynome · r(p): Rückkopplung</text>
+</svg>
+
+<table><tr><td>1/aₘ(p) = m/eₘ</td><td>Block 1 bis zur letzten Zustandsgröße <b>m vor</b> z</td></tr>
+<tr><td>1/aₓ(p) = x/eₓ</td><td>Block 2 hinter z bis x</td></tr>
+<tr><td>r(p) = r/x</td><td>Rückkopplung in der Strecke auf den Eingang</td></tr>
+<tr><td>Cₘ(p)</td><td>alle RRG-Rückführungen über m, ṁ, …</td></tr>
+<tr><td>Cₓ(p)</td><td>alle RRG-Rückführungen über x, ẋ, …</td></tr></table>
+<div class="eq"><span class="box">Fgz(p) = x/z = −( Cₘ(p) + aₘ(p)/K )·Fg(p)</span></div>
+<p>Vorgehen: alle Zustandsgrößen als Polynom in p · m bzw. · x schreiben, z. B. K₂x₂ = K₂pT₁·x₁ ⇒ Beitrag zu Cₓ.</p>
+<p><b>Bleibend:</b> Δx = −(Cₘ(0) + aₘ(0)/K)·K_w·z. Mit I-Glied in Block 1: aₘ(0) = 0 ⇒ Δx = −Cₘ(0)K_w z.</p>
+</section>
+
+<section><h2>9 · Gegenmaßnahmen</h2>
+<table><tr><th>Maßnahme</th><th>vor K (Summierstelle)</th><th>am RRG-Ausgang v</th></tr>
+<tr><td><b>1</b> stationär</td><td>+z*·(Cₘ(0) + aₘ(0)/K)</td><td>z*·(K·Cₘ(0) + aₘ(0))</td></tr>
+<tr><td><b>2</b> dynamisch</td><td>+z*·(Cₘ(p) + aₘ(p)/K)</td><td>z*·(K·Cₘ(p) + aₘ(p))</td></tr></table>
+<p>Maßnahme 2 selten: Polynome in p = <b>Differenzierer</b> → Messrauschen verstärkt.</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 518.2 182" role="img" aria-label="RT_B03_aufschaltung">
+<style>.s-ink{stroke:#151A22}.f-ink{fill:#151A22}.s-line{stroke:#5A6474}.f-line{fill:#5A6474}.s-accent{stroke:#1F45C4}.f-accent{fill:#1F45C4}.s-soft{stroke:#E3E9FB}.f-soft{fill:#E3E9FB}.s-surface{stroke:#FFFFFF}.f-surface{fill:#FFFFFF}.s-grid{stroke:#D9DEE7}.f-grid{fill:#D9DEE7}text{font-family:Helvetica,Arial,sans-serif}.m{font-family:Menlo,Consolas,monospace}</style>
+
+<path d="M26,44 C26,44 176,44 176,44" stroke-width="1.4" class="s-line" fill="none" stroke-dasharray="5,4"/>
+<path d="M176,44 C176,44 176,174 176,174" stroke-width="1.4" class="s-line" fill="none" stroke-dasharray="5,4"/>
+<path d="M176,174 C176,174 26,174 26,174" stroke-width="1.4" class="s-line" fill="none" stroke-dasharray="5,4"/>
+<path d="M26,174 C26,174 26,44 26,44" stroke-width="1.4" class="s-line" fill="none" stroke-dasharray="5,4"/>
+<polygon points="105,66 137,66 137,94 105,94" stroke-width="1.5" class="s-ink f-surface"/>
+<text x="121.0" y="84.5" font-size="13" text-anchor="middle" class="f-ink">K</text>
+<polygon points="215,59 282.8,59 282.8,101 215,101" stroke-width="1.5" class="s-ink f-surface"/>
+<polyline points="221.0,80.0 276.8,80.0" stroke-width="1.1" class="s-ink" fill="none"/>
+<text x="248.9" y="75.0" font-size="13" text-anchor="middle" class="f-ink">1</text>
+<text x="248.9" y="95.0" font-size="13" text-anchor="middle" class="f-ink">1 + pT₂</text>
+<polygon points="380,59 447.8,59 447.8,101 380,101" stroke-width="1.5" class="s-ink f-surface"/>
+<polyline points="386.0,80.0 441.8,80.0" stroke-width="1.1" class="s-ink" fill="none"/>
+<text x="413.9" y="75.0" font-size="13" text-anchor="middle" class="f-ink">1</text>
+<text x="413.9" y="95.0" font-size="13" text-anchor="middle" class="f-ink">1 + pT₁</text>
+<polygon points="120,108 152,108 152,136 120,136" stroke-width="1.5" class="s-ink f-surface"/>
+<text x="136.0" y="126.5" font-size="13" text-anchor="middle" class="f-ink">K₂</text>
+<polygon points="120,140 152,140 152,168 120,168" stroke-width="1.5" class="s-ink f-surface"/>
+<text x="136.0" y="158.5" font-size="13" text-anchor="middle" class="f-ink">K₁</text>
+<polygon points="60,0 172,0 172,26 60,26" stroke-width="1.5" class="s-ink f-surface"/>
+<text x="116.0" y="17.5" font-size="13" text-anchor="middle" class="f-ink">z*·(1/K + K₂)</text>
+<ellipse cx="48" cy="80" rx="6" ry="6" stroke-width="1.4" class="s-ink f-surface"/>
+<ellipse cx="80" cy="80" rx="6" ry="6" stroke-width="1.4" class="s-ink f-surface"/>
+<ellipse cx="355" cy="80" rx="6" ry="6" stroke-width="1.4" class="s-ink f-surface"/>
+<polyline points="0,80 38.0,80.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="42,80 33.0,83.6 33.0,76.4" stroke-width="0.8" class="s-line f-line"/>
+<text x="32.0" y="74" font-size="13" text-anchor="middle" class="f-ink">+</text>
+<text x="6" y="74" font-size="13" text-anchor="middle" class="f-ink">w</text>
+<polyline points="116.0,26 116.0,40 48,40 48.0,70.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="48,74 44.4,65.0 51.6,65.0" stroke-width="0.8" class="s-line f-line"/>
+<text x="60" y="70" font-size="13" text-anchor="middle" class="f-ink">+</text>
+<polyline points="54,80 70.0,80.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="74,80 65.0,83.6 65.0,76.4" stroke-width="0.8" class="s-line f-line"/>
+<polyline points="86,80 101.0,80.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="105,80.0 96.0,83.6 96.0,76.4" stroke-width="0.8" class="s-line f-line"/>
+<polyline points="137,80.0 211.0,80.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="215,80.0 206.0,83.6 206.0,76.4" stroke-width="0.8" class="s-line f-line"/>
+<text x="200" y="74" font-size="13" text-anchor="middle" class="f-ink">y</text>
+<polyline points="282.8,80.0 345.0,80.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="349,80 340.0,83.6 340.0,76.4" stroke-width="0.8" class="s-line f-line"/>
+<text x="339.0" y="74" font-size="13" text-anchor="middle" class="f-ink">+</text>
+<text x="312" y="74" font-size="13" text-anchor="middle" class="f-ink">x₂</text>
+<polyline points="355,40 355.0,70.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="355,74 351.4,65.0 358.6,65.0" stroke-width="0.8" class="s-line f-line"/>
+<text x="365" y="71" font-size="14" text-anchor="middle" class="f-ink">–</text>
+<text x="366" y="46" font-size="13" text-anchor="middle" class="f-ink">z</text>
+<polyline points="361,80 376.0,80.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="380,80.0 371.0,83.6 371.0,76.4" stroke-width="0.8" class="s-line f-line"/>
+<polyline points="447.8,80.0 501.0,80.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="505,80 496.0,83.6 496.0,76.4" stroke-width="0.8" class="s-line f-line"/>
+<text x="488" y="74" font-size="13" text-anchor="middle" class="f-ink">x₁ = x</text>
+<polyline points="330,80 330,122 156.0,122.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="152,122.0 161.0,118.4 161.0,125.6" stroke-width="0.8" class="s-line f-line"/>
+<polyline points="120,122.0 80,122 80.0,90.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="80,86 83.6,95.0 76.4,95.0" stroke-width="0.8" class="s-line f-line"/>
+<text x="70" y="102" font-size="14" text-anchor="middle" class="f-ink">–</text>
+<polyline points="470,80 470,154 156.0,154.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="152,154.0 161.0,150.4 161.0,157.6" stroke-width="0.8" class="s-line f-line"/>
+<polyline points="120,154.0 48,154 48.0,90.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="48,86 51.6,95.0 44.4,95.0" stroke-width="0.8" class="s-line f-line"/>
+<text x="38" y="102" font-size="14" text-anchor="middle" class="f-ink">–</text>
+<ellipse cx="330" cy="80" rx="2.6" ry="2.6" stroke-width="1.4" class="s-ink f-ink"/>
+<ellipse cx="470" cy="80" rx="2.6" ry="2.6" stroke-width="1.4" class="s-ink f-ink"/>
+<text x="32" y="168" font-size="12" text-anchor="start" class="f-line">RRG</text>
+</svg>
+
+<p><b>Rückführung hinter z</b> (m' = m − z statt m): Fgz = −(aₘ/K)·Fg ⇒ bleibend 0 <b>nur</b> wenn aₘ(0) = 0 (Block 1 integrierend) <b>und</b> m − z messbar.</p>
+<p><b>Parameterfehler als Störung:</b> echten Block = angenommener (#) + Rest: <code>z₁ = (V−V#)·x</code>, <code>z₂ = (T−T#)·ẋ</code>, z = z₁ + z₂.</p>
+<p><b>z nachbilden:</b> Methode 1 Entstehung nachrechnen (verzögerungsfrei, braucht genaue Kenntnis) · Methode 2 Beobachter (robust, eigenes Einschwingen).</p>
+</section>
+
+<section class="key"><h2>10 · Störgrößenbeobachter</h2>
+<p>z muss am <b>Eingang</b> der beobachteten Teilstrecke x/e = 1/a(p) angreifen, a(p) = a₁ + a₂p + … + aₙ₊₁pⁿ.</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 378 274" role="img" aria-label="RT_B05_beobachter">
+<style>.s-ink{stroke:#151A22}.f-ink{fill:#151A22}.s-line{stroke:#5A6474}.f-line{fill:#5A6474}.s-accent{stroke:#1F45C4}.f-accent{fill:#1F45C4}.s-soft{stroke:#E3E9FB}.f-soft{fill:#E3E9FB}.s-surface{stroke:#FFFFFF}.f-surface{fill:#FFFFFF}.s-grid{stroke:#D9DEE7}.f-grid{fill:#D9DEE7}text{font-family:Helvetica,Arial,sans-serif}.m{font-family:Menlo,Consolas,monospace}</style>
+
+<polygon points="120,19 195.2,19 195.2,61 120,61" stroke-width="1.5" class="s-ink f-surface"/>
+<polyline points="126.0,40.0 189.2,40.0" stroke-width="1.1" class="s-ink" fill="none"/>
+<text x="157.6" y="35.0" font-size="13" text-anchor="middle" class="f-ink">1</text>
+<text x="157.6" y="55.0" font-size="13" text-anchor="middle" class="f-ink">a₁ + a₂p</text>
+<polygon points="195,189 233.2,189 233.2,231 195,231" stroke-width="1.5" class="s-ink f-surface"/>
+<polyline points="201.0,210.0 227.2,210.0" stroke-width="1.1" class="s-ink" fill="none"/>
+<text x="214.1" y="205.0" font-size="13" text-anchor="middle" class="f-ink">1</text>
+<text x="214.1" y="225.0" font-size="13" text-anchor="middle" class="f-ink">pTₘ</text>
+<polygon points="210,111 242,111 242,139 210,139" stroke-width="1.5" class="s-ink f-surface"/>
+<text x="226.0" y="129.5" font-size="13" text-anchor="middle" class="f-ink">g₁</text>
+<polygon points="110,149 155.6,149 155.6,191 110,191" stroke-width="1.5" class="s-ink f-surface"/>
+<polyline points="116.0,170.0 149.6,170.0" stroke-width="1.1" class="s-ink" fill="none"/>
+<text x="132.8" y="165.0" font-size="13" text-anchor="middle" class="f-ink">1</text>
+<text x="132.8" y="185.0" font-size="13" text-anchor="middle" class="f-ink">pT_I</text>
+<polygon points="220,238 252,238 252,266 220,266" stroke-width="1.5" class="s-ink f-surface"/>
+<text x="236.0" y="256.5" font-size="13" text-anchor="middle" class="f-ink">a₁</text>
+<ellipse cx="70" cy="40" rx="6" ry="6" stroke-width="1.4" class="s-ink f-surface"/>
+<ellipse cx="80" cy="210" rx="6" ry="6" stroke-width="1.4" class="s-ink f-surface"/>
+<ellipse cx="160" cy="210" rx="6" ry="6" stroke-width="1.4" class="s-ink f-surface"/>
+<ellipse cx="330" cy="125" rx="6" ry="6" stroke-width="1.4" class="s-ink f-surface"/>
+<polyline points="6,40 60.0,40.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="64,40 55.0,43.6 55.0,36.4" stroke-width="0.8" class="s-line f-line"/>
+<text x="54.0" y="34" font-size="13" text-anchor="middle" class="f-ink">+</text>
+<text x="12" y="34" font-size="13" text-anchor="middle" class="f-ink">e</text>
+<polyline points="70,6 70.0,30.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="70,34 66.4,25.0 73.6,25.0" stroke-width="0.8" class="s-line f-line"/>
+<text x="80" y="31" font-size="14" text-anchor="middle" class="f-ink">–</text>
+<text x="80" y="12" font-size="13" text-anchor="middle" class="f-ink">z</text>
+<polyline points="76,40 116.0,40.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="120,40.0 111.0,43.6 111.0,36.4" stroke-width="0.8" class="s-line f-line"/>
+<polyline points="195.2,40.0 366.0,40.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="370,40 361.0,43.6 361.0,36.4" stroke-width="0.8" class="s-line f-line"/>
+<text x="360" y="34" font-size="13" text-anchor="middle" class="f-ink">x</text>
+<polyline points="30,40 30,210 70.0,210.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="74,210 65.0,213.6 65.0,206.4" stroke-width="0.8" class="s-line f-line"/>
+<text x="64.0" y="204" font-size="13" text-anchor="middle" class="f-ink">+</text>
+<polyline points="86,210 150.0,210.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="154,210 145.0,213.6 145.0,206.4" stroke-width="0.8" class="s-line f-line"/>
+<polyline points="166,210 191.0,210.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="195,210.0 186.0,213.6 186.0,206.4" stroke-width="0.8" class="s-line f-line"/>
+<polyline points="233.2,210.0 366.0,210.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="370,210 361.0,213.6 361.0,206.4" stroke-width="0.8" class="s-line f-line"/>
+<text x="358" y="204" font-size="13" text-anchor="middle" class="f-ink">x_B</text>
+<polyline points="330,40 330.0,115.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="330,119 326.4,110.0 333.6,110.0" stroke-width="0.8" class="s-line f-line"/>
+<text x="320" y="112" font-size="14" text-anchor="middle" class="f-ink">–</text>
+<polyline points="330,210 330.0,135.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="330,131 333.6,140.0 326.4,140.0" stroke-width="0.8" class="s-line f-line"/>
+<text x="320" y="146" font-size="13" text-anchor="middle" class="f-ink">+</text>
+<polyline points="324,125 246.0,125.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="242,125.0 251.0,121.4 251.0,128.6" stroke-width="0.8" class="s-line f-line"/>
+<text x="268" y="118" font-size="13" text-anchor="middle" class="f-ink">x_B − x</text>
+<polyline points="210,125.0 160,125 160.0,200.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="160,204 156.4,195.0 163.6,195.0" stroke-width="0.8" class="s-line f-line"/>
+<text x="170" y="201" font-size="14" text-anchor="middle" class="f-ink">–</text>
+<polyline points="290,125 290,170 159.6,170.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="155.6,170.0 164.6,166.4 164.6,173.6" stroke-width="0.8" class="s-line f-line"/>
+<polyline points="110,170.0 80,170 80.0,200.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="80,204 76.4,195.0 83.6,195.0" stroke-width="0.8" class="s-line f-line"/>
+<text x="90" y="201" font-size="14" text-anchor="middle" class="f-ink">–</text>
+<polyline points="80,170 10.0,170.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="6,170 15.0,166.4 15.0,173.6" stroke-width="0.8" class="s-line f-line"/>
+<text x="18" y="164" font-size="13" text-anchor="middle" class="f-ink">z_B</text>
+<polyline points="330,210 330,252 256.0,252.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="252,252.0 261.0,248.4 261.0,255.6" stroke-width="0.8" class="s-line f-line"/>
+<polyline points="220,252.0 160,252 160.0,220.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="160,216 163.6,225.0 156.4,225.0" stroke-width="0.8" class="s-line f-line"/>
+<text x="150" y="232" font-size="14" text-anchor="middle" class="f-ink">–</text>
+<ellipse cx="30" cy="40" rx="2.6" ry="2.6" stroke-width="1.4" class="s-ink f-ink"/>
+<ellipse cx="330" cy="40" rx="2.6" ry="2.6" stroke-width="1.4" class="s-ink f-ink"/>
+<ellipse cx="330" cy="210" rx="2.6" ry="2.6" stroke-width="1.4" class="s-ink f-ink"/>
+<ellipse cx="290" cy="125" rx="2.6" ry="2.6" stroke-width="1.4" class="s-ink f-ink"/>
+<ellipse cx="80" cy="170" rx="2.6" ry="2.6" stroke-width="1.4" class="s-ink f-ink"/>
+</svg>
+
+<ul><li>Modell: n Integrierer 1/(pTₘ), Rückführungen a₁, a₂/Tₘ, …, aₙ/Tₘⁿ⁻¹; <b>Tₘ = ⁿ√aₙ₊₁</b></li>
+<li>Fehler x_B − x über g₁, g₂/Tₘ, …, gₙ/Tₘⁿ⁻¹ (Minus) vor die Integrierer</li>
+<li>und über <b>1/(pT_I)</b> an die Eingriffsstelle: Ausgang = <b>z_B</b></li></ul>
+<div class="eq"><span class="box"><span class="f"><span>z_B</span><span>z</span></span> = <span class="f"><span>1</span><span>1 + pT_I(a(p) + g(p))</span></span></span> &nbsp; g(p) = g₁ + g₂p + … + gₙpⁿ⁻¹</div>
+<p>Gleichsetzen mit 1/(1 + pT_B + q₂B p²T_B² + …), höchste Potenz zuerst: <code>T_I·aₙ₊₁ = qₙ₊₁,B·T_Bⁿ⁺¹</code>. T_B darf kleiner als Streckenzeitkonstanten sein (Rechenmodell).</p>
+<p>n = 1: a = a₁ + a₂p ⇒ <code>T_I = q₂B T_B²/a₂</code>, <code>g₁ = T_B/T_I − a₁</code>.</p>
+<p>n = 2: a = a₁+a₂p+a₃p² ⇒ <code>T_I a₃ = q₃B T_B³</code>, <code>T_I(a₂+g₂) = q₂B T_B²</code>, <code>T_I(a₁+g₁) = T_B</code>.</p>
+</section>
+
+<section><h2>11 · Nichtlinearitäten</h2>
+<p>Begrenzer, Multiplizierer, Dividierer, Zweipunkt-/Hystereseglied. Stellglied in Begrenzung ⇒ nicht mehr linear (nur Simulation). Prüfen: y_max ≤ Stellreserve?</p>
+<p><b>Wind-up:</b> I-Anteil (PI, Bypass) integriert weiter, solange Stellglied begrenzt ⇒ zu großer Integratorwert ⇒ Überschwingen. <b>Anti-Wind-up:</b> Integrator anhalten / (y_soll − y_begr) zurückführen.</p>
+</section>
+
+<section class="key"><h2>12 · Zweipunktregler</h2>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 373 121" role="img" aria-label="RT_C02_zweipunkt">
+<style>.s-ink{stroke:#151A22}.f-ink{fill:#151A22}.s-line{stroke:#5A6474}.f-line{fill:#5A6474}.s-accent{stroke:#1F45C4}.f-accent{fill:#1F45C4}.s-soft{stroke:#E3E9FB}.f-soft{fill:#E3E9FB}.s-surface{stroke:#FFFFFF}.f-surface{fill:#FFFFFF}.s-grid{stroke:#D9DEE7}.f-grid{fill:#D9DEE7}text{font-family:Helvetica,Arial,sans-serif}.m{font-family:Menlo,Consolas,monospace}</style>
+
+<polygon points="85,19 182.4,19 182.4,61 85,61" stroke-width="1.5" class="s-ink f-surface"/>
+<polyline points="91.0,40.0 176.4,40.0" stroke-width="1.1" class="s-ink" fill="none"/>
+<text x="133.7" y="35.0" font-size="13" text-anchor="middle" class="f-ink">y₁ / y₂</text>
+<text x="133.7" y="55.0" font-size="13" text-anchor="middle" class="f-ink">(Zweipunkt)</text>
+<polygon points="215,19 260.6,19 260.6,61 215,61" stroke-width="1.5" class="s-ink f-surface"/>
+<polyline points="221.0,40.0 254.6,40.0" stroke-width="1.1" class="s-ink" fill="none"/>
+<text x="237.8" y="35.0" font-size="13" text-anchor="middle" class="f-ink">b(p)</text>
+<text x="237.8" y="55.0" font-size="13" text-anchor="middle" class="f-ink">a(p)</text>
+<ellipse cx="45" cy="40" rx="6" ry="6" stroke-width="1.4" class="s-ink f-surface"/>
+<polyline points="6,40 35.0,40.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="39,40 30.0,43.6 30.0,36.4" stroke-width="0.8" class="s-line f-line"/>
+<text x="29.0" y="34" font-size="13" text-anchor="middle" class="f-ink">+</text>
+<text x="14" y="34" font-size="13" text-anchor="middle" class="f-ink">w</text>
+<polyline points="51,40 81.0,40.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="85,40.0 76.0,43.6 76.0,36.4" stroke-width="0.8" class="s-line f-line"/>
+<text x="66" y="34" font-size="13" text-anchor="middle" class="f-ink">e</text>
+<polyline points="182.4,40.0 211.0,40.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="215,40.0 206.0,43.6 206.0,36.4" stroke-width="0.8" class="s-line f-line"/>
+<text x="200" y="34" font-size="13" text-anchor="middle" class="f-ink">y</text>
+<polyline points="260.6,40.0 361.0,40.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="365,40 356.0,43.6 356.0,36.4" stroke-width="0.8" class="s-line f-line"/>
+<text x="355" y="34" font-size="13" text-anchor="middle" class="f-ink">x</text>
+<polyline points="330,40 330,90 45,90 45.0,50.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="45,46 48.6,55.0 41.4,55.0" stroke-width="0.8" class="s-line f-line"/>
+<text x="35" y="62" font-size="14" text-anchor="middle" class="f-ink">–</text>
+<ellipse cx="330" cy="40" rx="2.6" ry="2.6" stroke-width="1.4" class="s-ink f-ink"/>
+<text x="140" y="110" font-size="11" text-anchor="middle" class="f-line">e &gt; 0 → y = y₁ (oben),  e &lt; 0 → y = y₂ (unten)</text>
+</svg>
+
+<p>Fs(p) = b(p)/a(p), b = b₁+…+bₘ₊₁pᵐ, a = a₁+…+aₙ₊₁pⁿ</p>
+<div class="eq">d₀ = <span class="f"><span>bₘ₊₁</span><span>aₙ₊₁</span></span> &nbsp;&nbsp; d₁ = <span class="f"><span>bₘ − d₀·aₙ</span><span>aₙ₊₁</span></span></div>
+<p class="warn">Nie stabil: n − m ≥ 3 oder Nullstelle von b(p) mit Re &gt; 0.</p>
+<table><tr><th>Krit.</th><th>anwendbar</th><th>stabil wenn</th></tr>
+<tr><td>1</td><td>alle Nullst. b Re&lt;0 oder b = 1</td><td>n−m=1: d₀ &gt; 0<br>n−m=2: d₀ &gt; 0 und <b>d₁ &lt; 0</b></td></tr>
+<tr><td>2</td><td>Nullst. mit Re = 0</td><td>Ortskurve Fs(jω): ω&gt;0 untere, ω&lt;0 obere Halbebene</td></tr>
+<tr><td>3</td><td>Nullst. bei p = 0</td><td>∃q (−∞&lt;q&lt;∞): Re{(1+qjω)Fs(jω)} ≥ 0 ∀ω</td></tr></table>
+<p><b>Unmittelbar einschwingend:</b> n − m = 1 <b>und</b> bₘ₊₁/aₙ₊₁ &gt; 0 <b>und</b> genug Stellreserve (y₂ &lt; w/Fs(0) &lt; y₁).</p>
+<p>Unterlagerter ZP-Regler (unmittelbar) ⇒ für den überlagerten Regler gilt x_innen ≈ w_innen (Block = 1). Grenzen: Hysterese → Schwankung (Bypass-I gleicht Mittelwert aus), <b>variable Schaltfrequenz</b> (Filter, Geräusch). Asymmetrische Hysterese ⇒ bleibende Abweichung im Mittel.</p>
+</section>
+
+<section class="key"><h2>13 · OP-Schaltungen (ideal, invertierend: −)</h2>
+<table><tr><th>Schaltung</th><th>Beschaltung</th><th>BSB</th></tr>
+<tr><td>Inv. Verstärker</td><td>R₁ ein, R₂ Rückk.</td><td>−R₂/R₁</td></tr>
+<tr><td>Summierer</td><td>R₁…Rₙ ein, R_g</td><td>u_q = −Σ (R_g/Rᵢ)u_eᵢ</td></tr>
+<tr><td>Integrator</td><td>R ein, C Rückk.</td><td>−1/(pRC)</td></tr>
+<tr><td>Summier-Integrator</td><td>Rᵢ ein, C</td><td>−Σ u_eᵢ/(pRᵢC)</td></tr>
+<tr><td>PI</td><td>R₁ ein, R₂+C in Reihe</td><td>−(R₂/R₁ + 1/(pR₁C))</td></tr>
+<tr><td>PT₁</td><td>R₁ ein, R₂ ∥ C</td><td>−(R₂/R₁)/(1+pR₂C)</td></tr>
+<tr><td>Gew. Differenz</td><td>R₃,R₄ an −; R₁,R₂ an +</td><td>u_q = R₂(R₃+R₄)/(R₃(R₁+R₂))·u_e1 − (R₄/R₃)u_e2</td></tr>
+<tr><td>Hysterese (nicht inv.)</td><td>R_e an +, R_m Rückk.</td><td>u_e↓ = −(R_e/R_m)U₊, u_e↑ = (R_e/R_m)U₋</td></tr></table>
+<p>Rezept Strecke nachbilden: je Integrator + Summierstelle <b>ein</b> OP; Vorzeichen jeder Stufe notieren; falsches Vorzeichen ⇒ Signal der Vorstufe nutzen oder Inverter (R = R). Rückführungen = weitere Eingangswiderstände. Bauteile: TL081/082/084, LM358 · Komparatoren LM311, LM339.</p>
+</section>
+
+<section class="key"><h2>14 · Zeitdiskret: Grundlagen</h2>
+<p><b>z = e<sup>pT_A</sup></b> · z⁻¹ = 1 Takt Verzögerung · Endwert: <b>z = 1</b> · Modell = S&amp;H + Strecke + Abtaster.</p>
+<p><b>Quasi-kontinuierlich</b> (analoge Parameter übernehmen) nur wenn <b>T_A &lt; T_min/10</b>.</p>
+<pre>xᵥ(k) = k_yᵥ·y(k−1) + Σ_μ k_μᵥ·x_μ(k−1)
+xᵥ(z) = z⁻¹·( k_yᵥ·y(z) + Σ k_μᵥ·x_μ(z) )</pre>
+<p><b>k_yᵥ</b> = xᵥ(T_A) bei Sprung y = 1, alle x(0) = 0. <b>k_μᵥ</b> = xᵥ(T_A) bei y = 0, x_μ(0) = 1, Rest 0 (μ = Quelle, ν = Ziel).</p>
+<table><tr><th>Block</th><th>k_y</th><th>k (selbst)</th></tr>
+<tr><td>V/(1+pT)</td><td>V(1 − e<sup>−T_A/T</sup>)</td><td>e<sup>−T_A/T</sup></td></tr>
+<tr><td>1/(K+pT)</td><td>(1/K)(1 − e<sup>−KT_A/T</sup>)</td><td>e<sup>−KT_A/T</sup></td></tr>
+<tr><td>1/(pT)</td><td>T_A/T</td><td>1</td></tr></table>
+<h3>Kette PT₁(T₂) → x₂ → I(T₁) → x₁, α = e<sup>−T_A/T₂</sup></h3>
+<pre>k₂₂ = α, k_y2 = 1−α, k₁₂ = 0, k₁₁ = 1
+k₂₁ = (T₂/T₁)(1−α)
+k_y1 = (T_A − T₂(1−α))/T₁</pre>
+<h3>Kette PT₁(T₂) → x₂ → PT₁(T₁) → x₁, α=e<sup>−T_A/T₁</sup>, β=e<sup>−T_A/T₂</sup></h3>
+<pre>k₁₁ = α, k₂₂ = β, k_y2 = 1−β, k₁₂ = 0
+k₂₁ = T₂(α − β)/(T₁ − T₂)
+k_y1 = 1 − (T₁α − T₂β)/(T₁ − T₂)</pre>
+<p class="note">Strukturtricks: keine Rückwirkung ⇒ k = 0; Integrierer ⇒ k₁₁ = 1; sonst x(t) per Integration/Faltung.</p>
+</section>
+
+<section><h2>15 · Zeitdiskrete Strecke 2. Ordnung</h2>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 408 201" role="img" aria-label="RT_E03_strecke_z">
+<style>.s-ink{stroke:#151A22}.f-ink{fill:#151A22}.s-line{stroke:#5A6474}.f-line{fill:#5A6474}.s-accent{stroke:#1F45C4}.f-accent{fill:#1F45C4}.s-soft{stroke:#E3E9FB}.f-soft{fill:#E3E9FB}.s-surface{stroke:#FFFFFF}.f-surface{fill:#FFFFFF}.s-grid{stroke:#D9DEE7}.f-grid{fill:#D9DEE7}text{font-family:Helvetica,Arial,sans-serif}.m{font-family:Menlo,Consolas,monospace}</style>
+
+<polygon points="50,66 95.6,66 95.6,94 50,94" stroke-width="1.5" class="s-ink f-surface"/>
+<text x="72.8" y="84.5" font-size="13" text-anchor="middle" class="f-ink">k_y2</text>
+<polygon points="130,66 168.2,66 168.2,94 130,94" stroke-width="1.5" class="s-ink f-surface"/>
+<text x="149.1" y="84.5" font-size="13" text-anchor="middle" class="f-ink">z⁻¹</text>
+<polygon points="205,66 243.2,66 243.2,94 205,94" stroke-width="1.5" class="s-ink f-surface"/>
+<text x="224.1" y="84.5" font-size="13" text-anchor="middle" class="f-ink">k₂₁</text>
+<polygon points="285,66 323.2,66 323.2,94 285,94" stroke-width="1.5" class="s-ink f-surface"/>
+<text x="304.1" y="84.5" font-size="13" text-anchor="middle" class="f-ink">z⁻¹</text>
+<polygon points="130,102 168.2,102 168.2,130 130,130" stroke-width="1.5" class="s-ink f-surface"/>
+<text x="149.1" y="120.5" font-size="13" text-anchor="middle" class="f-ink">k₂₂</text>
+<polygon points="285,30 323.2,30 323.2,58 285,58" stroke-width="1.5" class="s-ink f-surface"/>
+<text x="304.1" y="48.5" font-size="13" text-anchor="middle" class="f-ink">k₁₁</text>
+<polygon points="220,0 258.2,0 258.2,28 220,28" stroke-width="1.5" class="s-ink f-surface"/>
+<text x="239.1" y="18.5" font-size="13" text-anchor="middle" class="f-ink">k₁₂</text>
+<polygon points="200,138 245.6,138 245.6,166 200,166" stroke-width="1.5" class="s-ink f-surface"/>
+<text x="222.8" y="156.5" font-size="13" text-anchor="middle" class="f-ink">k_y1</text>
+<ellipse cx="110" cy="80" rx="6" ry="6" stroke-width="1.4" class="s-ink f-surface"/>
+<ellipse cx="265" cy="80" rx="6" ry="6" stroke-width="1.4" class="s-ink f-surface"/>
+<polyline points="4,80 46.0,80.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="50,80.0 41.0,83.6 41.0,76.4" stroke-width="0.8" class="s-line f-line"/>
+<text x="12" y="74" font-size="13" text-anchor="middle" class="f-ink">y</text>
+<polyline points="95.6,80.0 100.0,80.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="104,80 95.0,83.6 95.0,76.4" stroke-width="0.8" class="s-line f-line"/>
+<polyline points="116,80 126.0,80.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="130,80.0 121.0,83.6 121.0,76.4" stroke-width="0.8" class="s-line f-line"/>
+<polyline points="168.2,80.0 201.0,80.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="205,80.0 196.0,83.6 196.0,76.4" stroke-width="0.8" class="s-line f-line"/>
+<text x="176" y="74" font-size="13" text-anchor="middle" class="f-ink">x₂</text>
+<polyline points="243.2,80.0 255.0,80.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="259,80 250.0,83.6 250.0,76.4" stroke-width="0.8" class="s-line f-line"/>
+<polyline points="271,80 281.0,80.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="285,80.0 276.0,83.6 276.0,76.4" stroke-width="0.8" class="s-line f-line"/>
+<polyline points="323.2,80.0 396.0,80.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="400,80 391.0,83.6 391.0,76.4" stroke-width="0.8" class="s-line f-line"/>
+<text x="390" y="74" font-size="13" text-anchor="middle" class="f-ink">x₁</text>
+<polyline points="190,80 190,116 172.2,116.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="168.2,116.0 177.2,112.4 177.2,119.6" stroke-width="0.8" class="s-line f-line"/>
+<polyline points="130,116.0 110,116 110.0,90.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="110,86 113.6,95.0 106.4,95.0" stroke-width="0.8" class="s-line f-line"/>
+<polyline points="345,80 345,44 327.2,44.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="323.2,44.0 332.2,40.4 332.2,47.6" stroke-width="0.8" class="s-line f-line"/>
+<polyline points="285,44.0 265,44 265.0,70.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="265,74 261.4,65.0 268.6,65.0" stroke-width="0.8" class="s-line f-line"/>
+<polyline points="370,80 370,14 262.2,14.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="258.2,14.0 267.2,10.4 267.2,17.6" stroke-width="0.8" class="s-line f-line"/>
+<polyline points="220,14.0 110,14 110.0,70.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="110,74 106.4,65.0 113.6,65.0" stroke-width="0.8" class="s-line f-line"/>
+<polyline points="30,80 30,152 196.0,152.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="200,152.0 191.0,155.6 191.0,148.4" stroke-width="0.8" class="s-line f-line"/>
+<polyline points="245.6,152.0 265,152 265.0,90.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="265,86 268.6,95.0 261.4,95.0" stroke-width="0.8" class="s-line f-line"/>
+<ellipse cx="30" cy="80" rx="2.6" ry="2.6" stroke-width="1.4" class="s-ink f-ink"/>
+<ellipse cx="190" cy="80" rx="2.6" ry="2.6" stroke-width="1.4" class="s-ink f-ink"/>
+<ellipse cx="345" cy="80" rx="2.6" ry="2.6" stroke-width="1.4" class="s-ink f-ink"/>
+<ellipse cx="370" cy="80" rx="2.6" ry="2.6" stroke-width="1.4" class="s-ink f-ink"/>
+<text x="200" y="190" font-size="11" text-anchor="middle" class="f-line">alle Summierstellen: +</text>
+</svg>
+
+<div class="eq">Fs(z) = <span class="f"><span>k_y1·z + k₂₁k_y2 − k₂₂k_y1</span><span>z² − (k₁₁+k₂₂)z + k₁₁k₂₂ − k₁₂k₂₁</span></span></div>
+<div class="eq"><span class="f"><span>x₂(z)</span><span>x₁(z)</span></span> = <span class="f"><span>k_y2·z + k₁₂k_y1 − k₁₁k_y2</span><span>k_y1·z + k₂₁k_y2 − k₂₂k_y1</span></span></div>
+<p>1. Ordnung: Fs(z) = k_y1/(z − k₁₁).</p>
+</section>
+
+<section class="key"><h2>16 · Zeitdiskreter Regler 1. Ordnung</h2>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 393 139" role="img" aria-label="RT_E04_zd_regelung">
+<style>.s-ink{stroke:#151A22}.f-ink{fill:#151A22}.s-line{stroke:#5A6474}.f-line{fill:#5A6474}.s-accent{stroke:#1F45C4}.f-accent{fill:#1F45C4}.s-soft{stroke:#E3E9FB}.f-soft{fill:#E3E9FB}.s-surface{stroke:#FFFFFF}.f-surface{fill:#FFFFFF}.s-grid{stroke:#D9DEE7}.f-grid{fill:#D9DEE7}text{font-family:Helvetica,Arial,sans-serif}.m{font-family:Menlo,Consolas,monospace}</style>
+
+<path d="M26,20 C26,20 146,20 146,20" stroke-width="1.4" class="s-line" fill="none" stroke-dasharray="5,4"/>
+<path d="M146,20 C146,20 146,115 146,115" stroke-width="1.4" class="s-line" fill="none" stroke-dasharray="5,4"/>
+<path d="M146,115 C146,115 26,115 26,115" stroke-width="1.4" class="s-line" fill="none" stroke-dasharray="5,4"/>
+<path d="M26,115 C26,115 26,20 26,20" stroke-width="1.4" class="s-line" fill="none" stroke-dasharray="5,4"/>
+<polygon points="26,0 63.53,0 63.53,20 26,20" stroke-width="1.2" class="s-ink f-surface"/>
+<text x="31" y="15" font-size="13" text-anchor="start" class="f-ink">RRG</text>
+<polygon points="80,31 112,31 112,59 80,59" stroke-width="1.5" class="s-ink f-surface"/>
+<text x="96.0" y="49.5" font-size="13" text-anchor="middle" class="f-ink">K</text>
+<polygon points="170,31 215.6,31 215.6,59 170,59" stroke-width="1.5" class="s-ink f-surface"/>
+<text x="192.8" y="49.5" font-size="13" text-anchor="middle" class="f-ink">k_y1</text>
+<polygon points="260,31 298.2,31 298.2,59 260,59" stroke-width="1.5" class="s-ink f-surface"/>
+<text x="279.1" y="49.5" font-size="13" text-anchor="middle" class="f-ink">z⁻¹</text>
+<polygon points="260,75 298.2,75 298.2,103 260,103" stroke-width="1.5" class="s-ink f-surface"/>
+<text x="279.1" y="93.5" font-size="13" text-anchor="middle" class="f-ink">k₁₁</text>
+<polygon points="95,75 127,75 127,103 95,103" stroke-width="1.5" class="s-ink f-surface"/>
+<text x="111.0" y="93.5" font-size="13" text-anchor="middle" class="f-ink">K₁</text>
+<ellipse cx="48" cy="45" rx="6" ry="6" stroke-width="1.4" class="s-ink f-surface"/>
+<ellipse cx="235" cy="45" rx="6" ry="6" stroke-width="1.4" class="s-ink f-surface"/>
+<polyline points="4,45 38.0,45.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="42,45 33.0,48.6 33.0,41.4" stroke-width="0.8" class="s-line f-line"/>
+<text x="32.0" y="39" font-size="13" text-anchor="middle" class="f-ink">+</text>
+<text x="10" y="39" font-size="13" text-anchor="middle" class="f-ink">w</text>
+<polyline points="54,45 76.0,45.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="80,45.0 71.0,48.6 71.0,41.4" stroke-width="0.8" class="s-line f-line"/>
+<polyline points="112,45.0 166.0,45.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="170,45.0 161.0,48.6 161.0,41.4" stroke-width="0.8" class="s-line f-line"/>
+<text x="158" y="39" font-size="13" text-anchor="middle" class="f-ink">y</text>
+<polyline points="215.6,45.0 225.0,45.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="229,45 220.0,48.6 220.0,41.4" stroke-width="0.8" class="s-line f-line"/>
+<text x="219.0" y="39" font-size="13" text-anchor="middle" class="f-ink">+</text>
+<polyline points="241,45 256.0,45.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="260,45.0 251.0,48.6 251.0,41.4" stroke-width="0.8" class="s-line f-line"/>
+<polyline points="298.2,45.0 381.0,45.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="385,45 376.0,48.6 376.0,41.4" stroke-width="0.8" class="s-line f-line"/>
+<text x="375" y="39" font-size="13" text-anchor="middle" class="f-ink">x</text>
+<polyline points="330,45 330,89 302.2,89.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="298.2,89.0 307.2,85.4 307.2,92.6" stroke-width="0.8" class="s-line f-line"/>
+<polyline points="260,89.0 235,89 235.0,55.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="235,51 238.6,60.0 231.4,60.0" stroke-width="0.8" class="s-line f-line"/>
+<text x="225" y="67" font-size="13" text-anchor="middle" class="f-ink">+</text>
+<polyline points="350,45 350,130 160,130 160,89 131.0,89.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="127,89.0 136.0,85.4 136.0,92.6" stroke-width="0.8" class="s-line f-line"/>
+<polyline points="95,89.0 48,89 48.0,55.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="48,51 51.6,60.0 44.4,60.0" stroke-width="0.8" class="s-line f-line"/>
+<text x="38" y="67" font-size="14" text-anchor="middle" class="f-ink">–</text>
+<ellipse cx="330" cy="45" rx="2.6" ry="2.6" stroke-width="1.4" class="s-ink f-ink"/>
+<ellipse cx="350" cy="45" rx="2.6" ry="2.6" stroke-width="1.4" class="s-ink f-ink"/>
+<text x="300" y="128" font-size="11" text-anchor="middle" class="f-line">Strecke (zeitdiskret)</text>
+</svg>
+
+<div class="eq">Fg(z) = <span class="f"><span>K·k_y1</span><span>z − k₁₁ + K·K₁·k_y1</span></span> =! <span class="f"><span>1 − z₁</span><span>z − z₁</span></span>, &nbsp; <b>z₁ = e<sup>−T_A/T</sup></b></div>
+<pre>K  = (1 − z₁)/k_y1        K₁ = (k₁₁ − z₁)/(1 − z₁)
+Tabelle: y(k) = K(w − K₁x(k)),  x(k+1) = k_y1·y(k) + k₁₁·x(k)
+Kontrolle: x(k) = 1 − z₁ᵏ,  y(∞) = w/Fs(1),  y_max = y(0) = K</pre>
+<p>Größeres T_A bei gleichem z₁: k_y1 ↑ ⇒ K = y_max ↓. T_A,min aus y_max-Grenze: K(T_A) = (1−z₁)/k_y1(T_A) ≤ y_max auflösen (ln).</p>
+</section>
+
+<section class="key"><h2>17 · Formale Entwurfsmethode</h2>
+<ol><li><b>Normieren</b>: Fs(z) = (b₁ + b₂z + …)/(a₁ + a₂z + … + aₙ₊₁zⁿ) mit <b>Σbᵢ = 1</b> (Zähler und Nenner durch B = Σb teilen). Nullstelle bei z = 1 ⇒ Sonderfall (ℓ-fache: Pol bei 1 mit einstellen).</li>
+<li><b>Zentrale Zustandsgröße</b>: x_C/y = 1/(a₁+…+aₙ₊₁zⁿ), x₁ = b(z)·x_C.</li>
+<li>ΣKᵢxᵢ = C₁x_C + C₂z x_C + … + Cₙzⁿ⁻¹x_C ⇒
+<div class="eq"><span class="f"><span>x_C</span><span>w</span></span> = <span class="f"><span>1</span><span>(C₁ + a₁/K) + (C₂ + a₂/K)z + … + (aₙ₊₁/K)zⁿ</span></span></div></li>
+<li>Vergleich mit Sollnenner (K_w = 1): <code>Π(z − zᵢ)/Π(1 − zᵢ)</code>. Doppelpol:
+<pre>aₙ₊₁/K = 1/(1−z₁)²   →  K = a₃(1−z₁)²   (n=2)
+C₂ + a₂/K = −2z₁/(1−z₁)²
+C₁ + a₁/K = z₁²/(1−z₁)²</pre></li>
+<li>Kᵢ zurückrechnen: x₁ = b(z)x_C, x₂ = (x₂/x₁)·b(z)·x_C einsetzen, Koeffizienten von z⁰, z¹ … vergleichen. Integrierende Strecke ⇒ K₁ = 1.</li>
+<li>Zähler von Fg(z) = Streckenzähler (nicht beeinflussbar); ggf. Führungsfilter.</li></ol>
+</section>
+
+<section><h2>18 · Stabilität z, zurück nach p</h2>
+<p>|zᵢ| &lt; 1 stabil · |z| = 1 (keiner &gt; 1) labil · |z| &gt; 1 instabil. 0 &lt; z &lt; 1 exponentiell; komplex → abklingende Schwingung; z &lt; 0 alterniert; z = 0 endliche Einstellzeit.</p>
+<pre>z = a ± jb = r·e^(±jφ),  r = √(a²+b²),  φ = arctan(b/a)
+Re{p} = ln(r)/T_A,   Im{p} = ±φ/T_A
+z² + c₁z + c₀ = 0:  z = −c₁/2 ± √(c₁²/4 − c₀)</pre>
+</section>
+
+<section><h2>19 · Synchronisierte Stellgrößenausgabe</h2>
+<p>Rechentotzeit ⇒ zusätzlicher Verzögerer z⁻¹ am RRG-Ausgang ⇒ Ordnung +1, ohne Maßnahme nicht frei einstellbar (oft Schwingen). <b>Maßnahme:</b> ausgegebenes y als weitere Zustandsgröße mit K₂ zurückführen – liegt digital vor ⇒ <b>keine weitere Abtasteinheit</b>.</p>
+<pre>y_c = K(w − K₁x − K₂y),  y = z⁻¹·y_c
+Fg = K k_y1 / (z² + (KK₂ − k₁₁)z + KK₁k_y1 − KK₂k₁₁)
+Ohne K₂: Nenner z² − k₁₁z + KK₁k_y1
+Doppelpol z₁:  K = (1−z₁)²/k_y1
+  K₂ = (k₁₁ − 2z₁)/K,  K₁ = (z₁² + KK₂k₁₁)/(K k_y1)</pre>
+</section>
+
+<section><h2>20 · Typische Fallen</h2>
+<ul><li>Fg in <b>Normalform</b> (Absolutglied 1) bevor verglichen wird.</li>
+<li>K_w = 1 heißt „im eingeschwungenen Zustand übereinstimmende Führungs- und Regelgröße“.</li>
+<li>Bei zeitdiskretem Soll-FG K_w = 1 mit (1 − z₁) erweitern.</li>
+<li>Endwert zeitdiskret: z = 1, nicht z = 0.</li>
+<li>Beobachter: Vorzeichen der Summierstellen gegenüber RT I umgedreht, z_B = Ausgang des Beobachterintegrierers.</li>
+<li>Zweipunkt Kriterium 1, n − m = 2: d₁ muss <b>negativ</b> sein.</li>
+<li>OP: jede invertierende Stufe dreht das Vorzeichen – x am Ende vorzeichenrichtig!</li></ul>
+</section>
+
+</div></body></html>

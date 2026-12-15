@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>Spickzettel Rechnerarchitektur</title>
+<style>{{css}}
+:root { --c: #1d4f91; --soft: #eef3fb; }
+</style></head><body>
+<header><h1>Spickzettel Rechnerarchitektur &amp; Rechnerorganisation</h1><span>IKR RISC II · Notation wie Skript · Hilfsmittel: alle außer kommunikationsfähigen Geräten</span></header>
+<div class="cols">
+
+<section class="key"><h2>0 · Klausur-Fahrplan</h2>
+<ul>
+<li>Fast jede Aufgabe startet mit einem <b>Programm</b>: Worte zählen → Kopf/Fuß → Register (Parameter, Rückgabe, Caller-Save) → <b>Takte pro Iteration</b> → dann ein Thema: Sprungvorhersage · Cache · Scheduling/Renaming · Store-Buffer · Value Prediction · Branchless/SIMD · GC.</li>
+<li>„Wie viele <b>Worte</b> belegt …?“ = Anzahl Befehle (1 Befehl = 1 Wort), plus Datenworte falls im Programm.</li>
+<li><b>Kopfgesteuert</b>: Abbruchtest am Schleifen<i>anfang</i> (+ <code>bra</code> am Ende). <b>Fußgesteuert</b>: bedingter Sprung am Ende springt zurück. Begründung = genau dieser Satz.</li>
+<li>„Warum sichert das UP keine Register?“ → <b>Es verwendet nur Caller-Save-Register</b> (r1–r9) und ruft kein UP auf (r31 bleibt).</li>
+<li>Rechenweg immer hinschreiben: „8 Befehle + 1 RaL + 3 Straftakte = 12 Takte“.</li>
+</ul></section>
+
+<section><h2>1 · IKR RISC II – Steckbrief</h2>
+<ul>
+<li>32 Bit, <b>1-Wort-Befehle</b>, <b>Dreiadress</b>: <code>op rc := rb,ra</code> – Ziel <b>links</b> (beim IKR CISC umgekehrt!)</li>
+<li><b>Load/Store</b>; Speicher <b>wortadressiert</b>: nächstes Wort = Adresse <b>+1</b>; keine Byte-/Halbwortzugriffe</li>
+<li>r0 ≡ 0 (Schreiben wirkungslos) · r31 = Link-Register (<code>bsr/jsr</code>) · r30 = Stapelzeiger (Konvention)</li>
+<li><b>Keine Flags</b>: Sprünge testen ein Register (vorzeichenbehaftet) gegen 0</li>
+<li>Formate: I <code>op|rc|rb|imm16</code> (6|5|5|16) · R <code>$3F|rc|rb|opx|–|ra</code></li>
+</ul>
+<h3>Calling Convention (Klausur/Übung)</h3>
+<p>Parameter <b>r1, r2, r3 …</b> · Rückgabe <b>r1</b> · <b>r1–r9 caller-save</b>, <b>r10–r31 callee-save</b> · Rücksprung <code>jmp r31</code> · Stapel: r30 zeigt auf zuletzt belegtes Wort, wächst nach unten.</p>
+<p class="note">Caller-Save: der Aufrufer sichert, <i>falls</i> er den Wert noch braucht. Callee-Save: das UP sichert vor Benutzung und stellt wieder her. Erkennungsmerkmal Caller-Save: UP überschreibt ohne zu sichern. Zwei Sorten → unnötiges Sichern vermeiden.</p>
+</section>
+
+<section class="key"><h2>2 · Befehlssatz (vollständig)</h2>
+<table><tr><th>Befehl</th><th>Wirkung</th></tr>
+<tr><td><code>add/sub rc := rb,ra</code></td><td>rc = rb ± ra</td></tr>
+<tr><td><code>addi rc := rb,#imm</code></td><td>+ imm <b>vorzeichenrichtig</b> erweitert (subi = addi mit −imm)</td></tr>
+<tr><td><code>addli</code> / <code>addhi</code></td><td>+ imm <b>mit 0</b> erweitert / + (imm ≪ 16)</td></tr>
+<tr><td><code>addx/subx</code></td><td>nur Übertrag (0/1) → 64-Bit-Arithmetik</td></tr>
+<tr><td><code>cmps/cmpu rc := rb,ra</code></td><td>rc = +1 / 0 / −1 für rb &gt; / = / &lt; ra (mit / ohne Vorzeichen)</td></tr>
+<tr><td><code>cmpsi/cmpui</code></td><td>Vergleich mit imm (vorzeichenrichtig / mit 0 erweitert)</td></tr>
+<tr><td><code>and or xor</code></td><td>bitweise, 2 Register</td></tr>
+<tr><td><code>and0i / and1i</code></td><td>AND imm, oberes Halbwort mit 0 / mit 1 gefüllt</td></tr>
+<tr><td><code>ori xori</code></td><td>imm oben mit 0 gefüllt</td></tr>
+<tr><td><code>lsl lsr asl asr rol ror rc := rb</code></td><td>um <b>genau 1</b> Stelle (asr kopiert Vorzeichenbit)</td></tr>
+<tr><td><code>not rc := rb</code></td><td>bitweise invertieren</td></tr>
+<tr><td><code>extb / exth</code></td><td>Byte 0 / Halbwort vorzeichenrichtig auf 32 Bit</td></tr>
+<tr><td><code>swapb / swaph</code></td><td>B3↔B2, B1↔B0 / oberes ↔ unteres Halbwort</td></tr>
+<tr><td><code>ldd rc := (rb,disp16)</code></td><td>rc = M[rb+disp] (disp vorzeichenrichtig)</td></tr>
+<tr><td><code>ldr rc := (rb,ra)</code></td><td>rc = M[rb+ra]</td></tr>
+<tr><td><code>std (rb,disp) := rc</code> · <code>str (rb,ra) := rc</code></td><td>M[…] = rc</td></tr>
+<tr><td><code>beq bne blt bgt ble bge rc,ziel</code></td><td>springt wenn rc =0, ≠0, &lt;0, &gt;0, ≤0, ≥0 (disp18 relativ)</td></tr>
+<tr><td><code>bra ziel</code> / <code>bsr ziel</code></td><td>unbedingt, relativ (disp26); bsr: r31 = Rücksprungadr.</td></tr>
+<tr><td><code>jmp rb</code> / <code>jsr rb</code></td><td>absolut an Adresse in rb; jsr: r31 = Rücksprungadr.</td></tr>
+</table>
+<p><b>Idiome:</b> move <code>add rc := rb,r0</code> · neg <code>sub rc := r0,rb</code> · 0 setzen <code>add rc := r0,r0</code> · 32-Bit-Konstante <code>addli r5 := r0,#lo</code> + <code>addhi r5 := r5,#hi</code> · Bit 0 testen <code>and0i r6 := r5,#1</code> · a&lt;b? <code>cmps r6 := ra,rb</code> + <code>blt r6,…</code></p>
+</section>
+
+<section><h2>3 · Code-Bausteine</h2>
+<pre>; Byte k von r5 nach r6 (danach and0i …,#$FF)
+k=0: (Byte steht schon unten)
+k=1: swapb r6 := r5
+k=2: swaph r6 := r5
+k=3: swaph r6 := r5 / swapb r6 := r6
+     and0i r6 := r6,#$FF
+; variabel schieben r5 ≪ r3 (sll emulieren)
+      add  r6 := r0,r3
+sl:   ble  r6,sl_e
+      lsl  r5 := r5
+      addi r6 := r6,#-1
+      bra  sl
+sl_e:
+; Maske: r6 = −1 falls r5&lt;0, sonst 0
+      cmps r6 := r5,r0
+      asr  r6 := r6
+; Multiplikation r1·r2 (vorzeichenlos)
+mulu: add   r3 := r0,r0
+m_l:  beq   r2,m_e
+      and0i r4 := r2,#1
+      beq   r4,m_s
+      add   r3 := r3,r1
+m_s:  lsl   r1 := r1
+      lsr   r2 := r2
+      bra   m_l
+m_e:  add   r1 := r3,r0
+      jmp   r31
+; UP ruft selbst UP auf: r31 retten
+up:   addi r30 := r30,#-2
+      std  (r30,0) := r31
+      std  (r30,1) := r10
+      …   bsr x …
+      ldd  r31 := (r30,0)
+      ldd  r10 := (r30,1)
+      addi r30 := r30,#2
+      jmp  r31</pre>
+<p class="note">Schleifengerüst kopfgesteuert: <code>loop: beq r2,ende … addi r2 := r2,#-1 · bra loop</code>. Fußgesteuert mit Vorabtest: <code>beq r2,ende · loop: … bne r2,loop</code>.</p>
+</section>
+
+<section class="key"><h2>4 · Pipeline &amp; Takte-Rezept</h2>
+<p>5 Stufen <b>IF – DC – EX – ME – WB</b>. Registerfile: schreiben 1. Takthälfte WB, lesen 2. Hälfte DC. n Befehle in k-Stufen-Pipeline: <b>k + n − 1</b> Takte; Speedup n·k/(k+n−1) → k.</p>
+<div class="eq"><span class="box"><b>Takte = ausgeführte Befehle + RaL-Bubbles + Straftakte</b></span> (Klausur-Konvention: <b>ohne</b> Pipeline-Füllen/-Auslauf)</div>
+<table><tr><th>Sprung</th><th>Ziel fest in</th><th>Straftakte wenn verzweigt</th></tr>
+<tr><td><code>bra bsr</code></td><td>DC</td><td><b>1</b></td></tr>
+<tr><td><code>beq … bge</code></td><td>EX</td><td><b>2</b> (nicht verzweigt: 0)</td></tr>
+<tr><td><code>jmp jsr</code></td><td>EX (Register)</td><td><b>2</b></td></tr>
+<tr><td colspan="3">mit Vorhersage: richtig 0, falsch 2 Straftakte</td></tr></table>
+<h3>Forwarding</h3>
+<table><tr><th>Abstand</th><th>Quelle</th></tr>
+<tr><td>1</td><td>Pipeline-Reg. hinter EX</td></tr>
+<tr><td>2</td><td>Pipeline-Reg. hinter ME</td></tr>
+<tr><td>≥ 3</td><td>Registerfile</td></tr></table>
+<p><b>Read after Load</b> (RaL): Load, <i>direkt</i> danach Verwendung in EX → <b>1 Bubble</b>. Gilt auch für <code>ldd r5</code> → <code>beq r5</code> und wenn der Ladewert <b>Adresse</b> eines Stores ist.<br>
+<b>Store after Load</b> (geladener Wert wird nur gespeichert): Forwarding in ME → <b>0</b>.<br>
+Abhilfe RaL: unabhängigen Befehl dazwischen schieben (RAW/WAR/WAW beachten, Offsets anpassen, wenn Zeiger vorher erhöht wird).</p>
+<p class="note">Superpipeline (Übung 1): ALU nach Stufe 4 → 0 Warten; Mul nach Stufe 6 → 2; Load nach Stufe 7 → 3 Wartetakte; mehr Fetch-Stufen → mehr Straftakte.</p>
+</section>
+
+<section><h2>5 · Control Flow Graph</h2>
+<ol><li><b>Anführer</b>: 1. Befehl, jedes Sprungziel, jeder Befehl nach einem Sprung.</li>
+<li>Block = Anführer bis vor nächsten Anführer.</li>
+<li>Kanten: Blockende → Sprungziel; bedingt zusätzlich → Folgeblock. Nach <code>bra/jmp</code> kein Durchfallen. <code>jmp r31</code> → „main“.</li></ol>
+<p>Basic Block: nur am Anfang betreten, nur am Ende verlassen → innerhalb frei umsortierbar.</p>
+</section>
+
+<section><h2>6 · Amdahl &amp; RISC</h2>
+<div class="eq">S = <span class="f"><span>1</span><span>(1 − f) + f/s</span></span> &nbsp; S<sub>max</sub> = 1/(1−f)</div>
+<p>„Häufigen Fall schnell machen.“ RISC: 1-Wort-Befehle, Load/Store (max. 1 Speicherzugriff, immer in ME), viele Register, wenige Adressierungsarten (passen in EX), feste Registerfelder (lesen während Dekodieren), keine Flags (keine versteckte Abhängigkeit).</p>
+</section>
+
+<section class="key"><h2>7 · Sprungvorhersage</h2>
+<p><b>Statisch</b>: always not taken (Standard) · always taken (1 Takt Verlust, Ziel erst in DC) · implizit: rückwärts taken / vorwärts not taken · explizit (likely/unlikely-Befehle). Grenze: datenabhängige Sprünge.</p>
+<p><b>1-Bit-BPB</b>: Index = untere k Bit der Befehlsadresse, <b>kein Tag</b>; Vorhersage = letztes Verhalten. Schleife: pro Ausnahme <b>2</b> Fehler.</p>
+<table><tr><th>2-Bit</th><th>Vorh.</th><th>taken →</th><th>not taken →</th></tr>
+<tr><td>11</td><td>T</td><td>11</td><td>10</td></tr>
+<tr><td>10</td><td>T</td><td>11</td><td>00</td></tr>
+<tr><td>01</td><td>NT</td><td>11</td><td>00</td></tr>
+<tr><td>00</td><td>NT</td><td>01</td><td>00</td></tr></table>
+<p class="note">Vorderes Bit = Vorhersage; Startzustand steht in der Aufgabe. Zustandsfolge als Tabelle: Sprung · Zustand vorher · Vorhersage · tatsächlich · richtig? · Zustand nachher.</p>
+<p><b>Correlating (m,n)</b>: n-Bit-Global-History (letzte n Sprünge, beliebige) wählt einen von 2ⁿ BPBs; jeder mit Befehlsadresse indiziert.</p>
+<p><b>BTC</b> (in IF): Valid, Tag (Befehlsadresse), Ziel-PC; nur <b>verzweigende</b> Sprünge eingetragen → richtig vorhergesagt 0 Takte. BPB enthält alle bedingten Sprünge (größer, billiger). Kollisionsfrei = verschiedene Indizes.</p>
+<p><b>RAS</b>: bsr/jsr → push Rücksprungadr.; <code>jmp r31</code> → pop. BTC kennt nur 1 Ziel pro Sprung → versagt bei UP mit mehreren Aufrufern.</p>
+</section>
+
+<section class="key"><h2>8 · Caches</h2>
+<div class="eq"><span class="box">Adresse = Tag | Index | Offset</span></div>
+<p>Offset = log₂(Worte/Zeile) · Zeilen = Kapazität/Zeilengröße · Mengen = Zeilen / m · Index = log₂(Mengen) · Tag = 32 − Index − Offset. <b>Wortadressiert!</b> (Offset zählt Worte)</p>
+<p>Beispiel: 1024 Worte, 8 Worte/Zeile, direct-mapped → 128 Zeilen, Offset 3, Index 7, Tag 22.<br>
+Hex-Trick: Adresse binär, rechts Offset abschneiden, dann Index, Rest = Tag.</p>
+<table><tr><th>Art</th><th>Eigenschaft</th></tr>
+<tr><td>Direct-Mapped</td><td>1 Zeile pro Adresse, billig, Konflikte</td></tr>
+<tr><td>m-fach assoziativ</td><td>Index wählt Menge aus m Zeilen, m Vergleicher; doppelte Assoziativität → 1 Index-Bit weniger, 1 Tag-Bit mehr</td></tr>
+<tr><td>vollassoziativ</td><td>kein Index, Vergleicher pro Zeile (TLB)</td></tr></table>
+<p><b>Nutzkapazität</b> = nur Daten (ohne Tag/Valid/Dirty).<br>
+<b>LRU</b> m=2: 1 Bit/Menge (exakt). <b>PLRU</b> m=4: 3 Bit/Menge als Baum – Wurzelbit wählt Hälfte, je 1 Bit pro Hälfte wählt Weg. Bei Zugriff Bits so setzen, dass sie <b>vom benutzten Weg weg</b> zeigen; Ersetzen: den Bits folgen.</p>
+<h3>Schreiben</h3>
+<p><b>Write Through</b> (Cache + Speicher, kein Dirty-Bit, meist No Write Allocate) · <b>Copy Back</b> (nur Cache, <b>Dirty-Bit</b>, Rückschreiben beim Verdrängen, meist Write Allocate). Erkennen am Bild: Dirty-Feld vorhanden → Copy Back. Befehlscache: nie geschrieben.</p>
+<h3>3 Cs</h3>
+<p><b>Compulsory</b>: erster Zugriff auf die Zeile · <b>Capacity</b>: passt insgesamt nicht (auch vollassoziativ Miss) · <b>Conflict</b>: gleicher Index verdrängt, vollassoziativ wäre Hit. Hit durch <b>zeitliche</b> Lokalität = dasselbe Wort wieder; <b>räumliche</b> = Nachbarwort derselben Zeile.</p>
+<div class="eq">Takte = Takte ohne Miss + #Miss · Miss-Latenz · t̄ = t<sub>Hit</sub> + Missrate · Miss-Strafe</div>
+<p class="note">Befehls-Cache: jeder geholte Befehl ist ein Zugriff; Misses = Anzahl verschiedener Zeilen, die das Programm belegt (wenn nichts verdrängt wird). Hit-Rate = 1 − Misses/Zugriffe. Zugriffsfolge notieren: R/W + Adresse, dann je Index Zustand (valid, tag, dirty).</p>
+</section>
+
+<section><h2>9 · Virtueller Speicher</h2>
+<p>VA = Seitennr. | Offset → PA = Rahmennr. | Offset. Page Fault → BS lädt. Vorteile: Schutz, jedes Programm ab 0, mehr virtuell als physisch.</p>
+<p><b>Mehrstufige</b> Tabelle: nur benutzte Teilbäume, aber mehrere Zugriffe. <b>Invertiert</b>: 1 Eintrag pro Rahmen, Hash + Anker-Tabelle + Kettenlisten; Sharing schwierig.</p>
+<p><b>TLB</b>: Cache Seitennr. → Rahmennr., klein, vollassoziativ; bei Kontextwechsel löschen oder Prozess-ID.</p>
+<p><b>Virtuell indiziert, physikalisch getaggt</b>: Index + Offset ⊂ Seitenoffset → Cache und TLB parallel. Bedingung: Index-Bits + Offset-Bits ≤ Seitenoffset-Bits; größer nur über mehr Assoziativität.</p>
+</section>
+
+<section class="key"><h2>10 · Abhängigkeiten &amp; statisches Scheduling</h2>
+<table><tr><th></th><th>i (früher)</th><th>j (später)</th><th>Schedule</th></tr>
+<tr><td><b>RAW</b> (echt)</td><td>schreibt r</td><td>liest r</td><td>j ≥ i + 1</td></tr>
+<tr><td><b>WAR</b> (Anti)</td><td>liest r</td><td>schreibt r</td><td>j ≥ i (gleicher Takt ok)</td></tr>
+<tr><td><b>WAW</b> (Ausgabe)</td><td>schreibt r</td><td>schreibt r</td><td>j ≥ i + 1</td></tr></table>
+<p>WAR/WAW = <b>Namensabhängigkeiten</b> → verschwinden durch Renaming. Graph: Knoten = Zeilennr., nur <b>direkte</b> Abhängigkeiten (zum letzten Schreiber), Kanten beschriften (RAW/WAR/WAW). Sprünge: Kontrollabhängigkeit.</p>
+<p><b>Schedule</b>: pro Zeile ein Takt, Zeilennummern nebeneinander. Begrenzte Einheiten → zuerst den <b>kritischen Pfad</b>. In Klausur-Schedules hat ein <b>Load meist Latenz 2</b> (Angabe prüfen). Store/Load-Reihenfolge beachten, wenn verlangt.</p>
+<p><b>Statisches Renaming</b>: jedes Ziel neues freies Register, alle folgenden Leser umstellen, Live-out-Werte am Ende im erwarteten Register.<br>
+<b>Loop Unrolling</b>: weniger Overhead, größere Basic Blocks; braucht teilbare Iterationszahl, mehr Register, längerer Code.<br>
+<b>ISA für statisches Scheduling</b>: zwingend muss <b>aus der Codierung ersichtlich sein, welche Befehle parallel ausführbar sind</b>. Beispiele: statische Sprungvorhersage, Predication, statische Spekulation (spekulative Loads).<br>
+<b>Bedingte Befehle</b>: nur kurze <b>Vorwärts</b>sprünge ersetzbar – „Schleifensprünge können nicht mit bedingten Befehlen eliminiert werden“; beide Zweige kosten Zeit; Bedingung muss ins Befehlswort.</p>
+</section>
+
+<section class="key"><h2>11 · Dynamisches Scheduling (Tomasulo)</h2>
+<ul><li>Jeder Befehl bekommt neuen Namen <b>x1, x2, …</b> (auch Sprünge/Stores → ROB-Platz). Quellen → Name des <b>letzten</b> Erzeugers; Register ohne Erzeuger bleiben (r1 …).</li>
+<li><b>Reservation Stations</b> warten auf Operanden, Start out-of-order; Ergebnisse über <b>Common Data Bus</b>.</li>
+<li>Nur RAW bleibt → nur die Ketten über Iterationen begrenzen (z. B. 1 Takt/Iteration).</li>
+<li><b>ROB</b>: Ringpuffer in Programmreihenfolge, <b>Commit in-order</b> nur vom Kopf; Fehlspekulation → alle jüngeren Einträge verwerfen.</li>
+<li><b>Spekulation</b>: Befehle hinter unentschiedenen Sprüngen ausführen → dynamisch größere Basic Blocks, Iterationen überlappen.</li></ul>
+<p>Frage „Was bringt Renaming hier?“ → nur etwas, wenn Namensabhängigkeiten begrenzen. „In-order oder OoO?“ → Reservation Stations/ROB vorhanden bzw. Befehle starten vor älteren → OoO.</p>
+<pre>x1 ldd  x1 := (r1,0)
+x2 addi x2 := r1,#1
+x3 add  x3 := r3,x1
+x4 addi x4 := r2,#-1
+x5 bne  x4,loop
+x6 ldd  x6 := (x2,0)   ; 2. Iteration …</pre>
+</section>
+
+<section><h2>12 · Speicherabhängigkeiten · Store-Buffer</h2>
+<p>Register-Verfahren nicht übertragbar: Adressen erst nach EX bekannt, viel zu viele Speicherworte zum Umbenennen.</p>
+<p><b>Eintrag</b>: Adresse, Datum, Name (ROB-Eintrag), Valid (out-of-order gültig), Committed.</p>
+<ul><li><b>WAW</b>: committete Stores in Programmreihenfolge in den Speicher.</li>
+<li><b>RAW</b>: Load sucht <b>ältere</b> Stores an <b>gleicher Adresse</b>, nimmt den <b>jüngsten</b> davon (Forwarding).</li>
+<li><b>WAR</b>: nur ältere Stores berücksichtigt → Load sieht nie jüngere Werte.</li>
+<li>Problem: älterer Store wartet noch in einer Reservation Station / rechnet Adresse in EX → steht noch <b>nicht</b> im Buffer → warten oder <b>optimistisch laden</b> + später prüfen (Load-Fehlspekulation → Neustart via ROB).</li></ul>
+<p>RAW über Speicher selten: Compiler hält Werte in Registern. Abhilfe im Code: Wert im Register weiterreichen statt erneut zu laden.</p>
+</section>
+
+<section><h2>13 · Value Prediction</h2>
+<p>VPC lesen in <b>IF/DC</b> (nur PC nötig, Wert erst in EX gebraucht). Einträge: address, last value, stride, counter (2 Bit), next predicted = last + stride. Nur Befehle, die ein Register schreiben. Gut vorhersagbar: Zähler/Zeiger (stride 1) und konstante Ergebnisse (stride 0). Ausführungseinheit rechnet trotzdem, vergleicht, vermerkt im ROB; falsch → am ROB-Kopf alle Nachfolger löschen und neu ausführen.</p>
+</section>
+
+<section><h2>14 · Branchless · VLIW · SIMD</h2>
+<p><b>Branchless</b>: beide Zweige rechnen, Ergebnis mit Maske (−1/0) auswählen: <code>r = (a and m) or (b and not m)</code>. Mehr Befehle, aber keine Fehlvorhersage → lohnt bei datenabhängigen Sprüngen und tiefen OoO-Pipelines; größere Basic Blocks.</p>
+<p><b>VLIW</b>: Compiler bündelt Operationen, nop-Füllung, einfache HW, langer Code, nicht binärkompatibel.<br>
+<b>SIMD</b>: eine Op auf mehrere Teilwerte eines Registers (4×8 Bit); gut für gleichförmige Daten, schlecht bei datenabhängiger Behandlung. Überträge zwischen Teilwerten maskieren.</p>
+</section>
+
+<section><h2>15 · JVM</h2>
+<p>Stackmaschine (Nulladress): <code>iload n</code>, <code>istore n</code>, <code>iconst k/bipush k</code>, <code>iadd isub imul</code>. Ausdrücke in <b>Postfix</b>: erst Operanden, dann Operator. Kompakt, plattformunabhängig; JIT übersetzt in Registercode. Class File mit Constant Pool.</p>
+</section>
+
+<section class="key"><h2>16 · Speicherverwaltung &amp; GC</h2>
+<p>Statisch (global) · Stapel (lokal, LIFO) · Heap (dynamisch). Manuell: <b>Dangling Pointer</b>, <b>Memory Leak</b>, Fragmentierung.</p>
+<p><b>Mark-Sweep</b>: Wurzelmenge = Register, Stapel, statische Var. Schritt 1: Wurzeln markieren + auf Mark-Stack. Dann: oberstes nehmen, alle unmarkierten Kinder (links→rechts) markieren + pushen; bis Stack leer. Sweep: unmarkierte freigeben. Tabelle: Schritt · neu markiert · Mark-Stack.</p>
+<p><b>Tricolor</b> (inkrementell): weiß = nicht erreicht · grau = erreicht, Zeiger offen (auf Stack) · schwarz = fertig. <b>Invariante: kein Schwarz → Weiß.</b> Read Barrier: gelesenes weißes Objekt grau färben. Write Barrier: Zeiger auf Weiß in Schwarz geschrieben → Ziel grau (überlebt sicher) <i>oder</i> Quelle wieder grau.</p>
+<p><b>Reference Counting</b>: neues Ziel +1, altes −1; 0 → löschen, Kinder −1 rekursiv. + sofort frei, keine Pausen; − Aufwand je Zuweisung, Platz, <b>Zyklen nie frei</b>. Deferred RC: Register/Stapel nicht zählen, löschen erst nach Prüfung von Stapel/Register.</p>
+</section>
+
+<section><h2>17 · Typische Fallen</h2>
+<ul><li>Adresse +1, nicht +4 (wortadressiert).</li>
+<li><code>beq r5,x</code> springt bei r5 = <b>0</b> – nicht „wenn gleich zwei Register“.</li>
+<li>Letzter Durchlauf: bedingter Sprung verzweigt (+2), Schleifen-<code>bra</code> fehlt.</li>
+<li>RaL auch bei Load → Sprungtest oder Load → Adressregister.</li>
+<li>WAR erlaubt gleichen Takt, RAW/WAW nicht.</li>
+<li>Store-Buffer: nur <b>ältere</b> Stores, davon der <b>jüngste</b>.</li>
+<li>BTC enthält nur verzweigende Sprünge; BPB hat keinen Tag.</li>
+<li>Copy Back: Dirty-Zeile wird beim Verdrängen zurückgeschrieben (zusätzlicher Zugriff).</li></ul>
+</section>
+
+</div></body></html>

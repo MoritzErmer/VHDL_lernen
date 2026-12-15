@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>Spickzettel Entwurf digitaler Systeme</title>
+<style>/* Shared print style for the cheat sheets (A4 portrait, dense, three columns) */
+@page { size: A4; margin: 7mm 7mm 8mm 7mm; }
+* { box-sizing: border-box; }
+body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 7.6pt; line-height: 1.28; color: #111; margin: 0; }
+header { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid var(--c); padding-bottom: 2px; margin-bottom: 4px; }
+header h1 { font-size: 13pt; margin: 0; color: var(--c); }
+header span { font-size: 7pt; color: #555; }
+.cols { column-count: 3; column-gap: 4mm; column-rule: 0.4pt solid #ddd; }
+.wide { column-span: all; }
+section { break-inside: avoid; margin: 0 0 4px 0; padding: 3px 4px 3px 4px; border: 0.6pt solid #ccd; border-radius: 3px; background: #fff; }
+section.key { border-color: var(--c); background: var(--soft); }
+h2 { font-size: 8.6pt; margin: 0 0 2px 0; color: #fff; background: var(--c); padding: 1px 4px; border-radius: 2px; }
+h3 { font-size: 7.8pt; margin: 3px 0 1px 0; color: var(--c); }
+p { margin: 1px 0 2px 0; }
+ul, ol { margin: 1px 0 2px 0; padding-left: 11px; }
+li { margin: 0; }
+table { border-collapse: collapse; width: 100%; margin: 1px 0 2px 0; font-size: 7.2pt; }
+th, td { border: 0.4pt solid #bbb; padding: 0.5px 2px; vertical-align: top; text-align: left; }
+th { background: #eef; }
+code, .m { font-family: Menlo, Consolas, "DejaVu Sans Mono", monospace; font-size: 7pt; }
+pre { font-family: Menlo, Consolas, "DejaVu Sans Mono", monospace; font-size: 6.3pt; line-height: 1.18; margin: 1px 0 2px 0; padding: 2px 3px; background: #f5f6fa; border-radius: 2px; white-space: pre-wrap; }
+.f { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 1px; }
+.f > span:first-child { border-bottom: 0.6pt solid #111; padding: 0 2px; }
+.f > span { line-height: 1.15; }
+.eq { margin: 2px 0; text-align: center; }
+.box { border: 0.8pt solid var(--c); border-radius: 2px; padding: 1px 3px; display: inline-block; }
+.warn { color: #b00020; font-weight: 600; }
+.note { color: #555; font-size: 6.8pt; }
+svg { max-width: 100%; height: auto; display: block; margin: 2px auto; }
+.pb { break-before: column; }
+table.tight { font-size: 5.9pt; letter-spacing: -0.1pt; table-layout: fixed; } table.tight td, table.tight th { padding: 0.5px 1px; overflow-wrap: anywhere; }
+
+:root { --c: #6a2c91; --soft: #f5effa; }
+</style></head><body>
+<header><h1>Spickzettel Entwurf digitaler Systeme (VHDL)</h1><span>Stil wie Skript: <code>clk'event and clk = '1'</code>, <code>res_n</code>, <code>end entity …;</code></span></header>
+<div class="cols">
+
+<section class="key"><h2>0 · Klausur-Fahrplan</h2>
+<ul>
+<li>Typische Aufgabe: Bild (Schaltplan/Code) → <b>Entity</b> → <b>Architecture</b> (behav/struct/mixed) → Automatentyp begründen → <b>FFs zählen</b> → Werte-Tabelle pro Takt → <b>generisch</b> machen (generic, generate, Rekursion) → Testbench → kritischer Pfad / Kapazität.</li>
+<li>„Vollständig“ = <code>library</code>/<code>use</code> + Entity + Architecture mit allen Signalen, Labels, <code>end … name;</code></li>
+<li>Namen exakt aus der Aufgabe; Ports nach Bild; Typen nach Hinweisen (<code>std_logic_vector</code> vs. <code>unsigned</code> vs. <code>integer range</code>).</li>
+<li>Begründungen in einem Satz mit Fachwort: „Ausgang hängt nur vom Zustand ab → Moore“.</li>
+</ul></section>
+
+<section class="key"><h2>1 · Gerüst</h2>
+<pre>library ieee;
+use ieee.std_logic_1164.all;
+use ieee.numeric_std.all;
+use work.types.all;    -- eigenes Package
+
+entity name is
+  generic(
+    N : positive := 8
+    );
+  port(
+    clk, res_n : in  std_logic;
+    a : in  std_logic_vector(N-1 downto 0);
+    y : out std_logic
+    );
+end entity name;
+
+architecture behav of name is
+  signal s : unsigned(N-1 downto 0);
+begin
+  …
+end architecture behav;</pre>
+<p class="note"><code>library/use</code> gilt nur für die direkt folgende Design-Einheit. <code>out</code>-Port nicht lesen → internes Signal + <code>q &lt;= q_int;</code>. Name am Ende = Architecture-Name. Kein Bezeichner mit Ziffer am Anfang, kein <code>__</code>, nicht case-sensitiv (N = n!).</p>
+</section>
+
+<section class="key"><h2>2 · Prozess-Schablonen</h2>
+<h3>Flipflop / Register mit asynchronem Reset</h3>
+<pre>reg: process(clk, res_n) is
+begin
+  if res_n = '0' then
+    q &lt;= (others =&gt; '0');
+  else
+    if clk'event and clk = '1' then
+      if en = '1' then
+        q &lt;= d;
+      end if;
+    end if;
+  end if;
+end process reg;</pre>
+<h3>Kombinatorik</h3>
+<pre>-- Liste: ALLE gelesenen Signale
+comb: process(a, b, sel) is
+begin
+  y &lt;= '0';          -- Default gegen Latch
+  if sel = '1' then
+    y &lt;= a and b;
+  end if;
+end process comb;</pre>
+<p><b>Latch-Regeln</b>: (1) Sensitivitätsliste vollständig, (2) jedes zugewiesene Signal in <b>jedem</b> Pfad → Default am Anfang. Synchroner Reset: <code>if res_n = '0'</code> <i>innerhalb</i> der Flankenabfrage.</p>
+</section>
+
+<section><h2>3 · Nebenläufig</h2>
+<pre>y &lt;= a when s = '1' else b;  -- Priorität
+with sel select
+  y &lt;= a when "00",
+       b when "01",
+       c when others;                   -- Mux
+q &lt;= sr(6 downto 0) &amp; ser_in;  -- schieben</pre>
+<p>Jede nebenläufige Zuweisung = Prozess mit allen rechts gelesenen Signalen. <b>Ein Signal – genau ein Treiber</b> (sonst <code>'X'</code> bzw. Synthesefehler, außer <code>'Z'</code>-Bus).</p>
+</section>
+
+<section><h2>4 · Signal vs. Variable</h2>
+<table class="tight" style="font-size:6.6pt"><colgroup><col style="width:18%"><col style="width:41%"><col style="width:41%"></colgroup><tr><th></th><th>Signal <code>&lt;=</code></th><th>Variable <code>:=</code></th></tr>
+<tr><td>gültig</td><td>erst wenn Prozess anhält</td><td>sofort</td></tr>
+<tr><td>deklariert</td><td>Architecture/Package</td><td>Prozess/Unterprogramm</td></tr>
+<tr><td>im Prozess</td><td>Lesen = <b>alter</b> Wert, letzte Zuweisung gewinnt</td><td>behält Wert zwischen Durchläufen</td></tr></table>
+<p>Tausch <code>a &lt;= b; b &lt;= a;</code> klappt mit Signalen. Variablen-Schieberegister: <b>rückwärts</b> schreiben (<code>v2 := v1; v1 := x;</code>).</p>
+</section>
+
+<section class="key"><h2>5 · Flipflops zählen</h2>
+<table><tr><th>im getakteten Prozess</th><th>FF?</th></tr>
+<tr><td>Signal, dem zugewiesen wird</td><td><b>immer</b></td></tr>
+<tr><td>Variable, <b>gelesen bevor</b> geschrieben</td><td><b>ja</b></td></tr>
+<tr><td>Variable, immer erst geschrieben</td><td>nein</td></tr></table>
+<p>Anzahl = <b>Bits</b>: <code>range 0 to M</code> → ⌈log₂(M+1)⌉ · <code>unsigned(N-1 downto 0)</code> → N · Aufzählungstyp mit k Werten → ⌈log₂ k⌉ (binär codiert) · <code>integer</code> ohne range → 32 · Array of … → Elemente × Bits. Zustandsregister + Ausgangs-FFs (Medwedew) mitzählen.</p>
+</section>
+
+<section><h2>6 · Typen &amp; Umwandlungen</h2>
+<pre>slv  → unsigned : unsigned(v)
+unsigned → slv  : std_logic_vector(u)
+unsigned → int  : to_integer(u)
+int → unsigned  : to_unsigned(i, N)
+slv → int       : to_integer(unsigned(v))
+int → slv  : std_logic_vector(
+               to_unsigned(i, N))
+resize(u, N)    · signed: to_signed(i, N)
+unsigned'('0' &amp; a)   -- Typqualifikation</pre>
+<p>Rechnen nur mit <code>unsigned/signed/integer</code>. Breiten (numeric_std): <code>a + b</code> → max(Breiten) (Übertrag geht verloren → vorher <code>resize</code> bzw. <code>'0' &amp;</code>), <code>a * b</code> → Summe der Breiten. <code>"11110000"</code> = 240 unsigned / −16 signed.</p>
+<p><code>std_logic</code>: U X 0 1 Z W L H - (<code>'U'</code> Startwert, <code>'-'</code> don't care, beim Vergleich <b>kein</b> Joker). <code>natural</code> (≥0), <code>positive</code> (≥1): Generic, das nie 0 sein darf → positive.</p>
+</section>
+
+<section><h2>7 · Arrays, Records, Aggregate</h2>
+<pre>type mem_t is array (0 to 2**A-1)
+  of std_logic_vector(W-1 downto 0);
+type tab_t is array (state_t, input_t)
+  of state_t;                      -- 2-dim
+type rec_t is record
+  state  : state_t;
+  output : std_logic;
+end record;
+constant ROM : mem_t :=
+  (x"12", x"34", others =&gt; x"00");
+v &lt;= (others =&gt; '0');
+v &lt;= (3 =&gt; '1', others =&gt; '0');</pre>
+<p><b>Positional</b> (Reihenfolge) vs. <b>named</b> (<code>index =&gt; wert</code>); erst positional, dann named, <code>others</code> zuletzt. Erkennen: steht <code>=&gt;</code> → named.</p>
+<table><tr><th>Attribut</th><th>(7 downto 0)</th><th>(0 to 7)</th></tr>
+<tr><td>'left / 'right</td><td>7 / 0</td><td>0 / 7</td></tr>
+<tr><td>'high / 'low</td><td>7 / 0</td><td>7 / 0</td></tr>
+<tr><td>'length · 'range</td><td colspan="2">8 · Bereich wie deklariert ('reverse_range)</td></tr></table>
+<p><code>clk'event</code> (Wert geändert) · <code>x'transaction</code> (jede Zuweisung, nicht synthetisierbar) · <code>t'pos(x)</code>, <code>integer'image(i)</code>.</p>
+</section>
+
+<section class="key"><h2>8 · ROM / RAM / Kapazität</h2>
+<pre>architecture behav of rom is
+  type rom_t is array (0 to 2**A-1)
+    of std_logic_vector(W-1 downto 0);
+  constant ROM : rom_t := ( … );
+begin
+  data &lt;= ROM(to_integer(unsigned(addr)));
+end architecture behav;</pre>
+<p><b>Kapazität = 2^Adressbits · Wortbreite</b> (z. B. 2¹¹·5 = 10 240 Bit). ROM-Inhalt per Funktion: <code>constant ROM : rom_t := init_rom;</code> (Funktion mit for-Schleife, Rückgabe rom_t). RAM: Schreiben im getakteten Prozess <code>if we = '1' then mem(to_integer(addr)) &lt;= din;</code>, Lesen kombinatorisch oder registriert.</p>
+</section>
+
+<section class="key"><h2>9 · Automaten</h2>
+<table><tr><th>Typ</th><th>Ausgang</th><th>Erkennen im Code</th></tr>
+<tr><td><b>Mealy</b></td><td>y = g(x, z)</td><td>Ausgangsprozess liest <b>x</b></td></tr>
+<tr><td><b>Moore</b></td><td>y = g(z)</td><td>liest nur den Zustand</td></tr>
+<tr><td><b>Medwedew</b></td><td>y = z (FF)</td><td>y im getakteten Prozess zugewiesen</td></tr></table>
+<p>Mealy: selber Takt, weniger Zustände, Glitches möglich. Moore/Medwedew: einen Takt später. Medwedew: glitchfrei → „am geeignetsten“ für Register/Zähler/CRC.</p>
+<pre>type state_t is (start, s1, s2);
+signal current_state, next_state : state_t;
+…
+transition: process(x, current_state) is
+begin
+  next_state &lt;= current_state;      -- Default
+  case current_state is
+    when start =&gt;
+      if x = '1' then
+        next_state &lt;= s1;
+      end if;
+    when s1 =&gt; …
+    when others =&gt; next_state &lt;= start;
+  end case;
+end process transition;
+
+state: process(clk, res_n) is
+begin
+  if res_n = '0' then
+    current_state &lt;= start;
+  else
+    if clk'event and clk = '1' then
+      current_state &lt;= next_state;
+    end if;
+  end if;
+end process state;
+
+-- Mealy: zusätzlich x in Liste + Abfrage
+output: process(current_state) is
+begin
+  y &lt;= '0';
+  if current_state = s2 then y &lt;= '1'; end if;
+end process output;</pre>
+<p class="note">Medwedew: kein output-Prozess, <code>y &lt;= next_y;</code> im state-Prozess. Tabelle als Array: <code>next_state &lt;= TRANS(current_state, x);</code> Steuerwerk: Zustände = Takte der Berechnung, Ausgänge = Steuersignale (load, en, sel) fürs Rechenwerk.</p>
+</section>
+
+<section><h2>10 · Struktur: Instanzen</h2>
+<pre>architecture struct of top is
+  signal h : std_logic;
+begin
+  u1: entity work.and_2(behav)
+    port map(x0 =&gt; a, x1 =&gt; b, y =&gt; h);
+  u2: entity work.reg
+    generic map(N =&gt; 8)
+    port map(clk =&gt; clk, res_n =&gt; res_n,
+             d =&gt; h_vec, q =&gt; open);
+end architecture struct;</pre>
+<p><code>formal =&gt; aktual</code> (links Port der Komponente). Label Pflicht. Kein <code>;</code> zwischen generic map und port map. Alternativ <code>component</code>-Deklaration (Kopie der Port-Liste) vor <code>begin</code>, dann <code>u1: and_2 port map(…)</code>. Gemischt = <code>architecture mixed</code>.</p>
+</section>
+
+<section class="key"><h2>11 · Generisch &amp; generate</h2>
+<pre>c(0) &lt;= cin;
+stufen: for i in 0 to N-1 generate
+  fa: entity work.volladdierer
+    port map(a =&gt; a(i), b =&gt; b(i),
+             cin =&gt; c(i),
+             s =&gt; s(i), cout =&gt; c(i+1));
+end generate stufen;
+cout &lt;= c(N);
+
+-- Rekursion (Architecture explizit nennen!)
+ende: if K = 1 generate
+  …
+end generate ende;
+rek: if K &gt; 1 generate
+  signal l, h :
+    std_logic_vector(K-2 downto 0);
+begin
+  lo: entity work.x(rec) generic map(K =&gt; K-1)
+      port map(
+        e =&gt; e(e'length/2-1 downto 0), …);
+  hi: entity work.x(rec) generic map(K =&gt; K-1)
+      port map(
+        e =&gt; e(e'left downto e'length/2), …);
+end generate rek;</pre>
+<p>generate = nebenläufig, <code>for … loop</code> = im Prozess. Kettensignal einen länger: <code>c(N downto 0)</code>. Längen in Abhängigkeit von K: Baum mit 2^K Blättern hat 2^K − 1 innere Knoten. Generic = fest nach Synthese, Eingang = zur Laufzeit änderbar.</p>
+</section>
+
+<section><h2>12 · Funktionen · Prozeduren · Packages</h2>
+<pre>function parity(v : std_logic_vector)
+  return std_logic is
+  variable p : std_logic := '0';
+begin
+  for i in v'range loop
+    p := p xor v(i);
+  end loop;
+  return p;
+end function parity;</pre>
+<p>Funktion: nur <code>in</code>, 1 Rückgabe, kein <code>wait</code>, keine Signale deklarieren, synthetisiert zu Kombinatorik. Prozedur: <code>in/out/inout</code>, <code>wait</code> erlaubt, eigene Anweisung. Package = Header (Typen, Konstanten, Funktionsköpfe) + Body (Implementierung); Typen für Ports gehören ins Package. Deklarieren so lokal wie möglich.</p>
+</section>
+
+<section class="key"><h2>13 · Simulation &amp; Testbench</h2>
+<p><b>Delta-Zyklus</b>: Schritt ohne Zeit; Kette a → pp → p braucht 2 Deltas. <code>wait for 0 ns</code> = 1 Delta.<br>
+<b>Event</b> = Wertänderung, <b>Transaction</b> = jede Zuweisung; Sensitivitätsliste reagiert nur auf Events.</p>
+<table><tr><td><code>wait for 10 ns;</code></td><td>feste Zeit (nur das lässt Zeit vergehen)</td></tr>
+<tr><td><code>wait until clk = '1';</code></td><td>nächstes Event, nach dem Bed. wahr</td></tr>
+<tr><td><code>wait on a, b;</code></td><td>Event auf a oder b</td></tr>
+<tr><td><code>wait;</code></td><td>für immer</td></tr></table>
+<p><b>Simulationszeit</b> = Σ (Anzahl Ausführungen jedes <code>wait for</code> × Zeit). Prozess ohne Sensitivitätsliste braucht <code>wait</code>.</p>
+<pre>entity tb is end entity tb;  -- ohne Ports
+architecture struct of tb is
+  signal clk, res_n : std_logic;
+begin
+  gen: entity work.clk_res_gen
+    port map(clk =&gt; clk, res_n =&gt; res_n);
+  dut: entity work.name port map(…);
+  tst: entity work.tester port map(…);
+end architecture struct;
+-- Takt:  clk &lt;= '1'; wait for T/2;
+--        clk &lt;= '0'; wait for T/2;
+-- Reset: res_n &lt;= '0'; wait for 0.75*T;
+--        res_n &lt;= '1'; wait;
+assert p = exp
+  report "Fehler " &amp; integer'image(i)
+  severity error;</pre>
+<p>Stimuli <b>nicht</b> auf der aktiven Flanke ändern (Race, Setup) → bei fallender Flanke. Vor <code>assert</code> erst <code>wait for</code>.</p>
+</section>
+
+<section class="key"><h2>14 · Synthese · kritischer Pfad · Aufwand</h2>
+<p><b>Nicht synthetisierbar</b>: <code>wait for</code>/<code>after</code>, <code>'transaction</code>, <code>now</code>, Dateien, Schleifen mit variablen Grenzen, beide Flanken/mehrere Takte, Rekursion ohne konstanten Abbruch. assert/report werden ignoriert. Initialwerte: besser Reset.</p>
+<p><b>Kritischer Pfad</b> = längster kombinatorischer Weg Register → Register; f<sub>max</sub> ≈ 1/t<sub>krit</sub>. n Eingänge mit 2-Eingangs-Gattern: Kette Tiefe n−1, <b>Baum ⌈log₂ n⌉</b> (Gatter jeweils n−1). Ripple-Carry: linear in N. Pipeline-Register teilen den Pfad.</p>
+<table><tr><th>Operation</th><th>Aufwand</th></tr>
+<tr><td>Slice, &amp;, Schieben um Konstante, ·/÷ 2^k</td><td>null (Verdrahtung)</td></tr>
+<tr><td>and/or/xor, <code>=</code></td><td>klein</td></tr>
+<tr><td><code>+ − &lt;</code></td><td>linear in Bitbreite</td></tr>
+<tr><td><code>*</code></td><td>~ quadratisch</td></tr>
+<tr><td><code>/ mod</code> durch Variable</td><td>sehr groß</td></tr>
+<tr><td>Schieben variabel</td><td>Barrel-Shifter (mittel)</td></tr></table>
+<p>Funktional (RTL, nur Deltas) vs. Timing-Simulation (Netzliste) – auf RT-Ebene fast nur funktional + statische Timing-Analyse.</p>
+</section>
+
+<section><h2>15 · Bausteine</h2>
+<p><b>Synchronisierer</b>: 2 FFs in Reihe für asynchrone Eingänge (Metastabilität); nur Ausgang des 2. FF benutzen.<br>
+<b>Flanke</b>: <code>puls &lt;= x and not x_d;</code> (x_d = x einen Takt verzögert).<br>
+<b>Taktteiler</b>: kein zweiter Takt! Zähler 0…N−1, <code>tick = '1'</code> für 1 Takt, andere Blöcke mit Enable.<br>
+<b>Frequenz</b>: Ausgang kippt alle P Takte → f<sub>out</sub> = f<sub>clk</sub>/(2P); Zähler zählt 0…P (P+1 Takte) → f<sub>clk</sub>/(2(P+1)). Immer am Code prüfen, wie viele Takte ein Durchlauf dauert. 50 MHz ↔ T = 20 ns.<br>
+<b>CRC/LFSR</b>: Schieberegister + XOR an Polynom-Stellen; m Bit pro Takt = m Einzelschritte hintereinander (Funktion/generate), Pfad wächst mit m.<br>
+<b>FIFO</b>: RAM + Lese-/Schreibzeiger (mod Tiefe) + Füllstand → full/empty.<br>
+<b>Von Hand simulieren</b>: Reset-Werte → d = f(q) mit Werten <b>vor</b> der Flanke → bei Flanke alle FFs gleichzeitig übernehmen; Tabelle Takt × Signal.</p>
+</section>
+
+<section><h2>16 · Typische Fallen</h2>
+<ul><li><code>'1'</code> für Bit, <code>"0101"</code> für Vektor, <code>x"A5"</code> hex.</li>
+<li>Fehlender Default → Latch; fehlendes Signal in Sensitivitätsliste → Simulation ≠ Hardware.</li>
+<li>Zwei Prozesse treiben dasselbe Signal → <code>'X'</code>.</li>
+<li><code>wait until x = '1'</code> wartet auch dann auf das nächste Event, wenn x schon 1 ist.</li>
+<li><code>integer</code> ohne range = 32 FFs.</li>
+<li>Reihenfolge im Prozess: bei Signalen egal (außer gleiches Signal: letzte gewinnt); bei <b>Variablen</b> wichtig – alter Wert muss gelesen werden, bevor er überschrieben wird (<b>Anti-Abhängigkeit</b>).</li>
+<li><code>end architecture behav;</code> – nicht der Entity-Name.</li>
+<li>Rekursive Instanz: <code>entity work.x(arch)</code> explizit.</li></ul>
+</section>
+
+</div></body></html>

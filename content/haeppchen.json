@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "version": "afb4e1d1928f",
+ "version": "228d8fff0a7d",
  "revision": 0,
  "courses": [
   {
@@ -44289,6 +44289,8259 @@
      ],
      "cards": [],
      "exams": []
+    }
+   ]
+  },
+  {
+   "id": "rt",
+   "name": "Regelungstechnik II",
+   "exam": "Regelungstechnik II",
+   "lang": "rt",
+   "blocks": [
+    {
+     "id": "A",
+     "name": "Grundlagen: Blockschaltbild, Übertragungsfunktion, Zustandsregelung"
+    },
+    {
+     "id": "B",
+     "name": "Störgrößen"
+    },
+    {
+     "id": "C",
+     "name": "Nichtlinearitäten und Zweipunktregler"
+    },
+    {
+     "id": "D",
+     "name": "Regel-Rechen-Gerät mit Operationsverstärkern"
+    },
+    {
+     "id": "E",
+     "name": "Zeitdiskrete Regelsysteme"
+    }
+   ],
+   "items": [
+    {
+     "id": "A01",
+     "block": "A",
+     "title": "Die Sprache des Regelkreises",
+     "min": 5,
+     "mode": "text",
+     "starter": "",
+     "solutionCode": "",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Die Bezeichnungen aus Skript und Klausur sicher lesen: w, x, y, z, RRG, ÜS, p, Index p/n, Eigenschafts- und Einstellparameter."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "p",
+       "s": "Eine **Regelung** misst die Regelgröße fortlaufend, vergleicht sie mit der Führungsgröße und greift so ein, dass beide übereinstimmen. Anders als eine Steuerung hat sie immer eine **Rückführung**, deshalb muss man die **Stabilität** prüfen."
+      },
+      {
+       "t": "table",
+       "rows": [
+        [
+         "Zeichen",
+         "Name",
+         "Beispiel"
+        ],
+        [
+         "w",
+         "Führungsgröße (Sollwert)",
+         "gewünschte Drehzahl"
+        ],
+        [
+         "x",
+         "Regelgröße (Istwert)",
+         "Drehzahl, Kondensatorspannung"
+        ],
+        [
+         "y",
+         "Stellgröße (Ausgang des RRG)",
+         "Ankerspannung"
+        ],
+        [
+         "z",
+         "Störgröße",
+         "Lastmoment, Laststrom"
+        ],
+        [
+         "x₁, x₂, …",
+         "Zustandsgrößen der Strecke",
+         "Strom, Spannung, Lage"
+        ],
+        [
+         "RRG",
+         "Regel-Rechen-Gerät (der Regler)",
+         "OP-Schaltung, µC"
+        ],
+        [
+         "ÜS",
+         "Übertragungsstrecke (die Regelstrecke)",
+         "Maschine, LC-Filter"
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Weitere Konventionen der Vorlesung:"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "**p** ist die Laplace-Variable (statt s). `d/dt → p` gilt, wenn alle Anfangswerte null sind.",
+        "Index **p** = physikalische Größe (`i_p` in A), Index **n** = Bezugsgröße (`i_n`). Normierte Größen heißen wieder schlicht `i`.",
+        "**Einstellparameter**: was du im RRG wählst (K, K₁, K₂, …, T_By).",
+        "**Eigenschaftsparameter**: was das Einschwingverhalten beschreibt (K_w, T, q₂, q₃, …).",
+        "**Fg(p) = x/w**: Führungsübertragungsfunktion („Führungs-FG“), **Fgz(p) = x/z**: Störübertragungsfunktion.",
+        "**Fs(p)|OR = x/y**: Übertragungsfunktion der Strecke **o**hne **R**egler."
+       ]
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "p",
+       "s": "In einer Klausur steht: „Entwerfen Sie ein Regelsystem nach dem Prinzip der Rückführung eines vollständigen, zeitlich konstant gewichteten Satzes von Zustandsgrößen.“"
+      },
+      {
+       "t": "ol",
+       "items": [
+        "Was ist damit gemeint?",
+        "Was davon sind Einstellparameter, was Eigenschaftsparameter: K, T, q₂, K₁, K_w, K₂?"
+       ]
+      }
+     ],
+     "aufgabeMd": "In einer Klausur steht: „Entwerfen Sie ein Regelsystem nach dem Prinzip der Rückführung eines vollständigen, zeitlich konstant gewichteten Satzes von Zustandsgrößen.“\n1. Was ist damit gemeint?\n2. Was davon sind Einstellparameter, was Eigenschaftsparameter: K, T, q₂, K₁, K_w, K₂?",
+     "loesung": [
+      {
+       "t": "ol",
+       "items": [
+        "Eine **Zustandsregelung**: **jede** Zustandsgröße der Strecke (x₁, x₂, …) wird mit einem konstanten Faktor (K₁, K₂, …) gewichtet ans RRG zurückgeführt, dazu der Vorwärtsfaktor K. Siehe [A05](#A05).",
+        "Einstellparameter: K, K₁, K₂. Eigenschaftsparameter: K_w, T, q₂."
+       ]
+      }
+     ],
+     "loesungMd": "1. Eine **Zustandsregelung**: **jede** Zustandsgröße der Strecke (x₁, x₂, …) wird mit einem konstanten Faktor (K₁, K₂, …) gewichtet ans RRG zurückgeführt, dazu der Vorwärtsfaktor K. Siehe [A05](#A05).\n2. Einstellparameter: K, K₁, K₂. Eigenschaftsparameter: K_w, T, q₂.",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "Jede Klausur (F22 bis H26) beginnt Aufgabenteile mit genau diesem Satz, z. B. **H25 A1 F1.1**, **H25 A2 F2.2**."
+      }
+     ],
+     "cards": [],
+     "exams": [
+      "F22",
+      "H25",
+      "H26"
+     ]
+    },
+    {
+     "id": "A02",
+     "block": "A",
+     "title": "Blockschaltbild lesen",
+     "min": 5,
+     "mode": "text",
+     "starter": "",
+     "solutionCode": "",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Die Bausteine eines regelungstechnischen Blockschaltbilds (BSB) erkennen und als Gleichung hinschreiben."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "p",
+       "s": "Ein Block bedeutet: **Ausgang = Übertragungsfunktion · Eingang**."
+      },
+      {
+       "t": "diagram",
+       "id": "RT_A02_glieder",
+       "alt": "Grundglieder, Summierstelle und Verzweigung",
+       "w": 408,
+       "h": 211,
+       "prims": [
+        {
+         "k": "P",
+         "pts": [
+          40,
+          26,
+          72,
+          26,
+          72,
+          54,
+          40,
+          54
+         ],
+         "s": "ink",
+         "f": "surface",
+         "w": 1.5
+        },
+        {
+         "k": "T",
+         "x": 56.0,
+         "y": 44.5,
+         "s": "K",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "P",
+         "pts": [
+          160,
+          19,
+          220.4,
+          19,
+          220.4,
+          61,
+          160,
+          61
+         ],
+         "s": "ink",
+         "f": "surface",
+         "w": 1.5
+        },
+        {
+         "k": "L",
+         "pts": [
+          166.0,
+          40.0,
+          214.4,
+          40.0
+         ],
+         "s": "ink",
+         "w": 1.1
+        },
+        {
+         "k": "T",
+         "x": 190.2,
+         "y": 35.0,
+         "s": "1",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "T",
+         "x": 190.2,
+         "y": 55.0,
+         "s": "1 + pT",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "P",
+         "pts": [
+          320,
+          19,
+          352,
+          19,
+          352,
+          61,
+          320,
+          61
+         ],
+         "s": "ink",
+         "f": "surface",
+         "w": 1.5
+        },
+        {
+         "k": "L",
+         "pts": [
+          326.6,
+          40.0,
+          345.4,
+          40.0
+         ],
+         "s": "ink",
+         "w": 1.1
+        },
+        {
+         "k": "T",
+         "x": 336.0,
+         "y": 35.0,
+         "s": "1",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "T",
+         "x": 336.0,
+         "y": 55.0,
+         "s": "pT",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "E",
+         "x": 70,
+         "y": 130,
+         "rx": 6,
+         "ry": 6,
+         "s": "ink",
+         "f": "surface",
+         "w": 1.4
+        },
+        {
+         "k": "L",
+         "pts": [
+          8,
+          40,
+          36.0,
+          40.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          40,
+          40.0,
+          31.0,
+          43.6,
+          31.0,
+          36.4
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "T",
+         "x": 16,
+         "y": 34,
+         "s": "e",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "L",
+         "pts": [
+          72,
+          40.0,
+          106.0,
+          40.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          110,
+          40,
+          101.0,
+          43.6,
+          101.0,
+          36.4
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "T",
+         "x": 100,
+         "y": 34,
+         "s": "a",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "L",
+         "pts": [
+          125,
+          40,
+          156.0,
+          40.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          160,
+          40.0,
+          151.0,
+          43.6,
+          151.0,
+          36.4
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "T",
+         "x": 133,
+         "y": 34,
+         "s": "e",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "L",
+         "pts": [
+          220.4,
+          40.0,
+          258.0,
+          40.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          262,
+          40,
+          253.0,
+          43.6,
+          253.0,
+          36.4
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "T",
+         "x": 252,
+         "y": 34,
+         "s": "a",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "L",
+         "pts": [
+          285,
+          40,
+          316.0,
+          40.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          320,
+          40.0,
+          311.0,
+          43.6,
+          311.0,
+          36.4
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "T",
+         "x": 293,
+         "y": 34,
+         "s": "e",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "L",
+         "pts": [
+          352,
+          40.0,
+          396.0,
+          40.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          400,
+          40,
+          391.0,
+          43.6,
+          391.0,
+          36.4
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "T",
+         "x": 390,
+         "y": 34,
+         "s": "a",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "L",
+         "pts": [
+          20,
+          130,
+          60.0,
+          130.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          64,
+          130,
+          55.0,
+          133.6,
+          55.0,
+          126.4
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "T",
+         "x": 54.0,
+         "y": 124,
+         "s": "+",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "T",
+         "x": 26,
+         "y": 124,
+         "s": "u",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "L",
+         "pts": [
+          70,
+          172,
+          70.0,
+          140.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          70,
+          136,
+          73.6,
+          145.0,
+          66.4,
+          145.0
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "T",
+         "x": 60,
+         "y": 152,
+         "s": "–",
+         "a": "c",
+         "z": 14,
+         "c": "ink"
+        },
+        {
+         "k": "T",
+         "x": 80,
+         "y": 172,
+         "s": "v",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "L",
+         "pts": [
+          76,
+          130,
+          121.0,
+          130.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          125,
+          130,
+          116.0,
+          133.6,
+          116.0,
+          126.4
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "T",
+         "x": 104,
+         "y": 124,
+         "s": "u − v",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "L",
+         "pts": [
+          240,
+          130,
+          341.0,
+          130.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          345,
+          130,
+          336.0,
+          133.6,
+          336.0,
+          126.4
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "T",
+         "x": 252,
+         "y": 124,
+         "s": "s",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "L",
+         "pts": [
+          300,
+          130,
+          300.0,
+          168.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          300,
+          172,
+          296.4,
+          163.0,
+          303.6,
+          163.0
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "T",
+         "x": 310,
+         "y": 172,
+         "s": "s",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "E",
+         "x": 300,
+         "y": 130,
+         "rx": 2.6,
+         "ry": 2.6,
+         "s": "ink",
+         "f": "ink"
+        },
+        {
+         "k": "T",
+         "x": 57,
+         "y": 90,
+         "s": "P-Glied",
+         "a": "c",
+         "z": 11,
+         "c": "line"
+        },
+        {
+         "k": "T",
+         "x": 195,
+         "y": 90,
+         "s": "PT₁-Glied",
+         "a": "c",
+         "z": 11,
+         "c": "line"
+        },
+        {
+         "k": "T",
+         "x": 340,
+         "y": 90,
+         "s": "I-Glied",
+         "a": "c",
+         "z": 11,
+         "c": "line"
+        },
+        {
+         "k": "T",
+         "x": 70,
+         "y": 200,
+         "s": "Summierstelle",
+         "a": "c",
+         "z": 11,
+         "c": "line"
+        },
+        {
+         "k": "T",
+         "x": 300,
+         "y": 200,
+         "s": "Verzweigung",
+         "a": "c",
+         "z": 11,
+         "c": "line"
+        }
+       ]
+      },
+      {
+       "t": "table",
+       "rows": [
+        [
+         "Glied",
+         "Block",
+         "Zeitbereich"
+        ],
+        [
+         "P-Glied",
+         "`a = K·e`",
+         "sofort, keine Verzögerung"
+        ],
+        [
+         "PT₁-Glied",
+         "`a = e/(1 + pT)`",
+         "`e = a + T·da/dt`"
+        ],
+        [
+         "I-Glied",
+         "`a = e/(pT)`",
+         "`T·da/dt = e`"
+        ]
+       ]
+      },
+      {
+       "t": "ul",
+       "items": [
+        "**Summierstelle** (Kreis): Ausgang = Summe der Eingänge mit ihren Vorzeichen. Ohne Zeichen ist `+` gemeint.",
+        "**Verzweigung** (Punkt): das Signal geht unverändert in beide Richtungen.",
+        "Ein Block mit `1/(1 + pT)` ist **eine Zustandsgröße**: sein Ausgang hat Gedächtnis. Zähle die Blöcke mit p, dann kennst du die **Ordnung n**."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Trick für alles Weitere: Schreibe **pro Block eine Gleichung** und **pro Summierstelle eine Gleichung**. Dann nur noch einsetzen."
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "p",
+       "s": "Eine Strecke: y geht in `1/(1 + pT₂)`, Ausgang x₂. Von x₂ wird z abgezogen, das Ergebnis geht in `1/(pT₁)`, Ausgang x₁ = x."
+      },
+      {
+       "t": "ol",
+       "items": [
+        "Schreibe die Gleichungen für x₂ und x₁.",
+        "Welche Ordnung hat die Strecke?"
+       ]
+      }
+     ],
+     "aufgabeMd": "Eine Strecke: y geht in `1/(1 + pT₂)`, Ausgang x₂. Von x₂ wird z abgezogen, das Ergebnis geht in `1/(pT₁)`, Ausgang x₁ = x.\n1. Schreibe die Gleichungen für x₂ und x₁.\n2. Welche Ordnung hat die Strecke?",
+     "loesung": [
+      {
+       "t": "ol",
+       "items": [
+        "`x₂ = y/(1 + pT₂)` und `x₁ = (x₂ − z)/(pT₁)` im Zeitbereich: `y = x₂ + T₂·dx₂/dt` und `x₂ − z = T₁·dx₁/dt`.",
+        "Zwei Blöcke mit Zeitverhalten → **n = 2**, zwei Zustandsgrößen x₁, x₂."
+       ]
+      }
+     ],
+     "loesungMd": "1. `x₂ = y/(1 + pT₂)` und `x₁ = (x₂ − z)/(pT₁)`\n   im Zeitbereich: `y = x₂ + T₂·dx₂/dt` und `x₂ − z = T₁·dx₁/dt`.\n2. Zwei Blöcke mit Zeitverhalten → **n = 2**, zwei Zustandsgrößen x₁, x₂.",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "Grundlage jeder Aufgabe. Direkt gefragt: Differenzialgleichungen aus dem BSB, z. B. **H24 A1 F1.4**, **H26 A1 F1.1**."
+      }
+     ],
+     "cards": [],
+     "exams": [
+      "H24",
+      "H26"
+     ]
+    },
+    {
+     "id": "A03",
+     "block": "A",
+     "title": "Übertragungsfunktion aus dem Blockschaltbild",
+     "min": 6,
+     "mode": "text",
+     "starter": "",
+     "solutionCode": "",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Reihen-, Parallel- und Kreisschaltung zusammenfassen und Fs(p) = x/y einer Strecke aufstellen."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "table",
+       "rows": [
+        [
+         "Schaltung",
+         "Ergebnis"
+        ],
+        [
+         "Reihe",
+         "`F = F₁ · F₂`"
+        ],
+        [
+         "Parallel (Summe)",
+         "`F = F₁ ± F₂`"
+        ],
+        [
+         "Kreis (Gegenkopplung)",
+         "`F = F₁ / (1 + F₁·F₂)`"
+        ]
+       ]
+      },
+      {
+       "t": "diagram",
+       "id": "RT_A03_kreis",
+       "alt": "Kreisschaltung mit Rückführung",
+       "w": 248,
+       "h": 112,
+       "prims": [
+        {
+         "k": "P",
+         "pts": [
+          90,
+          26,
+          143.0,
+          26,
+          143.0,
+          54,
+          90,
+          54
+         ],
+         "s": "ink",
+         "f": "surface",
+         "w": 1.5
+        },
+        {
+         "k": "T",
+         "x": 116.5,
+         "y": 44.5,
+         "s": "F₁(p)",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "P",
+         "pts": [
+          105,
+          76,
+          158.0,
+          76,
+          158.0,
+          104,
+          105,
+          104
+         ],
+         "s": "ink",
+         "f": "surface",
+         "w": 1.5
+        },
+        {
+         "k": "T",
+         "x": 131.5,
+         "y": 94.5,
+         "s": "F₂(p)",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "E",
+         "x": 50,
+         "y": 40,
+         "rx": 6,
+         "ry": 6,
+         "s": "ink",
+         "f": "surface",
+         "w": 1.4
+        },
+        {
+         "k": "L",
+         "pts": [
+          6,
+          40,
+          40.0,
+          40.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          44,
+          40,
+          35.0,
+          43.6,
+          35.0,
+          36.4
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "T",
+         "x": 34.0,
+         "y": 34,
+         "s": "+",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "T",
+         "x": 14,
+         "y": 34,
+         "s": "u",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "L",
+         "pts": [
+          56,
+          40,
+          86.0,
+          40.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          90,
+          40.0,
+          81.0,
+          43.6,
+          81.0,
+          36.4
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "T",
+         "x": 72,
+         "y": 34,
+         "s": "e",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "L",
+         "pts": [
+          143.0,
+          40.0,
+          236.0,
+          40.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          240,
+          40,
+          231.0,
+          43.6,
+          231.0,
+          36.4
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "T",
+         "x": 228,
+         "y": 34,
+         "s": "v",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "L",
+         "pts": [
+          200,
+          40,
+          200,
+          90,
+          162.0,
+          90.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          158.0,
+          90.0,
+          167.0,
+          86.4,
+          167.0,
+          93.6
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "L",
+         "pts": [
+          105,
+          90.0,
+          50,
+          90,
+          50.0,
+          50.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          50,
+          46,
+          53.6,
+          55.0,
+          46.4,
+          55.0
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "T",
+         "x": 40,
+         "y": 62,
+         "s": "–",
+         "a": "c",
+         "z": 14,
+         "c": "ink"
+        },
+        {
+         "k": "T",
+         "x": 62,
+         "y": 84,
+         "s": "r",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "E",
+         "x": 200,
+         "y": 40,
+         "rx": 2.6,
+         "ry": 2.6,
+         "s": "ink",
+         "f": "ink"
+        }
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Herleitung des Kreises (immer so rechnen, nicht auswendig):"
+      },
+      {
+       "t": "code",
+       "lang": "",
+       "s": "v = F₁·e,  e = u − F₂·v\nv = F₁·(u − F₂·v)  →  v·(1 + F₁F₂) = F₁·u"
+      },
+      {
+       "t": "p",
+       "s": "Bei Mitkopplung (`+` statt `−`) steht im Nenner `1 − F₁F₂`."
+      },
+      {
+       "t": "p",
+       "s": "**Klausur-Rezept „von hinten aufrollen“**: Starte bei x und drücke jede Zustandsgröße durch x aus, bis du bei y bist:"
+      },
+      {
+       "t": "code",
+       "lang": "",
+       "s": "x₁ = x₂/(1 + pT₁)        →  x₂ = (1 + pT₁)·x₁\nx₂ = y/(1 + pT₂)         →  y  = (1 + pT₂)(1 + pT₁)·x₁\nFs(p)|OR = x₁/y = 1 / (1 + p(T₁ + T₂) + p²T₁T₂)"
+      },
+      {
+       "t": "p",
+       "s": "Am Ende **ausmultiplizieren und nach Potenzen von p sortieren** – genau diese Form braucht der Koeffizientenvergleich."
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "p",
+       "s": "Strecke: `y → 1/(1 + pT₂) → x₂ → 1/(pT₁) → x₁ = x`. Zusätzlich wird x₁ mit dem Faktor V auf eine Summierstelle vor dem ersten Block zurückgeführt (Gegenkopplung, Minus). Bestimme `Fs(p)|OR = x₁/y` sortiert nach Potenzen von p."
+      }
+     ],
+     "aufgabeMd": "Strecke: `y → 1/(1 + pT₂) → x₂ → 1/(pT₁) → x₁ = x`. Zusätzlich wird x₁ mit dem Faktor V auf eine Summierstelle vor dem ersten Block zurückgeführt (Gegenkopplung, Minus).\nBestimme `Fs(p)|OR = x₁/y` sortiert nach Potenzen von p.",
+     "loesung": [
+      {
+       "t": "code",
+       "lang": "",
+       "s": "x₂ = p·T₁·x₁\n(y − V·x₁) = (1 + pT₂)·x₂ = (1 + pT₂)·pT₁·x₁\ny = (V + pT₁ + p²T₁T₂)·x₁\n\nFs(p)|OR = 1 / (V + pT₁ + p²T₁T₂)"
+      },
+      {
+       "t": "p",
+       "s": "Die innere Rückführung macht aus dem I-Glied ein Verhalten mit endlichem Endwert `1/V`."
+      }
+     ],
+     "loesungMd": "```\nx₂ = p·T₁·x₁\n(y − V·x₁) = (1 + pT₂)·x₂ = (1 + pT₂)·pT₁·x₁\ny = (V + pT₁ + p²T₁T₂)·x₁\n\nFs(p)|OR = 1 / (V + pT₁ + p²T₁T₂)\n```\nDie innere Rückführung macht aus dem I-Glied ein Verhalten mit endlichem Endwert `1/V`.",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "„Geben Sie Fs(p) = x/y in Abhängigkeit der Streckenparameter an“: **H25 A2 F2.1**, **H24 A1 F1.1**, **F24 A1 F1.1**, **H26 A2 F2.1**, **F26 A2 F2.1**."
+      }
+     ],
+     "cards": [],
+     "exams": [
+      "F24",
+      "F26",
+      "H24",
+      "H25",
+      "H26"
+     ]
+    },
+    {
+     "id": "A04",
+     "block": "A",
+     "title": "Differenzialgleichung ↔ Blockschaltbild",
+     "min": 5,
+     "mode": "text",
+     "starter": "",
+     "solutionCode": "",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Aus einer Übertragungsfunktion oder einem BSB die DGL im Zeitbereich angeben – und umgekehrt."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "p",
+       "s": "Übersetzung (Anfangswerte null): `p·x ↔ dx/dt`, `p²·x ↔ d²x/dt²`."
+      },
+      {
+       "t": "p",
+       "s": "Vorgehen BSB → DGL:"
+      },
+      {
+       "t": "ol",
+       "items": [
+        "Pro Block mit Zeitverhalten die Gleichung „Eingang = Nenner · Ausgang“ aufschreiben.",
+        "Jedes `p` durch `d/dt` ersetzen."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Beispiel: Block `x₂ = y/(1 + pT₂)` mit innerer Rückführung `Vₓ·x₂`:"
+      },
+      {
+       "t": "code",
+       "lang": "",
+       "s": "Block:     y − Vₓ·x₂ = (1 + pT₂)·x₂\nLaplace:   y = (1 + Vₓ)·x₂ + pT₂·x₂\nZeit:      y(t) = (1 + Vₓ)·x₂(t) + T₂·dx₂(t)/dt"
+      },
+      {
+       "t": "p",
+       "s": "Umgekehrt DGL → BSB: nach der **höchsten Ableitung** auflösen, dann ist das ein Integrierer:"
+      },
+      {
+       "t": "code",
+       "lang": "",
+       "s": "T₁·dx/dt = y − Kₓ·x   →   x = (y − Kₓ·x)/(pT₁)"
+      },
+      {
+       "t": "p",
+       "s": "Also: Summierstelle (y minus Kₓ·x), dann Block `1/(pT₁)`, Ausgang x, Rückführung über Kₓ."
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "p",
+       "s": "Eine Strecke hat `x/y = 1/(Kₓ + pT₁)` mit Kₓ = 0,5 und T₁ = 5 ms."
+      },
+      {
+       "t": "ol",
+       "items": [
+        "Gib die DGL an.",
+        "Zeichne das BSB als Integrierer mit Rückführung (in Worten).",
+        "Welche Zeitkonstante und welche Verstärkung hat das PT₁-Verhalten?"
+       ]
+      }
+     ],
+     "aufgabeMd": "Eine Strecke hat `x/y = 1/(Kₓ + pT₁)` mit Kₓ = 0,5 und T₁ = 5 ms.\n1. Gib die DGL an.\n2. Zeichne das BSB als Integrierer mit Rückführung (in Worten).\n3. Welche Zeitkonstante und welche Verstärkung hat das PT₁-Verhalten?",
+     "loesung": [
+      {
+       "t": "ol",
+       "items": [
+        "`y(t) = Kₓ·x(t) + T₁·dx(t)/dt`",
+        "y → Summierstelle (+), davon `Kₓ·x` abziehen → Block `1/(pT₁)` → x; von x über Block Kₓ zurück zur Summierstelle (−).",
+        "`x/y = (1/Kₓ) / (1 + p·T₁/Kₓ)`: Verstärkung `1/Kₓ = 2`, Zeitkonstante `T₁/Kₓ = 10 ms`."
+       ]
+      }
+     ],
+     "loesungMd": "1. `y(t) = Kₓ·x(t) + T₁·dx(t)/dt`\n2. y → Summierstelle (+), davon `Kₓ·x` abziehen → Block `1/(pT₁)` → x; von x über Block Kₓ zurück zur Summierstelle (−).\n3. `x/y = (1/Kₓ) / (1 + p·T₁/Kₓ)`: Verstärkung `1/Kₓ = 2`, Zeitkonstante `T₁/Kₓ = 10 ms`.",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "„Geben Sie eine Differenzialgleichung 1. Ordnung an …“: **H25 A1 F1.3**, **F22 A1 F1.1**, **F25 A1 F1.3**, **H26 A1 F1.1**. Diese DGL ist der Startpunkt für die zeitdiskreten Koeffizienten ([E02](#E02))."
+      }
+     ],
+     "cards": [],
+     "exams": [
+      "F22",
+      "F25",
+      "H25",
+      "H26"
+     ]
+    },
+    {
+     "id": "A05",
+     "block": "A",
+     "title": "Zustandsregelung entwerfen",
+     "min": 6,
+     "mode": "text",
+     "starter": "",
+     "solutionCode": "",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Für eine gegebene Strecke das BSB einer Zustandsregelung zeichnen – mit richtigen Namen und Vorzeichen."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "p",
+       "s": "„Rückführung eines vollständigen, zeitlich konstant gewichteten Satzes von Zustandsgrößen“ heißt:"
+      },
+      {
+       "t": "diagram",
+       "id": "RT_A05_zustandsregelung",
+       "alt": "Zustandsregelung für eine Strecke aus zwei PT₁-Gliedern",
+       "w": 492.2,
+       "h": 171,
+       "prims": [
+        {
+         "k": "B",
+         "pts": [
+          28,
+          18,
+          28,
+          18,
+          208,
+          18,
+          208,
+          18
+         ],
+         "s": "line",
+         "d": 1
+        },
+        {
+         "k": "B",
+         "pts": [
+          208,
+          18,
+          208,
+          18,
+          208,
+          163,
+          208,
+          163
+         ],
+         "s": "line",
+         "d": 1
+        },
+        {
+         "k": "B",
+         "pts": [
+          208,
+          163,
+          208,
+          163,
+          28,
+          163,
+          28,
+          163
+         ],
+         "s": "line",
+         "d": 1
+        },
+        {
+         "k": "B",
+         "pts": [
+          28,
+          163,
+          28,
+          163,
+          28,
+          18,
+          28,
+          18
+         ],
+         "s": "line",
+         "d": 1
+        },
+        {
+         "k": "P",
+         "pts": [
+          28,
+          -2,
+          65.53,
+          -2,
+          65.53,
+          18,
+          28,
+          18
+         ],
+         "s": "ink",
+         "f": "surface",
+         "w": 1.2
+        },
+        {
+         "k": "T",
+         "x": 33,
+         "y": 13,
+         "s": "RRG",
+         "a": "l",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "P",
+         "pts": [
+          100,
+          26,
+          132,
+          26,
+          132,
+          54,
+          100,
+          54
+         ],
+         "s": "ink",
+         "f": "surface",
+         "w": 1.5
+        },
+        {
+         "k": "T",
+         "x": 116.0,
+         "y": 44.5,
+         "s": "K",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "P",
+         "pts": [
+          225,
+          19,
+          292.8,
+          19,
+          292.8,
+          61,
+          225,
+          61
+         ],
+         "s": "ink",
+         "f": "surface",
+         "w": 1.5
+        },
+        {
+         "k": "L",
+         "pts": [
+          231.0,
+          40.0,
+          286.8,
+          40.0
+         ],
+         "s": "ink",
+         "w": 1.1
+        },
+        {
+         "k": "T",
+         "x": 258.9,
+         "y": 35.0,
+         "s": "1",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "T",
+         "x": 258.9,
+         "y": 55.0,
+         "s": "1 + pT₂",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "P",
+         "pts": [
+          345,
+          19,
+          412.8,
+          19,
+          412.8,
+          61,
+          345,
+          61
+         ],
+         "s": "ink",
+         "f": "surface",
+         "w": 1.5
+        },
+        {
+         "k": "L",
+         "pts": [
+          351.0,
+          40.0,
+          406.8,
+          40.0
+         ],
+         "s": "ink",
+         "w": 1.1
+        },
+        {
+         "k": "T",
+         "x": 378.9,
+         "y": 35.0,
+         "s": "1",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "T",
+         "x": 378.9,
+         "y": 55.0,
+         "s": "1 + pT₁",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "P",
+         "pts": [
+          150,
+          82,
+          182,
+          82,
+          182,
+          110,
+          150,
+          110
+         ],
+         "s": "ink",
+         "f": "surface",
+         "w": 1.5
+        },
+        {
+         "k": "T",
+         "x": 166.0,
+         "y": 100.5,
+         "s": "K₂",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "P",
+         "pts": [
+          150,
+          127,
+          182,
+          127,
+          182,
+          155,
+          150,
+          155
+         ],
+         "s": "ink",
+         "f": "surface",
+         "w": 1.5
+        },
+        {
+         "k": "T",
+         "x": 166.0,
+         "y": 145.5,
+         "s": "K₁",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "E",
+         "x": 48,
+         "y": 40,
+         "rx": 6,
+         "ry": 6,
+         "s": "ink",
+         "f": "surface",
+         "w": 1.4
+        },
+        {
+         "k": "E",
+         "x": 78,
+         "y": 40,
+         "rx": 6,
+         "ry": 6,
+         "s": "ink",
+         "f": "surface",
+         "w": 1.4
+        },
+        {
+         "k": "L",
+         "pts": [
+          6,
+          40,
+          38.0,
+          40.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          42,
+          40,
+          33.0,
+          43.6,
+          33.0,
+          36.4
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "T",
+         "x": 32.0,
+         "y": 34,
+         "s": "+",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "T",
+         "x": 14,
+         "y": 34,
+         "s": "w",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "L",
+         "pts": [
+          54,
+          40,
+          68.0,
+          40.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          72,
+          40,
+          63.0,
+          43.6,
+          63.0,
+          36.4
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "L",
+         "pts": [
+          84,
+          40,
+          96.0,
+          40.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          100,
+          40.0,
+          91.0,
+          43.6,
+          91.0,
+          36.4
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "L",
+         "pts": [
+          132,
+          40.0,
+          221.0,
+          40.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          225,
+          40.0,
+          216.0,
+          43.6,
+          216.0,
+          36.4
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "T",
+         "x": 214,
+         "y": 34,
+         "s": "y",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "L",
+         "pts": [
+          292.8,
+          40.0,
+          341.0,
+          40.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          345,
+          40.0,
+          336.0,
+          43.6,
+          336.0,
+          36.4
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "T",
+         "x": 330,
+         "y": 34,
+         "s": "x₂",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "L",
+         "pts": [
+          412.8,
+          40.0,
+          478.0,
+          40.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          482,
+          40,
+          473.0,
+          43.6,
+          473.0,
+          36.4
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "T",
+         "x": 462,
+         "y": 34,
+         "s": "x₁ = x",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "L",
+         "pts": [
+          318,
+          40,
+          318,
+          96,
+          186.0,
+          96.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          182,
+          96.0,
+          191.0,
+          92.4,
+          191.0,
+          99.6
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "L",
+         "pts": [
+          150,
+          96.0,
+          78,
+          96,
+          78.0,
+          50.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          78,
+          46,
+          81.6,
+          55.0,
+          74.4,
+          55.0
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "T",
+         "x": 68,
+         "y": 62,
+         "s": "–",
+         "a": "c",
+         "z": 14,
+         "c": "ink"
+        },
+        {
+         "k": "L",
+         "pts": [
+          440,
+          40,
+          440,
+          141,
+          186.0,
+          141.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          182,
+          141.0,
+          191.0,
+          137.4,
+          191.0,
+          144.6
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "L",
+         "pts": [
+          150,
+          141.0,
+          48,
+          141,
+          48.0,
+          50.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          48,
+          46,
+          51.6,
+          55.0,
+          44.4,
+          55.0
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "T",
+         "x": 38,
+         "y": 62,
+         "s": "–",
+         "a": "c",
+         "z": 14,
+         "c": "ink"
+        },
+        {
+         "k": "E",
+         "x": 318,
+         "y": 40,
+         "rx": 2.6,
+         "ry": 2.6,
+         "s": "ink",
+         "f": "ink"
+        },
+        {
+         "k": "E",
+         "x": 440,
+         "y": 40,
+         "rx": 2.6,
+         "ry": 2.6,
+         "s": "ink",
+         "f": "ink"
+        }
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Regeln fürs Zeichnen:"
+      },
+      {
+       "t": "ol",
+       "items": [
+        "**Jede** Zustandsgröße (Ausgang jedes Blocks mit Zeitverhalten) bekommt eine Verzweigung und einen Faktor K₁, K₂, … (Index wie die Zustandsgröße).",
+        "Alle Rückführungen gehen **mit Minus** auf die Summierstelle(n) vor K. w kommt mit Plus.",
+        "Hinter der Summierstelle steht **K**, sein Ausgang ist **y**.",
+        "RRG gestrichelt umrahmen, Namen aus der Aufgabe verwenden (w, K, K₁ …)."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Damit gilt das **Regelgesetz**:"
+      },
+      {
+       "t": "code",
+       "lang": "",
+       "s": "y = K·(w − K₁·x₁ − K₂·x₂ − … − Kₙ·xₙ)"
+      },
+      {
+       "t": "p",
+       "s": "Anzahl Einstellparameter = n + 1 (K und K₁…Kₙ) = Anzahl Eigenschaftsparameter (K_w, T, q₂…qₙ). Deshalb ist das Einschwingverhalten **frei einstellbar** („ausgeglichene Parameterbilanz“)."
+      },
+      {
+       "t": "p",
+       "s": "Nicht messbare Zustandsgrößen? Dann braucht man einen Beobachter ([B05](#B05)) oder darf die Größe nicht verwenden – das steht in der Aufgabe."
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "p",
+       "s": "Strecke dritter Ordnung: `y → 1/(1 + pT₃) → x₃ → 1/(pT₂) → x₂ → 1/(pT₁) → x₁ = x`."
+      },
+      {
+       "t": "ol",
+       "items": [
+        "Wie viele Einstellparameter brauchst du, wie heißen sie?",
+        "Schreibe das Regelgesetz.",
+        "Wie viele Eigenschaftsparameter sind damit frei wählbar?"
+       ]
+      }
+     ],
+     "aufgabeMd": "Strecke dritter Ordnung: `y → 1/(1 + pT₃) → x₃ → 1/(pT₂) → x₂ → 1/(pT₁) → x₁ = x`.\n1. Wie viele Einstellparameter brauchst du, wie heißen sie?\n2. Schreibe das Regelgesetz.\n3. Wie viele Eigenschaftsparameter sind damit frei wählbar?",
+     "loesung": [
+      {
+       "t": "ol",
+       "items": [
+        "Vier: K, K₁, K₂, K₃.",
+        "`y = K·(w − K₁·x₁ − K₂·x₂ − K₃·x₃)`",
+        "Vier: K_w, T, q₂, q₃ – also Endwert, Zeitmaßstab und Form des Einschwingens."
+       ]
+      }
+     ],
+     "loesungMd": "1. Vier: K, K₁, K₂, K₃.\n2. `y = K·(w − K₁·x₁ − K₂·x₂ − K₃·x₃)`\n3. Vier: K_w, T, q₂, q₃ – also Endwert, Zeitmaßstab und Form des Einschwingens.",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "BSB auf dem Lösungsblatt zeichnen: **H25 A2 F2.2**, **H25 A1 F1.1**, **H24 A1 F1.2**, **H23 A1 F1.1**, **F25 A2 F2.1**, **F22 A2 F2.4**."
+      }
+     ],
+     "cards": [],
+     "exams": [
+      "F22",
+      "F25",
+      "H23",
+      "H24",
+      "H25"
+     ]
+    },
+    {
+     "id": "A06",
+     "block": "A",
+     "title": "Führungsübertragungsfunktion Fg(p) aufstellen",
+     "min": 6,
+     "mode": "text",
+     "starter": "",
+     "solutionCode": "",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Fg(p) = x/w eines Zustandsregelsystems in der Normalform `K_w / (1 + …)` angeben."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "p",
+       "s": "Schema (aus jeder Musterlösung):"
+      },
+      {
+       "t": "ol",
+       "items": [
+        "Regelgesetz hinschreiben: `y = K·(w − K₁x₁ − K₂x₂)`.",
+        "**Alle** Zustandsgrößen und y durch x = x₁ ausdrücken (von hinten aufrollen, [A03](#A03)).",
+        "Einsetzen, alles mit x₁ auf eine Seite, nach p sortieren.",
+        "Durch das Absolutglied teilen → Normalform."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Beispiel Strecke aus [A05](#A05):"
+      },
+      {
+       "t": "code",
+       "lang": "",
+       "s": "x₂ = (1 + pT₁)·x₁,   y = (1 + pT₂)(1 + pT₁)·x₁\n\nK·(w − K₁x₁ − K₂(1 + pT₁)x₁) = (1 + p(T₁+T₂) + p²T₁T₂)·x₁\n\nK·w = (1 + KK₁ + KK₂ + p(T₁ + T₂ + KK₂T₁) + p²T₁T₂)·x₁"
+      },
+      {
+       "t": "p",
+       "s": "Normalform (N = 1 + KK₁ + KK₂):"
+      },
+      {
+       "t": "code",
+       "lang": "",
+       "s": "         K/N\nFg(p) = ─────────────────────────────────\n        1 + p·(T₁+T₂+KK₂T₁)/N + p²·T₁T₂/N"
+      },
+      {
+       "t": "p",
+       "s": "Kontrolle: Jede Klammer muss dimensionsrichtig sein (p·Zeit ist dimensionslos)."
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "p",
+       "s": "Strecke `y → 1/(1 + pT₂) → x₂ → 1/(pT₁) → x₁ = x`, Regelgesetz `y = K(w − K₁x₁ − K₂x₂)`. Stelle Fg(p) in Normalform auf."
+      }
+     ],
+     "aufgabeMd": "Strecke `y → 1/(1 + pT₂) → x₂ → 1/(pT₁) → x₁ = x`, Regelgesetz `y = K(w − K₁x₁ − K₂x₂)`. Stelle Fg(p) in Normalform auf.",
+     "loesung": [
+      {
+       "t": "code",
+       "lang": "",
+       "s": "x₂ = pT₁·x₁,   y = (1 + pT₂)·pT₁·x₁\nK·w = (KK₁ + p(T₁ + KK₂T₁) + p²T₁T₂)·x₁\n\n         1/K₁\nFg(p) = ─────────────────────────────────────\n        1 + p·T₁(1 + KK₂)/(KK₁) + p²·T₁T₂/(KK₁)"
+      },
+      {
+       "t": "p",
+       "s": "K_w = 1/K₁: wegen des I-Glieds hängt der Endwert nur von K₁ ab."
+      }
+     ],
+     "loesungMd": "```\nx₂ = pT₁·x₁,   y = (1 + pT₂)·pT₁·x₁\nK·w = (KK₁ + p(T₁ + KK₂T₁) + p²T₁T₂)·x₁\n\n         1/K₁\nFg(p) = ─────────────────────────────────────\n        1 + p·T₁(1 + KK₂)/(KK₁) + p²·T₁T₂/(KK₁)\n```\nK_w = 1/K₁: wegen des I-Glieds hängt der Endwert nur von K₁ ab.",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "**H25 A2 F2.3**, **H24 A1 F1.3**, **H24 A2 F2.9**, **F25 A2 F2.2**, **H26 A2 F2.4**, **F22 A2 F2.8**."
+      }
+     ],
+     "cards": [],
+     "exams": [
+      "F22",
+      "F25",
+      "H24",
+      "H25",
+      "H26"
+     ]
+    },
+    {
+     "id": "A07",
+     "block": "A",
+     "title": "Koeffizientenvergleich und Sollverhalten",
+     "min": 6,
+     "mode": "text",
+     "starter": "",
+     "solutionCode": "",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Die Einstellparameter K, K₁, K₂ aus dem gewünschten Einschwingverhalten berechnen."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "p",
+       "s": "Das gewünschte Verhalten wird als **Sollübertragungsfunktion** vorgegeben (n = Ordnung):"
+      },
+      {
+       "t": "code",
+       "lang": "",
+       "s": "  x  !           1\n  ─ = K_w · ──────────────────────────────\n  w         1 + pT + p²q₂T² + … + pⁿqₙTⁿ"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "**K_w**: Führungsbeiwert im eingeschwungenen Zustand (meist K_w = 1: „übereinstimmende Führungs- und Regelgröße“)",
+        "**T**: Zeitmaßstab, **q₂ … qₙ**: Form (aus der Tabelle der Relationskoeffizienten)"
+       ]
+      },
+      {
+       "t": "table",
+       "rows": [
+        [
+         "Verhalten",
+         "q₂ (n=2)",
+         "q₂, q₃ (n=3)"
+        ],
+        [
+         "kritische Dämpfung (kein Überschwingen)",
+         "0,25",
+         "0,3333 · 0,0370"
+        ],
+        [
+         "Bessel (kaum Überschwingen)",
+         "0,3333",
+         "0,4000 · 0,0667"
+        ],
+        [
+         "Butterworth",
+         "0,5",
+         "0,5 · 0,125"
+        ],
+        [
+         "SÜF (Standard-ÜF)",
+         "0,5",
+         "0,5 · 0,125"
+        ],
+        [
+         "ITAE",
+         "0,5",
+         "0,3786 · 0,1006"
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "s": "**Rezept** (Beispiel aus [A06](#A06), N = 1 + KK₁ + KK₂):"
+      },
+      {
+       "t": "ol",
+       "items": [
+        "Gleichsetzen, Koeffizient für Koeffizient:"
+       ]
+      },
+      {
+       "t": "code",
+       "lang": "",
+       "s": "p²:  q₂T²  = T₁T₂/N\np¹:  T     = (T₁ + T₂ + KK₂T₁)/N\np⁰:  K_w   = K/N"
+      },
+      {
+       "t": "ol",
+       "items": [
+        "**Beim höchsten p anfangen**: daraus N, dann K = K_w·N, dann KK₂ aus T, dann KK₁ = N − 1 − KK₂."
+       ]
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "p",
+       "s": "T₁ = 10 ms, T₂ = 2 ms. Gefordert: K_w = 1, T = 2 ms, q₂ = 0,5. Berechne N, K, K₂, K₁."
+      }
+     ],
+     "aufgabeMd": "T₁ = 10 ms, T₂ = 2 ms. Gefordert: K_w = 1, T = 2 ms, q₂ = 0,5. Berechne N, K, K₂, K₁.",
+     "loesung": [
+      {
+       "t": "code",
+       "lang": "",
+       "s": "N   = T₁T₂/(q₂T²) = 20 ms² / (0,5·4 ms²) = 10\nK   = K_w·N = 10\nKK₂ = (T·N − T₁ − T₂)/T₁ = (20 − 12)/10 = 0,8   →  K₂ = 0,08\nKK₁ = N − 1 − KK₂ = 10 − 1 − 0,8 = 8,2         →  K₁ = 0,82"
+      },
+      {
+       "t": "p",
+       "s": "Probe: K/N = 1 ."
+      }
+     ],
+     "loesungMd": "```\nN   = T₁T₂/(q₂T²) = 20 ms² / (0,5·4 ms²) = 10\nK   = K_w·N = 10\nKK₂ = (T·N − T₁ − T₂)/T₁ = (20 − 12)/10 = 0,8   →  K₂ = 0,08\nKK₁ = N − 1 − KK₂ = 10 − 1 − 0,8 = 8,2         →  K₁ = 0,82\n```\nProbe: K/N = 1 .",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "In jeder Klausur mehrfach, z. B. **H25 A2 F2.3** (q₃ dazu, n = 3), **H24 A1 F1.3**, **H24 A2 F2.9**, **H26 A2 F2.4/2.8**, **F25 A2 F2.8**. Die Tabelle der Relationskoeffizienten gehört auf den Spickzettel."
+      }
+     ],
+     "cards": [],
+     "exams": [
+      "F25",
+      "H24",
+      "H25",
+      "H26"
+     ]
+    },
+    {
+     "id": "A08",
+     "block": "A",
+     "title": "Endwertsatz: wohin läuft x?",
+     "min": 5,
+     "mode": "text",
+     "starter": "",
+     "solutionCode": "",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Den eingeschwungenen Wert von x nach einem Sprung von w oder z ausrechnen."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "p",
+       "s": "Endwertsatz der Laplace-Transformation:"
+      },
+      {
+       "t": "code",
+       "lang": "",
+       "s": "x(t→∞) = lim  p·x(p)       mit Sprung  w(p) = w/p\n         p→0"
+      },
+      {
+       "t": "p",
+       "s": "Für einen Sprung kürzt sich das p, es bleibt: **einfach p = 0 einsetzen**."
+      },
+      {
+       "t": "code",
+       "lang": "",
+       "s": "x(∞) = Fg(0)·w + Fgz(0)·z      (Überlagerungssatz)"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "`Fg(0) = K_w`: deshalb heißt K_w „Führungsbeiwert im stationären Zustand“.",
+        "`Fgz(0) ≠ 0` bedeutet **bleibende Regelabweichung** durch die Störung.",
+        "Voraussetzung: das System ist stabil ([A10](#A10))."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Achtung bei I-Gliedern in der Strecke: Bei p = 0 wird `1/(pT)` unendlich. Immer **erst** Fg(p) vollständig aufstellen und kürzen, **dann** p = 0 setzen."
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "p",
+       "s": "Aus [A07](#A07): K = 10, K₁ = 0,82, K₂ = 0,08. Zwischen x₂ und dem zweiten Block greift die Störung z (mit Minus) an. Die Störübertragungsfunktion ist"
+      },
+      {
+       "t": "code",
+       "lang": "",
+       "s": "Fgz(p) = −( K₂ + (1 + pT₂)/K ) · Fg(p)"
+      },
+      {
+       "t": "p",
+       "s": "Wie groß ist x(∞) für w = 1 und einen Störsprung z = 0,5?"
+      }
+     ],
+     "aufgabeMd": "Aus [A07](#A07): K = 10, K₁ = 0,82, K₂ = 0,08. Zwischen x₂ und dem zweiten Block greift die Störung z (mit Minus) an. Die Störübertragungsfunktion ist\n```\nFgz(p) = −( K₂ + (1 + pT₂)/K ) · Fg(p)\n```\nWie groß ist x(∞) für w = 1 und einen Störsprung z = 0,5?",
+     "loesung": [
+      {
+       "t": "code",
+       "lang": "",
+       "s": "Fg(0)  = K_w = 1\nFgz(0) = −(0,08 + 1/10)·1 = −0,18\nx(∞)   = 1·1 − 0,18·0,5 = 0,91"
+      },
+      {
+       "t": "p",
+       "s": "Die Zustandsregelung ohne I-Anteil hat eine bleibende Regelabweichung von 0,09. Abhilfe: [B03](#B03), [B04](#B04)."
+      }
+     ],
+     "loesungMd": "```\nFg(0)  = K_w = 1\nFgz(0) = −(0,08 + 1/10)·1 = −0,18\nx(∞)   = 1·1 − 0,18·0,5 = 0,91\n```\nDie Zustandsregelung ohne I-Anteil hat eine bleibende Regelabweichung von 0,09. Abhilfe: [B03](#B03), [B04](#B04).",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "„Bestimmen Sie die bleibende Regelabweichung“: **H25 A2 F2.6**, **H24 A2 F2.10**, **H22 A2 F2.3**, **F23 A1 F1.9**, **H26 A2 F2.5**, Stellreserve per Endwertsatz **H24 A2 F2.4**."
+      }
+     ],
+     "cards": [],
+     "exams": [
+      "F23",
+      "H22",
+      "H24",
+      "H25",
+      "H26"
+     ]
+    },
+    {
+     "id": "A09",
+     "block": "A",
+     "title": "Maximale Stellgröße beim Führungssprung",
+     "min": 4,
+     "mode": "text",
+     "starter": "",
+     "solutionCode": "",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "y_max eines Zustandsregelsystems nach einem Sprung von w angeben – ohne Rechnung im Zeitbereich."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "p",
+       "s": "Direkt nach dem Sprung (t = 0⁺) haben alle Zustandsgrößen noch ihren alten Wert, denn Blöcke mit Zeitverhalten können nicht springen. Nur w springt. Also:"
+      },
+      {
+       "t": "code",
+       "lang": "",
+       "s": "y(0⁺) = K·(w(0⁺) − K₁·x₁(0) − K₂·x₂(0) − …)"
+      },
+      {
+       "t": "p",
+       "s": "Aus dem eingeschwungenen Zustand mit x = 0 bei w: 0 → 1:"
+      },
+      {
+       "t": "code",
+       "lang": "",
+       "s": "y_max = K·1 = K"
+      },
+      {
+       "t": "p",
+       "s": "(Gilt, solange danach alle Rückführungen y nur verkleinern – das ist bei gut gedämpften Systemen der Fall.)"
+      },
+      {
+       "t": "p",
+       "s": "Warum wichtig? Das Stellglied hat eine **begrenzte Stellreserve**. Ist y_max größer als die Grenze, geht das Stellglied in **Begrenzung**, das System ist nicht mehr linear ([C01](#C01)). Ein kleineres T (schneller) heißt größeres K, also größeres y_max."
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "ol",
+       "items": [
+        "K = 10 aus [A07](#A07). Wie groß ist y_max für w: 0 → 1?",
+        "Das System war bei w = 0,5 eingeschwungen (K_w = 1, also x₁ = 0,5 und x₂ = x₁ = 0,5, weil das zweite PT₁ die Verstärkung 1 hat). Jetzt springt w auf 1. Wie groß ist y direkt danach?"
+       ]
+      }
+     ],
+     "aufgabeMd": "1. K = 10 aus [A07](#A07). Wie groß ist y_max für w: 0 → 1?\n2. Das System war bei w = 0,5 eingeschwungen (K_w = 1, also x₁ = 0,5 und x₂ = x₁ = 0,5, weil das zweite PT₁ die Verstärkung 1 hat). Jetzt springt w auf 1. Wie groß ist y direkt danach?",
+     "loesung": [
+      {
+       "t": "ol",
+       "items": [
+        "`y_max = K = 10`",
+        "`y(0⁺) = 10·(1 − 0,82·0,5 − 0,08·0,5) = 10·(1 − 0,45) = 5,5`"
+       ]
+      }
+     ],
+     "loesungMd": "1. `y_max = K = 10`\n2. `y(0⁺) = 10·(1 − 0,82·0,5 − 0,08·0,5) = 10·(1 − 0,45) = 5,5`",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "**H25 A1 F1.2** („Berechnen Sie den Zahlenwert der sich maximal einstellenden Stellgröße y_max“), **H25 A1 F1.6/1.7** (zeitdiskret, siehe [E04](#E04))."
+      }
+     ],
+     "cards": [],
+     "exams": [
+      "H25"
+     ]
+    },
+    {
+     "id": "A10",
+     "block": "A",
+     "title": "Stabilität und Pole",
+     "min": 4,
+     "mode": "text",
+     "starter": "",
+     "solutionCode": "",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Aus dem Nenner einer Übertragungsfunktion entscheiden, ob das System stabil ist und wie es einschwingt."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "p",
+       "s": "Pole = Nullstellen des Nennerpolynoms."
+      },
+      {
+       "t": "code",
+       "lang": "",
+       "s": "Re{p₁, p₂, …, pₙ} < 0   →   stabil"
+      },
+      {
+       "t": "table",
+       "rows": [
+        [
+         "Pole",
+         "Einschwingen"
+        ],
+        [
+         "alle reell, negativ",
+         "ohne Schwingung (kriechend bis aperiodisch)"
+        ],
+        [
+         "konjugiert komplex, Re < 0",
+         "gedämpfte Schwingung, Überschwingen"
+        ],
+        [
+         "ein Pol bei 0 (Re = 0)",
+         "grenzstabil („labil“), z. B. reines I-Glied"
+        ],
+        [
+         "ein Re > 0",
+         "instabil"
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Schnelltest 2. Ordnung `1 + a·p + b·p²`: stabil genau dann, wenn **a > 0 und b > 0**. Bei 3. Ordnung `1 + a p + b p² + c p³` zusätzlich **a·b > c** (Hurwitz)."
+      },
+      {
+       "t": "p",
+       "s": "Bei einer Zustandsregelung mit Sollverhalten aus der Tabelle ist Stabilität automatisch gegeben, alle q > 0. Spannend wird es bei Fehlern: falsch angenommene Streckenparameter, Totzeit, zeitdiskret ([E06](#E06))."
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "ol",
+       "items": [
+        "`Fg = 1/(1 + p·4 ms + p²·8 ms²)`: stabil? Schwingt es?",
+        "Für welche K ist `1/(1 + p(T₁ − K·T₂) + p²T₁T₂)` stabil?"
+       ]
+      }
+     ],
+     "aufgabeMd": "1. `Fg = 1/(1 + p·4 ms + p²·8 ms²)`: stabil? Schwingt es?\n2. Für welche K ist `1/(1 + p(T₁ − K·T₂) + p²T₁T₂)` stabil?",
+     "loesung": [
+      {
+       "t": "ol",
+       "items": [
+        "a, b > 0 → stabil. Diskriminante: `a² − 4b = 16 − 32 < 0` → komplexe Pole → gedämpfte Schwingung. (q₂ = b/a² = 0,5 > 0,25 → überschwingt.)",
+        "Stabil für `T₁ − K·T₂ > 0`, also `K < T₁/T₂`."
+       ]
+      }
+     ],
+     "loesungMd": "1. a, b > 0 → stabil. Diskriminante: `a² − 4b = 16 − 32 < 0` → komplexe Pole → gedämpfte Schwingung. (q₂ = b/a² = 0,5 > 0,25 → überschwingt.)\n2. Stabil für `T₁ − K·T₂ > 0`, also `K < T₁/T₂`.",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "**F24 A1 F1.8** (Stabilität des quasikontinuierlichen Systems), Merkregel q₂ > 0,25 → Überschwingen; zeitdiskret **H25 A1 F1.8**."
+      }
+     ],
+     "cards": [],
+     "exams": [
+      "F24",
+      "H25"
+     ]
+    },
+    {
+     "id": "A11",
+     "block": "A",
+     "title": "Blockschaltbild umformen",
+     "min": 5,
+     "mode": "text",
+     "starter": "",
+     "solutionCode": "",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Summierstellen verschieben, um eine Störgröße an den Eingang zu bringen."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "p",
+       "s": "Drei Regeln aus der Übung:"
+      },
+      {
+       "t": "p",
+       "s": "**1. Summierstelle vorverlegen** (gegen die Signalrichtung über einen Block): das verschobene Signal durch den Block teilen."
+      },
+      {
+       "t": "diagram",
+       "id": "RT_A11_vorverlegen",
+       "alt": "Summierstelle vor den Block verlegen",
+       "w": 188,
+       "h": 172,
+       "prims": [
+        {
+         "k": "P",
+         "pts": [
+          40,
+          26,
+          85.6,
+          26,
+          85.6,
+          54,
+          40,
+          54
+         ],
+         "s": "ink",
+         "f": "surface",
+         "w": 1.5
+        },
+        {
+         "k": "T",
+         "x": 62.8,
+         "y": 44.5,
+         "s": "F(p)",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "P",
+         "pts": [
+          80,
+          136,
+          125.6,
+          136,
+          125.6,
+          164,
+          80,
+          164
+         ],
+         "s": "ink",
+         "f": "surface",
+         "w": 1.5
+        },
+        {
+         "k": "T",
+         "x": 102.8,
+         "y": 154.5,
+         "s": "F(p)",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "P",
+         "pts": [
+          60,
+          80,
+          105.6,
+          80,
+          105.6,
+          122,
+          60,
+          122
+         ],
+         "s": "ink",
+         "f": "surface",
+         "w": 1.5
+        },
+        {
+         "k": "L",
+         "pts": [
+          66.0,
+          101.0,
+          99.6,
+          101.0
+         ],
+         "s": "ink",
+         "w": 1.1
+        },
+        {
+         "k": "T",
+         "x": 82.8,
+         "y": 96.0,
+         "s": "1",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "T",
+         "x": 82.8,
+         "y": 116.0,
+         "s": "F(p)",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "E",
+         "x": 130,
+         "y": 40,
+         "rx": 6,
+         "ry": 6,
+         "s": "ink",
+         "f": "surface",
+         "w": 1.4
+        },
+        {
+         "k": "E",
+         "x": 40,
+         "y": 150,
+         "rx": 6,
+         "ry": 6,
+         "s": "ink",
+         "f": "surface",
+         "w": 1.4
+        },
+        {
+         "k": "L",
+         "pts": [
+          6,
+          40,
+          36.0,
+          40.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          40,
+          40.0,
+          31.0,
+          43.6,
+          31.0,
+          36.4
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "T",
+         "x": 14,
+         "y": 34,
+         "s": "y",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "L",
+         "pts": [
+          85.6,
+          40.0,
+          120.0,
+          40.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          124,
+          40,
+          115.0,
+          43.6,
+          115.0,
+          36.4
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "T",
+         "x": 114.0,
+         "y": 34,
+         "s": "+",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "L",
+         "pts": [
+          130,
+          6,
+          130.0,
+          30.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          130,
+          34,
+          126.4,
+          25.0,
+          133.6,
+          25.0
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "T",
+         "x": 140,
+         "y": 31,
+         "s": "–",
+         "a": "c",
+         "z": 14,
+         "c": "ink"
+        },
+        {
+         "k": "T",
+         "x": 140,
+         "y": 14,
+         "s": "z",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "L",
+         "pts": [
+          136,
+          40,
+          176.0,
+          40.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          180,
+          40,
+          171.0,
+          43.6,
+          171.0,
+          36.4
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "T",
+         "x": 170,
+         "y": 34,
+         "s": "x",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "L",
+         "pts": [
+          6,
+          150,
+          30.0,
+          150.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          34,
+          150,
+          25.0,
+          153.6,
+          25.0,
+          146.4
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "T",
+         "x": 24.0,
+         "y": 144,
+         "s": "+",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "T",
+         "x": 14,
+         "y": 144,
+         "s": "y",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "L",
+         "pts": [
+          150,
+          101,
+          109.6,
+          101.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          105.6,
+          101.0,
+          114.6,
+          97.4,
+          114.6,
+          104.6
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "T",
+         "x": 140,
+         "y": 95,
+         "s": "z",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "L",
+         "pts": [
+          60,
+          101.0,
+          40,
+          101,
+          40.0,
+          140.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          40,
+          144,
+          36.4,
+          135.0,
+          43.6,
+          135.0
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "T",
+         "x": 50,
+         "y": 141,
+         "s": "–",
+         "a": "c",
+         "z": 14,
+         "c": "ink"
+        },
+        {
+         "k": "L",
+         "pts": [
+          46,
+          150,
+          76.0,
+          150.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          80,
+          150.0,
+          71.0,
+          153.6,
+          71.0,
+          146.4
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "L",
+         "pts": [
+          125.6,
+          150.0,
+          176.0,
+          150.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          180,
+          150,
+          171.0,
+          153.6,
+          171.0,
+          146.4
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "T",
+         "x": 170,
+         "y": 144,
+         "s": "x",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "T",
+         "x": 10,
+         "y": 75,
+         "s": "≙",
+         "a": "l",
+         "z": 18,
+         "c": "ink"
+        }
+       ]
+      },
+      {
+       "t": "p",
+       "s": "**2. Zwei Summierstellen zusammenfassen**: hintereinander liegende Summierstellen dürfen zu einer verschmolzen werden, Vorzeichen bleiben."
+      },
+      {
+       "t": "p",
+       "s": "**3. Summierstelle über eine Verzweigung** (nach hinten): Das Signal, das abzweigt, enthielt vorher z nicht. Also muss man auf dem Abzweig **z wieder dazurechnen** (mit umgekehrtem Vorzeichen)."
+      },
+      {
+       "t": "p",
+       "s": "Merksatz: Das BSB muss nachher **dieselben Gleichungen** liefern. Im Zweifel beide Varianten als Gleichung aufschreiben und vergleichen."
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "p",
+       "s": "In der Zustandsregelung aus [A05](#A05) greift z (Minus) zwischen x₂ und `1/(1 + pT₁)` an. Verschiebe z schrittweise bis zur Summierstelle vor K. Welches Signal kommt dort an?"
+      }
+     ],
+     "aufgabeMd": "In der Zustandsregelung aus [A05](#A05) greift z (Minus) zwischen x₂ und `1/(1 + pT₁)` an. Verschiebe z schrittweise bis zur Summierstelle vor K. Welches Signal kommt dort an?",
+     "loesung": [
+      {
+       "t": "ol",
+       "items": [
+        "**Über die Verzweigung von x₂ nach vorne** (Regel 3): z wird jetzt vor dem Abzweig abgezogen. Damit K₂ weiter das echte x₂ sieht, kommt in die K₂-Rückführung `+z` dazu.",
+        "**Über den Block `1/(1 + pT₂)`** (Regel 1): Hinter K wird `z·(1 + pT₂)` abgezogen. Die Korrektur in der K₂-Rückführung wird nach K₂ zu `+z·K₂`.",
+        "**Über K** und zusammenfassen (Regel 2): Der Störanteil `z(1 + pT₂)/K` und der Anteil `z·K₂` (der über die Minus-Rückführung wirkt) landen beide mit Minus an der Summierstelle vor K:"
+       ]
+      },
+      {
+       "t": "code",
+       "lang": "",
+       "s": "− z·( (1 + pT₂)/K + K₂ )"
+      },
+      {
+       "t": "p",
+       "s": "Genau diesen Ausdruck findest du in der Störübertragungsfunktion wieder: `Fgz = −((1 + pT₂)/K + K₂)·Fg` ([B01](#B01))."
+      }
+     ],
+     "loesungMd": "1. **Über die Verzweigung von x₂ nach vorne** (Regel 3): z wird jetzt vor dem Abzweig abgezogen. Damit K₂ weiter das echte x₂ sieht, kommt in die K₂-Rückführung `+z` dazu.\n2. **Über den Block `1/(1 + pT₂)`** (Regel 1): Hinter K wird `z·(1 + pT₂)` abgezogen. Die Korrektur in der K₂-Rückführung wird nach K₂ zu `+z·K₂`.\n3. **Über K** und zusammenfassen (Regel 2): Der Störanteil `z(1 + pT₂)/K` und der Anteil `z·K₂` (der über die Minus-Rückführung wirkt) landen beide mit Minus an der Summierstelle vor K:\n```\n− z·( (1 + pT₂)/K + K₂ )\n```\nGenau diesen Ausdruck findest du in der Störübertragungsfunktion wieder: `Fgz = −((1 + pT₂)/K + K₂)·Fg` ([B01](#B01)).",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "„Zeichnen Sie den Teil der Übertragungsstrecke so um, dass …“: **H25 A2 F2.4**. Grundlage für Störgrößenaufschaltung **H25 A2 F2.10**."
+      }
+     ],
+     "cards": [],
+     "exams": [
+      "H25"
+     ]
+    },
+    {
+     "id": "B01",
+     "block": "B",
+     "title": "Störung im Innern: Störübertragungsfunktion",
+     "min": 6,
+     "mode": "text",
+     "starter": "",
+     "solutionCode": "",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Fgz(p) = x/z aufstellen, wenn z mitten in der Strecke angreift, und die bleibende Regelabweichung angeben."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "p",
+       "s": "In RT I griff die Störung am Eingang der Strecke an. In RT II greift sie **im Innern** an (Laststrom im LC-Filter, Lastmoment hinter der Ankerkreis-Dynamik). Rechenweg wie bei Fg, nur mit w = 0:"
+      },
+      {
+       "t": "diagram",
+       "id": "RT_B03_aufschaltung",
+       "alt": "Zustandsregelung mit Störung zwischen den Blöcken (unten: Aufschaltung, siehe B03)",
+       "w": 518.2,
+       "h": 182,
+       "prims": [
+        {
+         "k": "B",
+         "pts": [
+          26,
+          44,
+          26,
+          44,
+          176,
+          44,
+          176,
+          44
+         ],
+         "s": "line",
+         "d": 1
+        },
+        {
+         "k": "B",
+         "pts": [
+          176,
+          44,
+          176,
+          44,
+          176,
+          174,
+          176,
+          174
+         ],
+         "s": "line",
+         "d": 1
+        },
+        {
+         "k": "B",
+         "pts": [
+          176,
+          174,
+          176,
+          174,
+          26,
+          174,
+          26,
+          174
+         ],
+         "s": "line",
+         "d": 1
+        },
+        {
+         "k": "B",
+         "pts": [
+          26,
+          174,
+          26,
+          174,
+          26,
+          44,
+          26,
+          44
+         ],
+         "s": "line",
+         "d": 1
+        },
+        {
+         "k": "P",
+         "pts": [
+          105,
+          66,
+          137,
+          66,
+          137,
+          94,
+          105,
+          94
+         ],
+         "s": "ink",
+         "f": "surface",
+         "w": 1.5
+        },
+        {
+         "k": "T",
+         "x": 121.0,
+         "y": 84.5,
+         "s": "K",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "P",
+         "pts": [
+          215,
+          59,
+          282.8,
+          59,
+          282.8,
+          101,
+          215,
+          101
+         ],
+         "s": "ink",
+         "f": "surface",
+         "w": 1.5
+        },
+        {
+         "k": "L",
+         "pts": [
+          221.0,
+          80.0,
+          276.8,
+          80.0
+         ],
+         "s": "ink",
+         "w": 1.1
+        },
+        {
+         "k": "T",
+         "x": 248.9,
+         "y": 75.0,
+         "s": "1",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "T",
+         "x": 248.9,
+         "y": 95.0,
+         "s": "1 + pT₂",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "P",
+         "pts": [
+          380,
+          59,
+          447.8,
+          59,
+          447.8,
+          101,
+          380,
+          101
+         ],
+         "s": "ink",
+         "f": "surface",
+         "w": 1.5
+        },
+        {
+         "k": "L",
+         "pts": [
+          386.0,
+          80.0,
+          441.8,
+          80.0
+         ],
+         "s": "ink",
+         "w": 1.1
+        },
+        {
+         "k": "T",
+         "x": 413.9,
+         "y": 75.0,
+         "s": "1",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "T",
+         "x": 413.9,
+         "y": 95.0,
+         "s": "1 + pT₁",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "P",
+         "pts": [
+          120,
+          108,
+          152,
+          108,
+          152,
+          136,
+          120,
+          136
+         ],
+         "s": "ink",
+         "f": "surface",
+         "w": 1.5
+        },
+        {
+         "k": "T",
+         "x": 136.0,
+         "y": 126.5,
+         "s": "K₂",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "P",
+         "pts": [
+          120,
+          140,
+          152,
+          140,
+          152,
+          168,
+          120,
+          168
+         ],
+         "s": "ink",
+         "f": "surface",
+         "w": 1.5
+        },
+        {
+         "k": "T",
+         "x": 136.0,
+         "y": 158.5,
+         "s": "K₁",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "P",
+         "pts": [
+          60,
+          0,
+          172,
+          0,
+          172,
+          26,
+          60,
+          26
+         ],
+         "s": "ink",
+         "f": "surface",
+         "w": 1.5
+        },
+        {
+         "k": "T",
+         "x": 116.0,
+         "y": 17.5,
+         "s": "z*·(1/K + K₂)",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "E",
+         "x": 48,
+         "y": 80,
+         "rx": 6,
+         "ry": 6,
+         "s": "ink",
+         "f": "surface",
+         "w": 1.4
+        },
+        {
+         "k": "E",
+         "x": 80,
+         "y": 80,
+         "rx": 6,
+         "ry": 6,
+         "s": "ink",
+         "f": "surface",
+         "w": 1.4
+        },
+        {
+         "k": "E",
+         "x": 355,
+         "y": 80,
+         "rx": 6,
+         "ry": 6,
+         "s": "ink",
+         "f": "surface",
+         "w": 1.4
+        },
+        {
+         "k": "L",
+         "pts": [
+          0,
+          80,
+          38.0,
+          80.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          42,
+          80,
+          33.0,
+          83.6,
+          33.0,
+          76.4
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "T",
+         "x": 32.0,
+         "y": 74,
+         "s": "+",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "T",
+         "x": 6,
+         "y": 74,
+         "s": "w",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "L",
+         "pts": [
+          116.0,
+          26,
+          116.0,
+          40,
+          48,
+          40,
+          48.0,
+          70.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          48,
+          74,
+          44.4,
+          65.0,
+          51.6,
+          65.0
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "T",
+         "x": 60,
+         "y": 70,
+         "s": "+",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "L",
+         "pts": [
+          54,
+          80,
+          70.0,
+          80.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          74,
+          80,
+          65.0,
+          83.6,
+          65.0,
+          76.4
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "L",
+         "pts": [
+          86,
+          80,
+          101.0,
+          80.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          105,
+          80.0,
+          96.0,
+          83.6,
+          96.0,
+          76.4
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "L",
+         "pts": [
+          137,
+          80.0,
+          211.0,
+          80.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          215,
+          80.0,
+          206.0,
+          83.6,
+          206.0,
+          76.4
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "T",
+         "x": 200,
+         "y": 74,
+         "s": "y",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "L",
+         "pts": [
+          282.8,
+          80.0,
+          345.0,
+          80.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          349,
+          80,
+          340.0,
+          83.6,
+          340.0,
+          76.4
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "T",
+         "x": 339.0,
+         "y": 74,
+         "s": "+",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "T",
+         "x": 312,
+         "y": 74,
+         "s": "x₂",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "L",
+         "pts": [
+          355,
+          40,
+          355.0,
+          70.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          355,
+          74,
+          351.4,
+          65.0,
+          358.6,
+          65.0
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "T",
+         "x": 365,
+         "y": 71,
+         "s": "–",
+         "a": "c",
+         "z": 14,
+         "c": "ink"
+        },
+        {
+         "k": "T",
+         "x": 366,
+         "y": 46,
+         "s": "z",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "L",
+         "pts": [
+          361,
+          80,
+          376.0,
+          80.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          380,
+          80.0,
+          371.0,
+          83.6,
+          371.0,
+          76.4
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "L",
+         "pts": [
+          447.8,
+          80.0,
+          501.0,
+          80.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          505,
+          80,
+          496.0,
+          83.6,
+          496.0,
+          76.4
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "T",
+         "x": 488,
+         "y": 74,
+         "s": "x₁ = x",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "L",
+         "pts": [
+          330,
+          80,
+          330,
+          122,
+          156.0,
+          122.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          152,
+          122.0,
+          161.0,
+          118.4,
+          161.0,
+          125.6
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "L",
+         "pts": [
+          120,
+          122.0,
+          80,
+          122,
+          80.0,
+          90.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          80,
+          86,
+          83.6,
+          95.0,
+          76.4,
+          95.0
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "T",
+         "x": 70,
+         "y": 102,
+         "s": "–",
+         "a": "c",
+         "z": 14,
+         "c": "ink"
+        },
+        {
+         "k": "L",
+         "pts": [
+          470,
+          80,
+          470,
+          154,
+          156.0,
+          154.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          152,
+          154.0,
+          161.0,
+          150.4,
+          161.0,
+          157.6
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "L",
+         "pts": [
+          120,
+          154.0,
+          48,
+          154,
+          48.0,
+          90.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          48,
+          86,
+          51.6,
+          95.0,
+          44.4,
+          95.0
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "T",
+         "x": 38,
+         "y": 102,
+         "s": "–",
+         "a": "c",
+         "z": 14,
+         "c": "ink"
+        },
+        {
+         "k": "E",
+         "x": 330,
+         "y": 80,
+         "rx": 2.6,
+         "ry": 2.6,
+         "s": "ink",
+         "f": "ink"
+        },
+        {
+         "k": "E",
+         "x": 470,
+         "y": 80,
+         "rx": 2.6,
+         "ry": 2.6,
+         "s": "ink",
+         "f": "ink"
+        },
+        {
+         "k": "T",
+         "x": 32,
+         "y": 168,
+         "s": "RRG",
+         "a": "l",
+         "z": 12,
+         "c": "line"
+        }
+       ]
+      },
+      {
+       "t": "code",
+       "lang": "",
+       "s": "w = 0:   y = −K(K₁x₁ + K₂x₂)\nx₂ = (1 + pT₁)·x₁ + z           (Block 2 rückwärts)\ny  = (1 + pT₂)·x₂"
+      },
+      {
+       "t": "p",
+       "s": "Einsetzen und sortieren ergibt"
+      },
+      {
+       "t": "code",
+       "lang": "",
+       "s": "Fgz(p) = x/z = −( K₂ + (1 + pT₂)/K ) · Fg(p)"
+      },
+      {
+       "t": "p",
+       "s": "Lesart: **Störung = an den Eingang verschobenes Signal mal Fg** ([A11](#A11))."
+      },
+      {
+       "t": "p",
+       "s": "Bleibende Regelabweichung (Störsprung, [A08](#A08)):"
+      },
+      {
+       "t": "code",
+       "lang": "",
+       "s": "Δx(∞) = Fgz(0)·z = −(K₂ + 1/K)·K_w·z"
+      },
+      {
+       "t": "p",
+       "s": "Sie verschwindet bei einer reinen Zustandsregelung **nicht** – auch nicht für große K, solange K₂ ≠ 0."
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "p",
+       "s": "Strecke `y → 1/(pT₃) → x₃`, dann z abziehen, dann `1/(1 + pT₁) → x₁ = x`. Regelgesetz `y = K(w − K₁x₁ − K₃x₃)`."
+      },
+      {
+       "t": "ol",
+       "items": [
+        "Gib Fgz(p) als Vielfaches von Fg(p) an (Verschiebe-Trick).",
+        "Gibt es eine bleibende Regelabweichung?"
+       ]
+      }
+     ],
+     "aufgabeMd": "Strecke `y → 1/(pT₃) → x₃`, dann z abziehen, dann `1/(1 + pT₁) → x₁ = x`. Regelgesetz `y = K(w − K₁x₁ − K₃x₃)`.\n1. Gib Fgz(p) als Vielfaches von Fg(p) an (Verschiebe-Trick).\n2. Gibt es eine bleibende Regelabweichung?",
+     "loesung": [
+      {
+       "t": "ol",
+       "items": [
+        "z an den Eingang schieben: über die x₃-Verzweigung (`+z·K₃` in der Rückführung), über `1/(pT₃)` (`z·pT₃`), über K (`z·pT₃/K`):"
+       ]
+      },
+      {
+       "t": "code",
+       "lang": "",
+       "s": "Fgz(p) = −( K₃ + pT₃/K ) · Fg(p)"
+      },
+      {
+       "t": "ol",
+       "items": [
+        "`Fgz(0) = −K₃·K_w ≠ 0` → ja, `Δx = −K₃·K_w·z`. Der Anteil über den Integrierer verschwindet, der über K₃ nicht. Abhilfe z. B. Rückführung von `x₃' = x₃ − z` ([B04](#B04))."
+       ]
+      }
+     ],
+     "loesungMd": "1. z an den Eingang schieben: über die x₃-Verzweigung (`+z·K₃` in der Rückführung), über `1/(pT₃)` (`z·pT₃`), über K (`z·pT₃/K`):\n```\nFgz(p) = −( K₃ + pT₃/K ) · Fg(p)\n```\n2. `Fgz(0) = −K₃·K_w ≠ 0` → ja, `Δx = −K₃·K_w·z`. Der Anteil über den Integrierer verschwindet, der über K₃ nicht. Abhilfe z. B. Rückführung von `x₃' = x₃ − z` ([B04](#B04)).",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "**H25 A2 F2.6** (Fgz in der Form `Z(p)/(1 + pT + q₂p²T² + q₃p³T³)` und bleibende Abweichung `= K₃·z`), **H24 A2 F2.10**, **F22 A2 F2.9**, **H22 A2 F2.2**, **F23 A1 F1.8**, **H26 A2 F2.9**."
+      }
+     ],
+     "cards": [],
+     "exams": [
+      "F22",
+      "F23",
+      "H22",
+      "H24",
+      "H25",
+      "H26"
+     ]
+    },
+    {
+     "id": "B02",
+     "block": "B",
+     "title": "Die allgemeine Form: aₘ, aₓ, r, Cₘ, Cₓ",
+     "min": 6,
+     "mode": "text",
+     "starter": "",
+     "solutionCode": "",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Ein Regelsystem in die „aus der Vorlesung bekannte allgemeine Form“ bringen und Fgz direkt hinschreiben."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "p",
+       "s": "Die Strecke wird an der Stelle des Störeingriffs geteilt:"
+      },
+      {
+       "t": "diagram",
+       "id": "RT_B02_allgemein",
+       "alt": "Aufteilung der Strecke gemäß Vorlesung",
+       "w": 413,
+       "h": 171,
+       "prims": [
+        {
+         "k": "P",
+         "pts": [
+          85,
+          29,
+          138.0,
+          29,
+          138.0,
+          71,
+          85,
+          71
+         ],
+         "s": "ink",
+         "f": "surface",
+         "w": 1.5
+        },
+        {
+         "k": "L",
+         "pts": [
+          91.0,
+          50.0,
+          132.0,
+          50.0
+         ],
+         "s": "ink",
+         "w": 1.1
+        },
+        {
+         "k": "T",
+         "x": 111.5,
+         "y": 45.0,
+         "s": "1",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "T",
+         "x": 111.5,
+         "y": 65.0,
+         "s": "aₘ(p)",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "P",
+         "pts": [
+          255,
+          29,
+          308.0,
+          29,
+          308.0,
+          71,
+          255,
+          71
+         ],
+         "s": "ink",
+         "f": "surface",
+         "w": 1.5
+        },
+        {
+         "k": "L",
+         "pts": [
+          261.0,
+          50.0,
+          302.0,
+          50.0
+         ],
+         "s": "ink",
+         "w": 1.1
+        },
+        {
+         "k": "T",
+         "x": 281.5,
+         "y": 45.0,
+         "s": "1",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "T",
+         "x": 281.5,
+         "y": 65.0,
+         "s": "aₓ(p)",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "P",
+         "pts": [
+          185,
+          100,
+          230.6,
+          100,
+          230.6,
+          128,
+          185,
+          128
+         ],
+         "s": "ink",
+         "f": "surface",
+         "w": 1.5
+        },
+        {
+         "k": "T",
+         "x": 207.8,
+         "y": 118.5,
+         "s": "r(p)",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "E",
+         "x": 45,
+         "y": 50,
+         "rx": 6,
+         "ry": 6,
+         "s": "ink",
+         "f": "surface",
+         "w": 1.4
+        },
+        {
+         "k": "E",
+         "x": 215,
+         "y": 50,
+         "rx": 6,
+         "ry": 6,
+         "s": "ink",
+         "f": "surface",
+         "w": 1.4
+        },
+        {
+         "k": "L",
+         "pts": [
+          6,
+          50,
+          35.0,
+          50.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          39,
+          50,
+          30.0,
+          53.6,
+          30.0,
+          46.4
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "T",
+         "x": 29.0,
+         "y": 44,
+         "s": "+",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "T",
+         "x": 14,
+         "y": 44,
+         "s": "y",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "L",
+         "pts": [
+          51,
+          50,
+          81.0,
+          50.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          85,
+          50.0,
+          76.0,
+          53.6,
+          76.0,
+          46.4
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "T",
+         "x": 68,
+         "y": 44,
+         "s": "eₘ",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "L",
+         "pts": [
+          138.0,
+          50.0,
+          205.0,
+          50.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          209,
+          50,
+          200.0,
+          53.6,
+          200.0,
+          46.4
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "T",
+         "x": 199.0,
+         "y": 44,
+         "s": "+",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "T",
+         "x": 180,
+         "y": 44,
+         "s": "m",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "L",
+         "pts": [
+          215,
+          10,
+          215.0,
+          40.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          215,
+          44,
+          211.4,
+          35.0,
+          218.6,
+          35.0
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "T",
+         "x": 225,
+         "y": 41,
+         "s": "–",
+         "a": "c",
+         "z": 14,
+         "c": "ink"
+        },
+        {
+         "k": "T",
+         "x": 226,
+         "y": 16,
+         "s": "z",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "L",
+         "pts": [
+          221,
+          50,
+          251.0,
+          50.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          255,
+          50.0,
+          246.0,
+          53.6,
+          246.0,
+          46.4
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "T",
+         "x": 238,
+         "y": 44,
+         "s": "eₓ",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "L",
+         "pts": [
+          308.0,
+          50.0,
+          401.0,
+          50.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          405,
+          50,
+          396.0,
+          53.6,
+          396.0,
+          46.4
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "T",
+         "x": 395,
+         "y": 44,
+         "s": "x",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "L",
+         "pts": [
+          370,
+          50,
+          370,
+          114,
+          234.6,
+          114.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          230.6,
+          114.0,
+          239.6,
+          110.4,
+          239.6,
+          117.6
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "L",
+         "pts": [
+          185,
+          114.0,
+          45,
+          114,
+          45.0,
+          60.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          45,
+          56,
+          48.6,
+          65.0,
+          41.4,
+          65.0
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "T",
+         "x": 35,
+         "y": 72,
+         "s": "–",
+         "a": "c",
+         "z": 14,
+         "c": "ink"
+        },
+        {
+         "k": "T",
+         "x": 60,
+         "y": 108,
+         "s": "r",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "E",
+         "x": 370,
+         "y": 50,
+         "rx": 2.6,
+         "ry": 2.6,
+         "s": "ink",
+         "f": "ink"
+        },
+        {
+         "k": "T",
+         "x": 6,
+         "y": 160,
+         "s": "aₘ(p), aₓ(p): Nennerpolynome · r(p): Rückkopplung",
+         "a": "l",
+         "z": 10.5,
+         "c": "line"
+        }
+       ]
+      },
+      {
+       "t": "table",
+       "rows": [
+        [
+         "Funktion",
+         "Bedeutung"
+        ],
+        [
+         "`1/aₘ(p) = m/eₘ`",
+         "Block 1: vom Eingang bis zur letzten Zustandsgröße **m vor** dem Störeingriff"
+        ],
+        [
+         "`1/aₓ(p) = x/eₓ`",
+         "Block 2: von **hinter** dem Störeingriff bis x"
+        ],
+        [
+         "`r(p) = r/x`",
+         "Rückkopplung innerhalb der Strecke von x auf den Eingang (oft 0 oder konstant)"
+        ],
+        [
+         "`Cₘ(p)`",
+         "alle Rückführungen des RRG, die an **m und seinen Ableitungen** hängen"
+        ],
+        [
+         "`Cₓ(p)`",
+         "alle Rückführungen des RRG, die an **x und seinen Ableitungen** hängen"
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Damit gilt direkt:"
+      },
+      {
+       "t": "code",
+       "lang": "",
+       "s": "Fgz(p) = x/z = −( Cₘ(p) + aₘ(p)/K ) · Fg(p)"
+      },
+      {
+       "t": "p",
+       "s": "Vorgehen: Alle Zustandsgrößen durch m bzw. x ausdrücken. Was im RRG als `K₂x₂` steht, wird zu einem Polynom in p mal m oder x."
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "p",
+       "s": "H25-Strecke (vereinfacht): `y − Vₓ·x₁ → 1/(pT₃) → x₃` (= m), dann `− z`, dann `1/(Vₓ·V_y + p²T₁T₂) → x₁ = x` mit Zwischengröße `x₂ = pT₁·x₁`. Regelgesetz `y = K(w − K₁x₁ − K₂x₂ − K₃x₃)`. Bestimme aₘ, aₓ, r, Cₘ, Cₓ und Fgz(p)."
+      }
+     ],
+     "aufgabeMd": "H25-Strecke (vereinfacht): `y − Vₓ·x₁ → 1/(pT₃) → x₃` (= m), dann `− z`, dann `1/(Vₓ·V_y + p²T₁T₂) → x₁ = x` mit Zwischengröße `x₂ = pT₁·x₁`. Regelgesetz `y = K(w − K₁x₁ − K₂x₂ − K₃x₃)`.\nBestimme aₘ, aₓ, r, Cₘ, Cₓ und Fgz(p).",
+     "loesung": [
+      {
+       "t": "code",
+       "lang": "",
+       "s": "aₘ(p) = pT₃               (Block 1: 1/(pT₃))\naₓ(p) = VₓV_y + p²T₁T₂     (Block 2)\nr(p)  = Vₓ                 (innere Rückkopplung von x)\nCₘ(p) = K₃                 (nur K₃ hängt an m = x₃)\nCₓ(p) = K₁ + pT₁K₂         (K₁x₁ + K₂·pT₁x₁)\n\nFgz(p) = −( K₃ + pT₃/K ) · Fg(p)"
+      },
+      {
+       "t": "p",
+       "s": "Bleibend: `Fgz(0) = −K₃·K_w`."
+      }
+     ],
+     "loesungMd": "```\naₘ(p) = pT₃               (Block 1: 1/(pT₃))\naₓ(p) = VₓV_y + p²T₁T₂     (Block 2)\nr(p)  = Vₓ                 (innere Rückkopplung von x)\nCₘ(p) = K₃                 (nur K₃ hängt an m = x₃)\nCₓ(p) = K₁ + pT₁K₂         (K₁x₁ + K₂·pT₁x₁)\n\nFgz(p) = −( K₃ + pT₃/K ) · Fg(p)\n```\nBleibend: `Fgz(0) = −K₃·K_w`.",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "**H25 A2 F2.5** („Bestimmen Sie die Funktionen aₘ(p), aₓ(p) und r(p) sowie Cₘ(p) und Cₓ(p)“), dann **F2.6** mit genau der Formel oben."
+      }
+     ],
+     "cards": [],
+     "exams": [
+      "H25"
+     ]
+    },
+    {
+     "id": "B03",
+     "block": "B",
+     "title": "Störgrößenaufschaltung: Maßnahme 1 und 2",
+     "min": 5,
+     "mode": "text",
+     "starter": "",
+     "solutionCode": "",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Eine Aufschaltung der (nachgebildeten) Störgröße entwerfen, die die bleibende oder die ganze Störwirkung beseitigt."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "p",
+       "s": "Idee: Die Störung wirkt wie `−z·(Cₘ(p) + aₘ(p)/K)` am Eingang ([B02](#B02)). Also schalte die **Nachbildung z\\*** (oder z_B) mit **umgekehrtem Vorzeichen** genau dort auf."
+      },
+      {
+       "t": "table",
+       "rows": [
+        [
+         "",
+         "Aufschaltung an der Summierstelle vor K",
+         "Wirkung"
+        ],
+        [
+         "**Maßnahme 1** (stationär)",
+         "`+z*·(Cₘ(0) + aₘ(0)/K)`",
+         "keine **bleibende** Abweichung"
+        ],
+        [
+         "**Maßnahme 2** (dynamisch)",
+         "`+z*·(Cₘ(p) + aₘ(p)/K)`",
+         "Störung **vollständig** eliminiert"
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Beispiel (Bild in [B01](#B01)): Maßnahme 1 `z*·(1/K + K₂)`, Maßnahme 2 `z*·((1 + pT₂)/K + K₂)`."
+      },
+      {
+       "t": "p",
+       "s": "Aufschaltung **am Ausgang des RRG** (hinter K, Signal v): alles mal K:"
+      },
+      {
+       "t": "code",
+       "lang": "",
+       "s": "v = z*·( K·Cₘ(0) + aₘ(0) )       stationär\nv_dyn = z*·( K·Cₘ(p) + aₘ(p) )    dynamisch"
+      },
+      {
+       "t": "p",
+       "s": "Warum wird Maßnahme 2 selten genutzt? Die Polynome enthalten **p**, also **Differenzierer**: Messrauschen wird verstärkt, und schnelle Ableitungen sind kaum realisierbar."
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "p",
+       "s": "Aus [B02](#B02): `Cₘ = K₃`, `aₘ = pT₃`. Gib die Aufschaltung v am Ausgang des RRG an, die die bleibende Abweichung vermeidet, und v_dyn, die z vollständig eliminiert."
+      }
+     ],
+     "aufgabeMd": "Aus [B02](#B02): `Cₘ = K₃`, `aₘ = pT₃`. Gib die Aufschaltung v am Ausgang des RRG an, die die bleibende Abweichung vermeidet, und v_dyn, die z vollständig eliminiert.",
+     "loesung": [
+      {
+       "t": "code",
+       "lang": "",
+       "s": "v     = z_B·( K·K₃ + 0 ) = K·K₃·z_B\nv_dyn = z_B·( K·K₃ + pT₃ )"
+      },
+      {
+       "t": "p",
+       "s": "v_dyn braucht die Ableitung von z_B – deshalb in der Praxis meist nur v."
+      }
+     ],
+     "loesungMd": "```\nv     = z_B·( K·K₃ + 0 ) = K·K₃·z_B\nv_dyn = z_B·( K·K₃ + pT₃ )\n```\nv_dyn braucht die Ableitung von z_B – deshalb in der Praxis meist nur v.",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "**H25 A2 F2.10** (v und v_dyn, „Warum … selten angewendet?“), **F22 A2 F2.12**, **H26 A2 F2.9**, **H22 A2 F2.10** (Einfluss eines Begrenzers auf die Aufschaltung)."
+      }
+     ],
+     "cards": [],
+     "exams": [
+      "F22",
+      "H22",
+      "H25",
+      "H26"
+     ]
+    },
+    {
+     "id": "B04",
+     "block": "B",
+     "title": "Bypass-Integrierer und Rückführung hinter der Störung",
+     "min": 5,
+     "mode": "text",
+     "starter": "",
+     "solutionCode": "",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Zwei weitere Wege gegen bleibende Regelabweichung kennen und begründen, wann sie funktionieren."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "p",
+       "s": "**Bypass-Integrierer** (überlagerte I-Regelschleife): Die Regeldifferenz `w − x` wird über `1/(pT_By)` integriert und zusätzlich auf die Summierstelle vor K gegeben. Solange `w ≠ x`, läuft der Integrierer weiter – also ist im stationären Zustand **x = w**, egal welche Störung oder Parameterabweichung."
+      },
+      {
+       "t": "ul",
+       "items": [
+        "Vorteil: robust, braucht keine Nachbildung von z.",
+        "Nachteil: Ordnung steigt um 1; T_By beeinflusst das Einschwingen nur in engem Spielraum; Gefahr von **Wind-up** bei Begrenzung ([C01](#C01))."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "**Rückführung hinter der Störgröße**: Statt der Zustandsgröße m wird `m' = m − z` zurückgeführt (gemessen hinter dem Eingriff). Dann wird in Fgz aus `Cₘ + aₘ/K` nur noch `aₘ/K`:"
+      },
+      {
+       "t": "code",
+       "lang": "",
+       "s": "Fgz,res(p) = −( aₘ(p)/K ) · Fg(p)"
+      },
+      {
+       "t": "p",
+       "s": "Die bleibende Abweichung verschwindet genau dann, wenn **aₘ(0) = 0**, also wenn **Block 1 integrierendes Verhalten** hat (`1/(pT)`). Praktisch realisierbar nur, wenn `m − z` **messbar** ist (z. B. Kondensatorstrom statt Drosselstrom beim LC-Filter)."
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "ol",
+       "items": [
+        "Block 1 ist `1/(pT₃)`. Hilft die Rückführung von `x₃' = x₃ − z`?",
+        "Block 1 ist `1/(1 + pT₂)`. Hilft die Rückführung von `x₂ − z`?"
+       ]
+      }
+     ],
+     "aufgabeMd": "1. Block 1 ist `1/(pT₃)`. Hilft die Rückführung von `x₃' = x₃ − z`?\n2. Block 1 ist `1/(1 + pT₂)`. Hilft die Rückführung von `x₂ − z`?",
+     "loesung": [
+      {
+       "t": "ol",
+       "items": [
+        "Ja: `aₘ = pT₃`, `aₘ(0) = 0` → `Fgz,res(0) = 0`, keine bleibende Abweichung.",
+        "Nein: `aₘ(0) = 1` → `Fgz,res(0) = −K_w/K ≠ 0`. Die Abweichung wird nur kleiner (K₂ fällt weg)."
+       ]
+      }
+     ],
+     "loesungMd": "1. Ja: `aₘ = pT₃`, `aₘ(0) = 0` → `Fgz,res(0) = 0`, keine bleibende Abweichung.\n2. Nein: `aₘ(0) = 1` → `Fgz,res(0) = −K_w/K ≠ 0`. Die Abweichung wird nur kleiner (K₂ fällt weg).",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "**H25 A2 F2.7** („Lässt sich durch die Rückführung von x₃' = x₃ − z … vermeiden? Praktisch realisierbar?“), **H24 A2 F2.12**, Bypass-I-Regler **F23 A1 F1.10/1.11**, **H24 A2 F2.11**."
+      }
+     ],
+     "cards": [],
+     "exams": [
+      "F23",
+      "H24",
+      "H25"
+     ]
+    },
+    {
+     "id": "B05",
+     "block": "B",
+     "title": "Störgrößenbeobachter",
+     "min": 7,
+     "mode": "text",
+     "starter": "",
+     "solutionCode": "",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Einen Störgrößenbeobachter in allgemeiner Form zeichnen und T_I, g₁, g₂ … per Koeffizientenvergleich bestimmen."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "p",
+       "s": "Zwei Wege, z nachzubilden: **Methode 1** die Entstehung von z nachrechnen (schnell, aber nur bei genauer Kenntnis), **Methode 2** z aus seiner **Wirkung** auf die Strecke schätzen: der Beobachter."
+      },
+      {
+       "t": "p",
+       "s": "Voraussetzung: z greift **am Eingang** der beobachteten Teilstrecke an. Diese hat `x/e = 1/a(p)` mit `a(p) = a₁ + a₂p + … + aₙ₊₁pⁿ`."
+      },
+      {
+       "t": "diagram",
+       "id": "RT_B05_beobachter",
+       "alt": "Störgrößenbeobachter für eine Teilstrecke 1. Ordnung",
+       "w": 378,
+       "h": 274,
+       "prims": [
+        {
+         "k": "P",
+         "pts": [
+          120,
+          19,
+          195.2,
+          19,
+          195.2,
+          61,
+          120,
+          61
+         ],
+         "s": "ink",
+         "f": "surface",
+         "w": 1.5
+        },
+        {
+         "k": "L",
+         "pts": [
+          126.0,
+          40.0,
+          189.2,
+          40.0
+         ],
+         "s": "ink",
+         "w": 1.1
+        },
+        {
+         "k": "T",
+         "x": 157.6,
+         "y": 35.0,
+         "s": "1",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "T",
+         "x": 157.6,
+         "y": 55.0,
+         "s": "a₁ + a₂p",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "P",
+         "pts": [
+          195,
+          189,
+          233.2,
+          189,
+          233.2,
+          231,
+          195,
+          231
+         ],
+         "s": "ink",
+         "f": "surface",
+         "w": 1.5
+        },
+        {
+         "k": "L",
+         "pts": [
+          201.0,
+          210.0,
+          227.2,
+          210.0
+         ],
+         "s": "ink",
+         "w": 1.1
+        },
+        {
+         "k": "T",
+         "x": 214.1,
+         "y": 205.0,
+         "s": "1",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "T",
+         "x": 214.1,
+         "y": 225.0,
+         "s": "pTₘ",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "P",
+         "pts": [
+          210,
+          111,
+          242,
+          111,
+          242,
+          139,
+          210,
+          139
+         ],
+         "s": "ink",
+         "f": "surface",
+         "w": 1.5
+        },
+        {
+         "k": "T",
+         "x": 226.0,
+         "y": 129.5,
+         "s": "g₁",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "P",
+         "pts": [
+          110,
+          149,
+          155.6,
+          149,
+          155.6,
+          191,
+          110,
+          191
+         ],
+         "s": "ink",
+         "f": "surface",
+         "w": 1.5
+        },
+        {
+         "k": "L",
+         "pts": [
+          116.0,
+          170.0,
+          149.6,
+          170.0
+         ],
+         "s": "ink",
+         "w": 1.1
+        },
+        {
+         "k": "T",
+         "x": 132.8,
+         "y": 165.0,
+         "s": "1",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "T",
+         "x": 132.8,
+         "y": 185.0,
+         "s": "pT_I",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "P",
+         "pts": [
+          220,
+          238,
+          252,
+          238,
+          252,
+          266,
+          220,
+          266
+         ],
+         "s": "ink",
+         "f": "surface",
+         "w": 1.5
+        },
+        {
+         "k": "T",
+         "x": 236.0,
+         "y": 256.5,
+         "s": "a₁",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "E",
+         "x": 70,
+         "y": 40,
+         "rx": 6,
+         "ry": 6,
+         "s": "ink",
+         "f": "surface",
+         "w": 1.4
+        },
+        {
+         "k": "E",
+         "x": 80,
+         "y": 210,
+         "rx": 6,
+         "ry": 6,
+         "s": "ink",
+         "f": "surface",
+         "w": 1.4
+        },
+        {
+         "k": "E",
+         "x": 160,
+         "y": 210,
+         "rx": 6,
+         "ry": 6,
+         "s": "ink",
+         "f": "surface",
+         "w": 1.4
+        },
+        {
+         "k": "E",
+         "x": 330,
+         "y": 125,
+         "rx": 6,
+         "ry": 6,
+         "s": "ink",
+         "f": "surface",
+         "w": 1.4
+        },
+        {
+         "k": "L",
+         "pts": [
+          6,
+          40,
+          60.0,
+          40.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          64,
+          40,
+          55.0,
+          43.6,
+          55.0,
+          36.4
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "T",
+         "x": 54.0,
+         "y": 34,
+         "s": "+",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "T",
+         "x": 12,
+         "y": 34,
+         "s": "e",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "L",
+         "pts": [
+          70,
+          6,
+          70.0,
+          30.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          70,
+          34,
+          66.4,
+          25.0,
+          73.6,
+          25.0
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "T",
+         "x": 80,
+         "y": 31,
+         "s": "–",
+         "a": "c",
+         "z": 14,
+         "c": "ink"
+        },
+        {
+         "k": "T",
+         "x": 80,
+         "y": 12,
+         "s": "z",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "L",
+         "pts": [
+          76,
+          40,
+          116.0,
+          40.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          120,
+          40.0,
+          111.0,
+          43.6,
+          111.0,
+          36.4
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "L",
+         "pts": [
+          195.2,
+          40.0,
+          366.0,
+          40.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          370,
+          40,
+          361.0,
+          43.6,
+          361.0,
+          36.4
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "T",
+         "x": 360,
+         "y": 34,
+         "s": "x",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "L",
+         "pts": [
+          30,
+          40,
+          30,
+          210,
+          70.0,
+          210.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          74,
+          210,
+          65.0,
+          213.6,
+          65.0,
+          206.4
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "T",
+         "x": 64.0,
+         "y": 204,
+         "s": "+",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "L",
+         "pts": [
+          86,
+          210,
+          150.0,
+          210.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          154,
+          210,
+          145.0,
+          213.6,
+          145.0,
+          206.4
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "L",
+         "pts": [
+          166,
+          210,
+          191.0,
+          210.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          195,
+          210.0,
+          186.0,
+          213.6,
+          186.0,
+          206.4
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "L",
+         "pts": [
+          233.2,
+          210.0,
+          366.0,
+          210.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          370,
+          210,
+          361.0,
+          213.6,
+          361.0,
+          206.4
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "T",
+         "x": 358,
+         "y": 204,
+         "s": "x_B",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "L",
+         "pts": [
+          330,
+          40,
+          330.0,
+          115.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          330,
+          119,
+          326.4,
+          110.0,
+          333.6,
+          110.0
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "T",
+         "x": 320,
+         "y": 112,
+         "s": "–",
+         "a": "c",
+         "z": 14,
+         "c": "ink"
+        },
+        {
+         "k": "L",
+         "pts": [
+          330,
+          210,
+          330.0,
+          135.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          330,
+          131,
+          333.6,
+          140.0,
+          326.4,
+          140.0
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "T",
+         "x": 320,
+         "y": 146,
+         "s": "+",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "L",
+         "pts": [
+          324,
+          125,
+          246.0,
+          125.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          242,
+          125.0,
+          251.0,
+          121.4,
+          251.0,
+          128.6
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "T",
+         "x": 268,
+         "y": 118,
+         "s": "x_B − x",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "L",
+         "pts": [
+          210,
+          125.0,
+          160,
+          125,
+          160.0,
+          200.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          160,
+          204,
+          156.4,
+          195.0,
+          163.6,
+          195.0
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "T",
+         "x": 170,
+         "y": 201,
+         "s": "–",
+         "a": "c",
+         "z": 14,
+         "c": "ink"
+        },
+        {
+         "k": "L",
+         "pts": [
+          290,
+          125,
+          290,
+          170,
+          159.6,
+          170.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          155.6,
+          170.0,
+          164.6,
+          166.4,
+          164.6,
+          173.6
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "L",
+         "pts": [
+          110,
+          170.0,
+          80,
+          170,
+          80.0,
+          200.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          80,
+          204,
+          76.4,
+          195.0,
+          83.6,
+          195.0
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "T",
+         "x": 90,
+         "y": 201,
+         "s": "–",
+         "a": "c",
+         "z": 14,
+         "c": "ink"
+        },
+        {
+         "k": "L",
+         "pts": [
+          80,
+          170,
+          10.0,
+          170.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          6,
+          170,
+          15.0,
+          166.4,
+          15.0,
+          173.6
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "T",
+         "x": 18,
+         "y": 164,
+         "s": "z_B",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "L",
+         "pts": [
+          330,
+          210,
+          330,
+          252,
+          256.0,
+          252.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          252,
+          252.0,
+          261.0,
+          248.4,
+          261.0,
+          255.6
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "L",
+         "pts": [
+          220,
+          252.0,
+          160,
+          252,
+          160.0,
+          220.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          160,
+          216,
+          163.6,
+          225.0,
+          156.4,
+          225.0
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "T",
+         "x": 150,
+         "y": 232,
+         "s": "–",
+         "a": "c",
+         "z": 14,
+         "c": "ink"
+        },
+        {
+         "k": "E",
+         "x": 30,
+         "y": 40,
+         "rx": 2.6,
+         "ry": 2.6,
+         "s": "ink",
+         "f": "ink"
+        },
+        {
+         "k": "E",
+         "x": 330,
+         "y": 40,
+         "rx": 2.6,
+         "ry": 2.6,
+         "s": "ink",
+         "f": "ink"
+        },
+        {
+         "k": "E",
+         "x": 330,
+         "y": 210,
+         "rx": 2.6,
+         "ry": 2.6,
+         "s": "ink",
+         "f": "ink"
+        },
+        {
+         "k": "E",
+         "x": 290,
+         "y": 125,
+         "rx": 2.6,
+         "ry": 2.6,
+         "s": "ink",
+         "f": "ink"
+        },
+        {
+         "k": "E",
+         "x": 80,
+         "y": 170,
+         "rx": 2.6,
+         "ry": 2.6,
+         "s": "ink",
+         "f": "ink"
+        }
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Aufbau (allgemeine Form):"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "Modell der Teilstrecke aus n Integrierern `1/(pTₘ)` mit Rückführungen `a₁, a₂/Tₘ, …, aₙ/Tₘⁿ⁻¹` – mit **`Tₘ = ⁿ√aₙ₊₁`**.",
+        "Fehler `x_B − x` geht über `g₁, g₂/Tₘ, …, gₙ/Tₘⁿ⁻¹` vor die Integrierer (Minus).",
+        "Und über den **Beobachterintegrierer `1/(pT_I)`** an die Stelle, wo z angreift. Sein Ausgang ist **z_B**."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Ergebnis (gilt immer, egal wie a(p) aussieht):"
+      },
+      {
+       "t": "code",
+       "lang": "",
+       "s": "z_B         1\n───  =  ────────────────────────     g(p) = g₁ + g₂p + … + gₙpⁿ⁻¹\n z      1 + pT_I·( a(p) + g(p) )"
+      },
+      {
+       "t": "p",
+       "s": "Gleichsetzen mit `1/(1 + pT_B + q₂B p²T_B² + …)`. Der Beobachter ist ein Rechenmodell, also darf **T_B kleiner** als die Streckenzeitkonstanten sein."
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "p",
+       "s": "Teilstrecke `x/e = 1/(1 + pT₁)`, T₁ = 10 ms. Gefordert: `z_B/z = 1/(1 + pT_B + 0,5·p²T_B²)` mit T_B = 1 ms."
+      },
+      {
+       "t": "ol",
+       "items": [
+        "Tₘ = ?",
+        "Bestimme T_I und g₁."
+       ]
+      }
+     ],
+     "aufgabeMd": "Teilstrecke `x/e = 1/(1 + pT₁)`, T₁ = 10 ms. Gefordert: `z_B/z = 1/(1 + pT_B + 0,5·p²T_B²)` mit T_B = 1 ms.\n1. Tₘ = ?\n2. Bestimme T_I und g₁.",
+     "loesung": [
+      {
+       "t": "ol",
+       "items": [
+        "`a(p) = 1 + pT₁`, n = 1, `a₁ = 1`, `a₂ = T₁` → `Tₘ = T₁ = 10 ms`."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "2."
+      },
+      {
+       "t": "code",
+       "lang": "",
+       "s": "z_B/z = 1 / (1 + pT_I(1 + g₁) + p²T_I T₁)\n\np²:  T_I·T₁ = 0,5·T_B²     →  T_I = 0,5·1 ms²/10 ms = 0,05 ms\np¹:  T_I(1 + g₁) = T_B     →  g₁ = T_B/T_I − 1 = 20 − 1 = 19"
+      }
+     ],
+     "loesungMd": "1. `a(p) = 1 + pT₁`, n = 1, `a₁ = 1`, `a₂ = T₁` → `Tₘ = T₁ = 10 ms`.\n2.\n```\nz_B/z = 1 / (1 + pT_I(1 + g₁) + p²T_I T₁)\n\np²:  T_I·T₁ = 0,5·T_B²     →  T_I = 0,5·1 ms²/10 ms = 0,05 ms\np¹:  T_I(1 + g₁) = T_B     →  g₁ = T_B/T_I − 1 = 20 − 1 = 19\n```",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "**H25 A2 F2.8/2.9** (Beobachter zeichnen, Tₘ angeben, z_B/z berechnen), **F24 A2 F2.8/2.9**, **F26 A2 F2.8/2.9/2.10**, **F22 A2 F2.11**, **H22 A2 F2.9**, zeitdiskret **H23 A1 F1.11**."
+      }
+     ],
+     "cards": [],
+     "exams": [
+      "F22",
+      "F24",
+      "F26",
+      "H22",
+      "H23",
+      "H25"
+     ]
+    },
+    {
+     "id": "B06",
+     "block": "B",
+     "title": "Parameterschwankungen als Störgröße",
+     "min": 5,
+     "mode": "text",
+     "starter": "",
+     "solutionCode": "",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Einen falsch angenommenen Streckenparameter als zusätzliche Störgröße darstellen."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "p",
+       "s": "Der Regler wird mit **angenommenen** Werten V_y#, T₂# entworfen, die Strecke hat in Wahrheit V_y, T₂. Trick: Schreibe den echten Block als angenommenen Block **plus Fehlerterm** und fasse den Fehler als Störung auf."
+      },
+      {
+       "t": "p",
+       "s": "Beispiel PT₁-Block `x₂ = (y − V_y·x₁)/(pT₂)` (aufgelöst: `pT₂·x₂ = y − V_y·x₁`):"
+      },
+      {
+       "t": "code",
+       "lang": "",
+       "s": "pT₂#·x₂ = y − V_y#·x₁ − [ (V_y − V_y#)·x₁ + p(T₂ − T₂#)·x₂ ]\n                         └────── z₁ ──────┘ └───── z₂ ─────┘"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "`z₁ = (V_y − V_y#)·x₁`, `z₂ = (T₂ − T₂#)·dx₂/dt`, zusammen `z = z₁ + z₂`.",
+        "Das System mit den **angenommenen** Parametern ist exakt das entworfene. Alles Fremde steckt in z.",
+        "Damit funktionieren die bekannten Werkzeuge: Fgz ([B01](#B01)), Beobachter für z ([B05](#B05)), Aufschaltung ([B03](#B03))."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Folge: Ein Beobachter + Aufschaltung kompensiert auch **Parameterfehler** – solange der Beobachter selbst mit den angenommenen Parametern rechnet."
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "p",
+       "s": "Der Block `x = y/(Kₓ + pT₁)` wird mit Kₓ# = 0,5 ausgelegt, tatsächlich ist Kₓ = 0,6. Schreibe die Strecke als angenommene Strecke mit Störung z und gib z an. Wie wirkt z stationär, wenn x = 1?"
+      }
+     ],
+     "aufgabeMd": "Der Block `x = y/(Kₓ + pT₁)` wird mit Kₓ# = 0,5 ausgelegt, tatsächlich ist Kₓ = 0,6. Schreibe die Strecke als angenommene Strecke mit Störung z und gib z an. Wie wirkt z stationär, wenn x = 1?",
+     "loesung": [
+      {
+       "t": "code",
+       "lang": "",
+       "s": "pT₁·x = y − Kₓ·x = y − Kₓ#·x − (Kₓ − Kₓ#)·x\nz = (Kₓ − Kₓ#)·x = 0,1·x"
+      },
+      {
+       "t": "p",
+       "s": "Bei x = 1 wirkt eine konstante Störung z = 0,1 am Eingang des Blocks – ohne Gegenmaßnahme entsteht eine bleibende Abweichung."
+      }
+     ],
+     "loesungMd": "```\npT₁·x = y − Kₓ·x = y − Kₓ#·x − (Kₓ − Kₓ#)·x\nz = (Kₓ − Kₓ#)·x = 0,1·x\n```\nBei x = 1 wirkt eine konstante Störung z = 0,1 am Eingang des Blocks – ohne Gegenmaßnahme entsteht eine bleibende Abweichung.",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "**H25 A2 F2.4** („Zeichnen Sie … so um, dass die Parameterschwankungen von V_y und T₂ als Störgrößen z₁ und z₂ … dargestellt werden“), **H23 A1 F1.10** (betriebspunktabhängiger Parameter), **F22 A2 F2.10** (modifizierte Störgröße z')."
+      }
+     ],
+     "cards": [],
+     "exams": [
+      "F22",
+      "H23",
+      "H25"
+     ]
+    },
+    {
+     "id": "C01",
+     "block": "C",
+     "title": "Begrenzung, Wind-up, Anti-Wind-up",
+     "min": 5,
+     "mode": "text",
+     "starter": "",
+     "solutionCode": "",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Erklären, wann ein Regelsystem den linearen Bereich verlässt, und was beim Integrierer dann schiefgeht."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "p",
+       "s": "Reale Stellglieder haben eine **begrenzte Stellreserve** (max. Spannung, Druck, Drehzahl). Überschreitet das RRG diese Grenze, ist das System **nicht mehr linear**: Übertragungsfunktionen gelten nicht mehr, nur noch Simulation."
+      },
+      {
+       "t": "p",
+       "s": "Wichtige nichtlineare Blöcke: **Begrenzer**, **Multiplizierer**, **Dividierer**, **Zweipunktglied** (Relais), Hystereseglied."
+      },
+      {
+       "t": "p",
+       "s": "**Wind-up-Effekt** (bei I-Anteil: PI-Regler, Bypass-Integrierer):"
+      },
+      {
+       "t": "ol",
+       "items": [
+        "Großer Sollwertsprung → y will größer sein als die Grenze → Stellglied in Begrenzung.",
+        "Die Regeldifferenz bleibt lange groß, der **Integrierer integriert weiter auf** („wickelt sich auf“).",
+        "Wenn x den Sollwert erreicht, ist der Integrierer viel zu groß → **Überschwingen**, das er erst wieder „abwickeln“ muss."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "**Anti-Wind-up**: Den Integrierer anhalten bzw. zurückführen, solange das Stellglied in Begrenzung ist (z. B. Differenz `y_soll − y_begrenzt` auf den Integrierer zurückkoppeln)."
+      },
+      {
+       "t": "p",
+       "s": "Prüfen, ob linear bleibt: y_max ([A09](#A09)) mit der Stellreserve vergleichen."
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "p",
+       "s": "Ein Zustandsregler mit Bypass-Integrierer hat K = 10, das Stellglied begrenzt auf ±5. Der Sollwert springt von 0 auf 1."
+      },
+      {
+       "t": "ol",
+       "items": [
+        "Ist das System linear?",
+        "Was beobachtest du an x und am Bypass-Integrierer?"
+       ]
+      }
+     ],
+     "aufgabeMd": "Ein Zustandsregler mit Bypass-Integrierer hat K = 10, das Stellglied begrenzt auf ±5. Der Sollwert springt von 0 auf 1.\n1. Ist das System linear?\n2. Was beobachtest du an x und am Bypass-Integrierer?",
+     "loesung": [
+      {
+       "t": "ol",
+       "items": [
+        "Nein: `y(0⁺) = K = 10 > 5` → Begrenzung.",
+        "x steigt langsamer als geplant (nur y = 5 wirkt). Der Bypass-Integrierer integriert in dieser Zeit `w − x > 0` weiter auf. Wenn das Stellglied die Begrenzung verlässt, ist sein Wert zu groß → x schwingt über, bis der Integrierer wieder abgebaut ist. Abhilfe: Anti-Wind-up."
+       ]
+      }
+     ],
+     "loesungMd": "1. Nein: `y(0⁺) = K = 10 > 5` → Begrenzung.\n2. x steigt langsamer als geplant (nur y = 5 wirkt). Der Bypass-Integrierer integriert in dieser Zeit `w − x > 0` weiter auf. Wenn das Stellglied die Begrenzung verlässt, ist sein Wert zu groß → x schwingt über, bis der Integrierer wieder abgebaut ist. Abhilfe: Anti-Wind-up.",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "**H24 A2 F2.11** (Bypass-I-Regelschleife mit Begrenzung), **H22 A2 F2.10** (Einfluss des Begrenzungsglieds), **H22 A2 F2.11/2.12** (zeitliche Verläufe)."
+      }
+     ],
+     "cards": [],
+     "exams": [
+      "H22",
+      "H24"
+     ]
+    },
+    {
+     "id": "C02",
+     "block": "C",
+     "title": "Zweipunktregler: Stabilität",
+     "min": 7,
+     "mode": "text",
+     "starter": "",
+     "solutionCode": "",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Mit den Kriterien aus der Vorlesung entscheiden, ob ein Zweipunktregelsystem stabil ist."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "diagram",
+       "id": "RT_C02_zweipunkt",
+       "alt": "Struktur eines Zweipunktregelsystems",
+       "w": 373,
+       "h": 121,
+       "prims": [
+        {
+         "k": "P",
+         "pts": [
+          85,
+          19,
+          182.4,
+          19,
+          182.4,
+          61,
+          85,
+          61
+         ],
+         "s": "ink",
+         "f": "surface",
+         "w": 1.5
+        },
+        {
+         "k": "L",
+         "pts": [
+          91.0,
+          40.0,
+          176.4,
+          40.0
+         ],
+         "s": "ink",
+         "w": 1.1
+        },
+        {
+         "k": "T",
+         "x": 133.7,
+         "y": 35.0,
+         "s": "y₁ / y₂",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "T",
+         "x": 133.7,
+         "y": 55.0,
+         "s": "(Zweipunkt)",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "P",
+         "pts": [
+          215,
+          19,
+          260.6,
+          19,
+          260.6,
+          61,
+          215,
+          61
+         ],
+         "s": "ink",
+         "f": "surface",
+         "w": 1.5
+        },
+        {
+         "k": "L",
+         "pts": [
+          221.0,
+          40.0,
+          254.6,
+          40.0
+         ],
+         "s": "ink",
+         "w": 1.1
+        },
+        {
+         "k": "T",
+         "x": 237.8,
+         "y": 35.0,
+         "s": "b(p)",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "T",
+         "x": 237.8,
+         "y": 55.0,
+         "s": "a(p)",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "E",
+         "x": 45,
+         "y": 40,
+         "rx": 6,
+         "ry": 6,
+         "s": "ink",
+         "f": "surface",
+         "w": 1.4
+        },
+        {
+         "k": "L",
+         "pts": [
+          6,
+          40,
+          35.0,
+          40.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          39,
+          40,
+          30.0,
+          43.6,
+          30.0,
+          36.4
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "T",
+         "x": 29.0,
+         "y": 34,
+         "s": "+",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "T",
+         "x": 14,
+         "y": 34,
+         "s": "w",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "L",
+         "pts": [
+          51,
+          40,
+          81.0,
+          40.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          85,
+          40.0,
+          76.0,
+          43.6,
+          76.0,
+          36.4
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "T",
+         "x": 66,
+         "y": 34,
+         "s": "e",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "L",
+         "pts": [
+          182.4,
+          40.0,
+          211.0,
+          40.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          215,
+          40.0,
+          206.0,
+          43.6,
+          206.0,
+          36.4
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "T",
+         "x": 200,
+         "y": 34,
+         "s": "y",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "L",
+         "pts": [
+          260.6,
+          40.0,
+          361.0,
+          40.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          365,
+          40,
+          356.0,
+          43.6,
+          356.0,
+          36.4
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "T",
+         "x": 355,
+         "y": 34,
+         "s": "x",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "L",
+         "pts": [
+          330,
+          40,
+          330,
+          90,
+          45,
+          90,
+          45.0,
+          50.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          45,
+          46,
+          48.6,
+          55.0,
+          41.4,
+          55.0
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "T",
+         "x": 35,
+         "y": 62,
+         "s": "–",
+         "a": "c",
+         "z": 14,
+         "c": "ink"
+        },
+        {
+         "k": "E",
+         "x": 330,
+         "y": 40,
+         "rx": 2.6,
+         "ry": 2.6,
+         "s": "ink",
+         "f": "ink"
+        },
+        {
+         "k": "T",
+         "x": 140,
+         "y": 110,
+         "s": "e > 0 → y = y₁ (oben),  e < 0 → y = y₂ (unten)",
+         "a": "c",
+         "z": 11,
+         "c": "line"
+        }
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Nur x wird erfasst, das Stellglied kennt nur y₁ und y₂ (verlustarm in der Leistungselektronik). Stabilität nach Ljapunow: P-Regler mit **k → ∞** betrachten. Strecke:"
+      },
+      {
+       "t": "code",
+       "lang": "",
+       "s": "Fs(p) = b(p)/a(p) = (b₁ + b₂p + … + bₘ₊₁pᵐ) / (a₁ + a₂p + … + aₙ₊₁pⁿ)\nd₀ = bₘ₊₁/aₙ₊₁        d₁ = (bₘ − d₀·aₙ)/aₙ₊₁"
+      },
+      {
+       "t": "p",
+       "s": "**K.-o.-Kriterien**: `n − m ≥ 3` → nie stabil. Eine Nullstelle von b(p) mit Re > 0 → nie stabil."
+      },
+      {
+       "t": "table",
+       "rows": [
+        [
+         "Kriterium",
+         "anwendbar wenn",
+         "stabil wenn"
+        ],
+        [
+         "1",
+         "alle Nullstellen von b(p) mit Re < 0, oder b(p) = 1",
+         "n−m = 1: `d₀ > 0`; n−m = 2: `d₀ > 0` und `d₁ < 0`"
+        ],
+        [
+         "2",
+         "eine Nullstelle mit Re = 0 (rein imaginär)",
+         "Ortskurve Fs(jω): für ω > 0 untere, für ω < 0 obere Halbebene"
+        ],
+        [
+         "3",
+         "eine Nullstelle genau bei p = 0",
+         "es gibt ein q (−∞ < q < ∞), sodass `(1 + q·jω)·Fs(jω)` für alle ω keinen negativen Realteil hat"
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Fast immer in der Klausur: **Kriterium 1**."
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "ol",
+       "items": [
+        "`Fs(p) = (1 + pT₂) / (1 + Vₓ + p(T₂ + VₓT₃) + p²T₂T₃)`. Stabil?",
+        "`Fs(p) = 1 / (1 + Vₓ + p(T₂ + VₓT₃) + p²T₂T₃)`. Stabil?"
+       ]
+      }
+     ],
+     "aufgabeMd": "1. `Fs(p) = (1 + pT₂) / (1 + Vₓ + p(T₂ + VₓT₃) + p²T₂T₃)`. Stabil?\n2. `Fs(p) = 1 / (1 + Vₓ + p(T₂ + VₓT₃) + p²T₂T₃)`. Stabil?",
+     "loesung": [
+      {
+       "t": "ol",
+       "items": [
+        "Nullstelle `p = −1/T₂` (Re < 0) → Kriterium 1. m = 1, n = 2, n − m = 1: `d₀ = b₂/a₃ = T₂/(T₂T₃) = 1/T₃ > 0` → **stabil**.",
+        "b(p) = 1 → Kriterium 1, m = 0, n − m = 2. Es gibt kein b₀, also bₘ = 0:"
+       ]
+      },
+      {
+       "t": "code",
+       "lang": "",
+       "s": "d₀ = b₁/a₃ = 1/(T₂T₃) > 0\nd₁ = (0 − d₀·a₂)/a₃ = −(T₂ + VₓT₃)/(T₂T₃)² < 0"
+      },
+      {
+       "t": "p",
+       "s": "→ **stabil** (beide Bedingungen erfüllt). Aber n − m = 2 → nicht unmittelbar einschwingend ([C03](#C03))."
+      }
+     ],
+     "loesungMd": "1. Nullstelle `p = −1/T₂` (Re < 0) → Kriterium 1. m = 1, n = 2, n − m = 1:\n   `d₀ = b₂/a₃ = T₂/(T₂T₃) = 1/T₃ > 0` → **stabil**.\n2. b(p) = 1 → Kriterium 1, m = 0, n − m = 2. Es gibt kein b₀, also bₘ = 0:\n```\nd₀ = b₁/a₃ = 1/(T₂T₃) > 0\nd₁ = (0 − d₀·a₂)/a₃ = −(T₂ + VₓT₃)/(T₂T₃)² < 0\n```\n   → **stabil** (beide Bedingungen erfüllt). Aber n − m = 2 → nicht unmittelbar einschwingend ([C03](#C03)).",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "**F24 A2 F2.3**, **H24 A2 F2.3** und **F2.5**, **F26 A2 F2.2/2.11**, **H26 A2 F2.2**, **F22 A2 F2.3**."
+      }
+     ],
+     "cards": [],
+     "exams": [
+      "F22",
+      "F24",
+      "F26",
+      "H24",
+      "H26"
+     ]
+    },
+    {
+     "id": "C03",
+     "block": "C",
+     "title": "Unmittelbares Einschwingen und Stellreserve",
+     "min": 5,
+     "mode": "text",
+     "starter": "",
+     "solutionCode": "",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Prüfen, ob ein Zweipunktregelsystem „unmittelbar einschwingt“, und die nötige Stellreserve berechnen."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "p",
+       "s": "**Unmittelbar einschwingend** = der Sollwert wird schnellstmöglich erreicht (Stellglied bleibt in einer Stellung, bis x = w, dann Gleiten). Bedingungen:"
+      },
+      {
+       "t": "code",
+       "lang": "",
+       "s": "n − m = 1     und     bₘ₊₁/aₙ₊₁ > 0     und     ausreichende Stellreserve"
+      },
+      {
+       "t": "p",
+       "s": "(die höchsten Koeffizienten von Zähler und Nenner haben dasselbe Vorzeichen)."
+      },
+      {
+       "t": "p",
+       "s": "**Stellreserve**: Damit x den Wert w überhaupt halten kann, muss es eine konstante Stellgröße geben, die x = w ergibt – und sie muss zwischen y₂ und y₁ liegen. Endwertsatz:"
+      },
+      {
+       "t": "code",
+       "lang": "",
+       "s": "x_stat = Fs(0)·y_stell   →   y_stell = w / Fs(0)"
+      },
+      {
+       "t": "p",
+       "s": "Anwendung: Ein unmittelbar einschwingender **unterlagerter** Zweipunktregler (z. B. für den Kondensatorstrom i_C) ist praktisch sofort eingeschwungen. Für den überlagerten Regler ist er dann einfach ein Block „x_innen = w_innen“, das vereinfacht den Entwurf stark."
+      },
+      {
+       "t": "p",
+       "s": "Grenzen: Ohne Hysterese würde unendlich schnell geschaltet. Real: Hysterese/Verzögerung → Schwankungsbreite um w (mit Bypass-Integrierer im Mittel null), **variable Schaltfrequenz** (schwer zu filtern, hörbar)."
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "p",
+       "s": "`Fs3(p) = (1 + pT₂) / (1 + Vₓ + p(T₂ + VₓT₃) + p²T₂T₃)`, Vₓ = 0,5. Sollwert w₃ = 3."
+      },
+      {
+       "t": "ol",
+       "items": [
+        "Unmittelbar einschwingend?",
+        "Welche Stellgröße braucht man mindestens?"
+       ]
+      }
+     ],
+     "aufgabeMd": "`Fs3(p) = (1 + pT₂) / (1 + Vₓ + p(T₂ + VₓT₃) + p²T₂T₃)`, Vₓ = 0,5. Sollwert w₃ = 3.\n1. Unmittelbar einschwingend?\n2. Welche Stellgröße braucht man mindestens?",
+     "loesung": [
+      {
+       "t": "ol",
+       "items": [
+        "n − m = 2 − 1 = 1 und `b₂/a₃ = T₂/(T₂T₃) = 1/T₃ > 0` → ja (bei genügend Stellreserve).",
+        "`Fs3(0) = 1/(1 + Vₓ)` → `y_stell = 3·(1 + 0,5) = 4,5`. Das Stellglied muss also mindestens 4,5 liefern können."
+       ]
+      }
+     ],
+     "loesungMd": "1. n − m = 2 − 1 = 1 und `b₂/a₃ = T₂/(T₂T₃) = 1/T₃ > 0` → ja (bei genügend Stellreserve).\n2. `Fs3(0) = 1/(1 + Vₓ)` → `y_stell = 3·(1 + 0,5) = 4,5`. Das Stellglied muss also mindestens 4,5 liefern können.",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "**H24 A2 F2.3/2.4** (Stellreserve = 4,5), **F26 A2 F2.3**, **H26 A2 F2.2/2.3**, **F24 A2 F2.3/2.4**, asymmetrische Hysterese **H24 A2 F2.6**, unterlagerter ZP-Regler **F22 A2 F2.3**."
+      }
+     ],
+     "cards": [],
+     "exams": [
+      "F22",
+      "F24",
+      "F26",
+      "H24",
+      "H26"
+     ]
+    },
+    {
+     "id": "D01",
+     "block": "D",
+     "title": "OP-Grundschaltungen und ihr Blockschaltbild",
+     "min": 6,
+     "mode": "text",
+     "starter": "",
+     "solutionCode": "",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Für jedes BSB-Element die passende Operationsverstärkerschaltung wählen – mit Vorzeichen."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "p",
+       "s": "Idealer OP, Gegenkopplung auf den **invertierenden** Eingang: Der Minus-Eingang ist virtuelle Masse, also **Minuszeichen** bei allen invertierenden Schaltungen."
+      },
+      {
+       "t": "table",
+       "rows": [
+        [
+         "Schaltung",
+         "Beschaltung",
+         "BSB"
+        ],
+        [
+         "invertierender Verstärker",
+         "R₁ in, R₂ Rückkopplung",
+         "`u_q = −(R₂/R₁)·u_e`"
+        ],
+        [
+         "Summierer (invertierend)",
+         "R₁…Rₙ in, R_g Rückk.",
+         "`u_q = −Σ (R_g/Rᵢ)·u_eᵢ`"
+        ],
+        [
+         "Integrator",
+         "R in, C Rückk.",
+         "`u_q = −u_e/(pRC)`"
+        ],
+        [
+         "PI-Glied",
+         "R₁ in, R₂ + C in Reihe Rückk.",
+         "`u_q = −(R₂/R₁ + 1/(pR₁C))·u_e`"
+        ],
+        [
+         "PT₁-Glied",
+         "R₁ in, R₂ ∥ C Rückk.",
+         "`u_q = −(R₂/R₁)/(1 + pR₂C)·u_e`"
+        ],
+        [
+         "gewichteter Differenzverstärker",
+         "R₃/R₄ am −, R₁/R₂ am +",
+         "`u_q = R₂(R₃+R₄)/(R₃(R₁+R₂))·u_e1 − (R₄/R₃)·u_e2`"
+        ],
+        [
+         "Hystereseglied (nicht invertierend)",
+         "R_e in an +, R_m Rückk.",
+         "Schwellen `u_e↓ = −(R_e/R_m)U₊`, `u_e↑ = (R_e/R_m)U₋`"
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Vorzeichen-Strategie für ganze Schaltungen:"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "Jede invertierende Stufe dreht das Vorzeichen. **Gerade** Anzahl → positiv.",
+        "Ein Minus aus der Schaltung kann eine Minus-Summierstelle ersetzen: Summierer mit einem Eingang, der schon negativ ist.",
+        "Zur Not am Ende ein **Inverter** (R₂ = R₁)."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Bauteile: OPs TL081/TL082/TL084, LM358; Komparatoren LM311, LM339 (für Zweipunktregler)."
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "p",
+       "s": "Welche OP-Schaltung realisiert `x₂ = y/(1 + pT₂)` und welches Vorzeichen hat ihr Ausgang? Wie bekommst du +x₂?"
+      }
+     ],
+     "aufgabeMd": "Welche OP-Schaltung realisiert `x₂ = y/(1 + pT₂)` und welches Vorzeichen hat ihr Ausgang? Wie bekommst du +x₂?",
+     "loesung": [
+      {
+       "t": "p",
+       "s": "PT₁-Glied: Eingangswiderstand R₁, Rückkopplung R₂ parallel C mit `R₂/R₁ = 1` und `R₂C = T₂`. Der Ausgang ist `−x₂`. Für +x₂ eine invertierende Stufe mit R₂ = R₁ nachschalten – oder −x₂ direkt in eine folgende invertierende Stufe geben, die das Vorzeichen wieder umdreht."
+      }
+     ],
+     "loesungMd": "PT₁-Glied: Eingangswiderstand R₁, Rückkopplung R₂ parallel C mit `R₂/R₁ = 1` und `R₂C = T₂`. Der Ausgang ist `−x₂`. Für +x₂ eine invertierende Stufe mit R₂ = R₁ nachschalten – oder −x₂ direkt in eine folgende invertierende Stufe geben, die das Vorzeichen wieder umdreht.",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "In fast jeder Klausur: **H25 A2 F2.11**, **H24 A2 F2.7**, **F24 A2 F2.12**, **F23 A1 F1.13**, **F22 A2 F2.13**, **H22 A1 F1.10**, **F26 A1 F1.10**, **H26 A1 F1.10** („Bauteilwerte müssen nicht berechnet werden“)."
+      }
+     ],
+     "cards": [],
+     "exams": [
+      "F22",
+      "F23",
+      "F24",
+      "F26",
+      "H22",
+      "H24",
+      "H25",
+      "H26"
+     ]
+    },
+    {
+     "id": "D02",
+     "block": "D",
+     "title": "Strecke mit OPs nachbilden",
+     "min": 6,
+     "mode": "text",
+     "starter": "",
+     "solutionCode": "",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Ein ganzes BSB in eine OP-Schaltung übersetzen, die x vorzeichenrichtig ausgibt."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "p",
+       "s": "Rezept:"
+      },
+      {
+       "t": "ol",
+       "items": [
+        "BSB in **Integrierer + Summierstellen + Faktoren** zerlegen ([A04](#A04)). Jeder Integrierer mit seiner Summierstelle wird **ein** OP: Summier-Integrator (mehrere Eingangswiderstände, C in der Rückkopplung).",
+        "Ein PT₁ mit Rückführung auf sich selbst = Integrator + Widerstand parallel zu C.",
+        "Vorzeichen Stufe für Stufe notieren (−, +, −, …). Wo ein Signal mit dem falschen Vorzeichen gebraucht wird: das Vorzeichen der vorigen Stufe nutzen oder einen Inverter einsetzen.",
+        "Rückführungen (z. B. Vₓ·x) als **zusätzlichen Eingangswiderstand** am Summierknoten einer früheren Stufe; die Größe des Widerstands stellt den Faktor ein."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Beispiel `x₃ = (y − Vₓ·x₁)/(pT₃)`, `x₁ = x₃/(pT₁)`:"
+      },
+      {
+       "t": "code",
+       "lang": "",
+       "s": "OP1  Summier-Integrator, Eingänge y (R_a) und −x₁ (R_b), C₁:\n     u₁ = −( y/(pR_aC₁) + (−x₁)/(pR_bC₁) ) = −(y − Vₓx₁)/(pT₃) = −x₃\n     mit R_aC₁ = T₃ und R_bC₁ = T₃/Vₓ\nOP2  Integrator, Eingang u₁ = −x₃, RC₂ = T₁:\n     u₂ = −(−x₃)/(pT₁) = +x₁      ← Regelgröße, vorzeichenrichtig\nOP3  Inverter (R = R):  u₃ = −x₁  → zurück an den Eingang R_b von OP1"
+      },
+      {
+       "t": "p",
+       "s": "Kontrolle: Am Ende jede Stufe als Gleichung aufschreiben und mit dem BSB vergleichen."
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "p",
+       "s": "Bilde `x = y/(1 + pT)` mit genau **einem** OP nach. Welches Vorzeichen hat der Ausgang, und was tust du, wenn +x gefordert ist, aber kein weiterer OP erlaubt ist?"
+      }
+     ],
+     "aufgabeMd": "Bilde `x = y/(1 + pT)` mit genau **einem** OP nach. Welches Vorzeichen hat der Ausgang, und was tust du, wenn +x gefordert ist, aber kein weiterer OP erlaubt ist?",
+     "loesung": [
+      {
+       "t": "p",
+       "s": "Invertierendes PT₁: R₁ in, R₂ ∥ C, `R₂ = R₁`, `R₂C = T`. Ausgang `−x`. Ohne weiteren OP: das Eingangssignal **−y** verwenden (falls verfügbar), denn `−(−y)/(1 + pT) = +x`. Sonst braucht man einen Inverter."
+      }
+     ],
+     "loesungMd": "Invertierendes PT₁: R₁ in, R₂ ∥ C, `R₂ = R₁`, `R₂C = T`. Ausgang `−x`. Ohne weiteren OP: das Eingangssignal **−y** verwenden (falls verfügbar), denn `−(−y)/(1 + pT) = +x`. Sonst braucht man einen Inverter.",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "„Skizzieren Sie eine Operationsverstärkerschaltung, welche das Verhalten der … Regelstrecke signalelektronisch nachbildet und die Regelgröße vorzeichenrichtig ausgibt“: **H25 A2 F2.11**, **H26 A1 F1.10**, **F26 A1 F1.10**."
+      }
+     ],
+     "cards": [],
+     "exams": [
+      "F26",
+      "H25",
+      "H26"
+     ]
+    },
+    {
+     "id": "E01",
+     "block": "E",
+     "title": "Abtastung, S&H und quasi-kontinuierlicher Entwurf",
+     "min": 5,
+     "mode": "text",
+     "starter": "",
+     "solutionCode": "",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Wissen, was ein digitales RRG anders macht, und wann man es einfach wie ein analoges auslegen darf."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "p",
+       "s": "Ein digitales RRG (µC, FPGA) arbeitet **zeitdiskret**: alle T_A (Abtastzeit) wird x abgetastet (**Abtasteinheit A**), y berechnet und über ein **Sample & Hold (S&H)** als Treppenfunktion ausgegeben. Die Wertdiskretisierung (AD-Wandler) wird vernachlässigt."
+      },
+      {
+       "t": "table",
+       "rows": [
+        [
+         "",
+         "analog",
+         "digital"
+        ],
+        [
+         "Realisierung",
+         "OP-Schaltungen",
+         "µC, FPGA"
+        ],
+        [
+         "Einstellparameter",
+         "Hardware (R, C)",
+         "Software"
+        ],
+        [
+         "Arbeitsweise",
+         "wert- und zeitkontinuierlich",
+         "wert- und zeitdiskret"
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "s": "**Quasi-kontinuierlicher Entwurf**: Die Einstellparameter wie im analogen Fall berechnen und einfach übernehmen. Zulässig nur, wenn"
+      },
+      {
+       "t": "code",
+       "lang": "",
+       "s": "T_A < T_min/10       (T_min = kleinste Zeitkonstante des Regelsystems)"
+      },
+      {
+       "t": "p",
+       "s": "Bei thermischen und mechanischen Strecken meist kein Problem, bei unterlagerten **Stromregelungen** oft schon."
+      },
+      {
+       "t": "p",
+       "s": "**z-Transformation**: `z = e^(pT_A)`. Eine Multiplikation mit `z⁻¹` heißt **ein Abtastschritt Verzögerung**. Endwert: p = 0 ↔ **z = 1**."
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "p",
+       "s": "Das kontinuierliche Regelsystem hat T = 1 ms, die Strecke hat T₁ = 0,36 ms und T₂ = 1,5 ms. Ist ein quasi-kontinuierlicher Entwurf mit T_A = 250 µs zulässig? Wie groß darf T_A höchstens sein?"
+      }
+     ],
+     "aufgabeMd": "Das kontinuierliche Regelsystem hat T = 1 ms, die Strecke hat T₁ = 0,36 ms und T₂ = 1,5 ms. Ist ein quasi-kontinuierlicher Entwurf mit T_A = 250 µs zulässig? Wie groß darf T_A höchstens sein?",
+     "loesung": [
+      {
+       "t": "p",
+       "s": "Kleinste Zeitkonstante: 0,36 ms → `T_A < 36 µs`. Mit 250 µs ist die Voraussetzung **nicht** erfüllt; man muss zeitdiskret entwerfen ([E04](#E04), [E05](#E05))."
+      }
+     ],
+     "loesungMd": "Kleinste Zeitkonstante: 0,36 ms → `T_A < 36 µs`. Mit 250 µs ist die Voraussetzung **nicht** erfüllt; man muss zeitdiskret entwerfen ([E04](#E04), [E05](#E05)).",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "**H24 A1 F1.3** („Die Voraussetzung ist hier nicht erfüllt …“), **F26 A1 F1.8**, **H22 A1 F1.2/1.3** (maximale Abtastzeit), **F22 A1 F1.9**, **H23 A1 F1.3**, **F24 A1 F1.7**, **F25 A1 F1.2**."
+      }
+     ],
+     "cards": [],
+     "exams": [
+      "F22",
+      "F24",
+      "F25",
+      "F26",
+      "H22",
+      "H23",
+      "H24"
+     ]
+    },
+    {
+     "id": "E02",
+     "block": "E",
+     "title": "Differenzengleichung und Koeffizienten k_y, k_μν",
+     "min": 7,
+     "mode": "text",
+     "starter": "",
+     "solutionCode": "",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Für eine Strecke die Differenzengleichungen aufstellen und die Koeffizienten aus Sprung- und Anfangswertantworten berechnen."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "p",
+       "s": "Das zeitdiskrete Modell = S&H + Strecke + Abtaster. Es trifft die echten Werte **exakt** zu den Abtastzeitpunkten:"
+      },
+      {
+       "t": "code",
+       "lang": "",
+       "s": "x₁(k) = k_y1·y(k−1) + k₁₁·x₁(k−1) + k₂₁·x₂(k−1) + …\nx₂(k) = k_y2·y(k−1) + k₁₂·x₁(k−1) + k₂₂·x₂(k−1) + …"
+      },
+      {
+       "t": "p",
+       "s": "Index: **k_μν** = Wirkung von x_μ (alt) auf x_ν (neu)."
+      },
+      {
+       "t": "p",
+       "s": "Bestimmung:"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "**k_yν** = x_ν(T_A) bei **Sprung y = 1**, alle Anfangswerte 0.",
+        "**k_μν** = x_ν(T_A) bei **y = 0** und **x_μ(0) = 1**, alle anderen 0."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Die zwei Standardfälle (auf den Spickzettel!):"
+      },
+      {
+       "t": "table",
+       "rows": [
+        [
+         "Block",
+         "k_y",
+         "k (sich selbst)"
+        ],
+        [
+         "PT₁: `x = V·y/(1 + pT)`",
+         "`V·(1 − e^(−T_A/T))`",
+         "`e^(−T_A/T)`"
+        ],
+        [
+         "I: `x = y/(pT)`",
+         "`T_A/T`",
+         "`1`"
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Achtung bei `x/y = 1/(Kₓ + pT₁)`: das ist PT₁ mit `V = 1/Kₓ` und `T = T₁/Kₓ`."
+      },
+      {
+       "t": "p",
+       "s": "z-Transformation: `x₁(z) = z⁻¹·(k_y1·y(z) + k₁₁·x₁(z))` →"
+      },
+      {
+       "t": "code",
+       "lang": "",
+       "s": "Fs(z) = x₁/y = k_y1 / (z − k₁₁)"
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "p",
+       "s": "`x/y = 1/(Kₓ + pT₁)` mit Kₓ = 0,5, T₁ = 5 ms, T_A = 1 ms. Bestimme k_y1 und k₁₁ (2 Nachkommastellen) und Fs(z)."
+      }
+     ],
+     "aufgabeMd": "`x/y = 1/(Kₓ + pT₁)` mit Kₓ = 0,5, T₁ = 5 ms, T_A = 1 ms. Bestimme k_y1 und k₁₁ (2 Nachkommastellen) und Fs(z).",
+     "loesung": [
+      {
+       "t": "p",
+       "s": "PT₁ mit V = 2, T = T₁/Kₓ = 10 ms:"
+      },
+      {
+       "t": "code",
+       "lang": "",
+       "s": "k₁₁ = e^(−1/10) = 0,90\nk_y1 = 2·(1 − 0,905) = 0,19\nFs(z) = 0,19/(z − 0,90)"
+      }
+     ],
+     "loesungMd": "PT₁ mit V = 2, T = T₁/Kₓ = 10 ms:\n```\nk₁₁ = e^(−1/10) = 0,90\nk_y1 = 2·(1 − 0,905) = 0,19\nFs(z) = 0,19/(z − 0,90)\n```",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "In **jeder** Aufgabe 1: **H25 A1 F1.3**, **H24 A1 F1.5**, **F25 A1 F1.4/1.5**, **F24 A1 F1.2/1.3**, **F23 A1 F1.2/1.3**, **H26 A1 F1.2/1.3**, **F26 A1 F1.2/1.3** (fehlende Koeffizienten), **F22 A1 F1.2/1.3**."
+      }
+     ],
+     "cards": [],
+     "exams": [
+      "F22",
+      "F23",
+      "F24",
+      "F25",
+      "F26",
+      "H24",
+      "H25",
+      "H26"
+     ]
+    },
+    {
+     "id": "E03",
+     "block": "E",
+     "title": "Zeitdiskrete Strecke 2. Ordnung",
+     "min": 7,
+     "mode": "text",
+     "starter": "",
+     "solutionCode": "",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Für eine Strecke 2. Ordnung alle sechs Koeffizienten, das BSB mit z⁻¹ und Fs(z) angeben."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "diagram",
+       "id": "RT_E03_strecke_z",
+       "alt": "Allgemeines BSB einer zeitdiskreten Strecke 2. Ordnung",
+       "w": 408,
+       "h": 201,
+       "prims": [
+        {
+         "k": "P",
+         "pts": [
+          50,
+          66,
+          95.6,
+          66,
+          95.6,
+          94,
+          50,
+          94
+         ],
+         "s": "ink",
+         "f": "surface",
+         "w": 1.5
+        },
+        {
+         "k": "T",
+         "x": 72.8,
+         "y": 84.5,
+         "s": "k_y2",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "P",
+         "pts": [
+          130,
+          66,
+          168.2,
+          66,
+          168.2,
+          94,
+          130,
+          94
+         ],
+         "s": "ink",
+         "f": "surface",
+         "w": 1.5
+        },
+        {
+         "k": "T",
+         "x": 149.1,
+         "y": 84.5,
+         "s": "z⁻¹",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "P",
+         "pts": [
+          205,
+          66,
+          243.2,
+          66,
+          243.2,
+          94,
+          205,
+          94
+         ],
+         "s": "ink",
+         "f": "surface",
+         "w": 1.5
+        },
+        {
+         "k": "T",
+         "x": 224.1,
+         "y": 84.5,
+         "s": "k₂₁",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "P",
+         "pts": [
+          285,
+          66,
+          323.2,
+          66,
+          323.2,
+          94,
+          285,
+          94
+         ],
+         "s": "ink",
+         "f": "surface",
+         "w": 1.5
+        },
+        {
+         "k": "T",
+         "x": 304.1,
+         "y": 84.5,
+         "s": "z⁻¹",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "P",
+         "pts": [
+          130,
+          102,
+          168.2,
+          102,
+          168.2,
+          130,
+          130,
+          130
+         ],
+         "s": "ink",
+         "f": "surface",
+         "w": 1.5
+        },
+        {
+         "k": "T",
+         "x": 149.1,
+         "y": 120.5,
+         "s": "k₂₂",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "P",
+         "pts": [
+          285,
+          30,
+          323.2,
+          30,
+          323.2,
+          58,
+          285,
+          58
+         ],
+         "s": "ink",
+         "f": "surface",
+         "w": 1.5
+        },
+        {
+         "k": "T",
+         "x": 304.1,
+         "y": 48.5,
+         "s": "k₁₁",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "P",
+         "pts": [
+          220,
+          0,
+          258.2,
+          0,
+          258.2,
+          28,
+          220,
+          28
+         ],
+         "s": "ink",
+         "f": "surface",
+         "w": 1.5
+        },
+        {
+         "k": "T",
+         "x": 239.1,
+         "y": 18.5,
+         "s": "k₁₂",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "P",
+         "pts": [
+          200,
+          138,
+          245.6,
+          138,
+          245.6,
+          166,
+          200,
+          166
+         ],
+         "s": "ink",
+         "f": "surface",
+         "w": 1.5
+        },
+        {
+         "k": "T",
+         "x": 222.8,
+         "y": 156.5,
+         "s": "k_y1",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "E",
+         "x": 110,
+         "y": 80,
+         "rx": 6,
+         "ry": 6,
+         "s": "ink",
+         "f": "surface",
+         "w": 1.4
+        },
+        {
+         "k": "E",
+         "x": 265,
+         "y": 80,
+         "rx": 6,
+         "ry": 6,
+         "s": "ink",
+         "f": "surface",
+         "w": 1.4
+        },
+        {
+         "k": "L",
+         "pts": [
+          4,
+          80,
+          46.0,
+          80.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          50,
+          80.0,
+          41.0,
+          83.6,
+          41.0,
+          76.4
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "T",
+         "x": 12,
+         "y": 74,
+         "s": "y",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "L",
+         "pts": [
+          95.6,
+          80.0,
+          100.0,
+          80.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          104,
+          80,
+          95.0,
+          83.6,
+          95.0,
+          76.4
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "L",
+         "pts": [
+          116,
+          80,
+          126.0,
+          80.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          130,
+          80.0,
+          121.0,
+          83.6,
+          121.0,
+          76.4
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "L",
+         "pts": [
+          168.2,
+          80.0,
+          201.0,
+          80.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          205,
+          80.0,
+          196.0,
+          83.6,
+          196.0,
+          76.4
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "T",
+         "x": 176,
+         "y": 74,
+         "s": "x₂",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "L",
+         "pts": [
+          243.2,
+          80.0,
+          255.0,
+          80.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          259,
+          80,
+          250.0,
+          83.6,
+          250.0,
+          76.4
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "L",
+         "pts": [
+          271,
+          80,
+          281.0,
+          80.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          285,
+          80.0,
+          276.0,
+          83.6,
+          276.0,
+          76.4
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "L",
+         "pts": [
+          323.2,
+          80.0,
+          396.0,
+          80.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          400,
+          80,
+          391.0,
+          83.6,
+          391.0,
+          76.4
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "T",
+         "x": 390,
+         "y": 74,
+         "s": "x₁",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "L",
+         "pts": [
+          190,
+          80,
+          190,
+          116,
+          172.2,
+          116.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          168.2,
+          116.0,
+          177.2,
+          112.4,
+          177.2,
+          119.6
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "L",
+         "pts": [
+          130,
+          116.0,
+          110,
+          116,
+          110.0,
+          90.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          110,
+          86,
+          113.6,
+          95.0,
+          106.4,
+          95.0
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "L",
+         "pts": [
+          345,
+          80,
+          345,
+          44,
+          327.2,
+          44.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          323.2,
+          44.0,
+          332.2,
+          40.4,
+          332.2,
+          47.6
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "L",
+         "pts": [
+          285,
+          44.0,
+          265,
+          44,
+          265.0,
+          70.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          265,
+          74,
+          261.4,
+          65.0,
+          268.6,
+          65.0
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "L",
+         "pts": [
+          370,
+          80,
+          370,
+          14,
+          262.2,
+          14.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          258.2,
+          14.0,
+          267.2,
+          10.4,
+          267.2,
+          17.6
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "L",
+         "pts": [
+          220,
+          14.0,
+          110,
+          14,
+          110.0,
+          70.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          110,
+          74,
+          106.4,
+          65.0,
+          113.6,
+          65.0
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "L",
+         "pts": [
+          30,
+          80,
+          30,
+          152,
+          196.0,
+          152.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          200,
+          152.0,
+          191.0,
+          155.6,
+          191.0,
+          148.4
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "L",
+         "pts": [
+          245.6,
+          152.0,
+          265,
+          152,
+          265.0,
+          90.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          265,
+          86,
+          268.6,
+          95.0,
+          261.4,
+          95.0
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "E",
+         "x": 30,
+         "y": 80,
+         "rx": 2.6,
+         "ry": 2.6,
+         "s": "ink",
+         "f": "ink"
+        },
+        {
+         "k": "E",
+         "x": 190,
+         "y": 80,
+         "rx": 2.6,
+         "ry": 2.6,
+         "s": "ink",
+         "f": "ink"
+        },
+        {
+         "k": "E",
+         "x": 345,
+         "y": 80,
+         "rx": 2.6,
+         "ry": 2.6,
+         "s": "ink",
+         "f": "ink"
+        },
+        {
+         "k": "E",
+         "x": 370,
+         "y": 80,
+         "rx": 2.6,
+         "ry": 2.6,
+         "s": "ink",
+         "f": "ink"
+        },
+        {
+         "k": "T",
+         "x": 200,
+         "y": 190,
+         "s": "alle Summierstellen: +",
+         "a": "c",
+         "z": 11,
+         "c": "line"
+        }
+       ]
+      },
+      {
+       "t": "code",
+       "lang": "",
+       "s": "            x₁(z)     k_y1·z + k₂₁·k_y2 − k₂₂·k_y1\nFs(z)|OR = ────── = ──────────────────────────────────────\n            y(z)     z² − (k₁₁ + k₂₂)·z + k₁₁k₂₂ − k₁₂k₂₁\n\nx₂(z)     k_y2·z + k₁₂·k_y1 − k₁₁·k_y2\n───── = ──────────────────────────────\nx₁(z)     k_y1·z + k₂₁·k_y2 − k₂₂·k_y1"
+      },
+      {
+       "t": "p",
+       "s": "Abkürzungen aus der Struktur, bevor du rechnest:"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "Keine Rückwirkung von x₁ auf x₂ → **k₁₂ = 0**.",
+        "x₁ ist Ausgang eines **Integrierers** → **k₁₁ = 1**.",
+        "PT₁-Block → k₂₂, k_y2 aus der Tabelle ([E02](#E02)).",
+        "k₂₁ und k_y1: x₁(T_A) ausrechnen, d. h. **x₂(t) integrieren**."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Beispiel `y → 1/(1 + pT₂) → x₂ → 1/(pT₁) → x₁`, `α = e^(−T_A/T₂)`:"
+      },
+      {
+       "t": "code",
+       "lang": "",
+       "s": "k₂₂ = α,   k_y2 = 1 − α,   k₁₂ = 0,   k₁₁ = 1\nk₂₁ = (1/T₁)·∫₀^T_A e^(−t/T₂) dt = (T₂/T₁)(1 − α)\nk_y1 = (1/T₁)·∫₀^T_A (1 − e^(−t/T₂)) dt = (T_A − T₂(1 − α))/T₁"
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "p",
+       "s": "T₁ = 2 ms, T₂ = 1 ms, T_A = 0,5 ms. Berechne die Koeffizienten und Fs(z)."
+      }
+     ],
+     "aufgabeMd": "T₁ = 2 ms, T₂ = 1 ms, T_A = 0,5 ms. Berechne die Koeffizienten und Fs(z).",
+     "loesung": [
+      {
+       "t": "code",
+       "lang": "",
+       "s": "α = e^(−0,5) = 0,607\nk₂₂ = 0,607   k_y2 = 0,393   k₁₂ = 0   k₁₁ = 1\nk₂₁ = 0,5·0,393 = 0,197\nk_y1 = (0,5 − 0,393)/2 = 0,053\n\nFs(z) = (0,053·z + 0,197·0,393 − 0,607·0,053) / (z² − 1,607·z + 0,607)\n      = (0,053·z + 0,045) / (z² − 1,607·z + 0,607)"
+      },
+      {
+       "t": "p",
+       "s": "Der Nenner hat die Wurzel z = 1 (Integrierer!): `(z − 1)(z − 0,607)`."
+      }
+     ],
+     "loesungMd": "```\nα = e^(−0,5) = 0,607\nk₂₂ = 0,607   k_y2 = 0,393   k₁₂ = 0   k₁₁ = 1\nk₂₁ = 0,5·0,393 = 0,197\nk_y1 = (0,5 − 0,393)/2 = 0,053\n\nFs(z) = (0,053·z + 0,197·0,393 − 0,607·0,053) / (z² − 1,607·z + 0,607)\n      = (0,053·z + 0,045) / (z² − 1,607·z + 0,607)\n```\nDer Nenner hat die Wurzel z = 1 (Integrierer!): `(z − 1)(z − 0,607)`.",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "**H24 A1 F1.5–1.7**, **F25 A1 F1.4–1.6**, **F24 A1 F1.3–1.5**, **F22 A1 F1.3/1.4**, **H26 A1 F1.3/1.5**."
+      }
+     ],
+     "cards": [],
+     "exams": [
+      "F22",
+      "F24",
+      "F25",
+      "H24",
+      "H26"
+     ]
+    },
+    {
+     "id": "E04",
+     "block": "E",
+     "title": "Zeitdiskrete Zustandsregelung 1. Ordnung",
+     "min": 7,
+     "mode": "text",
+     "starter": "",
+     "solutionCode": "",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Fg(z) aufstellen, K und K₁ für ein vorgegebenes Einschwingen berechnen und die Tabelle x(k), y(k) ausfüllen."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "diagram",
+       "id": "RT_E04_zd_regelung",
+       "alt": "Zeitdiskretes Regelsystem 1. Ordnung",
+       "w": 393,
+       "h": 139,
+       "prims": [
+        {
+         "k": "B",
+         "pts": [
+          26,
+          20,
+          26,
+          20,
+          146,
+          20,
+          146,
+          20
+         ],
+         "s": "line",
+         "d": 1
+        },
+        {
+         "k": "B",
+         "pts": [
+          146,
+          20,
+          146,
+          20,
+          146,
+          115,
+          146,
+          115
+         ],
+         "s": "line",
+         "d": 1
+        },
+        {
+         "k": "B",
+         "pts": [
+          146,
+          115,
+          146,
+          115,
+          26,
+          115,
+          26,
+          115
+         ],
+         "s": "line",
+         "d": 1
+        },
+        {
+         "k": "B",
+         "pts": [
+          26,
+          115,
+          26,
+          115,
+          26,
+          20,
+          26,
+          20
+         ],
+         "s": "line",
+         "d": 1
+        },
+        {
+         "k": "P",
+         "pts": [
+          26,
+          0,
+          63.53,
+          0,
+          63.53,
+          20,
+          26,
+          20
+         ],
+         "s": "ink",
+         "f": "surface",
+         "w": 1.2
+        },
+        {
+         "k": "T",
+         "x": 31,
+         "y": 15,
+         "s": "RRG",
+         "a": "l",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "P",
+         "pts": [
+          80,
+          31,
+          112,
+          31,
+          112,
+          59,
+          80,
+          59
+         ],
+         "s": "ink",
+         "f": "surface",
+         "w": 1.5
+        },
+        {
+         "k": "T",
+         "x": 96.0,
+         "y": 49.5,
+         "s": "K",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "P",
+         "pts": [
+          170,
+          31,
+          215.6,
+          31,
+          215.6,
+          59,
+          170,
+          59
+         ],
+         "s": "ink",
+         "f": "surface",
+         "w": 1.5
+        },
+        {
+         "k": "T",
+         "x": 192.8,
+         "y": 49.5,
+         "s": "k_y1",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "P",
+         "pts": [
+          260,
+          31,
+          298.2,
+          31,
+          298.2,
+          59,
+          260,
+          59
+         ],
+         "s": "ink",
+         "f": "surface",
+         "w": 1.5
+        },
+        {
+         "k": "T",
+         "x": 279.1,
+         "y": 49.5,
+         "s": "z⁻¹",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "P",
+         "pts": [
+          260,
+          75,
+          298.2,
+          75,
+          298.2,
+          103,
+          260,
+          103
+         ],
+         "s": "ink",
+         "f": "surface",
+         "w": 1.5
+        },
+        {
+         "k": "T",
+         "x": 279.1,
+         "y": 93.5,
+         "s": "k₁₁",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "P",
+         "pts": [
+          95,
+          75,
+          127,
+          75,
+          127,
+          103,
+          95,
+          103
+         ],
+         "s": "ink",
+         "f": "surface",
+         "w": 1.5
+        },
+        {
+         "k": "T",
+         "x": 111.0,
+         "y": 93.5,
+         "s": "K₁",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "E",
+         "x": 48,
+         "y": 45,
+         "rx": 6,
+         "ry": 6,
+         "s": "ink",
+         "f": "surface",
+         "w": 1.4
+        },
+        {
+         "k": "E",
+         "x": 235,
+         "y": 45,
+         "rx": 6,
+         "ry": 6,
+         "s": "ink",
+         "f": "surface",
+         "w": 1.4
+        },
+        {
+         "k": "L",
+         "pts": [
+          4,
+          45,
+          38.0,
+          45.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          42,
+          45,
+          33.0,
+          48.6,
+          33.0,
+          41.4
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "T",
+         "x": 32.0,
+         "y": 39,
+         "s": "+",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "T",
+         "x": 10,
+         "y": 39,
+         "s": "w",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "L",
+         "pts": [
+          54,
+          45,
+          76.0,
+          45.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          80,
+          45.0,
+          71.0,
+          48.6,
+          71.0,
+          41.4
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "L",
+         "pts": [
+          112,
+          45.0,
+          166.0,
+          45.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          170,
+          45.0,
+          161.0,
+          48.6,
+          161.0,
+          41.4
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "T",
+         "x": 158,
+         "y": 39,
+         "s": "y",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "L",
+         "pts": [
+          215.6,
+          45.0,
+          225.0,
+          45.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          229,
+          45,
+          220.0,
+          48.6,
+          220.0,
+          41.4
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "T",
+         "x": 219.0,
+         "y": 39,
+         "s": "+",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "L",
+         "pts": [
+          241,
+          45,
+          256.0,
+          45.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          260,
+          45.0,
+          251.0,
+          48.6,
+          251.0,
+          41.4
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "L",
+         "pts": [
+          298.2,
+          45.0,
+          381.0,
+          45.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          385,
+          45,
+          376.0,
+          48.6,
+          376.0,
+          41.4
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "T",
+         "x": 375,
+         "y": 39,
+         "s": "x",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "L",
+         "pts": [
+          330,
+          45,
+          330,
+          89,
+          302.2,
+          89.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          298.2,
+          89.0,
+          307.2,
+          85.4,
+          307.2,
+          92.6
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "L",
+         "pts": [
+          260,
+          89.0,
+          235,
+          89,
+          235.0,
+          55.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          235,
+          51,
+          238.6,
+          60.0,
+          231.4,
+          60.0
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "T",
+         "x": 225,
+         "y": 67,
+         "s": "+",
+         "a": "c",
+         "z": 13,
+         "c": "ink"
+        },
+        {
+         "k": "L",
+         "pts": [
+          350,
+          45,
+          350,
+          130,
+          160,
+          130,
+          160,
+          89,
+          131.0,
+          89.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          127,
+          89.0,
+          136.0,
+          85.4,
+          136.0,
+          92.6
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "L",
+         "pts": [
+          95,
+          89.0,
+          48,
+          89,
+          48.0,
+          55.0
+         ],
+         "s": "line",
+         "w": 1.3
+        },
+        {
+         "k": "P",
+         "pts": [
+          48,
+          51,
+          51.6,
+          60.0,
+          44.4,
+          60.0
+         ],
+         "s": "line",
+         "f": "line",
+         "w": 0.8
+        },
+        {
+         "k": "T",
+         "x": 38,
+         "y": 67,
+         "s": "–",
+         "a": "c",
+         "z": 14,
+         "c": "ink"
+        },
+        {
+         "k": "E",
+         "x": 330,
+         "y": 45,
+         "rx": 2.6,
+         "ry": 2.6,
+         "s": "ink",
+         "f": "ink"
+        },
+        {
+         "k": "E",
+         "x": 350,
+         "y": 45,
+         "rx": 2.6,
+         "ry": 2.6,
+         "s": "ink",
+         "f": "ink"
+        },
+        {
+         "k": "T",
+         "x": 300,
+         "y": 128,
+         "s": "Strecke (zeitdiskret)",
+         "a": "c",
+         "z": 11,
+         "c": "line"
+        }
+       ]
+      },
+      {
+       "t": "code",
+       "lang": "",
+       "s": "y = K(w − K₁x),   x = k_y1/(z − k₁₁) · y\n\n            K·k_y1\nFg(z) = ─────────────────────\n         z − k₁₁ + K·K₁·k_y1"
+      },
+      {
+       "t": "p",
+       "s": "**Sollverhalten** aus dem kontinuierlichen Vorbild: Pol `p₁ = −1/T` ↦ **`z₁ = e^(−T_A/T)`**. Mit K_w = 1 (z = 1 einsetzen!):"
+      },
+      {
+       "t": "code",
+       "lang": "",
+       "s": "           1 − z₁\nFg(z) =! ────────\n           z − z₁\n\nK·k_y1 = 1 − z₁              →  K  = (1 − z₁)/k_y1\nk₁₁ − K·K₁·k_y1 = z₁          →  K₁ = (k₁₁ − z₁)/(1 − z₁)"
+      },
+      {
+       "t": "p",
+       "s": "**Tabelle** (Sprung w = 1, Start in Ruhe): abwechselnd rechnen"
+      },
+      {
+       "t": "code",
+       "lang": "",
+       "s": "y(k)   = K·(w − K₁·x(k))\nx(k+1) = k_y1·y(k) + k₁₁·x(k)"
+      },
+      {
+       "t": "p",
+       "s": "Kontrolle: `x(k) = 1 − z₁^k`, und y läuft auf den stationären Wert `w/Fs(z=1)`."
+      },
+      {
+       "t": "p",
+       "s": "y_max = y(0) = K. Größeres T_A bei gleichem z₁? Dann wird k_y1 größer → **K und y_max kleiner** (aber erst einen längeren Schritt später wirksam)."
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "p",
+       "s": "Strecke aus [E02](#E02): k_y1 = 0,19, k₁₁ = 0,905, T_A = 1 ms. Einschwingen wie kontinuierlich mit T = 1 ms."
+      },
+      {
+       "t": "ol",
+       "items": [
+        "z₁, K, K₁?",
+        "Fülle die Tabelle für k = 0 … 5."
+       ]
+      }
+     ],
+     "aufgabeMd": "Strecke aus [E02](#E02): k_y1 = 0,19, k₁₁ = 0,905, T_A = 1 ms. Einschwingen wie kontinuierlich mit T = 1 ms.\n1. z₁, K, K₁?\n2. Fülle die Tabelle für k = 0 … 5.",
+     "loesung": [
+      {
+       "t": "ol",
+       "items": [
+        "`z₁ = e^(−1) = 0,37`, `K = 0,632/0,19 = 3,32`, `K₁ = (0,905 − 0,368)/0,632 = 0,85`"
+       ]
+      },
+      {
+       "t": "p",
+       "s": "2."
+      },
+      {
+       "t": "table",
+       "rows": [
+        [
+         "k",
+         "0",
+         "1",
+         "2",
+         "3",
+         "4",
+         "5"
+        ],
+        [
+         "x(k)",
+         "0",
+         "0,63",
+         "0,86",
+         "0,95",
+         "0,98",
+         "0,99"
+        ],
+        [
+         "y(k)",
+         "3,32",
+         "1,54",
+         "0,88",
+         "0,64",
+         "0,55",
+         "0,52"
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "s": "y strebt gegen `Kₓ·x = 0,5`."
+      }
+     ],
+     "loesungMd": "1. `z₁ = e^(−1) = 0,37`, `K = 0,632/0,19 = 3,32`, `K₁ = (0,905 − 0,368)/0,632 = 0,85`\n2.\n| k | 0 | 1 | 2 | 3 | 4 | 5 |\n|---|---|---|---|---|---|---|\n| x(k) | 0 | 0,63 | 0,86 | 0,95 | 0,98 | 0,99 |\n| y(k) | 3,32 | 1,54 | 0,88 | 0,64 | 0,55 | 0,52 |\n\ny strebt gegen `Kₓ·x = 0,5`.",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "**H25 A1 F1.4–1.7** (Fg,zd, Tabelle, Einfluss von T_A, T_A,min), **F23 A1 F1.6/1.7**, **H23 A1 F1.5/1.6**."
+      }
+     ],
+     "cards": [],
+     "exams": [
+      "F23",
+      "H23",
+      "H25"
+     ]
+    },
+    {
+     "id": "E05",
+     "block": "E",
+     "title": "Formale Entwurfsmethode",
+     "min": 8,
+     "mode": "text",
+     "starter": "",
+     "solutionCode": "",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Ein zeitdiskretes Zustandsregelsystem höherer Ordnung über die zentrale Zustandsgröße x_C auslegen."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "p",
+       "s": "Fs(z) hat einen **Zähler** (anders als bei kontinuierlichen Strecken) – deshalb der formale Weg:"
+      },
+      {
+       "t": "ol",
+       "items": [
+        "**Fs(z) normieren**: Zähler und Nenner durch `B = b₁ + b₂ + … ` teilen, sodass die Zählerkoeffizienten in Summe **1** ergeben: `Fs(z) = (b₁ + b₂z + …)/(a₁ + a₂z + … + aₙ₊₁zⁿ)` mit `Σb = 1`.",
+        "**Zentrale Zustandsgröße**: `x_C/y = 1/(a₁ + a₂z + … + aₙ₊₁zⁿ)`, dann ist `x₁ = (b₁ + b₂z + …)·x_C`.",
+        "Rückführung umschreiben: `K₁x₁ + K₂x₂ + … = C₁x_C + C₂z·x_C + … + Cₙzⁿ⁻¹x_C`, damit"
+       ]
+      },
+      {
+       "t": "code",
+       "lang": "",
+       "s": " x_C                       1\n ─── = ───────────────────────────────────────────────────\n  w    (C₁ + a₁/K) + (C₂ + a₂/K)·z + … + (aₙ₊₁/K)·zⁿ"
+      },
+      {
+       "t": "ol",
+       "items": [
+        "**Koeffizientenvergleich** mit dem Sollnenner, z. B. Doppelpol: `(z − z₁)²/(1 − z₁)²` (K_w = 1, denn x₁/x_C ist bei z = 1 gleich 1):"
+       ]
+      },
+      {
+       "t": "code",
+       "lang": "",
+       "s": "aₙ₊₁/K = 1/(1 − z₁)²  →  K\nC₂ + a₂/K = −2z₁/(1 − z₁)²   →  C₂\nC₁ + a₁/K = z₁²/(1 − z₁)²    →  C₁"
+      },
+      {
+       "t": "ol",
+       "items": [
+        "**K₁, K₂ zurückrechnen**: x₁ und x₂ als Polynom in z mal x_C ausdrücken und Koeffizienten von z⁰, z¹ vergleichen.",
+        "Der Zähler von Fg(z) bleibt der Streckenzähler – K und Cᵢ ändern ihn nicht."
+       ]
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "p",
+       "s": "Strecke aus [E03](#E03): `Fs(z) = (0,045 + 0,053z)/(0,607 − 1,607z + z²)`, außerdem `x₂/x_C = 0,393(z − 1)/B`. Doppelpol `z₁ = e^(−T_A/T) = 0,607`. Bestimme K, C₁, C₂, K₁, K₂."
+      }
+     ],
+     "aufgabeMd": "Strecke aus [E03](#E03): `Fs(z) = (0,045 + 0,053z)/(0,607 − 1,607z + z²)`, außerdem `x₂/x_C = 0,393(z − 1)/B`. Doppelpol `z₁ = e^(−T_A/T) = 0,607`.\nBestimme K, C₁, C₂, K₁, K₂.",
+     "loesung": [
+      {
+       "t": "code",
+       "lang": "",
+       "s": "B = 0,0984:  b₁ = 0,459, b₂ = 0,541\na₁ = 6,17, a₂ = −16,33, a₃ = 10,17     (alles durch B)\nK  = a₃·(1 − z₁)² = 10,17·0,155 = 1,57\nC₂ = −2z₁/(1 − z₁)² − a₂/K = −7,86 + 10,40 = 2,54\nC₁ = z₁²/(1 − z₁)² − a₁/K  =  2,38 − 3,92 = −1,54\n\nK₁x₁ + K₂x₂ = K₁(b₁ + b₂z)x_C + K₂·(0,393/B)(z − 1)x_C\nz⁰ + z¹:  K₁(b₁ + b₂) = C₁ + C₂   →  K₁ = 1,00\nz¹:       K₁b₂ + K₂·4,0 = C₂      →  K₂ = (2,54 − 0,54)/4,0 = 0,50"
+      },
+      {
+       "t": "p",
+       "s": "K₁ = 1 ist kein Zufall: Die Strecke integriert, also muss stationär `w = x₁` gelten."
+      }
+     ],
+     "loesungMd": "```\nB = 0,0984:  b₁ = 0,459, b₂ = 0,541\na₁ = 6,17, a₂ = −16,33, a₃ = 10,17     (alles durch B)\nK  = a₃·(1 − z₁)² = 10,17·0,155 = 1,57\nC₂ = −2z₁/(1 − z₁)² − a₂/K = −7,86 + 10,40 = 2,54\nC₁ = z₁²/(1 − z₁)² − a₁/K  =  2,38 − 3,92 = −1,54\n\nK₁x₁ + K₂x₂ = K₁(b₁ + b₂z)x_C + K₂·(0,393/B)(z − 1)x_C\nz⁰ + z¹:  K₁(b₁ + b₂) = C₁ + C₂   →  K₁ = 1,00\nz¹:       K₁b₂ + K₂·4,0 = C₂      →  K₂ = (2,54 − 0,54)/4,0 = 0,50\n```\nK₁ = 1 ist kein Zufall: Die Strecke integriert, also muss stationär `w = x₁` gelten.",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "Seit 2022 fester Bestandteil: **H24 A1 F1.8–1.10** (Teil 1–3), **F25 A1 F1.7–1.9**, **F24 A1 F1.6**, **F22 A1 F1.6/1.7**, **H26 A1 F1.6/1.7** (BSB mit x_C)."
+      }
+     ],
+     "cards": [],
+     "exams": [
+      "F22",
+      "F24",
+      "F25",
+      "H24",
+      "H26"
+     ]
+    },
+    {
+     "id": "E06",
+     "block": "E",
+     "title": "Stabilität im z-Bereich und zurück nach p",
+     "min": 5,
+     "mode": "text",
+     "starter": "",
+     "solutionCode": "",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Pole in z beurteilen und in kontinuierliche Pole p umrechnen."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "table",
+       "rows": [
+        [
+         "Pole von Fg(z)",
+         "Verhalten"
+        ],
+        [
+         "alle `",
+         "z",
+         "< 1`",
+         "stabil"
+        ],
+        [
+         "einer `",
+         "z",
+         "= 1`, keiner > 1",
+         "labil (grenzstabil)"
+        ],
+        [
+         "einer `",
+         "z",
+         "> 1`",
+         "instabil"
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Lage und Einschwingen: reell positiv `0 < z < 1` → exponentiell; komplex → abklingende Schwingung; reell negativ → Vorzeichenwechsel von Schritt zu Schritt; z = 0 → nach endlich vielen Schritten fertig."
+      },
+      {
+       "t": "p",
+       "s": "**Zurück nach p** (`z = e^(pT_A)`):"
+      },
+      {
+       "t": "code",
+       "lang": "",
+       "s": "z = r·e^(jφ),   r = √(a² + b²),   φ = arctan(b/a)\nRe{p} = ln(r)/T_A,     Im{p} = φ/T_A"
+      },
+      {
+       "t": "p",
+       "s": "Endwert im z-Bereich: **z = 1** einsetzen (entspricht p = 0)."
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "p",
+       "s": "Ohne Gegenmaßnahme ergibt die Rechentotzeit ([E07](#E07)) `Fg(z) = K·k_y1/(z² − k₁₁z + K·K₁·k_y1)` mit `k₁₁ = 0,905`, `K·K₁·k_y1 = 0,536`, T_A = 1 ms."
+      },
+      {
+       "t": "ol",
+       "items": [
+        "Pole? Stabil?",
+        "Zugehörige Pole in p?"
+       ]
+      }
+     ],
+     "aufgabeMd": "Ohne Gegenmaßnahme ergibt die Rechentotzeit ([E07](#E07)) `Fg(z) = K·k_y1/(z² − k₁₁z + K·K₁·k_y1)` mit `k₁₁ = 0,905`, `K·K₁·k_y1 = 0,536`, T_A = 1 ms.\n1. Pole? Stabil?\n2. Zugehörige Pole in p?",
+     "loesung": [
+      {
+       "t": "ol",
+       "items": [
+        "`z = 0,452 ± j·√(0,536 − 0,452²) = 0,45 ± j0,58`, `|z| = 0,73 < 1` → stabil, gedämpfte Schwingung.",
+        "`φ = arctan(0,58/0,45) = 0,91`:"
+       ]
+      },
+      {
+       "t": "code",
+       "lang": "",
+       "s": "Re{p} = ln(0,73)/1 ms = −315 s⁻¹\nIm{p} = ±0,91/1 ms = ±910 s⁻¹"
+      }
+     ],
+     "loesungMd": "1. `z = 0,452 ± j·√(0,536 − 0,452²) = 0,45 ± j0,58`, `|z| = 0,73 < 1` → stabil, gedämpfte Schwingung.\n2. `φ = arctan(0,58/0,45) = 0,91`:\n```\nRe{p} = ln(0,73)/1 ms = −315 s⁻¹\nIm{p} = ±0,91/1 ms = ±910 s⁻¹\n```",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "**H25 A1 F1.8/1.9** (Pole runden, Stabilität, „Umformen einer komplexen Zahl … erleichtert die Transformation“), **F24 A1 F1.8**."
+      }
+     ],
+     "cards": [],
+     "exams": [
+      "F24",
+      "H25"
+     ]
+    },
+    {
+     "id": "E07",
+     "block": "E",
+     "title": "Synchronisierte Stellgrößenausgabe (Rechentotzeit)",
+     "min": 6,
+     "mode": "text",
+     "starter": "",
+     "solutionCode": "",
+     "ziel": [
+      {
+       "t": "p",
+       "s": "Die Rechentotzeit als zusätzlichen Verzögerer berücksichtigen und wieder frei einstellbares Einschwingen erreichen."
+      }
+     ],
+     "erklaerung": [
+      {
+       "t": "p",
+       "s": "Der Rechner braucht Zeit. **Synchronisierte Ausgabe**: y wird erst zum **nächsten** Abtastzeitpunkt ausgegeben → zusätzliches `z⁻¹` hinter dem RRG. Die Ordnung steigt um 1."
+      },
+      {
+       "t": "p",
+       "s": "Ohne Maßnahme: 2 Pole, aber nur K und K₁ → das Einschwingen ist **nicht mehr frei einstellbar** (oft Schwingen, [E06](#E06))."
+      },
+      {
+       "t": "p",
+       "s": "**Maßnahme**: Die ausgegebene Stellgröße y (der Ausgang des Verzögerers) wird **als weitere Zustandsgröße** mit K₂ zurückgeführt. Sie liegt im Rechner schon diskret vor → **keine zusätzliche Abtasteinheit** nötig. Parameterbilanz wieder ausgeglichen."
+      },
+      {
+       "t": "code",
+       "lang": "",
+       "s": "y_c = K(w − K₁x − K₂y),   y = z⁻¹·y_c\n\n                    K·k_y1\nFg(z) = ─────────────────────────────────────────\n        z² + (K·K₂ − k₁₁)·z + K·K₁·k_y1 − K·K₂·k₁₁"
+      },
+      {
+       "t": "p",
+       "s": "Doppelpol z₁, K_w = 1:"
+      },
+      {
+       "t": "code",
+       "lang": "",
+       "s": "K  = (1 − z₁)²/k_y1\nK₂ = (k₁₁ − 2z₁)/K\nK₁ = (z₁² + K·K₂·k₁₁)/(K·k_y1)"
+      }
+     ],
+     "aufgabe": [
+      {
+       "t": "p",
+       "s": "k_y1 = 0,19, k₁₁ = 0,905, z₁ = 0,368. Berechne K, K₂, K₁."
+      }
+     ],
+     "aufgabeMd": "k_y1 = 0,19, k₁₁ = 0,905, z₁ = 0,368. Berechne K, K₂, K₁.",
+     "loesung": [
+      {
+       "t": "code",
+       "lang": "",
+       "s": "K  = 0,632²/0,19 = 2,10\nK₂ = (0,905 − 0,736)/2,10 = 0,08\nK₁ = (0,135 + 2,10·0,08·0,905)/(2,10·0,19) = 0,72"
+      }
+     ],
+     "loesungMd": "```\nK  = 0,632²/0,19 = 2,10\nK₂ = (0,905 − 0,736)/2,10 = 0,08\nK₁ = (0,135 + 2,10·0,08·0,905)/(2,10·0,19) = 0,72\n```",
+     "klausur": [
+      {
+       "t": "p",
+       "s": "**H25 A1 F1.8–1.11**, **H24 A1 F1.11/1.12**, **F24 A1 F1.11**, **F22 A1 F1.11/1.12** („Problem durch Rechentotzeit“, „Maßnahme“)."
+      }
+     ],
+     "cards": [],
+     "exams": [
+      "F22",
+      "F24",
+      "H24",
+      "H25"
+     ]
     }
    ]
   }
