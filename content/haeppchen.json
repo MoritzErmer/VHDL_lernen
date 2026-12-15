@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "version": "e2d8cffbca7e",
+ "version": "d8bf92cc9086",
  "revision": 0,
  "courses": [
   {
@@ -37766,7 +37766,32 @@
       }
      ],
      "cards": [],
-     "checks": [],
+     "checks": [
+      {
+       "num": 2.5,
+       "tol": 0.025,
+       "unit": "",
+       "q": "80 % der Laufzeit werden um den Faktor 4 beschleunigt. Gesamtbeschleunigung S?",
+       "why": [
+        {
+         "t": "p",
+         "s": "S = 1 / (0,2 + 0,8/4) = 1 / 0,4"
+        }
+       ]
+      },
+      {
+       "num": 5.0,
+       "tol": 0.05,
+       "unit": "",
+       "q": "Gleiches f = 0,8. Maximal mögliche Beschleunigung (s → ∞)?",
+       "why": [
+        {
+         "t": "p",
+         "s": "S_max = 1 / (1 − f)"
+        }
+       ]
+      }
+     ],
      "exams": []
     },
     {
@@ -38335,7 +38360,49 @@
       }
      ],
      "cards": [],
-     "checks": [],
+     "checks": [
+      {
+       "num": 7.0,
+       "tol": 0.0,
+       "unit": "",
+       "q": "Schleife aus 5 Befehlen ohne Wartetakte, letzter Befehl bne verzweigt (klassische Pipeline). Takte pro Iteration?",
+       "why": [
+        {
+         "t": "p",
+         "s": "5 Befehle + 2 Straftakte für den verzweigenden bedingten Sprung"
+        }
+       ]
+      },
+      {
+       "num": 1.0,
+       "tol": 0.0,
+       "unit": "",
+       "q": "Wie viele Straftakte kostet ein bra?",
+       "why": [
+        {
+         "t": "p",
+         "s": "Ziel steht schon in DC fest."
+        }
+       ]
+      },
+      {
+       "options": [
+        "2",
+        "0",
+        "1"
+       ],
+       "correct": [
+        1
+       ],
+       "q": "Ein bedingter Sprung verzweigt nicht. Straftakte?",
+       "why": [
+        {
+         "t": "p",
+         "s": "Always predict not taken: nicht verzweigen ist gratis."
+        }
+       ]
+      }
+     ],
      "exams": [
       "F26"
      ]
@@ -39241,7 +39308,41 @@
        "src": ""
       }
      ],
-     "checks": [],
+     "checks": [
+      {
+       "options": [
+        "11",
+        "00",
+        "10"
+       ],
+       "correct": [
+        0
+       ],
+       "q": "2-Bit-Predictor im Zustand 01, der Sprung verzweigt. Neuer Zustand?",
+       "why": [
+        {
+         "t": "p",
+         "s": "Laut Tabelle: 01 → verzweigt → 11."
+        }
+       ]
+      },
+      {
+       "options": [
+        "taken",
+        "not taken"
+       ],
+       "correct": [
+        0
+       ],
+       "q": "Zustand 11, der Sprung verzweigt einmal nicht. Was wird beim nächsten Mal vorhergesagt?",
+       "why": [
+        {
+         "t": "p",
+         "s": "11 → 10, vorderes Bit bleibt 1."
+        }
+       ]
+      }
+     ],
      "exams": [
       "F23",
       "F26"
@@ -39865,7 +39966,32 @@
        "src": ""
       }
      ],
-     "checks": [],
+     "checks": [
+      {
+       "num": 9.0,
+       "tol": 0.0,
+       "unit": "",
+       "q": "Direct-Mapped, 2048 Wörter Kapazität, 4 Wörter pro Zeile, 32-Bit-Adressen (wortadressiert). Wie viele Index-Bits?",
+       "why": [
+        {
+         "t": "p",
+         "s": "2048 / 4 = 512 Zeilen → log₂ 512 = 9"
+        }
+       ]
+      },
+      {
+       "num": 21.0,
+       "tol": 0.0,
+       "unit": "",
+       "q": "Gleicher Cache. Wie viele Tag-Bits?",
+       "why": [
+        {
+         "t": "p",
+         "s": "32 − 9 (Index) − 2 (Offset)"
+        }
+       ]
+      }
+     ],
      "exams": [
       "F24",
       "F25",
@@ -40330,7 +40456,32 @@
       }
      ],
      "cards": [],
-     "checks": [],
+     "checks": [
+      {
+       "num": 1050.0,
+       "tol": 0.0,
+       "unit": "",
+       "q": "100 Iterationen à 8 Takte ohne Misses, insgesamt 25 Misses mit je 10 Takten Latenz. Gesamttakte?",
+       "why": [
+        {
+         "t": "p",
+         "s": "800 + 25 · 10"
+        }
+       ]
+      },
+      {
+       "num": 2.0,
+       "tol": 0.02,
+       "unit": "",
+       "q": "t_Hit = 1 Takt, Miss-Rate 5 %, Miss-Strafe 20 Takte. Mittlere Zugriffszeit in Takten?",
+       "why": [
+        {
+         "t": "p",
+         "s": "1 + 0,05 · 20"
+        }
+       ]
+      }
+     ],
      "exams": [
       "F24",
       "F26"
@@ -40674,7 +40825,32 @@
       }
      ],
      "cards": [],
-     "checks": [],
+     "checks": [
+      {
+       "num": 20.0,
+       "tol": 0.0,
+       "unit": "",
+       "q": "32-Bit-virtuelle Adressen, Seiten mit 2¹² Wörtern. Wie viele Bits hat die Seitennummer?",
+       "why": [
+        {
+         "t": "p",
+         "s": "32 − 12 Offset-Bits"
+        }
+       ]
+      },
+      {
+       "options": [
+        "die Rahmennummer",
+        "der Offset",
+        "die Seitennummer"
+       ],
+       "correct": [
+        1
+       ],
+       "q": "Was bleibt bei der Adressumsetzung gleich?",
+       "why": []
+      }
+     ],
      "exams": []
     },
     {
