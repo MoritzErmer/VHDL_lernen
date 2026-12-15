@@ -63,7 +63,7 @@ class ScreenshotTest {
         }
         compose.setContent { VhdlApp(state) }
 
-        fun show(theme: ThemeMode, vararg screens: Screen, layout: LessonLayout = LessonLayout.PAGE) {
+        fun show(theme: ThemeMode, vararg screens: Screen, layout: LessonLayout = LessonLayout.TABS) {
             compose.runOnUiThread {
                 state.changeSettings { it.copy(theme = theme, openBlocks = setOf("vhdl:A"), lessonLayout = layout) }
                 state.stack.clear()
@@ -87,7 +87,9 @@ class ScreenshotTest {
 
         shot("1-faecher", ThemeMode.LIGHT, Screen.Courses)
         shot("2-vhdl-uebersicht", ThemeMode.LIGHT, Screen.Courses, Screen.Home("vhdl"))
-        shot("3-haeppchen-abgleich", ThemeMode.LIGHT, Screen.Courses, Screen.Lesson("vhdl", "A03"))
+        show(ThemeMode.LIGHT, Screen.Courses, Screen.Lesson("vhdl", "A03"))
+        compose.onNodeWithText("Üben").performClick()
+        capture("3-haeppchen-abgleich")
         shot("4-haeppchen-dunkel", ThemeMode.DARK, Screen.Courses, Screen.Lesson("vhdl", "C02"))
         shot("5-ra-haeppchen", ThemeMode.LIGHT, Screen.Courses, Screen.Lesson("ra", "B06"))
         shot("6-export", ThemeMode.DARK, Screen.Courses, Screen.Export("vhdl"))
@@ -103,39 +105,31 @@ class ScreenshotTest {
         shot("16-rt-zeitdiskret-dunkel", ThemeMode.DARK, Screen.Courses, Screen.Lesson("rt", "E04"))
         shot("17-rt-kompakt", ThemeMode.LIGHT, Screen.Courses, Screen.Lesson("rt", "A02"))
 
-        // Step-by-step solution and the quick checks, operated like a user would.
+        // Solution deck and quick checks, operated like a user would.
         compose.runOnUiThread { state.progress.update("rt:A07") { it.copy(revealed = true) } }
         show(ThemeMode.LIGHT, Screen.Courses, Screen.Lesson("rt", "A07"))
-        repeat(3) { compose.onNodeWithText("Nächster Schritt").performScrollTo().performClick() }
-        compose.onAllNodesWithText("Hatte ich auch")[0].performScrollTo().performClick()
-        compose.onAllNodesWithText("Hatte ich auch")[1].performScrollTo().performClick()
-        compose.onAllNodesWithText("Anders")[2].performScrollTo().performClick()
-        compose.onNodeWithText("Nächster Schritt").performScrollTo()
+        compose.onNodeWithText("Üben").performClick()
+        compose.onNodeWithText("Hatte ich auch").performScrollTo().performClick()
+        compose.onNodeWithText("Hatte ich auch").performScrollTo().performClick()
+        compose.onNodeWithText("Anders").performScrollTo().performClick()
+        compose.onNodeWithText("Hatte ich auch").performScrollTo()
         capture("18-rt-schritte")
+        compose.onAllNodesWithText("Prüfen")[0].performClick()
         compose.onNodeWithText("höchste Potenz", substring = true).performScrollTo().performClick()
-        compose.onAllNodesWithText("Prüfen")[0].performScrollTo().performClick()
-        val fields = compose.onAllNodes(hasSetTextAction())
-        fields[0].performScrollTo().performTextInput("15")
         compose.onAllNodesWithText("Prüfen")[1].performScrollTo().performClick()
-        fields[1].performScrollTo().performTextInput("0,172")
-        compose.onAllNodesWithText("Prüfen")[2].performScrollTo().performClick()
-        compose.onNodeWithText("Handy-Aufgaben", substring = true).performScrollTo()
+        compose.onNodeWithText("Nächste Aufgabe").performScrollTo().performClick()
+        compose.onAllNodes(hasSetTextAction())[0].performScrollTo().performTextInput("15")
+        compose.onAllNodesWithText("Prüfen")[1].performScrollTo().performClick()
+        compose.onNodeWithText("Handy-Aufgaben").performScrollTo()
         capture("19-rt-pruefen")
         shot("20-rt-uebersicht", ThemeMode.LIGHT, Screen.Courses, Screen.Home("rt"))
 
-        // Layout variants of the lesson screen.
-        show(ThemeMode.LIGHT, Screen.Courses, Screen.Lesson("rt", "A02"), layout = LessonLayout.TABS)
-        capture("21-variante-reiter-lernen")
-        compose.onNodeWithText("Üben").performClick()
-        capture("22-variante-reiter-ueben")
+        // The other lesson layouts (settings).
         show(ThemeMode.LIGHT, Screen.Courses, Screen.Lesson("rt", "A07"), layout = LessonLayout.FOCUS)
-        capture("23-variante-fokus-start")
         compose.onNodeWithText("Weiter: Üben").performClick()
-        capture("24-variante-fokus-ueben")
-        show(ThemeMode.DARK, Screen.Courses, Screen.Lesson("rt", "A02"), layout = LessonLayout.FOCUS)
-        compose.onNodeWithText("Weiter: Üben").performClick()
-        compose.onNodeWithText("Weiter: Prüfen").performClick()
-        capture("25-variante-fokus-pruefen-dunkel")
+        capture("21-variante-fokus")
+        show(ThemeMode.DARK, Screen.Courses, Screen.Lesson("rt", "A02"), layout = LessonLayout.PAGE)
+        capture("22-variante-eine-seite-dunkel")
         show(ThemeMode.LIGHT, Screen.Courses)
         state.progress.reset()
     }

@@ -63,8 +63,21 @@ import androidx.compose.material.icons.outlined.School
 import androidx.compose.material3.Icon
 import de.vhdllernen.app.data.Node
 import de.vhdllernen.app.data.LessonLayout
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.ExpandLess
+import androidx.compose.material.icons.filled.ExpandMore
+import androidx.compose.material.icons.outlined.TaskAlt
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.unit.sp
+import kotlinx.coroutines.launch
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 
 private enum class SolutionTab(val label: String) { COMPARE("Abgleich"), SOLUTION("Musterlösung") }
 
@@ -86,22 +99,31 @@ fun LessonScreen(state: AppState, courseId: String, id: String, progress: Map<St
     val paper = course.math && lesson.mode != AnswerMode.CODE
 
     val learn: @Composable () -> Unit = {
-        LessonHero(course, lesson, prog, openLesson)
+        LessonHero(course, lesson, prog, openLesson, withTitle = state.settings.lessonLayout == LessonLayout.PAGE)
         if (lesson.erklaerung.isNotEmpty()) Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             SectionHeader(Icons.AutoMirrored.Outlined.MenuBook, "Kern")
             Nodes(lesson.erklaerung, openLesson, lang = course.lang, math = course.math)
         }
     }
     val practice: @Composable () -> Unit = {
+        // Once the solution is open the task folds to one line, so task and solution need less scrolling.
+        var taskOpen by rememberSaveable(key, prog.revealed) { mutableStateOf(!prog.revealed) }
         Column(
-            Modifier.fillMaxWidth().clip(CardShape).background(p.surface).border(1.dp, p.line, CardShape).padding(16.dp),
+            Modifier.fillMaxWidth().clip(CardShape).background(p.surface).border(1.dp, p.line, CardShape)
+                .clickable { taskOpen = !taskOpen }.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 SectionHeader(Icons.Outlined.EditNote, if (paper) "Papieraufgabe" else "Aufgabe", Modifier.weight(1f))
                 if (paper) Chip("Klausurstil", p.tertiarySoft, p.onTertiarySoft)
+                Icon(if (taskOpen) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore, if (taskOpen) "Einklappen" else "Aufklappen",
+                    tint = p.muted, modifier = Modifier.padding(start = 6.dp).size(22.dp))
             }
-            Nodes(lesson.aufgabe, openLesson, lang = course.lang, math = course.math)
+            if (taskOpen) Nodes(lesson.aufgabe, openLesson, lang = course.lang, math = course.math)
+            else Text(
+                inlineText(lesson.aufgabeMd.lineSequence().firstOrNull { it.isNotBlank() }.orEmpty(), p, course.math) {},
+                style = Type.small, color = p.muted, maxLines = 1, overflow = TextOverflow.Ellipsis,
+            )
         }
         AnswerArea(state, course, lesson, key, prog, answer) { answer = it }
     }
@@ -124,88 +146,142 @@ fun LessonScreen(state: AppState, courseId: String, id: String, progress: Map<St
         PrevNext(course, lesson) { openLesson(it) }
     }
 
+    val next = course.next(lesson.id)
     Column(Modifier.fillMaxSize().imePadding()) {
-        TopBar("${lesson.id} · ${course.blockName(lesson.block)}", onBack = { state.back() })
-        when (state.settings.lessonLayout) {
-            LessonLayout.PAGE -> PageColumn(rememberScrollState()) {
-                learn(); practice(); if (lesson.checks.isNotEmpty()) checks(); finish()
-            }
-            LessonLayout.TABS -> {
-                val tabs = buildList<Pair<String, @Composable () -> Unit>> {
-                    add("Lernen" to learn)
-                    add("Üben" to practice)
-                    add("Prüfen" to @Composable { if (lesson.checks.isNotEmpty()) checks(); finish() })
+        if (state.settings.lessonLayout == LessonLayout.PAGE) {
+            TopBar("${lesson.id} · ${course.blockName(lesson.block)}", onBack = { state.back() })
+            PageColumn(rememberScrollState()) { learn(); practice(); if (lesson.checks.isNotEmpty()) checks(); finish() }
+        } else {
+            LessonTopBar(course, lesson) { state.back() }
+            val focus = state.settings.lessonLayout == LessonLayout.FOCUS
+            val pages = buildList {
+                add(LessonPage("Lernen", Icons.AutoMirrored.Outlined.MenuBook, learn))
+                add(LessonPage("Üben", Icons.Outlined.EditNote, practice))
+                if (focus) {
+                    if (lesson.checks.isNotEmpty()) add(LessonPage("Prüfen", Icons.Outlined.TaskAlt, checks, lesson.checks.size))
+                    add(LessonPage("Abschluss", Icons.Outlined.Insights, finish))
+                } else {
+                    add(LessonPage("Prüfen", Icons.Outlined.TaskAlt, @Composable { if (lesson.checks.isNotEmpty()) checks(); finish() },
+                        lesson.checks.size))
                 }
-                LessonPages(key, tabs, focus = false)
             }
-            LessonLayout.FOCUS -> {
-                val pages = buildList<Pair<String, @Composable () -> Unit>> {
-                    add("Lernen" to learn)
-                    add("Üben" to practice)
-                    if (lesson.checks.isNotEmpty()) add("Prüfen" to checks)
-                    add("Abschluss" to finish)
-                }
-                LessonPages(key, pages, focus = true)
-            }
+            androidx.compose.runtime.key(key) { LessonPager(pages, focus, next?.let { n -> "Weiter: ${n.id}" to { openLesson(n.id) } }) }
         }
     }
 }
 
+private class LessonPage(val title: String, val icon: ImageVector, val content: @Composable () -> Unit, val badge: Int = 0)
+
+/** Back arrow and the lesson title in two lines (number and block above), instead of a large header. */
 @Composable
-private fun PageColumn(scroll: androidx.compose.foundation.ScrollState, content: @Composable () -> Unit) {
-    Column(
-        Modifier.fillMaxSize().verticalScroll(scroll).padding(horizontal = 16.dp, vertical = 12.dp),
-        verticalArrangement = Arrangement.spacedBy(20.dp),
+private fun LessonTopBar(course: Course, lesson: Lesson, onBack: () -> Unit) {
+    val p = LocalPalette.current
+    Row(
+        Modifier.fillMaxWidth().background(p.bg).statusBarsPadding().height(64.dp).padding(horizontal = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        content()
-        Spacer(Modifier.navigationBarsPadding())
+        IconAction(Icons.AutoMirrored.Filled.ArrowBack, "Zurück", onBack)
+        Column(Modifier.weight(1f).padding(start = 4.dp, end = 12.dp)) {
+            Text("${lesson.id} · ${course.blockName(lesson.block)}", style = Type.small, color = p.accent,
+                maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(lesson.title, style = Type.body.copy(fontSize = 18.sp, fontWeight = FontWeight.SemiBold), color = p.ink,
+                maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
     }
 }
 
 /**
- * The lesson split into pages: as tabs at the top, or (focus) one page per screen with a progress bar and
- * back/next buttons at the bottom. The state of every page (revealed steps, check results) is kept while switching.
+ * The lesson as pages to swipe through: tabs with a sliding indicator (or, in focus mode, a progress bar) on top,
+ * the page's main way on at the bottom. All pages stay composed, so revealed steps and check results survive switching.
  */
 @Composable
-private fun ColumnScope.LessonPages(key: String, pages: List<Pair<String, @Composable () -> Unit>>, focus: Boolean) {
+private fun ColumnScope.LessonPager(pages: List<LessonPage>, focus: Boolean, nextLesson: Pair<String, () -> Unit>?) {
     val p = LocalPalette.current
-    var page by rememberSaveable(key) { mutableIntStateOf(0) }
-    val current = page.coerceIn(0, pages.size - 1)
-    val holder = rememberSaveableStateHolder()
+    val pager = rememberPagerState { pages.size }
+    val scope = rememberCoroutineScope()
+    val current = pager.currentPage
+    val go: (Int) -> Unit = { i -> scope.launch { pager.animateScrollToPage(i) } }
     if (!focus) {
-        Segmented(pages.indices.toList(), current, { pages[it].first }, { page = it },
-            Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp))
+        LessonTabs(pages, current, pager.currentPageOffsetFraction, go)
     } else {
-        Column(Modifier.padding(horizontal = 16.dp, vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Column(Modifier.padding(horizontal = 16.dp, vertical = 6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 pages.indices.forEach { i ->
                     Box(Modifier.weight(1f).height(6.dp).clip(Pill).background(if (i <= current) p.accent else p.line))
                 }
             }
-            Text("${current + 1}/${pages.size} · ${pages[current].first}", style = Type.small, color = p.muted)
+            Text("${current + 1}/${pages.size} · ${pages[current].title}", style = Type.small, color = p.muted)
         }
     }
-    Box(Modifier.fillMaxWidth().weight(1f)) {
-        holder.SaveableStateProvider("$key#$current") {
-            PageColumn(rememberScrollState()) { pages[current].second() }
-        }
-    }
-    if (focus || current < pages.size - 1) Row(
-        Modifier.fillMaxWidth().background(p.bg).padding(horizontal = 16.dp, vertical = 10.dp).navigationBarsPadding(),
+    HorizontalPager(
+        pager, Modifier.fillMaxWidth().weight(1f), beyondViewportPageCount = pages.size,
+        verticalAlignment = Alignment.Top,
+    ) { i -> PageColumn(rememberScrollState(), bottomGap = false) { pages[i].content() } }
+    Row(
+        Modifier.fillMaxWidth().background(p.bg)
+            .padding(horizontal = 16.dp, vertical = 10.dp).navigationBarsPadding(),
         horizontalArrangement = Arrangement.spacedBy(10.dp),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        if (focus) SecondaryButton("Zurück", { page = (current - 1).coerceAtLeast(0) }, Modifier.weight(1f))
-        if (current < pages.size - 1) PrimaryButton("Weiter: ${pages[current + 1].first}", { page = current + 1 }, Modifier.weight(2f))
+        if (focus && current > 0) SecondaryButton("Zurück", { go(current - 1) }, Modifier.weight(1f))
+        when {
+            current < pages.size - 1 -> PrimaryButton("Weiter: ${pages[current + 1].title}", { go(current + 1) }, Modifier.weight(2f))
+            nextLesson != null -> PrimaryButton(nextLesson.first, nextLesson.second, Modifier.weight(2f))
+        }
+    }
+}
+
+/** Material 3 primary tabs: icon and label, a rounded indicator that follows the swipe. */
+@Composable
+private fun LessonTabs(pages: List<LessonPage>, current: Int, offset: Float, onSelect: (Int) -> Unit) {
+    val p = LocalPalette.current
+    BoxWithConstraints(Modifier.fillMaxWidth().background(p.bg)) {
+        val tab = maxWidth / pages.size
+        Row(Modifier.fillMaxWidth()) {
+            pages.forEachIndexed { i, page ->
+                val on = i == current
+                Column(
+                    Modifier.weight(1f).height(56.dp).clickable { onSelect(i) },
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center,
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(page.icon, null, tint = if (on) p.accent else p.muted, modifier = Modifier.size(20.dp))
+                        if (page.badge > 0) Text(
+                            "${page.badge}", style = Type.label.copy(fontSize = 10.sp), color = p.onAccent,
+                            modifier = Modifier.padding(start = 3.dp).clip(Pill).background(p.accent).padding(horizontal = 5.dp, vertical = 1.dp),
+                        )
+                    }
+                    Text(page.title, style = Type.small.copy(fontWeight = if (on) FontWeight.SemiBold else FontWeight.Medium),
+                        color = if (on) p.accent else p.muted)
+                }
+            }
+        }
+        val x = tab * (current + offset) + tab / 2 - 24.dp
+        Box(Modifier.align(Alignment.BottomStart).offset(x = x).width(48.dp).height(3.dp)
+            .clip(RoundedCornerShape(topStart = 3.dp, topEnd = 3.dp)).background(p.accent))
+        Box(Modifier.align(Alignment.BottomStart).fillMaxWidth().height(1.dp).background(p.line))
+    }
+}
+
+@Composable
+private fun PageColumn(scroll: androidx.compose.foundation.ScrollState, bottomGap: Boolean = true, content: @Composable () -> Unit) {
+    Column(
+        Modifier.fillMaxSize().verticalScroll(scroll).padding(horizontal = 16.dp, vertical = 14.dp),
+        verticalArrangement = Arrangement.spacedBy(18.dp),
+    ) {
+        content()
+        if (bottomGap) Spacer(Modifier.navigationBarsPadding())
     }
 }
 
 /** Header card: subject, time, exams, title and the learning goal. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun LessonHero(course: Course, lesson: Lesson, prog: Progress, openLesson: (String) -> Unit) {
+private fun LessonHero(course: Course, lesson: Lesson, prog: Progress, openLesson: (String) -> Unit, withTitle: Boolean = true) {
     val p = LocalPalette.current
     Column(
-        Modifier.fillMaxWidth().clip(CardShape).background(p.accentSoft).padding(20.dp),
+        Modifier.fillMaxWidth().clip(CardShape).background(p.accentSoft).padding(if (withTitle) 20.dp else 14.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -213,7 +289,7 @@ private fun LessonHero(course: Course, lesson: Lesson, prog: Progress, openLesso
             Chip("${lesson.minutes} min", p.surface, p.ink)
             lesson.exams.forEach { Chip(it, p.tertiarySoft, p.onTertiarySoft) }
         }
-        Text(lesson.title, style = Type.title.copy(fontWeight = FontWeight.Medium), color = p.onAccentSoft)
+        if (withTitle) Text(lesson.title, style = Type.title.copy(fontWeight = FontWeight.Medium), color = p.onAccentSoft)
         val now = remember(prog) { System.currentTimeMillis() }
         lessonStatus(prog, now)?.let { Text(it, style = Type.small, color = p.onAccentSoft.copy(alpha = 0.75f)) }
         if (lesson.ziel.isNotEmpty()) Row(
@@ -387,13 +463,14 @@ private fun AnswerArea(
 
     if (prog.revealed) {
         val hide = { state.progress.update(key) { it.copy(revealed = false) } }
+        val grouped = remember(lesson.loesung) { headingSteps(lesson.loesung) }
         Column(
             Modifier.fillMaxWidth().clip(CardShape).background(p.container).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                SectionHeader(Icons.Outlined.Lightbulb, if (stepwise) "Lösung · Schritt ${steps.coerceAtMost(total)}/$total" else "Lösung",
-                    Modifier.weight(1f))
+                SectionHeader(Icons.Outlined.Lightbulb,
+                    if (stepwise && grouped == null) "Lösung · Schritt ${steps.coerceAtMost(total)}/$total" else "Lösung", Modifier.weight(1f))
                 Text(
                     "Ausblenden", style = Type.small.copy(fontWeight = FontWeight.SemiBold), color = p.onSecondarySoft,
                     modifier = Modifier.clip(Pill).background(p.secondarySoft).clickable { hide() }
@@ -412,14 +489,13 @@ private fun AnswerArea(
                         modifier = Modifier.fillMaxWidth().background(p.surface, Corner).padding(12.dp))
                     Text("Musterlösung", style = Type.section, color = p.muted)
                 }
-                val grouped = remember(lesson.loesung) { headingSteps(lesson.loesung) }
                 if (grouped != null) {
-                    StepCards(course, key, grouped, if (stepwise) steps else total) { state.open(Screen.Lesson(course.id, it)) }
+                    StepDeck(course, key, grouped) { state.open(Screen.Lesson(course.id, it)) }
                 } else {
                     val shown = if (stepwise) firstSteps(lesson.loesung, steps) else lesson.loesung
                     Nodes(shown, { state.open(Screen.Lesson(course.id, it)) }, lang = course.lang, math = course.math)
                 }
-                if (stepwise && steps < total) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (grouped == null && stepwise && steps < total) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     PrimaryButton("Nächster Schritt", { steps++ }, Modifier.weight(1f))
                     SecondaryButton("Alles", { steps = total }, Modifier.weight(0.6f))
                 }
@@ -428,51 +504,99 @@ private fun AnswerArea(
     }
 }
 
-/** Solution steps as numbered cards; after each step a self-check (did I have this step too?). */
+/**
+ * Solution steps as a deck: one step at a time, a segmented bar on top (green: had it, red: different), and the
+ * self-check below the step moves on to the next one. "Alle" shows every step as a list instead.
+ */
 @Composable
-private fun StepCards(course: Course, key: String, steps: List<Pair<String, List<Node>>>, shown: Int, onLesson: (String) -> Unit) {
+private fun StepDeck(course: Course, key: String, steps: List<Pair<String, List<Node>>>, onLesson: (String) -> Unit) {
     val p = LocalPalette.current
+    val n = steps.size
+    var cur by rememberSaveable(key) { mutableIntStateOf(0) }
+    var seen by rememberSaveable(key) { mutableIntStateOf(1) }
+    var all by rememberSaveable(key) { mutableStateOf(false) }
     // One character per step: y = had it, n = different, - = not marked yet.
-    var marks by rememberSaveable(key) { mutableStateOf("") }
+    var marks by rememberSaveable(key) { mutableStateOf("-".repeat(n)) }
     fun mark(i: Int) = marks.getOrElse(i) { '-' }
-    fun setMark(i: Int, c: Char) {
-        val m = marks.padEnd(steps.size, '-').toCharArray()
-        m[i] = if (m[i] == c) '-' else c
+    fun answer(c: Char) {
+        val m = marks.padEnd(n, '-').toCharArray()
+        m[cur] = c
         marks = String(m)
+        if (cur < n - 1) { cur++; seen = maxOf(seen, cur + 1) }
     }
-    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        steps.take(shown).forEachIndexed { i, (title, body) ->
-            Column(
-                Modifier.fillMaxWidth().clip(Corner).background(p.surface).padding(12.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Box(Modifier.size(26.dp).background(p.accent, Pill), contentAlignment = Alignment.Center) {
-                        Text("${i + 1}", style = Type.label, color = p.onAccent)
-                    }
-                    Text(inlineText(title.ifEmpty { "Vorbemerkung" }, p, course.math, onLesson),
-                        style = Type.body.copy(fontWeight = FontWeight.SemiBold), color = p.ink,
-                        modifier = Modifier.weight(1f).padding(start = 10.dp))
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            (0 until n).forEach { i ->
+                val c = when {
+                    mark(i) == 'y' -> p.ok
+                    mark(i) == 'n' -> p.bad
+                    i == cur && !all -> p.accent
+                    i < seen -> p.accent.copy(alpha = 0.4f)
+                    else -> p.line
                 }
-                Nodes(body, onLesson, lang = course.lang, math = course.math)
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    listOf('y' to "Hatte ich auch", 'n' to "Anders").forEach { (c, label) ->
-                        val on = mark(i) == c
-                        val tone = if (c == 'y') p.ok else p.bad
-                        Text(label, style = Type.small.copy(fontWeight = FontWeight.SemiBold), color = if (on) tone else p.muted,
-                            modifier = Modifier.clip(Pill).background(if (on) tone.copy(alpha = 0.15f) else p.container)
-                                .clickable { setMark(i, c) }.padding(horizontal = 12.dp, vertical = 6.dp))
-                    }
-                }
+                Box(Modifier.weight(1f).height(8.dp).clip(Pill).background(c)
+                    .clickable(enabled = i < seen) { cur = i; all = false })
             }
         }
-        val marked = (0 until minOf(shown, steps.size)).count { mark(it) != '-' }
-        if (shown >= steps.size && marked > 0) {
-            val right = steps.indices.count { mark(it) == 'y' }
-            Text("Selbstkontrolle: $right von ${steps.size} Schritten selbst gehabt", style = Type.body.copy(fontWeight = FontWeight.SemiBold),
-                color = if (right == steps.size) p.ok else p.ink)
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(if (all) "Alle $n Schritte" else "Schritt ${cur + 1} von $n", style = Type.small, color = p.muted, modifier = Modifier.weight(1f))
+            Text(
+                if (all) "Einzeln" else "Alle", style = Type.small.copy(fontWeight = FontWeight.SemiBold), color = p.accent,
+                modifier = Modifier.clip(Pill).clickable { all = !all; if (all) seen = n }.padding(horizontal = 10.dp, vertical = 6.dp),
+            )
+        }
+        if (all) steps.forEachIndexed { i, st -> StepCard(course, i, st, mark(i), onLesson) }
+        else {
+            StepCard(course, cur, steps[cur], mark(cur), onLesson)
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                if (cur > 0) Box(
+                    Modifier.size(48.dp).clip(Pill).background(p.secondarySoft).clickable { cur-- },
+                    contentAlignment = Alignment.Center,
+                ) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Vorheriger Schritt", tint = p.onSecondarySoft) }
+                SelfCheckButton("Anders", p.bad, mark(cur) == 'n', Modifier.weight(1f)) { answer('n') }
+                SelfCheckButton("Hatte ich auch", p.ok, mark(cur) == 'y', Modifier.weight(1.4f)) { answer('y') }
+            }
+        }
+        val marked = (0 until n).count { mark(it) != '-' }
+        if (marked == n || (all && marked > 0)) {
+            val right = (0 until n).count { mark(it) == 'y' }
+            Text(
+                "Selbstkontrolle: $right von $n Schritten selbst gehabt",
+                style = Type.body.copy(fontWeight = FontWeight.SemiBold), color = if (right == n) p.ok else p.ink,
+                modifier = Modifier.fillMaxWidth().clip(Corner).background((if (right == n) p.ok else p.accent).copy(alpha = 0.1f)).padding(12.dp),
+            )
         }
     }
+}
+
+@Composable
+private fun StepCard(course: Course, i: Int, step: Pair<String, List<Node>>, mark: Char, onLesson: (String) -> Unit) {
+    val p = LocalPalette.current
+    val tone = when (mark) { 'y' -> p.ok; 'n' -> p.bad; else -> p.accent }
+    Column(
+        Modifier.fillMaxWidth().clip(Corner).background(p.surface).padding(14.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.size(28.dp).background(tone, Pill), contentAlignment = Alignment.Center) {
+                Text("${i + 1}", style = Type.label, color = p.surface)
+            }
+            Text(inlineText(step.first.ifEmpty { "Vorbemerkung" }, p, course.math, onLesson),
+                style = Type.body.copy(fontWeight = FontWeight.SemiBold), color = p.ink,
+                modifier = Modifier.weight(1f).padding(start = 10.dp))
+        }
+        Nodes(step.second, onLesson, lang = course.lang, math = course.math)
+    }
+}
+
+@Composable
+private fun SelfCheckButton(text: String, tone: Color, on: Boolean, modifier: Modifier, onClick: () -> Unit) {
+    val p = LocalPalette.current
+    Box(
+        modifier.height(48.dp).clip(Pill).background(tone.copy(alpha = if (on) 0.28f else if (p.dark) 0.16f else 0.11f))
+            .then(if (on) Modifier.border(2.dp, tone, Pill) else Modifier).clickable(onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) { Text(text, style = Type.body.copy(fontWeight = FontWeight.SemiBold), color = tone) }
 }
 
 @Composable

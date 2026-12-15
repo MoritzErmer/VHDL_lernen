@@ -5,7 +5,7 @@ import android.content.Context
 enum class ThemeMode(val label: String) { SYSTEM("System"), LIGHT("Hell"), DARK("Dunkel") }
 
 /** How a lesson is shown: one long page, three tabs or one step per screen. */
-enum class LessonLayout(val label: String) { PAGE("Eine Seite"), TABS("Reiter"), FOCUS("Fokus") }
+enum class LessonLayout(val label: String) { TABS("Reiter"), FOCUS("Fokus"), PAGE("Eine Seite") }
 
 data class AppSettings(
     val theme: ThemeMode = ThemeMode.SYSTEM,
@@ -17,7 +17,7 @@ data class AppSettings(
     val dynamicColor: Boolean = true,
     /** Exam date per course id as epoch day (LocalDate.toEpochDay). */
     val examDates: Map<String, Long> = emptyMap(),
-    val lessonLayout: LessonLayout = LessonLayout.PAGE,
+    val lessonLayout: LessonLayout = LessonLayout.TABS,
 )
 
 class SettingsStore(context: Context) {
@@ -32,7 +32,7 @@ class SettingsStore(context: Context) {
         examDates = prefs.getStringSet("examDates", emptySet()).orEmpty().mapNotNull { e ->
             e.split('=').takeIf { it.size == 2 }?.let { (c, d) -> d.toLongOrNull()?.let { c to it } }
         }.toMap(),
-        lessonLayout = runCatching { LessonLayout.valueOf(prefs.getString("lessonLayout", null) ?: "") }.getOrDefault(LessonLayout.PAGE),
+        lessonLayout = runCatching { LessonLayout.valueOf(prefs.getString("lessonLayout", null) ?: "") }.getOrDefault(LessonLayout.TABS),
     )
 
     fun save(s: AppSettings) {

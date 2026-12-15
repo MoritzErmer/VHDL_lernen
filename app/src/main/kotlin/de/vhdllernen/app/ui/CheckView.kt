@@ -23,6 +23,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -43,21 +45,60 @@ private fun pureFormula(s: String): String? {
     return if (t.length > 2 && t.startsWith("$") && t.endsWith("$") && t.count { it == '$' } == 2) t.substring(1, t.length - 1) else null
 }
 
-/** Quick self-tests of a lesson: type a number or tap an answer, no formulas to type. */
+/**
+ * Quick self-tests of a lesson as a carousel: numbered chips on top (green right, red wrong), one task at a time,
+ * so nothing needs scrolling. Results are kept while moving between the tasks.
+ */
 @Composable
 fun ChecksSection(course: Course, lesson: Lesson, onLesson: (String) -> Unit) {
     val p = LocalPalette.current
-    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        SectionLabel((if (course.math) "Handy-Aufgaben" else "Kurz prüfen") + " · ${lesson.checks.size}")
-        lesson.checks.forEachIndexed { i, c ->
-            CheckCard(course, "${course.key(lesson.id)}#c$i", i + 1, c, onLesson)
+    val base = course.key(lesson.id)
+    val n = lesson.checks.size
+    var cur by rememberSaveable(base) { mutableIntStateOf(0) }
+    // One character per task: y right, n wrong, - open.
+    var results by rememberSaveable(base) { mutableStateOf("-".repeat(n)) }
+    val holder = rememberSaveableStateHolder()
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text((if (course.math) "Handy-Aufgaben" else "Kurz prüfen"), style = Type.section, color = p.accent, modifier = Modifier.weight(1f))
+            val right = results.count { it == 'y' }
+            if (results.any { it != '-' }) Text("$right/$n richtig", style = Type.small.copy(fontWeight = FontWeight.SemiBold),
+                color = if (right == n) p.ok else p.muted)
         }
-        Text("Nur Ergebnis eintippen oder Antwort antippen.", style = Type.small, color = p.muted)
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            (0 until n).forEach { i ->
+                val r = results.getOrElse(i) { '-' }
+                val tone = when (r) { 'y' -> p.ok; 'n' -> p.bad; else -> p.accent }
+                val on = i == cur
+                Box(
+                    Modifier.size(40.dp).clip(Pill)
+                        .background(if (on) tone else if (r != '-') tone.copy(alpha = 0.16f) else p.container)
+                        .clickable { cur = i },
+                    contentAlignment = Alignment.Center,
+                ) {
+                    when {
+                        r == 'y' && !on -> Icon(Icons.Filled.Check, "richtig", tint = p.ok, modifier = Modifier.size(18.dp))
+                        r == 'n' && !on -> Icon(Icons.Filled.Close, "falsch", tint = p.bad, modifier = Modifier.size(18.dp))
+                        else -> Text("${i + 1}", style = Type.body.copy(fontWeight = FontWeight.SemiBold),
+                            color = if (on) p.surface else p.ink)
+                    }
+                }
+            }
+        }
+        val i = cur.coerceIn(0, n - 1)
+        holder.SaveableStateProvider("$base#c$i") {
+            CheckCard(course, "$base#c$i", i + 1, lesson.checks[i], onLesson) { ok ->
+                val m = results.padEnd(n, '-').toCharArray()
+                m[i] = if (ok) 'y' else 'n'
+                results = String(m)
+            }
+        }
+        if (results.getOrElse(i) { '-' } == 'y' && i < n - 1) PrimaryButton("Nächste Aufgabe", { cur = i + 1 }, Modifier.fillMaxWidth())
     }
 }
 
 @Composable
-private fun CheckCard(course: Course, key: String, number: Int, c: Check, onLesson: (String) -> Unit) {
+private fun CheckCard(course: Course, key: String, number: Int, c: Check, onLesson: (String) -> Unit, onResult: (Boolean) -> Unit) {
     val p = LocalPalette.current
     var input by rememberSaveable(key) { mutableStateOf("") }
     var selected by rememberSaveable(key) { mutableStateOf(listOf<Int>()) }
@@ -80,7 +121,7 @@ private fun CheckCard(course: Course, key: String, number: Int, c: Check, onLess
             val check = {
                 val r = Checks.numberRight(c, input)
                 hint = if (r == null) "Keine Zahl erkannt (Beispiele: 0,08 · −1,5 · 2·10^-3 · 1/8)" else ""
-                if (r != null) result = r
+                if (r != null) { result = r; onResult(r) }
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
                 BasicTextField(
@@ -144,7 +185,8 @@ private fun CheckCard(course: Course, key: String, number: Int, c: Check, onLess
             }
             Row {
                 Box(Modifier.weight(1f))
-                PrimaryButton("Prüfen", { result = Checks.choiceRight(c, selected.toSet()) }, enabled = selected.isNotEmpty())
+                PrimaryButton("Prüfen", { Checks.choiceRight(c, selected.toSet()).let { result = it; onResult(it) } },
+                    enabled = selected.isNotEmpty())
             }
         }
         val r = result
