@@ -5,6 +5,8 @@ Sources:
   *.dot   Graphviz (state and block diagrams). Colours are roles, written as sentinel values:
           #000001 ink (text, outlines), #000002 line (edges), #000003 accent, #000004 accent area,
           white = surface. The layout comes from `dot -Tjson`.
+  *.sch   Gate-level schematics (see tools/schematic.py).
+  *.bsb   Control block diagrams for Regelungstechnik (see tools/blockdiagram.py).
   *.wave  Timing diagrams: one signal per line, "name: wave", wave characters
           0 / 1 = level, x = unknown, . = repeat previous, | = gap is not used. Lines starting
           with "#" are comments, "@title" sets nothing (kept for readability).
@@ -13,7 +15,8 @@ Output:
   <name>.json  primitives for the app (drawn natively with the theme palette, so light/dark work)
   <name>.svg   the same drawing for GitHub (follows the viewer's light/dark preference)
 
-Usage (repo root): python3 tools/build_diagrams.py   (needs Graphviz `dot`)
+Usage (repo root): python3 tools/build_diagrams.py [NAME_PREFIX ...]   (*.dot sources need Graphviz `dot`)
+                   With prefixes only matching diagrams are rebuilt, e.g. `RT_` for the Regelungstechnik ones.
 """
 import glob
 import json
@@ -23,6 +26,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import schematic  # noqa: E402  (gate-level schematics, DIN EN 60617)
+import blockdiagram  # noqa: E402  (control block diagrams, Regelungstechnik)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "diagrams", "src")
@@ -190,15 +194,17 @@ def esc(s):
 def main():
     names = []
     for path in sorted(glob.glob(os.path.join(SRC, "*.dot")) + glob.glob(os.path.join(SRC, "*.wave"))
-                       + glob.glob(os.path.join(SRC, "*.sch"))):
+                       + glob.glob(os.path.join(SRC, "*.sch")) + glob.glob(os.path.join(SRC, "*.bsb"))):
         name = os.path.splitext(os.path.basename(path))[0]
+        if sys.argv[1:] and not name.startswith(tuple(sys.argv[1:])):
+            continue
         if path.endswith(".dot"):
             d = from_dot(path)
         elif path.endswith(".wave"):
             d = from_wave(path)
         else:
             with open(path, encoding="utf-8") as fh:
-                d = schematic.build(json.load(fh))
+                d = (blockdiagram if path.endswith(".bsb") else schematic).build(json.load(fh))
             d["prims"] = [clean(p) for p in d["prims"]]
         with open(os.path.join(OUT, name + ".json"), "w", encoding="utf-8") as fh:
             json.dump(d, fh, ensure_ascii=False, separators=(",", ":"))

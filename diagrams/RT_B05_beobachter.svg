@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 378 274" width="378" height="274" role="img" aria-label="RT_B05_beobachter">
+<style>.s-ink{stroke:#151A22}.f-ink{fill:#151A22}.s-line{stroke:#5A6474}.f-line{fill:#5A6474}.s-accent{stroke:#1F45C4}.f-accent{fill:#1F45C4}.s-soft{stroke:#E3E9FB}.f-soft{fill:#E3E9FB}.s-surface{stroke:#FFFFFF}.f-surface{fill:#FFFFFF}.s-grid{stroke:#D9DEE7}.f-grid{fill:#D9DEE7}@media (prefers-color-scheme: dark){.s-ink{stroke:#E5E9F0}.f-ink{fill:#E5E9F0}.s-line{stroke:#97A1B0}.f-line{fill:#97A1B0}.s-accent{stroke:#8CA6FF}.f-accent{fill:#8CA6FF}.s-soft{stroke:#1E2848}.f-soft{fill:#1E2848}.s-surface{stroke:#161A21}.f-surface{fill:#161A21}.s-grid{stroke:#283040}.f-grid{fill:#283040}}text{font-family:Helvetica,Arial,sans-serif}.m{font-family:Menlo,Consolas,monospace}</style>
+<rect width="100%" height="100%" class="f-surface"/>
+<polygon points="120,19 195.2,19 195.2,61 120,61" stroke-width="1.5" class="s-ink f-surface"/>
+<polyline points="126.0,40.0 189.2,40.0" stroke-width="1.1" class="s-ink" fill="none"/>
+<text x="157.6" y="35.0" font-size="13" text-anchor="middle" class="f-ink">1</text>
+<text x="157.6" y="55.0" font-size="13" text-anchor="middle" class="f-ink">a₁ + a₂p</text>
+<polygon points="195,189 233.2,189 233.2,231 195,231" stroke-width="1.5" class="s-ink f-surface"/>
+<polyline points="201.0,210.0 227.2,210.0" stroke-width="1.1" class="s-ink" fill="none"/>
+<text x="214.1" y="205.0" font-size="13" text-anchor="middle" class="f-ink">1</text>
+<text x="214.1" y="225.0" font-size="13" text-anchor="middle" class="f-ink">pTₘ</text>
+<polygon points="210,111 242,111 242,139 210,139" stroke-width="1.5" class="s-ink f-surface"/>
+<text x="226.0" y="129.5" font-size="13" text-anchor="middle" class="f-ink">g₁</text>
+<polygon points="110,149 155.6,149 155.6,191 110,191" stroke-width="1.5" class="s-ink f-surface"/>
+<polyline points="116.0,170.0 149.6,170.0" stroke-width="1.1" class="s-ink" fill="none"/>
+<text x="132.8" y="165.0" font-size="13" text-anchor="middle" class="f-ink">1</text>
+<text x="132.8" y="185.0" font-size="13" text-anchor="middle" class="f-ink">pT_I</text>
+<polygon points="220,238 252,238 252,266 220,266" stroke-width="1.5" class="s-ink f-surface"/>
+<text x="236.0" y="256.5" font-size="13" text-anchor="middle" class="f-ink">a₁</text>
+<ellipse cx="70" cy="40" rx="6" ry="6" stroke-width="1.4" class="s-ink f-surface"/>
+<ellipse cx="80" cy="210" rx="6" ry="6" stroke-width="1.4" class="s-ink f-surface"/>
+<ellipse cx="160" cy="210" rx="6" ry="6" stroke-width="1.4" class="s-ink f-surface"/>
+<ellipse cx="330" cy="125" rx="6" ry="6" stroke-width="1.4" class="s-ink f-surface"/>
+<polyline points="6,40 60.0,40.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="64,40 55.0,43.6 55.0,36.4" stroke-width="0.8" class="s-line f-line"/>
+<text x="54.0" y="34" font-size="13" text-anchor="middle" class="f-ink">+</text>
+<text x="12" y="34" font-size="13" text-anchor="middle" class="f-ink">e</text>
+<polyline points="70,6 70.0,30.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="70,34 66.4,25.0 73.6,25.0" stroke-width="0.8" class="s-line f-line"/>
+<text x="80" y="31" font-size="14" text-anchor="middle" class="f-ink">–</text>
+<text x="80" y="12" font-size="13" text-anchor="middle" class="f-ink">z</text>
+<polyline points="76,40 116.0,40.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="120,40.0 111.0,43.6 111.0,36.4" stroke-width="0.8" class="s-line f-line"/>
+<polyline points="195.2,40.0 366.0,40.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="370,40 361.0,43.6 361.0,36.4" stroke-width="0.8" class="s-line f-line"/>
+<text x="360" y="34" font-size="13" text-anchor="middle" class="f-ink">x</text>
+<polyline points="30,40 30,210 70.0,210.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="74,210 65.0,213.6 65.0,206.4" stroke-width="0.8" class="s-line f-line"/>
+<text x="64.0" y="204" font-size="13" text-anchor="middle" class="f-ink">+</text>
+<polyline points="86,210 150.0,210.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="154,210 145.0,213.6 145.0,206.4" stroke-width="0.8" class="s-line f-line"/>
+<polyline points="166,210 191.0,210.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="195,210.0 186.0,213.6 186.0,206.4" stroke-width="0.8" class="s-line f-line"/>
+<polyline points="233.2,210.0 366.0,210.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="370,210 361.0,213.6 361.0,206.4" stroke-width="0.8" class="s-line f-line"/>
+<text x="358" y="204" font-size="13" text-anchor="middle" class="f-ink">x_B</text>
+<polyline points="330,40 330.0,115.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="330,119 326.4,110.0 333.6,110.0" stroke-width="0.8" class="s-line f-line"/>
+<text x="320" y="112" font-size="14" text-anchor="middle" class="f-ink">–</text>
+<polyline points="330,210 330.0,135.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="330,131 333.6,140.0 326.4,140.0" stroke-width="0.8" class="s-line f-line"/>
+<text x="320" y="146" font-size="13" text-anchor="middle" class="f-ink">+</text>
+<polyline points="324,125 246.0,125.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="242,125.0 251.0,121.4 251.0,128.6" stroke-width="0.8" class="s-line f-line"/>
+<text x="268" y="118" font-size="13" text-anchor="middle" class="f-ink">x_B − x</text>
+<polyline points="210,125.0 160,125 160.0,200.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="160,204 156.4,195.0 163.6,195.0" stroke-width="0.8" class="s-line f-line"/>
+<text x="170" y="201" font-size="14" text-anchor="middle" class="f-ink">–</text>
+<polyline points="290,125 290,170 159.6,170.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="155.6,170.0 164.6,166.4 164.6,173.6" stroke-width="0.8" class="s-line f-line"/>
+<polyline points="110,170.0 80,170 80.0,200.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="80,204 76.4,195.0 83.6,195.0" stroke-width="0.8" class="s-line f-line"/>
+<text x="90" y="201" font-size="14" text-anchor="middle" class="f-ink">–</text>
+<polyline points="80,170 10.0,170.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="6,170 15.0,166.4 15.0,173.6" stroke-width="0.8" class="s-line f-line"/>
+<text x="18" y="164" font-size="13" text-anchor="middle" class="f-ink">z_B</text>
+<polyline points="330,210 330,252 256.0,252.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="252,252.0 261.0,248.4 261.0,255.6" stroke-width="0.8" class="s-line f-line"/>
+<polyline points="220,252.0 160,252 160.0,220.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="160,216 163.6,225.0 156.4,225.0" stroke-width="0.8" class="s-line f-line"/>
+<text x="150" y="232" font-size="14" text-anchor="middle" class="f-ink">–</text>
+<ellipse cx="30" cy="40" rx="2.6" ry="2.6" stroke-width="1.4" class="s-ink f-ink"/>
+<ellipse cx="330" cy="40" rx="2.6" ry="2.6" stroke-width="1.4" class="s-ink f-ink"/>
+<ellipse cx="330" cy="210" rx="2.6" ry="2.6" stroke-width="1.4" class="s-ink f-ink"/>
+<ellipse cx="290" cy="125" rx="2.6" ry="2.6" stroke-width="1.4" class="s-ink f-ink"/>
+<ellipse cx="80" cy="170" rx="2.6" ry="2.6" stroke-width="1.4" class="s-ink f-ink"/>
+</svg>

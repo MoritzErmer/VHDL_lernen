@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>Spickzettel Regelungstechnik II</title>
+<style>{{css}}
+:root { --c: #0b5d57; --soft: #eef8f6; }
+</style></head><body>
+<header><h1>Spickzettel Regelungstechnik II</h1><span>Notation wie Skript (ILEA): p = Laplace, RRG = Regel-Rechen-Gerät · Hilfsmittel: Papier + Taschenrechner</span></header>
+<div class="cols">
+
+<section class="key"><h2>0 · Klausur-Fahrplan</h2>
+<ul>
+<li><b>Aufgabe 1</b> fast immer <b>zeitdiskret</b>: DGL → Differenzengl. → k-Koeffizienten → Fs(z) → Regler (1. Ordnung direkt oder <b>formale Entwurfsmethode</b>) → Tabelle/Pole → Rechentotzeit → OP-Schaltung.</li>
+<li><b>Aufgabe 2</b>: Fs(p) → Zustandsregelung (BSB) → Fg + Koeffizientenvergleich → Störung: Fgz, aₘ/aₓ/r/Cₘ/Cₓ, bleibende Abweichung → Beobachter → Aufschaltung → Zweipunkt/OP/Wind-up.</li>
+<li>Zahlen auf <b>2 Nachkommastellen</b>, Einheiten (ms, s⁻¹) mitschreiben, Ergebnis immer „in Abhängigkeit der Strecken- und Eigenschaftsparameter“ <i>vor</i> dem Einsetzen.</li>
+<li>Vorzeichen an <b>jeder</b> Summierstelle eintragen; Namen exakt wie in der Aufgabe (w, K, K₁, z_B, T_I …).</li>
+</ul></section>
+
+<section><h2>1 · Bezeichnungen</h2>
+<table><tr><td>w</td><td>Führungsgröße</td><td>y</td><td>Stellgröße</td></tr>
+<tr><td>x</td><td>Regelgröße</td><td>z</td><td>Störgröße</td></tr>
+<tr><td>x₁…xₙ</td><td>Zustandsgrößen</td><td>z*, z_B</td><td>nachgebildete / beobachtete Störgröße</td></tr>
+<tr><td>Fs(p)|OR</td><td>x/y Strecke ohne Regler</td><td>Fg(p)</td><td>x/w Führungs-FG</td></tr>
+<tr><td>Fgz(p)</td><td>x/z Stör-FG</td><td>ÜS</td><td>Übertragungsstrecke</td></tr></table>
+<p><b>Einstellparameter</b> K, K₁…Kₙ, T_By (wählt man) · <b>Eigenschaftsparameter</b> K_w, T, q₂…qₙ (beschreiben das Einschwingen). Index p = physikalisch, n = Bezugsgröße.</p>
+<p><code>d/dt ↔ p</code> (Anfangswerte 0) · <code>p·x ↔ ẋ</code> · <code>p²x ↔ ẍ</code></p>
+</section>
+
+<section><h2>2 · Glieder &amp; Blockschaltbild</h2>
+{{svg:RT_A02_glieder}}
+<table><tr><th>Glied</th><th>F(p)</th><th>Zeitbereich</th></tr>
+<tr><td>P</td><td>K</td><td>a = K·e</td></tr>
+<tr><td>PT₁</td><td>V/(1+pT)</td><td>V·e = a + T·ȧ</td></tr>
+<tr><td>I</td><td>1/(pT)</td><td>T·ȧ = e</td></tr>
+<tr><td>PI</td><td>K_PI + 1/(pT_PI)</td><td></td></tr>
+<tr><td>1/(K+pT)</td><td>PT₁: V = 1/K, T' = T/K</td><td>e = K·a + T·ȧ</td></tr></table>
+<p><b>Reihe</b> F₁·F₂ · <b>Parallel</b> F₁±F₂ · <b>Kreis</b> (Gegenkopplung F₂):</p>
+<div class="eq">F = <span class="f"><span>F₁</span><span>1 + F₁F₂</span></span> &nbsp; (Mitkopplung: 1 − F₁F₂)</div>
+<p><b>Strecke aufrollen:</b> von x rückwärts jede Größe durch x ausdrücken, bis y; dann nach p-Potenzen sortieren.</p>
+</section>
+
+<section><h2>3 · Umformregeln</h2>
+{{svg:RT_A11_vorverlegen}}
+<ol><li><b>Summierstelle vorverlegen</b> (über Block F nach vorn): Signal · 1/F. Nach hinten: Signal · F.</li>
+<li><b>Summierstellen zusammenfassen</b>: Vorzeichen bleiben.</li>
+<li><b>Über Verzweigung</b> verschieben: auf dem Abzweig das Signal mit umgekehrtem Vorzeichen wieder addieren.</li>
+<li>Verzweigung über Block nach vorn: Abzweig · F; nach hinten: Abzweig · 1/F.</li></ol>
+<p class="note">Kontrolle: beide BSB müssen dieselben Gleichungen liefern.</p>
+</section>
+
+<section class="key"><h2>4 · Zustandsregelung (Rezept)</h2>
+{{svg:RT_A05_zustandsregelung}}
+<p>„vollständiger, zeitlich konstant gewichteter Satz von Zustandsgrößen“ = <b>jede</b> Zustandsgröße mit Kᵢ zurück (Minus), K davor:</p>
+<div class="eq"><span class="box">y = K·(w − K₁x₁ − K₂x₂ − … − Kₙxₙ)</span></div>
+<ol><li>Regelgesetz hinschreiben.</li>
+<li>Alle xᵢ und y durch x = x₁ ausdrücken (aufrollen).</li>
+<li>Einsetzen, nach p sortieren: <code>K·w = (N + c₁p + c₂p² …)·x</code></li>
+<li>Durch N teilen: Fg = (K/N)/(1 + (c₁/N)p + …).</li>
+<li>Gleichsetzen mit Sollverhalten, <b>beim höchsten p beginnen</b>.</li></ol>
+<p>n+1 Einstellparameter = n+1 Eigenschaftsparameter → <b>frei einstellbar</b> (ausgeglichene Parameterbilanz).</p>
+<h3>Beispiel 2×PT₁ (T₁, T₂)</h3>
+<pre>Fg = K / (1+KK₁+KK₂ + p(T₁+T₂+KK₂T₁) + p²T₁T₂)
+N = 1+KK₁+KK₂ = T₁T₂/(q₂T²),  K = K_w·N
+KK₂ = (T·N − T₁ − T₂)/T₁,     KK₁ = N − 1 − KK₂</pre>
+<h3>Mit I-Glied am Ausgang (x₁ = x₂/(pT₁))</h3>
+<p>K_w = 1/K₁ (Endwert nur über K₁) → K_w = 1 ⇒ <b>K₁ = 1</b>.</p>
+</section>
+
+<section class="key"><h2>5 · Sollverhalten &amp; Relationskoeffizienten</h2>
+<div class="eq">Fg(p) =! K_w · <span class="f"><span>1</span><span>1 + pT + p²q₂T² + p³q₃T³ + … + pⁿqₙTⁿ</span></span></div>
+<table class="tight"><colgroup><col style="width:17%"><col style="width:4%"><col span="5" style="width:15.8%"></colgroup><tr><th>Typ</th><th>n</th><th>q₂</th><th>q₃</th><th>q₄</th><th>q₅</th><th>q₆</th></tr>
+<tr><td rowspan="5">krit. Dämpfung<br><span class="note">kein Überschw.</span></td><td>2</td><td>0,2500</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>3</td><td>0,3333</td><td>0,0370</td><td></td><td></td><td></td></tr>
+<tr><td>4</td><td>0,3750</td><td>0,0625</td><td>0,0039</td><td></td><td></td></tr>
+<tr><td>5</td><td>0,4000</td><td>0,0800</td><td>0,0080</td><td>0,00032</td><td></td></tr>
+<tr><td>6</td><td>0,4167</td><td>0,0926</td><td>0,0116</td><td>0,00077</td><td>0,00002</td></tr>
+<tr><td rowspan="5">Bessel<br><span class="note">kaum Überschw.</span></td><td>2</td><td>0,3333</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>3</td><td>0,4000</td><td>0,0667</td><td></td><td></td><td></td></tr>
+<tr><td>4</td><td>0,4286</td><td>0,0952</td><td>0,0095</td><td></td><td></td></tr>
+<tr><td>5</td><td>0,4444</td><td>0,1111</td><td>0,0159</td><td>0,0011</td><td></td></tr>
+<tr><td>6</td><td>0,4545</td><td>0,1212</td><td>0,0202</td><td>0,0020</td><td>0,0001</td></tr>
+<tr><td rowspan="5">Butter&shy;worth</td><td>2</td><td>0,5000</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>3</td><td>0,5000</td><td>0,1250</td><td></td><td></td><td></td></tr>
+<tr><td>4</td><td>0,5000</td><td>0,1464</td><td>0,0214</td><td></td><td></td></tr>
+<tr><td>5</td><td>0,5000</td><td>0,1545</td><td>0,0295</td><td>0,0028</td><td></td></tr>
+<tr><td>6</td><td>0,5000</td><td>0,1585</td><td>0,0335</td><td>0,0045</td><td>0,0003</td></tr>
+<tr><td rowspan="5">SÜF<br><span class="note">Standard-ÜF</span></td><td>2</td><td>0,5000</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>3</td><td>0,5000</td><td>0,1250</td><td></td><td></td><td></td></tr>
+<tr><td>4</td><td>0,5000</td><td>0,1250</td><td>0,0156</td><td></td><td></td></tr>
+<tr><td>5</td><td>0,5000</td><td>0,1250</td><td>0,0156</td><td>0,0010</td><td></td></tr>
+<tr><td>6</td><td>0,5000</td><td>0,1250</td><td>0,0156</td><td>0,0010</td><td>0,00003</td></tr>
+<tr><td rowspan="5">ITAE</td><td>2</td><td>0,5000</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>3</td><td>0,3786</td><td>0,1006</td><td></td><td></td><td></td></tr>
+<tr><td>4</td><td>0,4664</td><td>0,1067</td><td>0,0188</td><td></td><td></td></tr>
+<tr><td>5</td><td>0,4758</td><td>0,1272</td><td>0,0210</td><td>0,0022</td><td></td></tr>
+<tr><td>6</td><td>0,4775</td><td>0,1395</td><td>0,0271</td><td>0,0034</td><td>0,0003</td></tr></table>
+<p class="note">n = 2: q₂ = 0,25 aperiodisch grenzfall · q₂ &gt; 0,25 → konj. kompl. Pole (Überschwingen) · q₂ = 0,5 ↔ D = 1/√2.
+Doppelpol bei −1/T': (1+pT')² ⇒ T = 2T', q₂ = 0,25.</p>
+</section>
+
+<section><h2>6 · Endwert, y_max, Stabilität</h2>
+<div class="eq">x(∞) = lim<sub>p→0</sub> p·x(p) &nbsp;⇒&nbsp; Sprung: <b>x(∞) = Fg(0)·w + Fgz(0)·z</b></div>
+<p>Fg(0) = K_w. <b>Erst kürzen, dann p = 0</b> (I-Glieder!). Bleibende Abweichung = Fgz(0)·z.</p>
+<p><b>Stellreserve</b> (Endwert): y_stat = x_soll / Fs(0).</p>
+<p><b>y_max</b> beim Sprung von w: Zustände springen nicht ⇒ <code>y(0⁺) = K(w(0⁺) − ΣKᵢxᵢ(0))</code>; aus Ruhe, w: 0→1: <b>y_max = K</b>.</p>
+<p><b>Stabil</b> ⇔ Re{pᵢ} &lt; 0. 2. Ordnung 1+ap+bp²: a, b &gt; 0. 3. Ordnung 1+ap+bp²+cp³: a, b, c &gt; 0 und <b>ab &gt; c</b>.</p>
+<p>Pole 2. Ordnung: <code>p₁,₂ = (−a ± √(a²−4b))/(2b)</code>.</p>
+</section>
+
+<section><h2>7 · Bypass-I &amp; PI</h2>
+<p><b>Bypass-Integrierer:</b> (w − x)·1/(pT_By) zusätzlich auf die Summierstelle vor K ⇒ stationär x = w trotz Störung/Parameterfehler. Ordnung +1, T_By nur wenig Spielraum, <span class="warn">Wind-up</span> bei Begrenzung.</p>
+<p><b>PI-Regler</b> („herkömmlich“): nur x zurück, y = (K_PI + 1/(pT_PI))(w − x). Weniger Messaufwand, Einschwingen <b>nicht</b> frei einstellbar.</p>
+</section>
+
+<section class="key"><h2>8 · Störung im Innern: allgemeine Form</h2>
+{{svg:RT_B02_allgemein}}
+<table><tr><td>1/aₘ(p) = m/eₘ</td><td>Block 1 bis zur letzten Zustandsgröße <b>m vor</b> z</td></tr>
+<tr><td>1/aₓ(p) = x/eₓ</td><td>Block 2 hinter z bis x</td></tr>
+<tr><td>r(p) = r/x</td><td>Rückkopplung in der Strecke auf den Eingang</td></tr>
+<tr><td>Cₘ(p)</td><td>alle RRG-Rückführungen über m, ṁ, …</td></tr>
+<tr><td>Cₓ(p)</td><td>alle RRG-Rückführungen über x, ẋ, …</td></tr></table>
+<div class="eq"><span class="box">Fgz(p) = x/z = −( Cₘ(p) + aₘ(p)/K )·Fg(p)</span></div>
+<p>Vorgehen: alle Zustandsgrößen als Polynom in p · m bzw. · x schreiben, z. B. K₂x₂ = K₂pT₁·x₁ ⇒ Beitrag zu Cₓ.</p>
+<p><b>Bleibend:</b> Δx = −(Cₘ(0) + aₘ(0)/K)·K_w·z. Mit I-Glied in Block 1: aₘ(0) = 0 ⇒ Δx = −Cₘ(0)K_w z.</p>
+</section>
+
+<section><h2>9 · Gegenmaßnahmen</h2>
+<table><tr><th>Maßnahme</th><th>vor K (Summierstelle)</th><th>am RRG-Ausgang v</th></tr>
+<tr><td><b>1</b> stationär</td><td>+z*·(Cₘ(0) + aₘ(0)/K)</td><td>z*·(K·Cₘ(0) + aₘ(0))</td></tr>
+<tr><td><b>2</b> dynamisch</td><td>+z*·(Cₘ(p) + aₘ(p)/K)</td><td>z*·(K·Cₘ(p) + aₘ(p))</td></tr></table>
+<p>Maßnahme 2 selten: Polynome in p = <b>Differenzierer</b> → Messrauschen verstärkt.</p>
+{{svg:RT_B03_aufschaltung}}
+<p><b>Rückführung hinter z</b> (m' = m − z statt m): Fgz = −(aₘ/K)·Fg ⇒ bleibend 0 <b>nur</b> wenn aₘ(0) = 0 (Block 1 integrierend) <b>und</b> m − z messbar.</p>
+<p><b>Parameterfehler als Störung:</b> echten Block = angenommener (#) + Rest: <code>z₁ = (V−V#)·x</code>, <code>z₂ = (T−T#)·ẋ</code>, z = z₁ + z₂.</p>
+<p><b>z nachbilden:</b> Methode 1 Entstehung nachrechnen (verzögerungsfrei, braucht genaue Kenntnis) · Methode 2 Beobachter (robust, eigenes Einschwingen).</p>
+</section>
+
+<section class="key"><h2>10 · Störgrößenbeobachter</h2>
+<p>z muss am <b>Eingang</b> der beobachteten Teilstrecke x/e = 1/a(p) angreifen, a(p) = a₁ + a₂p + … + aₙ₊₁pⁿ.</p>
+{{svg:RT_B05_beobachter}}
+<ul><li>Modell: n Integrierer 1/(pTₘ), Rückführungen a₁, a₂/Tₘ, …, aₙ/Tₘⁿ⁻¹; <b>Tₘ = ⁿ√aₙ₊₁</b></li>
+<li>Fehler x_B − x über g₁, g₂/Tₘ, …, gₙ/Tₘⁿ⁻¹ (Minus) vor die Integrierer</li>
+<li>und über <b>1/(pT_I)</b> an die Eingriffsstelle: Ausgang = <b>z_B</b></li></ul>
+<div class="eq"><span class="box"><span class="f"><span>z_B</span><span>z</span></span> = <span class="f"><span>1</span><span>1 + pT_I(a(p) + g(p))</span></span></span> &nbsp; g(p) = g₁ + g₂p + … + gₙpⁿ⁻¹</div>
+<p>Gleichsetzen mit 1/(1 + pT_B + q₂B p²T_B² + …), höchste Potenz zuerst: <code>T_I·aₙ₊₁ = qₙ₊₁,B·T_Bⁿ⁺¹</code>. T_B darf kleiner als Streckenzeitkonstanten sein (Rechenmodell).</p>
+<p>n = 1: a = a₁ + a₂p ⇒ <code>T_I = q₂B T_B²/a₂</code>, <code>g₁ = T_B/T_I − a₁</code>.</p>
+<p>n = 2: a = a₁+a₂p+a₃p² ⇒ <code>T_I a₃ = q₃B T_B³</code>, <code>T_I(a₂+g₂) = q₂B T_B²</code>, <code>T_I(a₁+g₁) = T_B</code>.</p>
+</section>
+
+<section><h2>11 · Nichtlinearitäten</h2>
+<p>Begrenzer, Multiplizierer, Dividierer, Zweipunkt-/Hystereseglied. Stellglied in Begrenzung ⇒ nicht mehr linear (nur Simulation). Prüfen: y_max ≤ Stellreserve?</p>
+<p><b>Wind-up:</b> I-Anteil (PI, Bypass) integriert weiter, solange Stellglied begrenzt ⇒ zu großer Integratorwert ⇒ Überschwingen. <b>Anti-Wind-up:</b> Integrator anhalten / (y_soll − y_begr) zurückführen.</p>
+</section>
+
+<section class="key"><h2>12 · Zweipunktregler</h2>
+{{svg:RT_C02_zweipunkt}}
+<p>Fs(p) = b(p)/a(p), b = b₁+…+bₘ₊₁pᵐ, a = a₁+…+aₙ₊₁pⁿ</p>
+<div class="eq">d₀ = <span class="f"><span>bₘ₊₁</span><span>aₙ₊₁</span></span> &nbsp;&nbsp; d₁ = <span class="f"><span>bₘ − d₀·aₙ</span><span>aₙ₊₁</span></span></div>
+<p class="warn">Nie stabil: n − m ≥ 3 oder Nullstelle von b(p) mit Re &gt; 0.</p>
+<table><tr><th>Krit.</th><th>anwendbar</th><th>stabil wenn</th></tr>
+<tr><td>1</td><td>alle Nullst. b Re&lt;0 oder b = 1</td><td>n−m=1: d₀ &gt; 0<br>n−m=2: d₀ &gt; 0 und <b>d₁ &lt; 0</b></td></tr>
+<tr><td>2</td><td>Nullst. mit Re = 0</td><td>Ortskurve Fs(jω): ω&gt;0 untere, ω&lt;0 obere Halbebene</td></tr>
+<tr><td>3</td><td>Nullst. bei p = 0</td><td>∃q (−∞&lt;q&lt;∞): Re{(1+qjω)Fs(jω)} ≥ 0 ∀ω</td></tr></table>
+<p><b>Unmittelbar einschwingend:</b> n − m = 1 <b>und</b> bₘ₊₁/aₙ₊₁ &gt; 0 <b>und</b> genug Stellreserve (y₂ &lt; w/Fs(0) &lt; y₁).</p>
+<p>Unterlagerter ZP-Regler (unmittelbar) ⇒ für den überlagerten Regler gilt x_innen ≈ w_innen (Block = 1). Grenzen: Hysterese → Schwankung (Bypass-I gleicht Mittelwert aus), <b>variable Schaltfrequenz</b> (Filter, Geräusch). Asymmetrische Hysterese ⇒ bleibende Abweichung im Mittel.</p>
+</section>
+
+<section class="key"><h2>13 · OP-Schaltungen (ideal, invertierend: −)</h2>
+<table><tr><th>Schaltung</th><th>Beschaltung</th><th>BSB</th></tr>
+<tr><td>Inv. Verstärker</td><td>R₁ ein, R₂ Rückk.</td><td>−R₂/R₁</td></tr>
+<tr><td>Summierer</td><td>R₁…Rₙ ein, R_g</td><td>u_q = −Σ (R_g/Rᵢ)u_eᵢ</td></tr>
+<tr><td>Integrator</td><td>R ein, C Rückk.</td><td>−1/(pRC)</td></tr>
+<tr><td>Summier-Integrator</td><td>Rᵢ ein, C</td><td>−Σ u_eᵢ/(pRᵢC)</td></tr>
+<tr><td>PI</td><td>R₁ ein, R₂+C in Reihe</td><td>−(R₂/R₁ + 1/(pR₁C))</td></tr>
+<tr><td>PT₁</td><td>R₁ ein, R₂ ∥ C</td><td>−(R₂/R₁)/(1+pR₂C)</td></tr>
+<tr><td>Gew. Differenz</td><td>R₃,R₄ an −; R₁,R₂ an +</td><td>u_q = R₂(R₃+R₄)/(R₃(R₁+R₂))·u_e1 − (R₄/R₃)u_e2</td></tr>
+<tr><td>Hysterese (nicht inv.)</td><td>R_e an +, R_m Rückk.</td><td>u_e↓ = −(R_e/R_m)U₊, u_e↑ = (R_e/R_m)U₋</td></tr></table>
+<p>Rezept Strecke nachbilden: je Integrator + Summierstelle <b>ein</b> OP; Vorzeichen jeder Stufe notieren; falsches Vorzeichen ⇒ Signal der Vorstufe nutzen oder Inverter (R = R). Rückführungen = weitere Eingangswiderstände. Bauteile: TL081/082/084, LM358 · Komparatoren LM311, LM339.</p>
+</section>
+
+<section class="key"><h2>14 · Zeitdiskret: Grundlagen</h2>
+<p><b>z = e<sup>pT_A</sup></b> · z⁻¹ = 1 Takt Verzögerung · Endwert: <b>z = 1</b> · Modell = S&amp;H + Strecke + Abtaster.</p>
+<p><b>Quasi-kontinuierlich</b> (analoge Parameter übernehmen) nur wenn <b>T_A &lt; T_min/10</b>.</p>
+<pre>xᵥ(k) = k_yᵥ·y(k−1) + Σ_μ k_μᵥ·x_μ(k−1)
+xᵥ(z) = z⁻¹·( k_yᵥ·y(z) + Σ k_μᵥ·x_μ(z) )</pre>
+<p><b>k_yᵥ</b> = xᵥ(T_A) bei Sprung y = 1, alle x(0) = 0. <b>k_μᵥ</b> = xᵥ(T_A) bei y = 0, x_μ(0) = 1, Rest 0 (μ = Quelle, ν = Ziel).</p>
+<table><tr><th>Block</th><th>k_y</th><th>k (selbst)</th></tr>
+<tr><td>V/(1+pT)</td><td>V(1 − e<sup>−T_A/T</sup>)</td><td>e<sup>−T_A/T</sup></td></tr>
+<tr><td>1/(K+pT)</td><td>(1/K)(1 − e<sup>−KT_A/T</sup>)</td><td>e<sup>−KT_A/T</sup></td></tr>
+<tr><td>1/(pT)</td><td>T_A/T</td><td>1</td></tr></table>
+<h3>Kette PT₁(T₂) → x₂ → I(T₁) → x₁, α = e<sup>−T_A/T₂</sup></h3>
+<pre>k₂₂ = α, k_y2 = 1−α, k₁₂ = 0, k₁₁ = 1
+k₂₁ = (T₂/T₁)(1−α)
+k_y1 = (T_A − T₂(1−α))/T₁</pre>
+<h3>Kette PT₁(T₂) → x₂ → PT₁(T₁) → x₁, α=e<sup>−T_A/T₁</sup>, β=e<sup>−T_A/T₂</sup></h3>
+<pre>k₁₁ = α, k₂₂ = β, k_y2 = 1−β, k₁₂ = 0
+k₂₁ = T₂(α − β)/(T₁ − T₂)
+k_y1 = 1 − (T₁α − T₂β)/(T₁ − T₂)</pre>
+<p class="note">Strukturtricks: keine Rückwirkung ⇒ k = 0; Integrierer ⇒ k₁₁ = 1; sonst x(t) per Integration/Faltung.</p>
+</section>
+
+<section><h2>15 · Zeitdiskrete Strecke 2. Ordnung</h2>
+{{svg:RT_E03_strecke_z}}
+<div class="eq">Fs(z) = <span class="f"><span>k_y1·z + k₂₁k_y2 − k₂₂k_y1</span><span>z² − (k₁₁+k₂₂)z + k₁₁k₂₂ − k₁₂k₂₁</span></span></div>
+<div class="eq"><span class="f"><span>x₂(z)</span><span>x₁(z)</span></span> = <span class="f"><span>k_y2·z + k₁₂k_y1 − k₁₁k_y2</span><span>k_y1·z + k₂₁k_y2 − k₂₂k_y1</span></span></div>
+<p>1. Ordnung: Fs(z) = k_y1/(z − k₁₁).</p>
+</section>
+
+<section class="key"><h2>16 · Zeitdiskreter Regler 1. Ordnung</h2>
+{{svg:RT_E04_zd_regelung}}
+<div class="eq">Fg(z) = <span class="f"><span>K·k_y1</span><span>z − k₁₁ + K·K₁·k_y1</span></span> =! <span class="f"><span>1 − z₁</span><span>z − z₁</span></span>, &nbsp; <b>z₁ = e<sup>−T_A/T</sup></b></div>
+<pre>K  = (1 − z₁)/k_y1        K₁ = (k₁₁ − z₁)/(1 − z₁)
+Tabelle: y(k) = K(w − K₁x(k)),  x(k+1) = k_y1·y(k) + k₁₁·x(k)
+Kontrolle: x(k) = 1 − z₁ᵏ,  y(∞) = w/Fs(1),  y_max = y(0) = K</pre>
+<p>Größeres T_A bei gleichem z₁: k_y1 ↑ ⇒ K = y_max ↓. T_A,min aus y_max-Grenze: K(T_A) = (1−z₁)/k_y1(T_A) ≤ y_max auflösen (ln).</p>
+</section>
+
+<section class="key"><h2>17 · Formale Entwurfsmethode</h2>
+<ol><li><b>Normieren</b>: Fs(z) = (b₁ + b₂z + …)/(a₁ + a₂z + … + aₙ₊₁zⁿ) mit <b>Σbᵢ = 1</b> (Zähler und Nenner durch B = Σb teilen). Nullstelle bei z = 1 ⇒ Sonderfall (ℓ-fache: Pol bei 1 mit einstellen).</li>
+<li><b>Zentrale Zustandsgröße</b>: x_C/y = 1/(a₁+…+aₙ₊₁zⁿ), x₁ = b(z)·x_C.</li>
+<li>ΣKᵢxᵢ = C₁x_C + C₂z x_C + … + Cₙzⁿ⁻¹x_C ⇒
+<div class="eq"><span class="f"><span>x_C</span><span>w</span></span> = <span class="f"><span>1</span><span>(C₁ + a₁/K) + (C₂ + a₂/K)z + … + (aₙ₊₁/K)zⁿ</span></span></div></li>
+<li>Vergleich mit Sollnenner (K_w = 1): <code>Π(z − zᵢ)/Π(1 − zᵢ)</code>. Doppelpol:
+<pre>aₙ₊₁/K = 1/(1−z₁)²   →  K = a₃(1−z₁)²   (n=2)
+C₂ + a₂/K = −2z₁/(1−z₁)²
+C₁ + a₁/K = z₁²/(1−z₁)²</pre></li>
+<li>Kᵢ zurückrechnen: x₁ = b(z)x_C, x₂ = (x₂/x₁)·b(z)·x_C einsetzen, Koeffizienten von z⁰, z¹ … vergleichen. Integrierende Strecke ⇒ K₁ = 1.</li>
+<li>Zähler von Fg(z) = Streckenzähler (nicht beeinflussbar); ggf. Führungsfilter.</li></ol>
+</section>
+
+<section><h2>18 · Stabilität z, zurück nach p</h2>
+<p>|zᵢ| &lt; 1 stabil · |z| = 1 (keiner &gt; 1) labil · |z| &gt; 1 instabil. 0 &lt; z &lt; 1 exponentiell; komplex → abklingende Schwingung; z &lt; 0 alterniert; z = 0 endliche Einstellzeit.</p>
+<pre>z = a ± jb = r·e^(±jφ),  r = √(a²+b²),  φ = arctan(b/a)
+Re{p} = ln(r)/T_A,   Im{p} = ±φ/T_A
+z² + c₁z + c₀ = 0:  z = −c₁/2 ± √(c₁²/4 − c₀)</pre>
+</section>
+
+<section><h2>19 · Synchronisierte Stellgrößenausgabe</h2>
+<p>Rechentotzeit ⇒ zusätzlicher Verzögerer z⁻¹ am RRG-Ausgang ⇒ Ordnung +1, ohne Maßnahme nicht frei einstellbar (oft Schwingen). <b>Maßnahme:</b> ausgegebenes y als weitere Zustandsgröße mit K₂ zurückführen – liegt digital vor ⇒ <b>keine weitere Abtasteinheit</b>.</p>
+<pre>y_c = K(w − K₁x − K₂y),  y = z⁻¹·y_c
+Fg = K k_y1 / (z² + (KK₂ − k₁₁)z + KK₁k_y1 − KK₂k₁₁)
+Ohne K₂: Nenner z² − k₁₁z + KK₁k_y1
+Doppelpol z₁:  K = (1−z₁)²/k_y1
+  K₂ = (k₁₁ − 2z₁)/K,  K₁ = (z₁² + KK₂k₁₁)/(K k_y1)</pre>
+</section>
+
+<section><h2>20 · Typische Fallen</h2>
+<ul><li>Fg in <b>Normalform</b> (Absolutglied 1) bevor verglichen wird.</li>
+<li>K_w = 1 heißt „im eingeschwungenen Zustand übereinstimmende Führungs- und Regelgröße“.</li>
+<li>Bei zeitdiskretem Soll-FG K_w = 1 mit (1 − z₁) erweitern.</li>
+<li>Endwert zeitdiskret: z = 1, nicht z = 0.</li>
+<li>Beobachter: Vorzeichen der Summierstellen gegenüber RT I umgedreht, z_B = Ausgang des Beobachterintegrierers.</li>
+<li>Zweipunkt Kriterium 1, n − m = 2: d₁ muss <b>negativ</b> sein.</li>
+<li>OP: jede invertierende Stufe dreht das Vorzeichen – x am Ende vorzeichenrichtig!</li></ul>
+</section>
+
+</div></body></html>

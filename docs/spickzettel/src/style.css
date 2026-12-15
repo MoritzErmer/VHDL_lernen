@@ -1,0 +1,31 @@
+/* Shared print style for the cheat sheets (A4 portrait, dense, three columns) */
+@page { size: A4; margin: 7mm 7mm 8mm 7mm; }
+* { box-sizing: border-box; }
+body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 7.6pt; line-height: 1.28; color: #111; margin: 0; }
+header { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid var(--c); padding-bottom: 2px; margin-bottom: 4px; }
+header h1 { font-size: 13pt; margin: 0; color: var(--c); }
+header span { font-size: 7pt; color: #555; }
+.cols { column-count: 3; column-gap: 4mm; column-rule: 0.4pt solid #ddd; }
+.wide { column-span: all; }
+section { break-inside: avoid; margin: 0 0 4px 0; padding: 3px 4px 3px 4px; border: 0.6pt solid #ccd; border-radius: 3px; background: #fff; }
+section.key { border-color: var(--c); background: var(--soft); }
+h2 { font-size: 8.6pt; margin: 0 0 2px 0; color: #fff; background: var(--c); padding: 1px 4px; border-radius: 2px; }
+h3 { font-size: 7.8pt; margin: 3px 0 1px 0; color: var(--c); }
+p { margin: 1px 0 2px 0; }
+ul, ol { margin: 1px 0 2px 0; padding-left: 11px; }
+li { margin: 0; }
+table { border-collapse: collapse; width: 100%; margin: 1px 0 2px 0; font-size: 7.2pt; }
+th, td { border: 0.4pt solid #bbb; padding: 0.5px 2px; vertical-align: top; text-align: left; }
+th { background: #eef; }
+code, .m { font-family: Menlo, Consolas, "DejaVu Sans Mono", monospace; font-size: 7pt; }
+pre { font-family: Menlo, Consolas, "DejaVu Sans Mono", monospace; font-size: 6.3pt; line-height: 1.18; margin: 1px 0 2px 0; padding: 2px 3px; background: #f5f6fa; border-radius: 2px; white-space: pre-wrap; }
+.f { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 1px; }
+.f > span:first-child { border-bottom: 0.6pt solid #111; padding: 0 2px; }
+.f > span { line-height: 1.15; }
+.eq { margin: 2px 0; text-align: center; }
+.box { border: 0.8pt solid var(--c); border-radius: 2px; padding: 1px 3px; display: inline-block; }
+.warn { color: #b00020; font-weight: 600; }
+.note { color: #555; font-size: 6.8pt; }
+svg { max-width: 100%; height: auto; display: block; margin: 2px auto; }
+.pb { break-before: column; }
+table.tight { font-size: 5.9pt; letter-spacing: -0.1pt; table-layout: fixed; } table.tight td, table.tight th { padding: 0.5px 1px; overflow-wrap: anywhere; }

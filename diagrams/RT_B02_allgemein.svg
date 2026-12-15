@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 413 171" width="413" height="171" role="img" aria-label="RT_B02_allgemein">
+<style>.s-ink{stroke:#151A22}.f-ink{fill:#151A22}.s-line{stroke:#5A6474}.f-line{fill:#5A6474}.s-accent{stroke:#1F45C4}.f-accent{fill:#1F45C4}.s-soft{stroke:#E3E9FB}.f-soft{fill:#E3E9FB}.s-surface{stroke:#FFFFFF}.f-surface{fill:#FFFFFF}.s-grid{stroke:#D9DEE7}.f-grid{fill:#D9DEE7}@media (prefers-color-scheme: dark){.s-ink{stroke:#E5E9F0}.f-ink{fill:#E5E9F0}.s-line{stroke:#97A1B0}.f-line{fill:#97A1B0}.s-accent{stroke:#8CA6FF}.f-accent{fill:#8CA6FF}.s-soft{stroke:#1E2848}.f-soft{fill:#1E2848}.s-surface{stroke:#161A21}.f-surface{fill:#161A21}.s-grid{stroke:#283040}.f-grid{fill:#283040}}text{font-family:Helvetica,Arial,sans-serif}.m{font-family:Menlo,Consolas,monospace}</style>
+<rect width="100%" height="100%" class="f-surface"/>
+<polygon points="85,29 138.0,29 138.0,71 85,71" stroke-width="1.5" class="s-ink f-surface"/>
+<polyline points="91.0,50.0 132.0,50.0" stroke-width="1.1" class="s-ink" fill="none"/>
+<text x="111.5" y="45.0" font-size="13" text-anchor="middle" class="f-ink">1</text>
+<text x="111.5" y="65.0" font-size="13" text-anchor="middle" class="f-ink">aₘ(p)</text>
+<polygon points="255,29 308.0,29 308.0,71 255,71" stroke-width="1.5" class="s-ink f-surface"/>
+<polyline points="261.0,50.0 302.0,50.0" stroke-width="1.1" class="s-ink" fill="none"/>
+<text x="281.5" y="45.0" font-size="13" text-anchor="middle" class="f-ink">1</text>
+<text x="281.5" y="65.0" font-size="13" text-anchor="middle" class="f-ink">aₓ(p)</text>
+<polygon points="185,100 230.6,100 230.6,128 185,128" stroke-width="1.5" class="s-ink f-surface"/>
+<text x="207.8" y="118.5" font-size="13" text-anchor="middle" class="f-ink">r(p)</text>
+<ellipse cx="45" cy="50" rx="6" ry="6" stroke-width="1.4" class="s-ink f-surface"/>
+<ellipse cx="215" cy="50" rx="6" ry="6" stroke-width="1.4" class="s-ink f-surface"/>
+<polyline points="6,50 35.0,50.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="39,50 30.0,53.6 30.0,46.4" stroke-width="0.8" class="s-line f-line"/>
+<text x="29.0" y="44" font-size="13" text-anchor="middle" class="f-ink">+</text>
+<text x="14" y="44" font-size="13" text-anchor="middle" class="f-ink">y</text>
+<polyline points="51,50 81.0,50.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="85,50.0 76.0,53.6 76.0,46.4" stroke-width="0.8" class="s-line f-line"/>
+<text x="68" y="44" font-size="13" text-anchor="middle" class="f-ink">eₘ</text>
+<polyline points="138.0,50.0 205.0,50.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="209,50 200.0,53.6 200.0,46.4" stroke-width="0.8" class="s-line f-line"/>
+<text x="199.0" y="44" font-size="13" text-anchor="middle" class="f-ink">+</text>
+<text x="180" y="44" font-size="13" text-anchor="middle" class="f-ink">m</text>
+<polyline points="215,10 215.0,40.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="215,44 211.4,35.0 218.6,35.0" stroke-width="0.8" class="s-line f-line"/>
+<text x="225" y="41" font-size="14" text-anchor="middle" class="f-ink">–</text>
+<text x="226" y="16" font-size="13" text-anchor="middle" class="f-ink">z</text>
+<polyline points="221,50 251.0,50.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="255,50.0 246.0,53.6 246.0,46.4" stroke-width="0.8" class="s-line f-line"/>
+<text x="238" y="44" font-size="13" text-anchor="middle" class="f-ink">eₓ</text>
+<polyline points="308.0,50.0 401.0,50.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="405,50 396.0,53.6 396.0,46.4" stroke-width="0.8" class="s-line f-line"/>
+<text x="395" y="44" font-size="13" text-anchor="middle" class="f-ink">x</text>
+<polyline points="370,50 370,114 234.6,114.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="230.6,114.0 239.6,110.4 239.6,117.6" stroke-width="0.8" class="s-line f-line"/>
+<polyline points="185,114.0 45,114 45.0,60.0" stroke-width="1.3" class="s-line" fill="none"/>
+<polygon points="45,56 48.6,65.0 41.4,65.0" stroke-width="0.8" class="s-line f-line"/>
+<text x="35" y="72" font-size="14" text-anchor="middle" class="f-ink">–</text>
+<text x="60" y="108" font-size="13" text-anchor="middle" class="f-ink">r</text>
+<ellipse cx="370" cy="50" rx="2.6" ry="2.6" stroke-width="1.4" class="s-ink f-ink"/>
+<text x="6" y="160" font-size="10.5" text-anchor="start" class="f-line">aₘ(p), aₓ(p): Nennerpolynome · r(p): Rückkopplung</text>
+</svg>
