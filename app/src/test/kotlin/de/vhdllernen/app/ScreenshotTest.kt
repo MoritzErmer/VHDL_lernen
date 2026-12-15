@@ -119,7 +119,7 @@ class ScreenshotTest {
         compose.onAllNodesWithText("Prüfen")[1].performScrollTo().performClick()
         fields[1].performScrollTo().performTextInput("0,172")
         compose.onAllNodesWithText("Prüfen")[2].performScrollTo().performClick()
-        compose.onNodeWithText("Kurz prüfen", substring = true).performScrollTo()
+        compose.onNodeWithText("Handy-Aufgaben", substring = true).performScrollTo()
         capture("19-rt-pruefen")
         shot("20-rt-uebersicht", ThemeMode.LIGHT, Screen.Courses, Screen.Home("rt"))
 

@@ -48,11 +48,11 @@ private fun pureFormula(s: String): String? {
 fun ChecksSection(course: Course, lesson: Lesson, onLesson: (String) -> Unit) {
     val p = LocalPalette.current
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        SectionLabel("Kurz prüfen · ${lesson.checks.size}")
+        SectionLabel((if (course.math) "Handy-Aufgaben" else "Kurz prüfen") + " · ${lesson.checks.size}")
         lesson.checks.forEachIndexed { i, c ->
             CheckCard(course, "${course.key(lesson.id)}#c$i", i + 1, c, onLesson)
         }
-        Text("Rechnen auf Papier, hier nur Ergebnis oder Auswahl.", style = Type.small, color = p.muted)
+        Text("Nur Ergebnis eintippen oder Antwort antippen.", style = Type.small, color = p.muted)
     }
 }
 
