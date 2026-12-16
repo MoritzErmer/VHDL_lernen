@@ -85,8 +85,9 @@ fun Modifier.layer(level: Int = 1, corner: Dp = 20.dp): Modifier = composed {
     val p = LocalPalette.current
     val shape = RoundedCornerShape(corner)
     val k = if (p.dark) 2.2f else 1f
-    val shadow = if (level >= 2) this.softShadow(2.dp, 1.dp, 0.07f * k, corner).softShadow(18.dp, 8.dp, 0.10f * k, corner)
-    else this.softShadow(1.5.dp, 0.5.dp, 0.06f * k, corner).softShadow(8.dp, 3.dp, 0.05f * k, corner)
+    // Level 1: cards resting on the page. Level 2: the one thing in focus, clearly lifted above everything else.
+    val shadow = if (level >= 2) this.softShadow(3.dp, 2.dp, 0.10f * k, corner).softShadow(28.dp, 14.dp, 0.18f * k, corner)
+    else this.softShadow(1.5.dp, 1.dp, 0.08f * k, corner).softShadow(10.dp, 4.dp, 0.06f * k, corner)
     shadow.clip(shape).background(if (level >= 2) p.raised else p.surface)
         .then(if (p.dark) Modifier.border(1.dp, Color.White.copy(alpha = if (level >= 2) 0.07f else 0.05f), shape) else Modifier)
 }
@@ -109,7 +110,7 @@ fun inlineText(text: String, p: Palette, math: Boolean = false, onLesson: (Strin
             is Inline.Math -> if (part.bold) withStyle(SpanStyle(fontWeight = FontWeight.SemiBold)) { appendMath(MathParser.parse(part.tex)) }
             else appendMath(MathParser.parse(part.tex))
             // Thin padding in the text font: in the monospace font a thin space is as wide as a letter.
-            is Inline.Code -> withStyle(SpanStyle(background = p.sunken, color = p.accent)) {
+            is Inline.Code -> withStyle(SpanStyle(background = p.sunken, color = p.ink)) {
                 append("\u2009")
                 withStyle(SpanStyle(fontFamily = Type.mono, fontSize = 14.5.sp)) { append(part.text) }
                 append("\u2009")
@@ -251,7 +252,7 @@ internal fun tableWidths(natural: IntArray, least: IntArray, avail: Int): IntArr
 /** Section label in the accent colour, e.g. "Aufgabe". */
 @Composable
 fun SectionLabel(text: String, modifier: Modifier = Modifier) {
-    Text(text, style = Type.section, color = LocalPalette.current.accent, modifier = modifier)
+    Text(text, style = Type.section, color = LocalPalette.current.muted, modifier = modifier)
 }
 
 /** A std_logic cell showing the self assessment (U, 1, X, 0); worked on but not rated yet shows a check mark. */
