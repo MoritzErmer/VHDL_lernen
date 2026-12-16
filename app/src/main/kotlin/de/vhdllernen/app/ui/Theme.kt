@@ -133,10 +133,10 @@ val DarkScheme = darkColorScheme(
  * neutral too, so the screens are not covered with coloured boxes.
  */
 fun paletteFrom(c: ColorScheme, dark: Boolean) = if (!dark) Palette(
-    bg = Color(0xFFF2F3F6),
+    bg = Color(0xFFE9EBEF),
     surface = Color(0xFFFFFFFF),
     raised = Color(0xFFFFFFFF),
-    container = Color(0xFFEDEEF2),
+    container = Color(0xFFEEF0F3),
     sunken = Color(0xFFF4F5F8),
     ink = Color(0xFF16181D),
     muted = Color(0xFF5F6573),
@@ -160,9 +160,9 @@ fun paletteFrom(c: ColorScheme, dark: Boolean) = if (!dark) Palette(
     syntax = lightSyntax,
     dark = false,
 ) else Palette(
-    bg = Color(0xFF0E1014),
+    bg = Color(0xFF0B0D10),
     surface = Color(0xFF181B21),
-    raised = Color(0xFF20242C),
+    raised = Color(0xFF262B34),
     container = Color(0xFF232731),
     sunken = Color(0xFF13161B),
     ink = Color(0xFFE8EAEF),

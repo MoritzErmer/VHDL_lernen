@@ -100,8 +100,8 @@ fun androidx.compose.foundation.lazy.LazyListScope.examCatalog(
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Box(Modifier.background(p.accentSoft, Pill).padding(horizontal = 10.dp, vertical = 4.dp)) {
-                        Text(exam.code, style = Type.label.copy(fontWeight = FontWeight.Bold), color = p.accent)
+                    Box(Modifier.background(p.container, Pill).padding(horizontal = 10.dp, vertical = 4.dp)) {
+                        Text(exam.code, style = Type.label.copy(fontWeight = FontWeight.Bold), color = p.ink)
                     }
                     Column(Modifier.weight(1f).padding(start = 12.dp)) {
                         Text(exam.name, style = Type.body.copy(fontWeight = FontWeight.SemiBold), color = p.ink)

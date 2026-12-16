@@ -235,8 +235,8 @@ private fun CourseCard(state: AppState, course: Course, progress: Map<String, Pr
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.size(48.dp).clip(RoundedCornerShape(14.dp)).background(p.accentSoft), contentAlignment = Alignment.Center) {
-                Icon(courseIcon(course.id), null, tint = p.accent, modifier = Modifier.size(26.dp))
+            Box(Modifier.size(48.dp).clip(RoundedCornerShape(14.dp)).background(p.container), contentAlignment = Alignment.Center) {
+                Icon(courseIcon(course.id), null, tint = p.ink, modifier = Modifier.size(26.dp))
             }
             Column(Modifier.weight(1f).padding(start = 14.dp)) {
                 Text(course.name, style = Type.topBar.copy(fontWeight = FontWeight.Medium), color = p.ink,
@@ -328,24 +328,25 @@ fun HomeScreen(state: AppState, courseId: String, progress: Map<String, Progress
                         .padding(horizontal = 16.dp, vertical = 12.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Icon(Icons.Outlined.Event, null, tint = p.accent, modifier = Modifier.size(20.dp))
+                    Icon(Icons.Outlined.Event, null, tint = p.muted, modifier = Modifier.size(20.dp))
                     Text(countdown, style = Type.small.copy(fontWeight = FontWeight.Medium), color = p.ink,
                         modifier = Modifier.padding(start = 10.dp))
                 }
             }
             if (next != null) item {
                 val worked = pr(next)?.worked == true
+                // The single accent surface of the screen: what to do next.
                 Column(
-                    Modifier.fillMaxWidth().layer(2)
+                    Modifier.fillMaxWidth().layer(2).background(p.accent)
                         .clickable { state.open(Screen.Lesson(course.id, next.id)) }.padding(20.dp),
                     verticalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
                     Text(
                         if (!worked) "Weiter mit" else "Wiederholen",
-                        style = Type.section, color = p.accent,
+                        style = Type.section, color = p.onAccent.copy(alpha = 0.8f),
                     )
-                    Text("${next.id} · ${next.title}", style = Type.body.copy(fontWeight = FontWeight.SemiBold, fontSize = 18.sp), color = p.ink)
-                    Text("${next.minutes} min · ${course.blockName(next.block)}", style = Type.small, color = p.muted)
+                    Text("${next.id} · ${next.title}", style = Type.body.copy(fontWeight = FontWeight.SemiBold, fontSize = 18.sp), color = p.onAccent)
+                    Text("${next.minutes} min · ${course.blockName(next.block)}", style = Type.small, color = p.onAccent.copy(alpha = 0.8f))
                 }
             }
             item {
@@ -414,7 +415,7 @@ private fun ActionTile(icon: ImageVector, title: String, sub: String, modifier: 
         modifier.layer(1).clickable(onClick = onClick).padding(14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(icon, null, tint = p.accent, modifier = Modifier.size(24.dp))
+        Icon(icon, null, tint = p.ink, modifier = Modifier.size(24.dp))
         Column(Modifier.padding(start = 10.dp)) {
             Text(title, style = Type.body.copy(fontWeight = FontWeight.SemiBold), color = p.onSecondarySoft, maxLines = 1)
             Text(sub, style = Type.small, color = p.onSecondarySoft.copy(alpha = 0.8f), maxLines = 1)
@@ -460,8 +461,8 @@ private fun BlockHeader(id: String, name: String, done: Int, total: Int, open: B
             .padding(horizontal = 12.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Box(Modifier.size(36.dp).background(p.accent, Pill), contentAlignment = Alignment.Center) {
-            Text(id, style = Type.label.copy(fontWeight = FontWeight.Bold, fontSize = Type.body.fontSize), color = p.onAccent)
+        Box(Modifier.size(36.dp).background(p.container, Pill), contentAlignment = Alignment.Center) {
+            Text(id, style = Type.label.copy(fontWeight = FontWeight.Bold, fontSize = Type.body.fontSize), color = p.ink)
         }
         Text(name, style = Type.body.copy(fontWeight = FontWeight.Medium), color = p.ink, modifier = Modifier.weight(1f).padding(start = 12.dp))
         Text("$done/$total", style = Type.label, color = p.muted, modifier = Modifier.padding(end = 6.dp))
@@ -507,7 +508,7 @@ fun LessonRow(l: Lesson, pr: Progress?, now: Long, onClick: () -> Unit) {
         Text(l.id, style = Type.label, color = p.muted, modifier = Modifier.padding(start = 12.dp).width(34.dp))
         Column(Modifier.weight(1f)) {
             Text(l.title, style = Type.body, color = p.ink, maxLines = 2, overflow = TextOverflow.Ellipsis)
-            if (status != null) Text(status, style = Type.small, color = if (Review.isDue(pr, now)) p.accent else p.muted, maxLines = 1)
+            if (status != null) Text(status, style = Type.small, color = if (Review.isDue(pr, now)) p.ink else p.muted, maxLines = 1)
             else if (l.cards.isNotEmpty() || l.exams.isNotEmpty()) Text(
                 listOfNotNull(
                     l.cards.size.takeIf { it > 0 }?.let { "$it Kurzfragen" },

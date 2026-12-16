@@ -140,8 +140,8 @@ fun LessonScreen(state: AppState, courseId: String, id: String, progress: Map<St
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(Icons.Outlined.School, null, tint = p.accent, modifier = Modifier.size(20.dp))
-                    Text("Klausur", style = Type.section, color = p.accent, modifier = Modifier.padding(start = 8.dp))
+                    Icon(Icons.Outlined.School, null, tint = p.muted, modifier = Modifier.size(20.dp))
+                    Text("Klausur", style = Type.section, color = p.ink, modifier = Modifier.padding(start = 8.dp))
                 }
                 Nodes(lesson.klausur, openLesson, lang = course.lang, math = course.math)
             }
@@ -186,7 +186,7 @@ private fun LessonTopBar(course: Course, lesson: Lesson, onBack: () -> Unit) {
     ) {
         IconAction(Icons.AutoMirrored.Filled.ArrowBack, "Zurück", onBack)
         Column(Modifier.weight(1f).padding(start = 4.dp, end = 12.dp)) {
-            Text("${lesson.id} · ${course.blockName(lesson.block)}", style = Type.small, color = p.accent,
+            Text("${lesson.id} · ${course.blockName(lesson.block)}", style = Type.small, color = p.muted,
                 maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(lesson.title, style = Type.body.copy(fontSize = 18.sp, fontWeight = FontWeight.SemiBold), color = p.ink,
                 maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -229,8 +229,8 @@ private fun ColumnScope.LessonPager(pages: List<LessonPage>, focus: Boolean, nex
     ) {
         if (focus && current > 0) SecondaryButton("Zurück", { go(current - 1) }, Modifier.weight(1f))
         when {
-            current < pages.size - 1 -> PrimaryButton("Weiter: ${pages[current + 1].title}", { go(current + 1) }, Modifier.weight(2f))
-            nextLesson != null -> PrimaryButton(nextLesson.first, nextLesson.second, Modifier.weight(2f))
+            current < pages.size - 1 -> SecondaryButton("Weiter: ${pages[current + 1].title}", { go(current + 1) }, Modifier.weight(2f))
+            nextLesson != null -> SecondaryButton(nextLesson.first, nextLesson.second, Modifier.weight(2f))
         }
     }
 }
@@ -289,7 +289,7 @@ private fun LessonHero(course: Course, lesson: Lesson, prog: Progress, openLesso
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Chip(course.name, p.accentSoft, p.accent)
+            Chip(course.name, p.container, p.ink)
             Chip("${lesson.minutes} min", p.container, p.muted)
             lesson.exams.forEach { Chip(it, p.container, p.muted) }
         }
@@ -300,7 +300,7 @@ private fun LessonHero(course: Course, lesson: Lesson, prog: Progress, openLesso
             Modifier.fillMaxWidth().layer(1, 16.dp).padding(14.dp),
             verticalAlignment = Alignment.Top,
         ) {
-            Icon(Icons.Outlined.Flag, "Ziel", tint = p.accent, modifier = Modifier.size(20.dp).padding(top = 2.dp))
+            Icon(Icons.Outlined.Flag, "Ziel", tint = p.muted, modifier = Modifier.size(20.dp).padding(top = 2.dp))
             Nodes(lesson.ziel, openLesson, Modifier.padding(start = 10.dp), lang = course.lang, math = course.math)
         }
     }
@@ -310,8 +310,8 @@ private fun LessonHero(course: Course, lesson: Lesson, prog: Progress, openLesso
 private fun SectionHeader(icon: androidx.compose.ui.graphics.vector.ImageVector, text: String, modifier: Modifier = Modifier) {
     val p = LocalPalette.current
     Row(modifier, verticalAlignment = Alignment.CenterVertically) {
-        Icon(icon, null, tint = p.accent, modifier = Modifier.size(20.dp))
-        Text(text, style = Type.section, color = p.accent, modifier = Modifier.padding(start = 8.dp))
+        Icon(icon, null, tint = p.muted, modifier = Modifier.size(20.dp))
+        Text(text, style = Type.section, color = p.ink, modifier = Modifier.padding(start = 8.dp))
     }
 }
 
@@ -420,6 +420,10 @@ private fun AnswerArea(
     val total = solutionSteps(lesson.loesung)
     val stepwise = !code && total > 2
     var steps by rememberSaveable(key) { mutableIntStateOf(1) }
+    // The answer as it was when "Abgleichen" was pressed. Feedback is computed from this snapshot only, so typing
+    // afterwards never grades the answer live (no spoilers while thinking).
+    var compared by rememberSaveable(key) { mutableStateOf(if (prog.revealed) prog.answer else "") }
+    val stale = prog.revealed && answer.text.trimEnd() != compared.trimEnd()
 
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -457,6 +461,7 @@ private fun AnswerArea(
                 },
                 onClick = {
                     steps = 1
+                    compared = answer.text
                     state.progress.noteWork(key)
                     state.progress.update(key) { it.copy(revealed = true) }
                 },
@@ -465,6 +470,17 @@ private fun AnswerArea(
         }
     }
 
+    if (prog.revealed && stale && (code || mode == InputMode.TYPE)) {
+        Column(
+            Modifier.fillMaxWidth().layer(1).padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Text("Antwort geändert", style = Type.body.copy(fontWeight = FontWeight.SemiBold), color = p.ink)
+            Text("Abgleich ausgeblendet, bis du fertig bist.", style = Type.small, color = p.muted)
+            PrimaryButton("Erneut abgleichen", { compared = answer.text; state.progress.noteWork(key) }, Modifier.fillMaxWidth())
+        }
+        return
+    }
     if (prog.revealed) {
         val hide = { state.progress.update(key) { it.copy(revealed = false) } }
         val grouped = remember(lesson.loesung) { headingSteps(lesson.loesung) }
@@ -485,11 +501,11 @@ private fun AnswerArea(
                 Segmented(SolutionTab.entries, tab, { it.label }, { tab = it }, Modifier.fillMaxWidth())
             }
             if (code && lesson.solutionCode.isNotBlank() && tab == SolutionTab.COMPARE) {
-                CompareView(answer.text, lesson.solutionCode, course.lang)
+                CompareView(compared, lesson.solutionCode, course.lang)
             } else {
-                if (!code && answer.text.isNotBlank() && mode == InputMode.TYPE) {
+                if (!code && compared.isNotBlank() && mode == InputMode.TYPE) {
                     Text("Deine Antwort", style = Type.section, color = p.muted)
-                    Text(answer.text, style = Type.body, color = p.ink,
+                    Text(compared, style = Type.body, color = p.ink,
                         modifier = Modifier.fillMaxWidth().background(p.surface, Corner).padding(12.dp))
                     Text("Musterlösung", style = Type.section, color = p.muted)
                 }
@@ -626,8 +642,8 @@ private fun DiscussButton(course: Course, lesson: Lesson, answer: String) {
         }.padding(horizontal = 16.dp, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Box(Modifier.size(40.dp).clip(Pill).background(p.accentSoft), contentAlignment = Alignment.Center) {
-            Icon(Icons.Outlined.RecordVoiceOver, null, tint = p.accent, modifier = Modifier.size(22.dp))
+        Box(Modifier.size(40.dp).clip(Pill).background(p.container), contentAlignment = Alignment.Center) {
+            Icon(Icons.Outlined.RecordVoiceOver, null, tint = p.ink, modifier = Modifier.size(22.dp))
         }
         Column(Modifier.weight(1f).padding(start = 12.dp)) {
             Text("Mit Claude besprechen", style = Type.body.copy(fontWeight = FontWeight.SemiBold), color = p.ink)

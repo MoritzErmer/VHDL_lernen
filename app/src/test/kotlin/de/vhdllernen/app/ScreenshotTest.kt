@@ -90,6 +90,10 @@ class ScreenshotTest {
         show(ThemeMode.LIGHT, Screen.Courses, Screen.Lesson("vhdl", "A03"))
         compose.onNodeWithText("Üben").performClick()
         capture("3-haeppchen-abgleich")
+        // Typing after a comparison hides the result until "Erneut abgleichen" (no live grading).
+        compose.onAllNodes(hasSetTextAction())[0].performTextInput("-- neu\n")
+        compose.onNodeWithText("Erneut abgleichen").performScrollTo()
+        capture("25-abgleich-erst-auf-knopfdruck")
         shot("4-haeppchen-dunkel", ThemeMode.DARK, Screen.Courses, Screen.Lesson("vhdl", "C02"))
         shot("5-ra-haeppchen", ThemeMode.LIGHT, Screen.Courses, Screen.Lesson("ra", "B06"))
         shot("6-export", ThemeMode.DARK, Screen.Courses, Screen.Export("vhdl"))
