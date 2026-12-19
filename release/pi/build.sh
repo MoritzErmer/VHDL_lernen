@@ -4,19 +4,36 @@
 # Same steps as .github/workflows/release.yml (which now only runs by hand): lessons of all subjects, tests,
 # signed release APK, certificate check, haeppchen.json with a pointer to the APK, GitHub release "vX.Y.N".
 #
-# One-time setup on the Pi (the signing key is not in this public repository):
-#   ~/.glas-build/keys/vhdl-release.jks    the release keystore (same key as the GitHub secret VHDL_KEYSTORE_BASE64)
-#   ~/.glas-build/keys/vhdl-release.pass   its password (one line), chmod 600
+# Signing key (not in this public repository; it lies on the Pi). Looked for, in this order:
+#   $VHDL_KEYSTORE_FILE, ~/.glas-build/keys/vhdl-release.jks, then any *vhdl*/*lern*/*haeppchen* .jks/.keystore
+#   below ~/.glas-build and ~ (depth 4). Password: $VHDL_KEYSTORE_PASSWORD, or a file next to the key named
+#   <key>.pass, vhdl-release.pass or keystore.pass (one line). The certificate check below makes sure it is the
+#   right key, so a wrong guess fails loudly instead of publishing an APK that cannot update the app.
 set -euo pipefail
 # shellcheck source=/dev/null
 . "$GLAS_LIB"
 
-KEYS="$GLAS_HOME/keys"
-export VHDL_KEYSTORE_FILE="$KEYS/vhdl-release.jks"
-[ -f "$VHDL_KEYSTORE_FILE" ] && [ -f "$KEYS/vhdl-release.pass" ] \
-  || glas_die "Signaturschluessel fehlt: $VHDL_KEYSTORE_FILE und $KEYS/vhdl-release.pass anlegen (siehe release/pi/build.sh)"
-VHDL_KEYSTORE_PASSWORD="$(tr -d '\r\n' < "$KEYS/vhdl-release.pass")"
+find_key() {
+  local f
+  for f in "${VHDL_KEYSTORE_FILE:-}" "$GLAS_HOME/keys/vhdl-release.jks"; do
+    [ -n "$f" ] && [ -f "$f" ] && { echo "$f"; return 0; }
+  done
+  find "$GLAS_HOME" "$HOME" -maxdepth 4 -type f \( -iname '*vhdl*.jks' -o -iname '*vhdl*.keystore' -o -iname '*lern*.jks' \
+    -o -iname '*lern*.keystore' -o -iname '*haeppchen*.jks' -o -iname '*haeppchen*.keystore' \) \
+    -not -path '*/work/*' -not -path '*/repos/*' 2>/dev/null | head -1
+}
+VHDL_KEYSTORE_FILE="$(find_key)"
+[ -n "$VHDL_KEYSTORE_FILE" ] || glas_die "Signaturschluessel nicht gefunden (siehe Kommentar in release/pi/build.sh)"
+export VHDL_KEYSTORE_FILE
+if [ -z "${VHDL_KEYSTORE_PASSWORD:-}" ]; then
+  KDIR="$(dirname "$VHDL_KEYSTORE_FILE")"
+  for pf in "$VHDL_KEYSTORE_FILE.pass" "${VHDL_KEYSTORE_FILE%.*}.pass" "$KDIR/vhdl-release.pass" "$KDIR/keystore.pass"; do
+    [ -f "$pf" ] && { VHDL_KEYSTORE_PASSWORD="$(tr -d '\r\n' < "$pf")"; break; }
+  done
+fi
+[ -n "${VHDL_KEYSTORE_PASSWORD:-}" ] || glas_die "Passwort zu $VHDL_KEYSTORE_FILE fehlt (Datei $VHDL_KEYSTORE_FILE.pass anlegen)"
 export VHDL_KEYSTORE_PASSWORD
+glas_log "Signaturschluessel: $VHDL_KEYSTORE_FILE"
 
 glas_need java android
 
