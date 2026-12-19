@@ -6,11 +6,8 @@ name: Release
 # Differences: this repository is public, so the signing key is NOT committed. It comes from the secrets
 # VHDL_KEYSTORE_BASE64 / VHDL_KEYSTORE_PASSWORD. The release also carries haeppchen.json (lessons of both
 # courses), which the app downloads over Wi-Fi.
+# Only by hand: releases are built on the Raspberry Pi (release/pi/build.sh); this workflow is the manual fallback.
 on:
-  push:
-    branches-ignore: ["dependabot/**"]
-    # Lesson texts only (haeppchen/*.md, README) are published by content.yml without a new APK.
-    paths-ignore: ["**.md", "docs/**", "am_rechner/**", "meine_dateien/**", "sim.sh"]
   workflow_dispatch:
 
 permissions: {}

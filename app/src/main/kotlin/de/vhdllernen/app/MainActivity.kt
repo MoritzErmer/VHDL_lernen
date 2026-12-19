@@ -11,7 +11,6 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
@@ -30,6 +29,7 @@ import de.vhdllernen.app.ui.InfoScreen
 import de.vhdllernen.app.ui.LessonScreen
 import de.vhdllernen.app.ui.LocalPalette
 import de.vhdllernen.app.ui.VhdlTheme
+import de.vhdllernen.app.ui.pageBackdrop
 
 class VhdlApplication : Application() {
     val state: AppState by lazy { AppState(this) }
@@ -57,7 +57,7 @@ fun VhdlApp(state: AppState) {
     val progress by state.progress.state.collectAsState()
     VhdlTheme(state.settings.theme, state.settings.dynamicColor) {
         BackHandler(enabled = state.stack.size > 1) { state.back() }
-        Box(Modifier.fillMaxSize().background(LocalPalette.current.bg)) {
+        Box(Modifier.fillMaxSize().pageBackdrop(LocalPalette.current)) {
             AnimatedContent(
                 targetState = state.screen,
                 transitionSpec = { fadeIn(tween(160)) togetherWith fadeOut(tween(120)) },

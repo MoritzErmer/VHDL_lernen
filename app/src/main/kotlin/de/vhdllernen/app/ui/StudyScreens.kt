@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -350,16 +351,22 @@ fun QuizScreen(state: AppState, courseId: String, scope: String) {
                     Box(Modifier.fillMaxWidth().height(4.dp).clip(Pill).background(p.container)) {
                         Box(Modifier.fillMaxWidth(index.toFloat() / deck.size).height(4.dp).clip(Pill).background(p.accent))
                     }
-                    Column(
-                        Modifier.fillMaxWidth().layer(2).padding(18.dp),
-                        verticalArrangement = Arrangement.spacedBy(10.dp),
-                    ) {
-                        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                            Chip("${c.lesson} · ${lesson?.title ?: ""}".take(48), p.accentSoft, p.onAccentSoft)
-                            if (c.src.isNotEmpty()) Chip(c.src, p.tertiarySoft, p.onTertiarySoft)
-                            if (cp?.seen == true && !cp.lastKnown) Chip("letztes Mal falsch", p.bad.copy(alpha = 0.14f), p.bad)
+                    // The question card floats in front of the rest of the deck (the cards still to come peek out below).
+                    val left = deck.size - index - 1
+                    Box(Modifier.fillMaxWidth().padding(bottom = if (left >= 2) 16.dp else if (left == 1) 8.dp else 0.dp)) {
+                        if (left >= 2) Box(Modifier.matchParentSize().offset(y = 16.dp).padding(horizontal = 24.dp).layer(1))
+                        if (left >= 1) Box(Modifier.matchParentSize().offset(y = 8.dp).padding(horizontal = 12.dp).layer(1))
+                        Column(
+                            Modifier.fillMaxWidth().focusLayer().padding(18.dp),
+                            verticalArrangement = Arrangement.spacedBy(10.dp),
+                        ) {
+                            FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                Chip("${c.lesson} · ${lesson?.title ?: ""}".take(48), p.accentSoft, p.onAccentSoft)
+                                if (c.src.isNotEmpty()) Chip(c.src, p.tertiarySoft, p.onTertiarySoft)
+                                if (cp?.seen == true && !cp.lastKnown) Chip("letztes Mal falsch", p.bad.copy(alpha = 0.14f), p.bad)
+                            }
+                            Text(inlineText(c.q, p, course.math) {}, style = Type.body.copy(fontWeight = FontWeight.SemiBold), color = p.ink)
                         }
-                        Text(inlineText(c.q, p, course.math) {}, style = Type.body.copy(fontWeight = FontWeight.SemiBold), color = p.ink)
                     }
                     if (!revealed) {
                         Text("Antworte erst im Kopf oder auf Papier.", style = Type.small, color = p.muted)

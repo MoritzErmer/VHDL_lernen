@@ -1,0 +1,43 @@
+name: Signaturschluessel an den Pi
+
+# One-time handover of the release signing key to the Raspberry Pi (release/pi/build.sh), started by hand.
+# The Pi publishes the public half of a key pair as pre-release "pi-key-import" (asset pi-transfer.pub).
+# This workflow encrypts keystore and password for exactly that key and attaches vhdl-release.enc to the
+# release; only the Pi can decrypt it. Nothing secret is printed or stored unencrypted.
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  handover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write      # attach the encrypted file to the pi-key-import release
+    steps:
+      - name: Schluessel verschluesseln und ablegen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          KEYSTORE_BASE64: ${{ secrets.VHDL_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.VHDL_KEYSTORE_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [ -z "$KEYSTORE_BASE64" ] || [ -z "$KEYSTORE_PASSWORD" ]; then
+            echo "::error::Secrets VHDL_KEYSTORE_BASE64 / VHDL_KEYSTORE_PASSWORD fehlen"; exit 1
+          fi
+          umask 077
+          W="$RUNNER_TEMP/k"; mkdir -p "$W/data"; cd "$W"
+          gh release download pi-key-import --repo "$GITHUB_REPOSITORY" --pattern pi-transfer.pub --dir . \
+            || { echo "::error::Release pi-key-import mit pi-transfer.pub fehlt. Erst muss der Pi einmal bauen (Merge auf den Default-Branch)."; exit 1; }
+          printf '%s' "$KEYSTORE_BASE64" | base64 -d > data/vhdl-release.jks
+          printf '%s' "$KEYSTORE_PASSWORD" > data/vhdl-release.pass
+          tar -cf data.tar -C data vhdl-release.jks vhdl-release.pass
+          openssl rand -hex 32 > aes.key
+          openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -pass file:aes.key -in data.tar -out data.enc
+          openssl pkeyutl -encrypt -pubin -inkey pi-transfer.pub -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 \
+            -in aes.key -out key.enc
+          tar -cf vhdl-release.enc key.enc data.enc
+          rm -rf data data.tar aes.key
+          gh release upload pi-key-import vhdl-release.enc --repo "$GITHUB_REPOSITORY" --clobber
+          echo "::notice::Verschluesselter Schluessel liegt am Release pi-key-import; der Pi holt ihn beim naechsten Build."
