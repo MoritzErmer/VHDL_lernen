@@ -1,8 +1,8 @@
 name: CI
 
+# Only by hand (GitHub Actions minutes are used up; builds and tests run locally / on the Raspberry Pi).
 on:
-  push:
-  pull_request:
+  workflow_dispatch:
 
 concurrency:
   group: ci-${{ github.ref }}

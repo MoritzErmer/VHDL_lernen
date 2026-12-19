@@ -54,6 +54,13 @@ import androidx.compose.ui.graphics.Paint
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.compositeOver
+import androidx.compose.ui.graphics.drawscope.Stroke
 
 val Corner = RoundedCornerShape(12.dp)
 
@@ -63,34 +70,95 @@ val Pill = RoundedCornerShape(percent = 50)
 
 /**
  * A soft drop shadow drawn with a blur filter (also in software rendering, so screenshots show it).
- * [dy] moves it down, a negative value lifts it above (for bars at the bottom).
+ * [dy] moves it down, a negative value lifts it above (for bars at the bottom). [tint] colours the shadow, so a
+ * coloured card casts a coloured glow, like a lit glass pane in front of the page.
  */
-fun Modifier.softShadow(blur: Dp, dy: Dp, alpha: Float, corner: Dp) = drawBehind {
+fun Modifier.softShadow(blur: Dp, dy: Dp, alpha: Float, corner: Dp, tint: Color = ShadowInk, inset: Dp = 0.dp) = drawBehind {
     drawIntoCanvas { c ->
+        val a = (alpha * 255).toInt().coerceIn(0, 255)
         val paint = Paint().asFrameworkPaint().apply {
             isAntiAlias = true
-            color = android.graphics.Color.argb((alpha * 255).toInt().coerceIn(0, 255), 12, 16, 28)
+            color = android.graphics.Color.argb(a, (tint.red * 255).toInt(), (tint.green * 255).toInt(), (tint.blue * 255).toInt())
             if (blur.toPx() > 0f) maskFilter = BlurMaskFilter(blur.toPx(), BlurMaskFilter.Blur.NORMAL)
         }
         val r = corner.toPx()
-        c.nativeCanvas.drawRoundRect(0f, dy.toPx(), size.width, size.height + dy.toPx(), r, r, paint)
+        val i = inset.toPx()
+        c.nativeCanvas.drawRoundRect(i, dy.toPx(), size.width - i, size.height + dy.toPx(), r, r, paint)
     }
 }
 
+private val ShadowInk = Color(0xFF0C101C)
+
 /**
- * Visual levels of the design: 1 = card on the page, 2 = raised card (current step, main action).
- * Neutral surface, rounded, with a soft two-part shadow; in dark mode a faint outline replaces most of the shadow.
+ * Light falling from above onto a raised pane: a bright rim along the top edge that fades out towards the sides
+ * and bottom. Makes a card read as a physical layer instead of a flat box.
+ */
+fun Modifier.rimLight(corner: Dp, alpha: Float) = drawWithContent {
+    drawContent()
+    if (alpha <= 0f) return@drawWithContent
+    val w = 1.dp.toPx()
+    drawRoundRect(
+        brush = Brush.verticalGradient(
+            0f to Color.White.copy(alpha = alpha), 0.35f to Color.White.copy(alpha = alpha * 0.25f), 1f to Color.Transparent,
+            endY = minOf(size.height, 64.dp.toPx()),
+        ),
+        topLeft = Offset(w / 2, w / 2), size = Size(size.width - w, size.height - w),
+        cornerRadius = CornerRadius(corner.toPx()), style = Stroke(w),
+    )
+}
+
+/**
+ * Visual depth of the design, from back to front:
+ * 1 = card resting on the page, 2 = raised card (the thing being worked on), see [focusLayer] for the front-most,
+ * coloured layer. Each step forward casts a longer, softer shadow, so the levels can be told apart at a glance.
  */
 fun Modifier.layer(level: Int = 1, corner: Dp = 20.dp): Modifier = composed {
     val p = LocalPalette.current
     val shape = RoundedCornerShape(corner)
-    val k = if (p.dark) 2.2f else 1f
-    // Level 1: cards resting on the page. Level 2: the one thing in focus, clearly lifted above everything else.
-    val shadow = if (level >= 2) this.softShadow(3.dp, 2.dp, 0.10f * k, corner).softShadow(28.dp, 14.dp, 0.18f * k, corner)
-    else this.softShadow(1.5.dp, 1.dp, 0.08f * k, corner).softShadow(10.dp, 4.dp, 0.06f * k, corner)
+    val k = if (p.dark) 2.4f else 1f
+    val shadow = if (level >= 2) this.softShadow(4.dp, 3.dp, 0.12f * k, corner).softShadow(30.dp, 18.dp, 0.20f * k, corner, inset = 6.dp)
+    else this.softShadow(1.5.dp, 1.dp, 0.09f * k, corner).softShadow(12.dp, 6.dp, 0.07f * k, corner, inset = 4.dp)
     shadow.clip(shape).background(if (level >= 2) p.raised else p.surface)
-        .then(if (p.dark) Modifier.border(1.dp, Color.White.copy(alpha = if (level >= 2) 0.07f else 0.05f), shape) else Modifier)
+        .rimLight(corner, if (p.dark) (if (level >= 2) 0.16f else 0.08f) else 0f)
 }
+
+/**
+ * The front-most layer: a coloured pane floating in front of everything else, for what matters for learning right
+ * now (goal of the lesson, the current solution step, what to repeat today). Tinted in [tone], with a coloured
+ * glow below it and light on its top edge. Use sparingly, one or two per screen.
+ */
+fun Modifier.focusLayer(tone: Color? = null, corner: Dp = 20.dp): Modifier = composed {
+    val p = LocalPalette.current
+    val t = tone ?: p.accent
+    val shape = RoundedCornerShape(corner)
+    val base = if (p.dark) p.raised else Color.White
+    val top = t.copy(alpha = if (p.dark) 0.30f else 0.13f).compositeOver(base)
+    val bottom = t.copy(alpha = if (p.dark) 0.18f else 0.22f).compositeOver(base)
+    this.softShadow(4.dp, 3.dp, if (p.dark) 0.35f else 0.12f, corner)
+        .softShadow(34.dp, 22.dp, if (p.dark) 0.55f else 0.34f, corner, tint = t, inset = 10.dp)
+        .clip(shape).background(Brush.verticalGradient(listOf(top, bottom)))
+        .border(1.dp, t.copy(alpha = if (p.dark) 0.45f else 0.28f), shape)
+        .rimLight(corner, if (p.dark) 0.22f else 0.9f)
+}
+
+/** A solid pane in [color] (e.g. the accent) with depth: a slight gradient, a glow in its own colour and a lit edge. */
+fun Modifier.solidLayer(color: Color, corner: Dp = 20.dp): Modifier = composed {
+    val p = LocalPalette.current
+    val shape = RoundedCornerShape(corner)
+    this.softShadow(4.dp, 3.dp, if (p.dark) 0.4f else 0.16f, corner)
+        .softShadow(34.dp, 22.dp, if (p.dark) 0.5f else 0.42f, corner, tint = color, inset = 10.dp)
+        .clip(shape)
+        .background(Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.10f).compositeOver(color), Color.Black.copy(alpha = 0.14f).compositeOver(color))))
+        .rimLight(corner, 0.35f)
+}
+
+/** The page behind all cards: slightly darker towards the bottom, so the cards seem to float above it. */
+fun Modifier.pageBackdrop(p: Palette): Modifier = background(
+    Brush.verticalGradient(
+        if (p.dark) listOf(p.bg, Color.Black.copy(alpha = 0.35f).compositeOver(p.bg))
+        else listOf(p.bg, Color.Black.copy(alpha = 0.05f).compositeOver(p.bg))
+    )
+)
 
 /** Source code (VHDL or IKR assembler) as coloured text. */
 fun highlight(code: String, p: Palette, lang: String = "vhdl"): AnnotatedString = buildAnnotatedString {

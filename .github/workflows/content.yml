@@ -4,12 +4,8 @@ name: Inhalte veröffentlichen
 # (this one and MoritzErmer/Rechnerarchtektur_Lernen) and replaces the asset on the latest release.
 # The app downloads it over Wi-Fi. Runs on lesson changes here, daily (to pick up changes in the
 # Rechnerarchitektur repository) and on demand.
+# Only by hand: GitHub Actions minutes are used up.
 on:
-  push:
-    branches-ignore: ["dependabot/**"]
-    paths: ["haeppchen/**", "rt/**", "klausuren/**", "diagrams/**", "README.md", "tools/build_content.py", "tools/stamp_content.py"]
-  schedule:
-    - cron: "17 4 * * *"
   workflow_dispatch:
 
 permissions: {}

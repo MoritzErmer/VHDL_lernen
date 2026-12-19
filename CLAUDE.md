@@ -67,8 +67,8 @@ wie Claude Code:
 - Grüne GitHub-Checks sind kein Merge-Kriterium mehr: vor Push oder Merge lokal bauen und testen.
 - Bei Repos, die auf dem Pi bauen, endet jede fertige App-Änderung in einem Release. Commits mit
   `[skip ci]` baut der Pi nicht, deshalb `[skip ci]` nur für reine Doku-Änderungen verwenden.
-- Dieses Repo baut noch nicht auf dem Pi. Braucht es Builds oder Releases, bekommt es einen eigenen
-  Timer auf dem Pi nach dem Muster von `release/pi/setup.sh`, keinen automatisch startenden Workflow.
-- Noch automatisch ausgelöste Workflows, beim nächsten Anfassen auf `workflow_dispatch` umstellen: `ci.yml` (push, pull_request), `content.yml` (push, schedule), `release.yml` (push).
-- Was oben zu `.github/workflows/release.yml` steht, beschreibt den bisherigen Weg. Releases dieses
-  Repos sollen künftig ebenfalls auf dem Pi gebaut werden; bis dahin nur von Hand über „Run workflow“.
+- Dieses Repo baut auf dem Pi: `release/pi/build.sh` (Build-Hub aus Custom-Launcher) baut jeden neuen Commit
+  auf dem Default-Branch als signierten Release `vX.Y.N`. Einmalig nötig: Release-Schlüssel und Passwort unter
+  `~/.glas-build/keys/vhdl-release.jks` / `vhdl-release.pass` auf dem Pi (Kommentar im Skript).
+- Alle Workflows (`ci.yml`, `content.yml`, `release.yml`) laufen nur noch von Hand. Was oben zu `release.yml` und
+  `content.yml` steht, beschreibt den bisherigen Weg; reine Häppchen-Änderungen (`.md`) baut der Pi nicht.

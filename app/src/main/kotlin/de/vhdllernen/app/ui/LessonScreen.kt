@@ -103,9 +103,20 @@ fun LessonScreen(state: AppState, courseId: String, id: String, progress: Map<St
 
     val learn: @Composable () -> Unit = {
         LessonHero(course, lesson, prog, openLesson, withTitle = state.settings.lessonLayout == LessonLayout.PAGE)
-        if (lesson.erklaerung.isNotEmpty()) Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        if (lesson.erklaerung.isNotEmpty()) Column(
+            Modifier.fillMaxWidth().layer(1).padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
             SectionHeader(Icons.AutoMirrored.Outlined.MenuBook, "Kern")
-            Nodes(lesson.erklaerung, openLesson, lang = course.lang, math = course.math)
+            // The core statement (first paragraph) floats in front of the rest, so it is what the eye lands on first.
+            val lead = lesson.erklaerung.first() as? Node.Paragraph
+            val rest = if (lead != null && lesson.erklaerung.size > 1) lesson.erklaerung.drop(1) else lesson.erklaerung
+            if (rest !== lesson.erklaerung && lead != null) Box(
+                Modifier.fillMaxWidth().padding(bottom = 6.dp).focusLayer(corner = 16.dp).padding(horizontal = 16.dp, vertical = 14.dp),
+            ) {
+                Text(inlineText(lead.text, p, course.math, openLesson), style = Type.body.copy(fontSize = 17.sp, lineHeight = 25.sp), color = p.ink)
+            }
+            Nodes(rest, openLesson, lang = course.lang, math = course.math)
         }
     }
     val practice: @Composable () -> Unit = {
@@ -297,10 +308,10 @@ private fun LessonHero(course: Course, lesson: Lesson, prog: Progress, openLesso
         val now = remember(prog) { System.currentTimeMillis() }
         lessonStatus(prog, now)?.let { Text(it, style = Type.small, color = p.muted) }
         if (lesson.ziel.isNotEmpty()) Row(
-            Modifier.fillMaxWidth().layer(1, 16.dp).padding(14.dp),
+            Modifier.fillMaxWidth().layer(2, 16.dp).padding(14.dp),
             verticalAlignment = Alignment.Top,
         ) {
-            Icon(Icons.Outlined.Flag, "Ziel", tint = p.muted, modifier = Modifier.size(20.dp).padding(top = 2.dp))
+            Icon(Icons.Outlined.Flag, "Ziel", tint = p.accent, modifier = Modifier.size(20.dp).padding(top = 2.dp))
             Nodes(lesson.ziel, openLesson, Modifier.padding(start = 10.dp), lang = course.lang, math = course.math)
         }
     }
@@ -567,7 +578,7 @@ private fun StepDeck(course: Course, key: String, steps: List<Pair<String, List<
         }
         if (all) steps.forEachIndexed { i, st -> StepCard(course, i, st, mark(i), onLesson) }
         else {
-            StepCard(course, cur, steps[cur], mark(cur), onLesson)
+            StepCard(course, cur, steps[cur], mark(cur), onLesson, front = true)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                 if (cur > 0) Box(
                     Modifier.size(48.dp).clip(Pill).background(p.secondarySoft).clickable { cur-- },
@@ -590,11 +601,13 @@ private fun StepDeck(course: Course, key: String, steps: List<Pair<String, List<
 }
 
 @Composable
-private fun StepCard(course: Course, i: Int, step: Pair<String, List<Node>>, mark: Char, onLesson: (String) -> Unit) {
+private fun StepCard(course: Course, i: Int, step: Pair<String, List<Node>>, mark: Char, onLesson: (String) -> Unit,
+                     front: Boolean = false) {
     val p = LocalPalette.current
     val tone = when (mark) { 'y' -> p.ok; 'n' -> p.bad; else -> p.accent }
     Column(
-        Modifier.fillMaxWidth().layer(2, 16.dp).padding(14.dp),
+        Modifier.fillMaxWidth().padding(vertical = if (front) 4.dp else 0.dp)
+            .then(if (front) Modifier.focusLayer(tone, 16.dp) else Modifier.layer(2, 16.dp)).padding(14.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {

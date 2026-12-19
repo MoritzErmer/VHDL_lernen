@@ -337,7 +337,7 @@ fun HomeScreen(state: AppState, courseId: String, progress: Map<String, Progress
                 val worked = pr(next)?.worked == true
                 // The single accent surface of the screen: what to do next.
                 Column(
-                    Modifier.fillMaxWidth().layer(2).background(p.accent)
+                    Modifier.fillMaxWidth().solidLayer(p.accent)
                         .clickable { state.open(Screen.Lesson(course.id, next.id)) }.padding(20.dp),
                     verticalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
@@ -368,13 +368,18 @@ fun HomeScreen(state: AppState, courseId: String, progress: Map<String, Progress
                 }
             }
             item { Summary(course, progress) }
-            if (due.isNotEmpty()) {
-                item { SectionLabel("Heute wiederholen · ${due.size}", Modifier.padding(top = 8.dp)) }
-                items(due.take(5), key = { "r" + it.id }) { l -> LessonRow(l, pr(l), now) { state.open(Screen.Lesson(course.id, l.id)) } }
-                if (due.size > 5) item {
-                    Text(
+            if (due.isNotEmpty()) item(key = "due") {
+                // What to repeat today floats in front of the list, tinted in the "unsure" colour.
+                Column(Modifier.fillMaxWidth().padding(top = 6.dp).focusLayer(p.warn).padding(vertical = 8.dp)) {
+                    Row(Modifier.padding(start = 16.dp, end = 16.dp, top = 6.dp, bottom = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Icon(Icons.Outlined.Event, null, tint = p.warn, modifier = Modifier.size(18.dp))
+                        Text("Heute wiederholen · ${due.size}", style = Type.section, color = p.ink, modifier = Modifier.padding(start = 8.dp))
+                    }
+                    due.take(5).forEach { l -> LessonRow(l, pr(l), now, Modifier.padding(horizontal = 8.dp)) { state.open(Screen.Lesson(course.id, l.id)) } }
+                    if (due.size > 5) Text(
                         "alle ${due.size} fälligen zeigen", style = Type.small.copy(fontWeight = FontWeight.SemiBold), color = p.accent,
-                        modifier = Modifier.clip(Pill).clickable { filter = LessonFilter.DUE }.padding(horizontal = 8.dp, vertical = 6.dp),
+                        modifier = Modifier.padding(start = 8.dp).clip(Pill).clickable { filter = LessonFilter.DUE }
+                            .padding(horizontal = 8.dp, vertical = 6.dp),
                     )
                 }
             }
@@ -390,14 +395,20 @@ fun HomeScreen(state: AppState, courseId: String, progress: Map<String, Progress
                 val shown = lessons.filter { filter.matches(pr(it), now) }
                 if (shown.isEmpty()) return@forEach
                 val open = filter != LessonFilter.ALL || key in state.settings.openBlocks
+                // An open block is one card: its header with its lessons below, so it is clear what belongs together.
                 item(key = "b$key") {
-                    BlockHeader(block.id, block.name, lessons.count { pr(it)?.worked == true }, lessons.size, open) {
-                        if (filter == LessonFilter.ALL)
-                            state.changeSettings { s -> s.copy(openBlocks = if (open) s.openBlocks - key else s.openBlocks + key) }
+                    Column(Modifier.fillMaxWidth().layer(1)) {
+                        BlockHeader(block.id, block.name, lessons.count { pr(it)?.worked == true }, lessons.size, open) {
+                            if (filter == LessonFilter.ALL)
+                                state.changeSettings { s -> s.copy(openBlocks = if (open) s.openBlocks - key else s.openBlocks + key) }
+                        }
+                        if (open) {
+                            Box(Modifier.padding(horizontal = 16.dp).fillMaxWidth().height(1.dp).background(p.line))
+                            Column(Modifier.padding(horizontal = 4.dp, vertical = 6.dp)) {
+                                shown.forEach { l -> LessonRow(l, pr(l), now) { state.open(Screen.Lesson(course.id, l.id)) } }
+                            }
+                        }
                     }
-                }
-                if (open) items(shown, key = { "l" + it.id }) { l ->
-                    LessonRow(l, pr(l), now) { state.open(Screen.Lesson(course.id, l.id)) }
                 }
             }
             if (filter != LessonFilter.ALL && course.lessons.none { filter.matches(pr(it), now) }) item {
@@ -457,7 +468,7 @@ private fun Summary(course: Course, progress: Map<String, Progress>) {
 private fun BlockHeader(id: String, name: String, done: Int, total: Int, open: Boolean, onClick: () -> Unit) {
     val p = LocalPalette.current
     Row(
-        Modifier.fillMaxWidth().layer(1).clickable(onClick = onClick)
+        Modifier.fillMaxWidth().clickable(onClick = onClick)
             .padding(horizontal = 12.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -497,11 +508,11 @@ fun lessonStatus(pr: Progress?, now: Long): String? {
 }
 
 @Composable
-fun LessonRow(l: Lesson, pr: Progress?, now: Long, onClick: () -> Unit) {
+fun LessonRow(l: Lesson, pr: Progress?, now: Long, modifier: Modifier = Modifier, onClick: () -> Unit) {
     val p = LocalPalette.current
     val status = lessonStatus(pr, now)
     Row(
-        Modifier.fillMaxWidth().clip(Corner).clickable(onClick = onClick).padding(horizontal = 8.dp, vertical = 10.dp),
+        modifier.fillMaxWidth().clip(Corner).clickable(onClick = onClick).padding(horizontal = 8.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         RatingCell(pr?.rating ?: Rating.U, size = 20, worked = pr?.worked == true)
