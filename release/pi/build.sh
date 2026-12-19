@@ -4,36 +4,75 @@
 # Same steps as .github/workflows/release.yml (which now only runs by hand): lessons of all subjects, tests,
 # signed release APK, certificate check, haeppchen.json with a pointer to the APK, GitHub release "vX.Y.N".
 #
-# Signing key (not in this public repository; it lies on the Pi). Looked for, in this order:
-#   $VHDL_KEYSTORE_FILE, ~/.glas-build/keys/vhdl-release.jks, then any *vhdl*/*lern*/*haeppchen* .jks/.keystore
-#   below ~/.glas-build and ~ (depth 4). Password: $VHDL_KEYSTORE_PASSWORD, or a file next to the key named
-#   <key>.pass, vhdl-release.pass or keystore.pass (one line). The certificate check below makes sure it is the
-#   right key, so a wrong guess fails loudly instead of publishing an APK that cannot update the app.
+# Signing key (not in this public repository): ~/.glas-build/keys/vhdl-release.jks, password in
+# ~/.glas-build/keys/vhdl-release.pass (one line, chmod 600). The key itself only exists as the GitHub secret
+# VHDL_KEYSTORE_BASE64, so it comes to the Pi once, encrypted for this Pi only:
+#   1. Without a key, this script creates a key pair (~/.glas-build/keys/transfer.pem, never leaves the Pi) and
+#      publishes its public half as pre-release "pi-key-import" (asset pi-transfer.pub), then stops.
+#   2. The workflow "Signaturschluessel an den Pi" (.github/workflows/key-to-pi.yml, started by hand) encrypts
+#      keystore and password with that public key and attaches vhdl-release.enc to the same release.
+#   3. The next run here decrypts it, stores the key and deletes the release again.
+# The certificate check further below makes sure it is the right key.
 set -euo pipefail
 # shellcheck source=/dev/null
 . "$GLAS_LIB"
 
-find_key() {
-  local f
-  for f in "${VHDL_KEYSTORE_FILE:-}" "$GLAS_HOME/keys/vhdl-release.jks"; do
-    [ -n "$f" ] && [ -f "$f" ] && { echo "$f"; return 0; }
-  done
-  find "$GLAS_HOME" "$HOME" -maxdepth 4 -type f \( -iname '*vhdl*.jks' -o -iname '*vhdl*.keystore' -o -iname '*lern*.jks' \
-    -o -iname '*lern*.keystore' -o -iname '*haeppchen*.jks' -o -iname '*haeppchen*.keystore' \) \
-    -not -path '*/work/*' -not -path '*/repos/*' 2>/dev/null | head -1
+KEYS="$GLAS_HOME/keys"
+mkdir -p "$KEYS" && chmod 700 "$KEYS"
+API="/repos/$GLAS_OWNER/$GLAS_REPO"
+IMPORT_TAG="pi-key-import"
+
+import_key() {
+  if [ ! -f "$KEYS/transfer.pem" ]; then
+    (umask 077 && openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:4096 -out "$KEYS/transfer.pem.tmp" 2>/dev/null) \
+      && mv -f "$KEYS/transfer.pem.tmp" "$KEYS/transfer.pem" || glas_die "Schluesselpaar fuer die Uebergabe anlegen"
+  fi
+  local pub="$GLAS_WORK/pi-transfer.pub" rel id enc tmp
+  openssl pkey -in "$KEYS/transfer.pem" -pubout -out "$pub"
+  rel="$(glas_api "$API/releases/tags/$IMPORT_TAG" 2>/dev/null || true)"
+  id="$(printf '%s' "$rel" | jq -r '.id // empty' 2>/dev/null || true)"
+  if [ -z "$id" ]; then
+    rel="$(jq -n --arg tag "$IMPORT_TAG" --arg sha "$GLAS_SHA" \
+      '{tag_name: $tag, target_commitish: $sha, name: "Pi: Signaturschluessel erwartet", prerelease: true,
+        body: "Der Pi wartet auf den Release-Schluessel. Workflow \"Signaturschluessel an den Pi\" von Hand starten. Wird danach automatisch geloescht."}' \
+      | glas_api "$API/releases" -X POST -H "Content-Type: application/json" --data @-)" || glas_die "Release $IMPORT_TAG anlegen"
+    id="$(printf '%s' "$rel" | jq -r .id)"
+  fi
+  enc="$(printf '%s' "$rel" | jq -r '.assets[] | select(.name == "vhdl-release.enc") | .url' | head -1)"
+  if [ -z "$enc" ]; then
+    # Publish (or refresh) the public key so the workflow can encrypt for this Pi.
+    local old up
+    old="$(printf '%s' "$rel" | jq -r '.assets[] | select(.name == "pi-transfer.pub") | .id' | head -1)"
+    [ -n "$old" ] && glas_api "$API/releases/assets/$old" -X DELETE > /dev/null 2>&1 || true
+    up="$(printf '%s' "$rel" | jq -r .upload_url | sed 's/{.*}//')"
+    glas_api "$up?name=pi-transfer.pub" -X POST -H "Content-Type: application/octet-stream" --data-binary @"$pub" > /dev/null \
+      || glas_die "Oeffentlichen Schluessel hochladen"
+    return 1
+  fi
+  tmp="$(mktemp -d)"
+  trap 'rm -rf "$tmp"' RETURN
+  curl -fsSL --retry 3 -H "Authorization: Bearer $(glas_token)" -H "Accept: application/octet-stream" "$enc" -o "$tmp/bundle.tar" \
+    || glas_die "vhdl-release.enc laden"
+  tar -xf "$tmp/bundle.tar" -C "$tmp" key.enc data.enc || glas_die "vhdl-release.enc ist kaputt"
+  openssl pkeyutl -decrypt -inkey "$KEYS/transfer.pem" -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 \
+    -in "$tmp/key.enc" -out "$tmp/aes.key" || glas_die "Entschluesseln (falsches Schluesselpaar?)"
+  openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass file:"$tmp/aes.key" -in "$tmp/data.enc" -out "$tmp/data.tar" \
+    || glas_die "Entschluesseln der Daten"
+  mkdir -p "$tmp/out" && tar -xf "$tmp/data.tar" -C "$tmp/out" vhdl-release.jks vhdl-release.pass || glas_die "Inhalt unvollstaendig"
+  chmod 600 "$tmp/out/"*
+  glas_write "$KEYS/vhdl-release.pass" < "$tmp/out/vhdl-release.pass" && chmod 600 "$KEYS/vhdl-release.pass"
+  glas_write "$KEYS/vhdl-release.jks" < "$tmp/out/vhdl-release.jks" && chmod 600 "$KEYS/vhdl-release.jks"
+  glas_api "$API/releases/$id" -X DELETE > /dev/null 2>&1 || true
+  glas_api "$API/git/refs/tags/$IMPORT_TAG" -X DELETE > /dev/null 2>&1 || true
+  glas_log "Signaturschluessel uebernommen"
 }
-VHDL_KEYSTORE_FILE="$(find_key)"
-[ -n "$VHDL_KEYSTORE_FILE" ] || glas_die "Signaturschluessel nicht gefunden (siehe Kommentar in release/pi/build.sh)"
-export VHDL_KEYSTORE_FILE
-if [ -z "${VHDL_KEYSTORE_PASSWORD:-}" ]; then
-  KDIR="$(dirname "$VHDL_KEYSTORE_FILE")"
-  for pf in "$VHDL_KEYSTORE_FILE.pass" "${VHDL_KEYSTORE_FILE%.*}.pass" "$KDIR/vhdl-release.pass" "$KDIR/keystore.pass"; do
-    [ -f "$pf" ] && { VHDL_KEYSTORE_PASSWORD="$(tr -d '\r\n' < "$pf")"; break; }
-  done
+
+if [ ! -s "$KEYS/vhdl-release.jks" ] || [ ! -s "$KEYS/vhdl-release.pass" ]; then
+  import_key || glas_die "Signaturschluessel fehlt: Workflow \"Signaturschluessel an den Pi\" von Hand starten (Release $IMPORT_TAG)"
 fi
-[ -n "${VHDL_KEYSTORE_PASSWORD:-}" ] || glas_die "Passwort zu $VHDL_KEYSTORE_FILE fehlt (Datei $VHDL_KEYSTORE_FILE.pass anlegen)"
+export VHDL_KEYSTORE_FILE="$KEYS/vhdl-release.jks"
+VHDL_KEYSTORE_PASSWORD="$(tr -d '\r\n' < "$KEYS/vhdl-release.pass")"
 export VHDL_KEYSTORE_PASSWORD
-glas_log "Signaturschluessel: $VHDL_KEYSTORE_FILE"
 
 glas_need java android
 
