@@ -94,7 +94,7 @@ V="$BASE.$N"
 CODE=$((MAJ * 10000000 + MIN * 100000 + N))
 glas_log "Version $V (Code $CODE)"
 
-glas_gradle -- --no-daemon :app:testDebugUnitTest :app:assembleRelease "-PversionName=$V" "-PversionCode=$CODE"
+glas_gradle . -- --no-daemon :app:testDebugUnitTest :app:assembleRelease "-PversionName=$V" "-PversionCode=$CODE"
 
 # Only a release signed with the known key can be installed over the previous version.
 DIST="$GLAS_WORK/dist"
