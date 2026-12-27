@@ -12,6 +12,8 @@
 #   2. The workflow "Signaturschluessel an den Pi" (.github/workflows/key-to-pi.yml, started by hand) encrypts
 #      keystore and password with that public key and attaches vhdl-release.enc to the same release.
 #   3. The next run here decrypts it, stores the key and deletes the release again.
+#      The hub gives up on a commit after three failed attempts. If the key arrives later than that, start the next
+#      run with `~/.glas-build/hub/hub.sh --force VHDL_lernen` on the Pi or with a new commit (not only .md or docs/).
 # The certificate check further below makes sure it is the right key.
 set -euo pipefail
 # shellcheck source=/dev/null
